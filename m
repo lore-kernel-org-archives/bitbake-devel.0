@@ -1,222 +1,185 @@
-Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.20178.1795987372492824994
+Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.20368.1795987825643722641
  for <bitbake-devel@lists.openembedded.org>;
- Sun, 29 Nov 2026 13:22:52 -0800
+ Sun, 29 Nov 2026 13:30:25 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=VbJoKvO1;
- dkim=pass header.i=@messagingengine.com header.s=fm3 header.b=sdwGaRkT;
- spf=pass (domain: pbarker.dev, ip: 103.168.172.146, mailfrom: paul@pbarker.dev)
+ dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=Rdd/s3Zi;
+ dkim=pass header.i=@messagingengine.com header.s=fm3 header.b=kvt0hfPB;
+ spf=pass (domain: pbarker.dev, ip: 103.168.172.153, mailfrom: paul@pbarker.dev)
 Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 74EB4EC05AA
-	for <bitbake-devel@lists.openembedded.org>; Sun, 29 Nov 2026 16:22:51 -0500 (EST)
+	by mailfhigh.phl.internal (Postfix) with ESMTP id AB4C21400087
+	for <bitbake-devel@lists.openembedded.org>; Sun, 29 Nov 2026 16:30:24 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Sun, 29 Nov 2026 16:22:51 -0500
+  by phl-compute-04.internal (MEProxy); Sun, 29 Nov 2026 16:30:24 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
-	cc:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1795987371;
-	 x=1796073771; bh=poEPjhepSrk/E0dTIkTZvA3lOJ0IzeG8+6OWoq8kB/U=; b=
-	VbJoKvO12RJBKZQ0hCjZQxKYDyB/8v8ZfQ10+iv8S2eBWpWHL+RljvWUty/5X8Ud
-	E47/bU1DHL/iV6rBPr6Gm6G1vJFxb9HCglbSPoDKPv8+rITOK31nhDS3hWhs3kNC
-	PFXEOg+V673pyzhuypQ5+PUAfWlmHOZ+TRmTP1rTzwHRsvSAgyOrYEMtmJ9gCk7N
-	aRtP2gfwjD83C0zHdqupxwB57o3PKMfLXS24QyK+gc0UNlaKB5LKEPFMpPxdLBWG
-	o6M5TmrkQ62emB7SFrtZ0dfzr/o0xBWCvxvub/onFWwoWvZFfnPcX1Ins6tvcjNB
-	HfysphxQ/I8cilm6IBOfNw==
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm2; t=1795987824; x=1796074224; bh=tB
+	fNNKnd8PWmn7Cfoli3F20qOwnhmw/H66VVkIrquJk=; b=Rdd/s3ZixVxEBcwBqO
+	kQHgpjnoAQup5PdqS0DrKwEEnufQeT+lPbYqinJWAU7a6sVxrp1h9PiHiPJa3kIm
+	qsZmIk5X6Yb5xEraZjqi+oBgGO4LvXhfNKv5B4qVybffKPNBRbn/5d4xf1v1a1v0
+	RntwWkCg1TEfn5sGHZWT9kdWyIvV8YuArfAkWQQBC9lJ/SMEd38fu3yrEVmWE9Sb
+	EWvF5J5AmOd/zRbU1CizDmz2TUurppQiPxshwtXp2L7ztmga9/IyC81wZZoyDKox
+	7FdRAuBU34MBokmb84C/qT4bCrIfktcNezBFBJUaGu18YdEK3wwdZQKL7gv1lHUW
+	21ng==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-transfer-encoding:content-type
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1795987371; x=1796073771; bh=p
-	oEPjhepSrk/E0dTIkTZvA3lOJ0IzeG8+6OWoq8kB/U=; b=sdwGaRkTY40aacNI2
-	ppnEW7PcKp79CAvHz62XA19kbCt0q/O/sys2S1Dk3hjIasBQv03HLZLB+ixw7AHh
-	HBP/yALfV3blLZuL9o4/egnB4Tgjnf+FmTIJ98/yDSkJ9hqSc8BD8mdAD3dDa+3u
-	RecqdaBG3ceSR7XZT9SNzy/2eH2ZuZaQodBG3YRK9C0ewle3grlNZcyk02uRyCx+
-	8dCBnTSmDOck2d0LZk943SQLYBtByZX0eRL+pS0ySQ+ne+pE3e6OqYz4jjcB+bY2
-	n3FbFLuY09OXdeK7Lyzp/0G483JOprDVFcwepmE/lPPX0784KGkt7Nr/bOnaEo+Y
-	5jCjw==
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm3; t=1795987824; x=1796074224; bh=tBfNNKnd8PWmn7Cfoli3F20qOwnh
+	mw/H66VVkIrquJk=; b=kvt0hfPBFJzt8eOSUpus+QRKvnPs5nfGVa7tWTp9Lnma
+	EyI4trp6eMV1+/kbk4s5+fv13sTbM6gVHOgfKKLfko6j0aDjSTP7xSGefACpF84P
+	ztYCa+BeMWkuylPMvzLfmEzFhza/s9hZ7KkC5J6t7Oz0SXl43tOylLdI6jf8EFL9
+	hg1pwQObudSAtKuAzcv1unVzEXh0NzwL1zQqA8BaWezBiDoMlJXSkC1IroPTXL51
+	taCM6Iv/U+VWbsl3aNYwHEfSgxdCvtu6ihH210q4Gx7k3xu7tYJM8GsfGS7/Tt/A
+	rFHpVT3EAxBHFYKFaLy3QdvmbmaZ5dwgmuip1ikBwg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pbarker.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795987371; d=pbarker.dev;
+DKIM2-Signature: i=1; m=1; t=1795987824; d=pbarker.dev;
 	mf=PHBhdWxAcGJhcmtlci5kZXY+;
 	rt=PGJpdGJha2UtZGV2ZWxAbGlzdHMub3BlbmVtYmVkZGVkLm9yZz4=;
-	s=fm2:rsa-sha256:I8gvMCfQB5kPw9rLDvJvoaDtLyL+eqUS4YkPvvFCV2VHtG9
-	/0yASXDazfsZS8jGYJH1xURYVe7q4ErYPx7kniw/h9F1NDDUCd/eKRTPZ1nsiL5W
-	Vt++2PvrVgZ+Yw3W3kU2QUvzEiZqWp91/T3GTTl97FzRD5s98tcakj+gO5fwzRxS
-	l7z/UKMRwLg3XBI3ngQyLmsRKw/X5J+Na8w7qGbqJMJWEWoaPDpQwOLYbU5oxp1d
-	7Yiawp2K8QOb2jUQodoDmMrgY9+3UWdenVFVtFU2hPxc1GJzBUF3eneO45VV5cwc
-	6aac0NQbhzmcMNmzPLklvB+NF6HMDFBTTAOkrrg==;
+	s=fm2:rsa-sha256:EJ6rDPA6eCWOcFG9PF2lr+TuN1ngbZglCl2F9XkdbTsvXOs
+	clZTKpbKFW++dzFnWY8v8pfU0B5KZAl3TbWy/y8ixI1MYu5b7ja+xVtZh5Wb053D
+	u22ZGlrxQQAFWiQinmeVGpvzkV2tkN1Rqz1ndJ+MGSho4tXU/fd4NUm0ZiPFzYnN
+	cn0SQUByS/LbFtB/Sce6UVIpJpSRX/yA2GEitThRqT2pNZTlFkMWJzjIAOt98DWw
+	Zk/fpqzae9mMvfvpMelS6KaPKbPdwhHv0RPjHQKUCF5/DGLE8fctevbGmpe6KC61
+	ZTUCG+dq7zYkZgQlIOsdIHMwtbc1HkqNXbtOQkw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=content-transfer-encoding,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:MoAIIHFeEgDJDbrtA4MST6yT5ymlfN0F5SHhvsLQkRA=:nvHJKjh08jjqLdLpP5I7zLKbmy0MjCWjGEZng1nmmwM=;
-X-ME-Sender: <xms:q5cMaz2Hi-I1i9eKiXymDok_oU-r1i9pIbbnmygOvQWYekTOYiOpiA>
-    <xme:q5cMawCs_4rl46HDsoN8VwIWOosCsZ7UfUVeaeMAl4hV3_8vbCbwSdulJjqAZoyY4
-    a-H3XUX2X_HIgw-SSl9uN9sh_ey9ZotjJ-NImJc7BxrjTNzKQfVSnG4>
-X-ME-Received: <xmr:q5cMa7e5Kl0NJ1_6B10poUzrkRT2BcoiC15GL3cEVfAEAsCD6typhfqivVeUI-13symHi3xkpvGEWPetx8ZlYqgXuMYC>
-X-ME-Proxy-Cause: dmFkZTE+QBv0Hmt8MXtzvx13HQRQQ9FuVviAURS8xKK8oK04YdbbAgWJGxUT2foEzn6q23
-    lVgn37V5NMmZ+bRkZZr8yehLbUetfmhFtjKf/Kig6q/MTlbx9fve1cJPpXizQuhcEfL4P+
-    nRGgJfs6Et0OsK8dyiEezp4cbjU3N5AED4vx7QpbTJ8oXDRt1lH8LjsyV7Ek244SPU14jt
-    1XFYVCDv7FzZA3uUYERj8AZgPxrqRDmLkYnbtlxdsht6tMkMlCL/6FfONxOfnfJPLVkVI5
-    gKvLBQj1pSzwOFLriYilwJqBFPwrpgznE7RNxNELjrXRWgxvXIj2iouM2Hbspka98SQKW+
-    jQrD+s8ePj+xBLoyFRHflskUneG1nYqEINnUazs+NHR3yB4vCoaShn2MZvOvbABQTeR19N
-    vPTdNhxIbveLy3Ju3mevvMPe1DBmUlcCoKtJbrDIMoeYkz6tLuG/6EGdHyT/TqIF4/3BXD
-    LahfPCky7zu++JIJycR7bY0Qb50Fgxb3+nfSQ8VgNI7om+PtCJrJ2QZt360p93/17MkM44
-    T4Aif8oqfPG+N7LmHtUTGy1xO89cDRatqq+mZ5m1lVBJxtmb78KtXGgGLGo66Q/pVyNy5B
-    8/Bd+/AJeY31SBEq3NTYTkT7gACQyDl4VvxUElobwbGE4oG2lTCM/dfw3D5w
-X-ME-Proxy: <xmx:q5cMa1hoV5JpOwSsCVp83K7TKQqssNYeEMpuBDs2Snr-3dJ3tn8h_w>
-    <xmx:q5cMazowqzOpjH_GLLTR-o1FQpd60PEdX__x8_SKzPtZC5j-0oYcLg>
-    <xmx:q5cMa1GcgUA8ZgU2ewVEO4Ot8JCs-6pMLghpCwH_LiGCCeimCGWy9g>
-    <xmx:q5cMa9lcynaaC_h6Q7lTy_e9_q-le3FKEyJhpXEfBQbH04F4lIaCDA>
-    <xmx:q5cMa_75nq3VpYAhvx43SD9nEuT7JoDztx8OAFRgGUsf1pxztOjPdj-H>
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:3MOci9McRP0nWiLaXRjRU8JJ+la+0rEO3mKqWAWO6Jc=:Lp0TE8w7OdHBqlMcTzopUMbc58YlrApMhL5jmpYsCH8=;
+X-ME-Sender: <xms:cJkMa6gLT94aLRTySXBtqevLV2-LOi7D5udUxnNXRf17p6g1AaI1hA>
+    <xme:cJkMaxCGlPNenWbBbPEbA8DIHDijp_QquPf0qnDuRlNOtdqav91azwkWlqX-NdP6c
+    0z2huTjBQZIWZCGemE2RPpBDMz6vKMnnP5zy1KM0DOD76nEv60vAHNI>
+X-ME-Received: <xmr:cJkMa_tquNHncyeCVYCHM8vI35plxn1ul4y3DlAB7LxFVuiZ2yru1IQ0Ut6Ri3wASFaH3EPBhVEnlili0yQBQmQlitmxL16SWpRTIf1E>
+X-ME-Proxy-Cause: dmFkZTEDXB2EvbVrIzundMlou6b2yPBYgSbXmD2A2kSKQBecaEVDFeYj9jx+GDiz/DX5O7
+    QUOjMz1sQVgOy4olLG2OGtlzB/5l0jKQzfnYtWinTRuZa/83ClQKb61CLxPs7ADpd6A+R+
+    C9WMBnK3TrrkVCmwtNLACrcz4Tvlpg6jtBOprwYrsfxNFrbgRFyoqHvWtSOwwfXnd++PfX
+    BVi7XG1kcSRPe9oloJHc0FG9Iv5R74ADrTHKcUr/Vp0kYmBCBPK1gz+Z1coS9jIGOPivMl
+    Gv3TgIauj3DqjLT1V9YKy5K8jJt06hIT5jo/ImOCvYL6lKrz4pIqWUVg/h37IZY8+xKjmG
+    IO/htrnditnCrZBLtE0MMgUJNuAW7hSywVAdTO9OpvOvC8/MTcaMIHBfuG7eQc69uKMhM1
+    Kr8Cb/lsvJvttgazBLOElTz0bebqVI2OeiksaPQzz8/gBLsMbqyFteTw1rBRU4+vjqsaIa
+    gqwmYuU9ZB8EHACfQzgFIEmifGWihfhDTAYzEecGSfjEduSlpTJJ4kYdXkf5ffRzDt2/zL
+    97WxRdjnojSic+rxU7rKqft67Nqh1WmRbHWx4VRjAhBiyEsDcmioPOV1vTadDxTN0fEicS
+    qx0bff+UCogp8pQmges67mmxukbE2iAyNeiKtZo77UntyK7BkDQMTOXg1qKQ
+X-ME-Proxy: <xmx:cJkMa-ZX4Wwr_cVjmoILlQXP5n0df-OS5DgQiYS7gJjbeEoBubSykQ>
+    <xmx:cJkMa6WOuTZL_VfjI9VlfgNQmBNZLykW1seyHU6Ci4Gpk04EXAOBMg>
+    <xmx:cJkMa67l3TYKYlAVw6RcmAKBfBowrF49oq4XGiOcuey4I2_v7FutYw>
+    <xmx:cJkMa9jR0TSV61OyqFjLa1GmM5U-7aVVWFxtZGIoRsykewHTZ41GdQ>
+    <xmx:cJkMa3ENfXTn4ncm6eQ6OJvGjlUezoqoE8kBf_HrKKHhjz-hwGdJTcxf>
 Feedback-ID: i51494658:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 16:22:50 -0500 (EST)
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 29 Nov 2026 21:22:49 +0000
-Message-Id: <DN80DZMD6VZ3.2I3J2LR1EQ98X@pbarker.dev>
-From: "Paul Barker" <paul@pbarker.dev>
-To: "Ricardo Salveti" <ricardo.salveti@oss.qualcomm.com>,
- <bitbake-devel@lists.openembedded.org>
-Subject: Re: [PATCH] fetch: Don't reuse the url data cached for a freed
- datastore
-X-Mailer: aerc 0.22.0
-References: <20261128220333.3995114-1-ricardo.salveti@oss.qualcomm.com>
- <DN7ZQOEUUMZN.GGXSRMAM27CB@pbarker.dev>
-In-Reply-To: <DN7ZQOEUUMZN.GGXSRMAM27CB@pbarker.dev>
+ 29 Nov 2026 16:30:24 -0500 (EST)
+From: Paul Barker <paul@pbarker.dev>
+Date: Sun, 29 Nov 2026 21:30:13 +0000
+Subject: [PATCH] fetch/wget: Keep the wget command line per URL
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261129-wget-v1-1-3566373d1d0c@pbarker.dev>
+X-B4-Tracking: v=1; b=H4sIAGSZDGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDQyNL3fL01BLdVGOLJBNLCyODFBNDJaDSgqLUtMwKsDHRsRB+cWlSVmp
+ yCUivUm0tAOA6R7NoAAAA
+X-Change-ID: 20261129-wget-e38b49820d41
+To: bitbake-devel@lists.openembedded.org
+Cc: Paul Barker <paul@pbarker.dev>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openssh-sha256; t=1795987822; l=3439;
+ i=paul@pbarker.dev; s=id_piv_33200296; h=from:subject:message-id;
+ bh=Lp0TE8w7OdHBqlMcTzopUMbc58YlrApMhL5jmpYsCH8=;
+ b=U1NIU0lHAAAAAQAAAGgAAAATZWNkc2Etc2hhMi1uaXN0cDI1NgAAAAhuaXN0cDI1NgAAAEEEQ
+ dOfZ4fCf9WdA7cHWnYqW4P6zifYTwJ18a3l28hvdGt3M0CTKu/FWpwoh+x5E487TvYA9iW0goTM
+ GGtdemFzVgAAAAZwYXRhdHQAAAAAAAAABnNoYTUxMgAAAGQAAAATZWNkc2Etc2hhMi1uaXN0cDI
+ 1NgAAAEkAAAAhAJqU2oVJgTaHWV5haY4MdM3RFgqQuNq4k4EUEc7F1ywVAAAAIEvQqWvP5TmXiA
+ oRGaiZeTwySeTjh0gudwJNE9MELEWf
+X-Developer-Key: i=paul@pbarker.dev; a=openssh;
+ fpr=SHA256:IlqExt9TPtGqXrqYg/YPMlsWlOGC6AVubz/PwuYw6KY
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Sun, 29 Nov 2026 21:22:54 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20487
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Sun, 29 Nov 2026 21:30:28 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20488
 
-On Sun Nov 29, 2026 at 8:52 PM GMT, Paul Barker wrote:
-> On Sat Nov 28, 2026 at 10:03 PM GMT, Ricardo Salveti wrote:
->> The url data cache is keyed by the recipe file and id(d), and an entry
->> stays after its datastore is freed. Python reuses the id of a freed
->> object, so a new datastore of the same recipe can get the freed one's
->> url data: its urls on top of the new ones, or silently its SRCREV.
->>
->> meta-qcom's oe-selftest has been flaky since oe-core 4746cd7138bc
->> ("oeqa/utils/commands: use tinfoil in get_bb_vars"): back-to-back
->> tinfoil sessions reuse one server, each parses a recipe in it, and the
->> parsers forked later inherit its cache. A recipe whose BBCLASSEXTEND
->> variants use different git urls then sometimes fails to parse:
->>
->>   The SRCREV_FORMAT variable must be set when multiple SCMs are used.
->>   The SCMs are:
->>   git://github.com/qualcomm-linux/kernel.git;nobranch=3D1;protocol=3Dhtt=
-ps
->>   git://github.com/qualcomm-linux/kernel.git;branch=3Dqcom-next;protocol=
-=3Dhttps
->>
->> Keep a weak reference to the datastore with each entry and only use the
->> entry for that datastore. Dead entries stay in the cache, as before.
->>
->> A new test gives two datastores the same id and fails without this.
->>
->> Fixes: 9a5dd1be6339 ("fetch2: Fix urldata_cache key issues")
->> AI-Generated: Uses Claude Code (Claude Fable 5.2)
->> Signed-off-by: Ricardo Salveti <ricardo.salveti@oss.qualcomm.com>
->> ---
->>  lib/bb/fetch/__init__.py |  9 +++++++--
->>  lib/bb/tests/fetch.py    | 23 +++++++++++++++++++++++
->>  2 files changed, 30 insertions(+), 2 deletions(-)
->>
->> diff --git a/lib/bb/fetch/__init__.py b/lib/bb/fetch/__init__.py
->> index 612336170..76e0778d1 100644
->> --- a/lib/bb/fetch/__init__.py
->> +++ b/lib/bb/fetch/__init__.py
->> @@ -24,6 +24,7 @@ import subprocess
->>  import pickle
->>  import errno
->>  import shlex
->> +import weakref
->>  import bb.utils
->>  import bb.checksum
->>  import bb.process
->> @@ -1863,7 +1864,11 @@ class Fetch(object):
->>          if cache and fn:
->>              key =3D mc + fn + str(id(d))
->>          if key in urldata_cache:
->> -            self.ud =3D urldata_cache[key]
->> +            # id() values get reused once a datastore is freed, so chec=
-k the
->> +            # entry was stored for this datastore
->> +            cached_d, cached_ud =3D urldata_cache[key]
->> +            if cached_d() is d:
->> +                self.ud =3D cached_ud
->> =20
->>          # the unpack_tracer object needs to be made available to possib=
-le nested
->>          # Fetch instances (when those are created by gitsm and npmsw fe=
-tchers)
->> @@ -1895,7 +1900,7 @@ class Fetch(object):
->>                          pass
->> =20
->>          if key:
->> -            urldata_cache[key] =3D self.ud
->> +            urldata_cache[key] =3D (weakref.ref(d), self.ud)
->
-> Hi Ricardo,
->
-> This and the above is basically the same fix I have locally after some
-> experimentation with Claude to try to fix bugs #15848 & #16382. This
-> alone isn't a complete fix for both of those, but it looks right and
-> it's one step closer to the fix. I can follow up with other patches.
+The Wget fetcher object is a singleton, so its member variables are
+shared across all sources we try to fetch with wget. So, urldata_init()
+should not be storing the command line it builds in self.basecmd as this
+gives no guarantee that download(), _fetch_index() etc will see the
+intended command line.
 
-Actually, Claude was being stupid. No surprises there I supposed.
+For example, running urldata_init() for an ftp URL builds a command line
+with the --passive-ftp argument present. If urldata_init() then runs for
+a http URL before download() runs for the ftp URL, the --passive-ftp
+argument will no longer be present in self.basecmd.
 
-This patch alone should be enough to fix #15848 & #16382.
+Instead, store the command in ud.basecmd as the other fetchers do.
 
->
->> =20
->>      def localpath(self, url):
->>          if url not in self.urls:
->> diff --git a/lib/bb/tests/fetch.py b/lib/bb/tests/fetch.py
->> index 104ee1f68..23ec5ddc1 100644
->> --- a/lib/bb/tests/fetch.py
->> +++ b/lib/bb/tests/fetch.py
->> @@ -454,6 +454,29 @@ class FetcherTest(unittest.TestCase):
->>          except bb.process.ExecutionError:
->>              self.git(['config', 'user.name', 'Your Name'], cwd=3Dcwd)
->> =20
->> +class UrldataCacheTest(FetcherTest):
->> +    def recipe(self, branch):
->> +        d =3D self.d.createCopy()
->> +        d.setVar("FILE", "/recipes/foo_git.bb")
->> +        d.setVar("SRCREV", "82ea737a0b42a8b53e11c9cde141e9e9c0bd8c40")
->> +        d.setVar("SRC_URI", "git://git.openembedded.org/bitbake;%s;prot=
-ocol=3Dhttps" % branch)
->> +        return d
->> +
->> +    def test_same_datastore(self):
->> +        d =3D self.recipe("branch=3Dmaster")
->> +        self.assertIs(bb.fetch.Fetch([], d).ud, bb.fetch.Fetch([], d).u=
-d)
->> +
->> +    def test_reused_datastore_id(self):
->> +        # The cache key uses id(d) and Python reuses the id of a freed =
-object,
->> +        # so give two datastores of one recipe the same id
->> +        with unittest.mock.patch.object(bb.fetch, "id", create=3DTrue, =
-return_value=3D0) as fake_id:
->> +            d1 =3D self.recipe("nobranch=3D1")
->> +            bb.fetch.Fetch([], d1)
->> +            d2 =3D self.recipe("branch=3Dmaster")
->> +            fetcher =3D bb.fetch.Fetch([], d2)
->> +        self.assertTrue(fake_id.called)
->> +        self.assertEqual(list(fetcher.ud), d2.getVar("SRC_URI").split()=
-)
->
-> This is better than the test case I have which messes around triggering
-> garbage collection, nice!
+AI-Generated: Uses Claude Code (Claude Opus 5.5)
+Signed-off-by: Paul Barker <paul@pbarker.dev>
+---
+ lib/bb/fetch/az.py   |  2 +-
+ lib/bb/fetch/wget.py | 10 +++++-----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/lib/bb/fetch/az.py b/lib/bb/fetch/az.py
+index 76c411adf8e9..916c427777ae 100644
+--- a/lib/bb/fetch/az.py
++++ b/lib/bb/fetch/az.py
+@@ -48,7 +48,7 @@ class Az(Wget):
+ 
+         # If were reaching the account transaction limit we might be refused a connection,
+         # retrying allows us to avoid false negatives since the limit changes over time
+-        fetchcmd = self.basecmd + ['--retry-connrefused', '--waitretry=5']
++        fetchcmd = ud.basecmd + ['--retry-connrefused', '--waitretry=5']
+ 
+         # We need to provide a localpath to avoid wget using the SAS
+         # ud.localfile either has the downloadfilename or ud.path
+diff --git a/lib/bb/fetch/wget.py b/lib/bb/fetch/wget.py
+index a4eb9bf9838e..4db047f9426a 100644
+--- a/lib/bb/fetch/wget.py
++++ b/lib/bb/fetch/wget.py
+@@ -105,13 +105,13 @@ class Wget(FetchMethod):
+         if not ud.localfile:
+             ud.localfile = ud.host + ud.path.replace("/", ".")
+ 
+-        self.basecmd = shlex.split(d.getVar("FETCHCMD_wget") or "") or ['wget', '--tries=2', '--timeout=100']
++        ud.basecmd = shlex.split(d.getVar("FETCHCMD_wget") or "") or ['wget', '--tries=2', '--timeout=100']
+ 
+         if ud.type == 'ftp' or ud.type == 'ftps':
+-            self.basecmd.append("--passive-ftp")
++            ud.basecmd.append("--passive-ftp")
+ 
+         if not self.check_certs(d):
+-            self.basecmd.append("--no-check-certificate")
++            ud.basecmd.append("--no-check-certificate")
+ 
+     def _runwget(self, ud, d, command, quiet, workdir=None):
+ 
+@@ -125,7 +125,7 @@ class Wget(FetchMethod):
+     def download(self, ud, d):
+         """Fetch urls"""
+ 
+-        fetchcmd = self.basecmd.copy()
++        fetchcmd = ud.basecmd.copy()
+ 
+         wget2 = False
+         version = subprocess.check_output(fetchcmd + ["--version"], text=True)
+@@ -578,7 +578,7 @@ class Wget(FetchMethod):
+         Run fetch checkstatus to get directory information
+         """
+         with tempfile.TemporaryDirectory(prefix="wget-index-") as workdir, tempfile.NamedTemporaryFile(dir=workdir, prefix="wget-listing-") as f:
+-            fetchcmd = self.basecmd + ["--output-document=%s" % f.name, uri]
++            fetchcmd = ud.basecmd + ["--output-document=%s" % f.name, uri]
+             try:
+                 self._runwget(ud, d, fetchcmd, True, workdir=workdir)
+                 fetchresult = f.read()
+
+---
+base-commit: f15f5ca8a3b9fe4ff00c99cfb0d6d3b29bea8120
+change-id: 20261129-wget-e38b49820d41
 
 Best regards,
-
---=20
+--  
 Paul Barker
 
