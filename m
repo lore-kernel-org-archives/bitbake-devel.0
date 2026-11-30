@@ -1,59 +1,58 @@
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.34874.1796052550354978294
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.34604.1796052545270592196
  for <bitbake-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 07:29:10 -0800
+ Mon, 30 Nov 2026 07:29:05 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=PYnJP9s1;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.51, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so9687253f8f.0
-        for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 07:29:10 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=a5a5KiwG;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.53, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so103348575e9.3
+        for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 07:29:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796052548; x=1796657348; darn=lists.openembedded.org;
+        d=linuxfoundation.org; s=google; t=1796052543; x=1796657343; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=f3JuzVdGAoPsJFdK7y2M4fybBw+HP4OJ8JPpmEb6dBQ=;
-        b=PYnJP9s1al3ZlYIB0Vqz8YJhcnVuPSnxmqzlTVwnUiRD3cQudLqmlxCZo4a1rdzGAr
-         G/PSDCHYpg5UwivwC8OsTdKnL3g8M+2NFV108MijkzRqPz4sZEEThwfkYVexJRv7py2s
-         Hh8ps7CYdwek1D3eE5J8kIBXExjxp/xJp6vEc=
+        bh=48bECXtVgSYZbKZIKYfGJ23wMtcS3Z5i+l56CyYcMoo=;
+        b=a5a5KiwGcO2xV6mZkcZOlGTCfOHgL0CPeDL/kCIDYPIZOPJXGHigNVfT7L8hV2qIST
+         Sup2JV5v8QHjIZZiL3w4IgnhYWQw/Vmb0jK49oCi5mGXGjwyYNXwaT7+7RWbPkMADAXe
+         bJtCyk3M3YDsMZk9l0zQOIbU6PpYV48LDYclE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052548; x=1796657348;
+        d=1e100.net; s=20260707; t=1796052543; x=1796657343;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=f3JuzVdGAoPsJFdK7y2M4fybBw+HP4OJ8JPpmEb6dBQ=;
-        b=v8ViKZFCpPt0ckqP6797yvp1k8UoUbArMVsc6FU7K0VhgIKUaGZfPVSqwd2MBmmAte
-         4WnBA5E4JqP+HIA2t4bghFuu1tlEn2tFc4nJ9upG90cdKFY653PvvGAYSf3DFlD0qvwS
-         lM1J2f1DTsoC+xO921duIxC0xHB+Pj026n5d+4QB+/lPd8KoLDIcD+ctJae435UeLuCN
-         JLkupCM8SGTN+w+yh/3N4n5YKsJw7leQ/NC58CYuStGH6miE8yG72peVTiKUg0L+PbFw
-         b7snpSe6I2/IUofe7fTeB9q412+ehD/Ebg84uW6QCEvhdpR9pCtEYYwL5NbkLeeMyn9E
-         Q4bA==
-X-Gm-Message-State: APuU4Z+Nv7CaX+IfufjAzIUNJ94lRIGqS5/Q1dDX00Y5W6DgzibCQUyL
-	NndM5w7V9lp8xKzKdEKEjshM4sEPNXLyxmYabd8jjF8wX1ymZcS062QXPeLoldRexz1zEmEshZc
-	p2aDdQKw=
-X-Gm-Gg: AZFdTZf3fkGfdcfq6cdxuj9IhpnGX6083E3j1x0jqc3b7eN3QKcJq6eofEbcfypA9q8
-	XXEO6mGlx/i9l43pCPmLPxeARDph37iMpkgEzhZGXzoR8JS6BtN6Mn6xpKA6UDBCTHPzLUTauDg
-	dkcRX4o4ZVn3FYueAQiNxcptHYv81Wn1mm0+DOZvmrzu29184drraRFb07kCz0SjSOLSs7r3Kko
-	MItUEwIhxTwtU0ZGLvLlxoznokkV+iaJTJHDtQu3KwPbyFgbLIBqpGWGQFJQGPPrhZMm9Icq/0Y
-	KOF5Lh7u5vqi5JPr8omn0l+HxksAImIr2MXsRmrjPjbl/Z58mjw3ysEAZt8qf/jTg3XwqvSvEpG
-	wMUwGOucMKwxBe++ZYlntxdTxP9kUZZFL4MAC6SQp8wQV6ESeL6lixzouU2WcycJXel7RpwyJpW
-	mKNuydb2pOi3wLx6sjZxsGp5oOztMgujBomEkJPaKWPaIjoXoCZO/LiFh5wg9IRD9yZLAqczAHh
-	oISgpA3/XEkJs11I0jMq2dUBHz18DLdSymu6seMlcDZ0gRUgo8G9uwls6IWRBvxUb5rF6Docpkd
-	uNo08Fib8CnhVbSoiEs3X4nvqa0i2jpLcgi4khxdamUTGN1JsWScATZfqyo5/JEywHj30ZBPZ6/
-	dP0E=
-X-Received: by 2002:a5d:64ef:0:b0:4a7:5eea:fd1b with SMTP id ffacd0b85a97d-4abb954dafcmr65375899f8f.49.1796052548407;
-        Mon, 30 Nov 2026 07:29:08 -0800 (PST)
+        bh=48bECXtVgSYZbKZIKYfGJ23wMtcS3Z5i+l56CyYcMoo=;
+        b=XG7QafW5WjFrTiBbMHrdn8iavs4NYQXb3ywH0c1kD2GfvNyKRbRRLR5lJgcrbZzu1H
+         lz8itGcGRDatzT6JIcFkBJOVDvuFu84LLJ1hL0l0uApMKOnHQfmr6N5Or0cQI9EkaIod
+         3isBtybleMS1AG4oT044GpdLRsqrG3PaeHt4bM7cRi+CuTdmrNE4gCDzR/bPs3K3hQQN
+         kz9U8lGa8FxfBCygbV/6tWSHRhllzR/Oi1l1oShdiVaQDLIHNbiqILmNzEqIqVY+BMjo
+         SLQ3speQ0dVuwg2rymiOv1UaUXOPA8MP/xj2YR14P77k1zCjLg83xKYWp5lxRuSpWAyE
+         3QQg==
+X-Gm-Message-State: APuU4Z+N9/r56ROAzcteUvYZs2TOAgr9uYZZbGYgUFjGW+uHhzvb+XQ/
+	lPSyNhEzccItcNoCcASCO5HojXeDoEpBa2kz2FuGPkKlw43HMAR5P2kOOkqa9FgEfcM2K4EEc0K
+	Bo4F63ak=
+X-Gm-Gg: AZFdTZcwvWrNiv03mn2k2YS79/0Jpj3rMBzdRGi1LzxV4MSyFn2jV7PiIAyPu3lPLji
+	G5Z/mFwILNd51fG56CdUz/Lc7c0GIgfn3h8O/TD/J7KSP6JuKSJZYNoqrN8jUT34ezoDnj3H9oU
+	S8ZFZO6DmXNQBe62mHOm8cwdfK8e8v4eMTYDc62gsExn2NbJplfZwxI2Fx9ZjJpltXm1GAZIqS9
+	JdTczmW0O+0lsNJzHsXM1gniJaS02Rd+dNbHCJQ3QIG/GUSU3xQNXJ1MHv+hz9MQ3o6qE8eJTRr
+	GB5Zqn+apxnth6KIr9GhVfWbsm6RzuIxBXVGkE9l8tFbaTpe6svmUgh2vqNKa1ULI6iHkFh85Xl
+	VNVZ72F2di3TQqAGjZvzkKz/GAwmAtx3wyXlyi9oZ3rlo2MqsPOEQtIHqkeiwU6dMroGyW2d2km
+	IpXqivkKq4sc34a1kcJ+RXxh4EsJhttzriSUU0j9t3TS2xzK7t5hGkJNuS5AeQ4Aog+0II2cIWD
+	M6YEdeMSilvo5kECSoIUg3N/XrUz8i3X+SfdH8nchCwofmxBrKwU0Q/H+hk6UIVOnyQmpfsR0+N
+	OPWUS7HuUGIdHPwAz4Nnerz5paBKVG1EDUj2kuY5AQGkPwaDNkq/D6M/HQ==
+X-Received: by 2002:a05:600c:3ba9:b0:4a2:1050:aff with SMTP id 5b1f17b1804b1-4bb8881c741mr797157565e9.6.1796052543420;
+        Mon, 30 Nov 2026 07:29:03 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:2444:81bb:2aff:8d84])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm66033172f8f.48.2026.11.30.07.29.06
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm66033172f8f.48.2026.11.30.07.29.01
         for <bitbake-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:29:07 -0800 (PST)
+        Mon, 30 Nov 2026 07:29:01 -0800 (PST)
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: bitbake-devel@lists.openembedded.org
-Subject: [PATCH 14/17] tests: Add tests for wildcard version comparisions
-Date: Mon, 30 Nov 2026 15:28:44 +0000
-Message-ID: <20261130152847.3472849-14-richard.purdie@linuxfoundation.org>
+Subject: [PATCH 11/17] layerindexlib/cooker: Switch to Use layerdata data struture
+Date: Mon, 30 Nov 2026 15:28:41 +0000
+Message-ID: <20261130152847.3472849-11-richard.purdie@linuxfoundation.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130152847.3472849-1-richard.purdie@linuxfoundation.org>
 References: <20261130152847.3472849-1-richard.purdie@linuxfoundation.org>
@@ -61,185 +60,247 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <bitbake-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 15:29:12 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20503
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20500
 Content-Type: text/plain; charset="utf-8"
 
-Given the recent bug identified, add some tests for the
-provider version wildcard handling.
+Update to use the new layerdata structure after the layer changes.
 
-AI-Generated: Uses Claude (Opus 5.5)
+Update the test layers to match the new format.
+
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- bin/bitbake-selftest      |   1 +
- lib/bb/tests/providers.py | 147 ++++++++++++++++++++++++++++++++++++++
- 2 files changed, 148 insertions(+)
- mode change 100755 => 100644 bin/bitbake-selftest
- create mode 100644 lib/bb/tests/providers.py
+ lib/layerindexlib/cooker.py                   | 31 +++++++------------
+ lib/layerindexlib/tests/cooker.py             | 15 ++++++++-
+ .../tests/testdata/layer1/conf/layer.conf     | 13 ++------
+ .../tests/testdata/layer2/conf/layer.conf     | 23 +++++---------
+ .../tests/testdata/layer3/conf/layer.conf     | 18 +++--------
+ .../tests/testdata/layer4/conf/layer.conf     | 23 ++++----------
+ 6 files changed, 47 insertions(+), 76 deletions(-)
 
-diff --git a/bin/bitbake-selftest b/bin/bitbake-selftest
-old mode 100755
-new mode 100644
-index e5a68ba1db5..48820b6716b
---- a/bin/bitbake-selftest
-+++ b/bin/bitbake-selftest
-@@ -34,6 +34,7 @@ tests = ["bb.tests.codeparser",
-          "bb.tests.fetch",
-          "bb.tests.fetch_import",
-          "bb.tests.parse",
-+         "bb.tests.providers",
-          "bb.tests.runqueue",
-          "bb.tests.server",
-          "bb.tests.setup",
-diff --git a/lib/bb/tests/providers.py b/lib/bb/tests/providers.py
-new file mode 100644
-index 00000000000..614ee6aa4eb
---- /dev/null
-+++ b/lib/bb/tests/providers.py
-@@ -0,0 +1,147 @@
-+#
-+# BitBake Tests for the provider selection code (providers.py)
-+#
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
+diff --git a/lib/layerindexlib/cooker.py b/lib/layerindexlib/cooker.py
+index 82d77335f9a..0af92eec51b 100644
+--- a/lib/layerindexlib/cooker.py
++++ b/lib/layerindexlib/cooker.py
+@@ -93,9 +93,7 @@ class CookerPlugin(layerindexlib.plugin.IndexPlugin):
+             # It's blank!  Nothing to process...
+             return index
+ 
+-        collections = d.getVar('BBFILE_COLLECTIONS')
+-        layerconfs = d.varhistory.get_variable_items_files('BBFILE_COLLECTIONS')
+-        bbfile_collections = {layer: os.path.dirname(os.path.dirname(path)) for layer, path in layerconfs.items()}
++        layerdata = d.getVar('layerdata', False) or {}
+ 
+         (_, bb_branch, _, _) = self._get_bitbake_info()
+ 
+@@ -104,13 +102,11 @@ class CookerPlugin(layerindexlib.plugin.IndexPlugin):
+             index.branches[branchId] = layerindexlib.Branch(index, None)
+             index.branches[branchId].define_data(branchId, branch, bb_branch)
+ 
+-        for entry in collections.split():
+-            layerpath = entry
+-            if entry in bbfile_collections:
+-                layerpath = bbfile_collections[entry]
++        for entry, layer in layerdata.items():
++            layerpath = layer.path
+ 
+             layername = d.getVar('BBLAYERS_LAYERINDEX_NAME_%s' % entry) or os.path.basename(layerpath)
+-            layerversion = d.getVar('LAYERVERSION_%s' % entry) or ""
++            layerversion = layer.version or ""
+             layerurl = self._handle_git_remote(layerpath)
+ 
+             layersubdir = ""
+@@ -164,6 +160,7 @@ class CookerPlugin(layerindexlib.plugin.IndexPlugin):
+             raise layerindexlib.plugin.LayerIndexPluginUrlError(self.type, url)
+ 
+         d = self.layerindex.data
++        layerdata = d.getVar('layerdata', False) or {}
+ 
+         params = self.layerindex._parse_params(up.params)
+ 
+@@ -199,12 +196,7 @@ class CookerPlugin(layerindexlib.plugin.IndexPlugin):
+                 branchName = index.layerBranches[layerBranchId].branch.name
+                 collection = index.layerBranches[layerBranchId].collection
+ 
+-                def add_dependency(layerDependencyId, index, deps, required):
+-                    try:
+-                        depDict = bb.utils.explode_dep_versions2(deps)
+-                    except bb.utils.VersionStringException as vse:
+-                        bb.fatal('Error parsing LAYERDEPENDS_%s: %s' % (collection, str(vse)))
+-
++                def add_dependency(layerDependencyId, index, depDict, required):
+                     for dep, oplist in list(depDict.items()):
+                         # We need to search ourselves, so use the _ version...
+                         depLayerBranch = index.find_collection(dep, branches=[branchName])
+@@ -225,13 +217,12 @@ class CookerPlugin(layerindexlib.plugin.IndexPlugin):
+ 
+                     return layerDependencyId
+ 
+-                deps = d.getVar("LAYERDEPENDS_%s" % collection)
+-                if deps:
+-                    layerDependencyId = add_dependency(layerDependencyId, index, deps, True)
++                layer = layerdata.get(collection)
++                if layer and layer.depends:
++                    layerDependencyId = add_dependency(layerDependencyId, index, layer.depends, True)
+ 
+-                deps = d.getVar("LAYERRECOMMENDS_%s" % collection)
+-                if deps:
+-                    layerDependencyId = add_dependency(layerDependencyId, index, deps, False)
++                if layer and layer.recommends:
++                    layerDependencyId = add_dependency(layerDependencyId, index, layer.recommends, False)
+ 
+         # Need to load recipes here (requires cooker access)
+         recipeId = 0
+diff --git a/lib/layerindexlib/tests/cooker.py b/lib/layerindexlib/tests/cooker.py
+index 5ddf89aa211..04c5483783e 100644
+--- a/lib/layerindexlib/tests/cooker.py
++++ b/lib/layerindexlib/tests/cooker.py
+@@ -5,6 +5,7 @@
+ 
+ import os
+ import bb
++import bb.cookerdata
+ 
+ import layerindexlib
+ from layerindexlib.tests.common import LayersTest
+@@ -26,8 +27,20 @@ class LayerIndexCookerTest(LayersTest):
+         self.d.setVar('BBPATH', new_bbpath)
+ 
+         self.d = bb.parse.handle("%s/conf/bblayers.conf" % new_bbpath, self.d, True)
++        layerdata = {}
+         for layer in self.d.getVar('BBLAYERS').split():
+-            self.d = bb.parse.handle("%s/conf/layer.conf" % layer, self.d, True)
++            ld = bb.parse.handle("%s/conf/layer.conf" % layer, self.d.createCopy(), True)
++            layername = ld.getVar('LAYERNAME')
++            layerdata[layername] = bb.cookerdata.Layer(
++                path=layer,
++                version=ld.getVar('LAYERVERSION') or "1",
++                depends=bb.utils.explode_dep_versions2(ld.getVar('LAYERDEPENDS') or ""),
++                recommends=bb.utils.explode_dep_versions2(ld.getVar('LAYERRECOMMENDS') or ""),
++            )
++            indexname = ld.getVar('BBLAYERS_LAYERINDEX_NAME_%s' % layername)
++            if indexname:
++                self.d.setVar('BBLAYERS_LAYERINDEX_NAME_%s' % layername, indexname)
++        self.d.setVar('layerdata', layerdata)
+ 
+         self.layerindex = layerindexlib.LayerIndex(self.d)
+         self.layerindex.load_layerindex('cooker://', load=['layerDependencies'])
+diff --git a/lib/layerindexlib/tests/testdata/layer1/conf/layer.conf b/lib/layerindexlib/tests/testdata/layer1/conf/layer.conf
+index 966d5319596..dbabd91e6c5 100644
+--- a/lib/layerindexlib/tests/testdata/layer1/conf/layer.conf
++++ b/lib/layerindexlib/tests/testdata/layer1/conf/layer.conf
+@@ -1,17 +1,10 @@
+-# We have a conf and classes directory, add to BBPATH
+-BBPATH .= ":${LAYERDIR}"
+-# We have recipes-* directories, add to BBFILES
+-BBFILES += "${LAYERDIR}/recipes-*/*/*.bb"
+-
+-BBFILE_COLLECTIONS += "core"
+-BBFILE_PATTERN_core = "^${LAYERDIR}/"
+-BBFILE_PRIORITY_core = "5"
++LAYERNAME = "core"
+ 
+ LAYERSERIES_CORENAMES = "sumo"
+ 
+ # This should only be incremented on significant changes that will
+ # cause compatibility issues with other layers
+-LAYERVERSION_core = "11"
+-LAYERSERIES_COMPAT_core = "sumo"
++LAYERVERSION = "11"
++LAYERSERIES_COMPAT = "sumo"
+ 
+ BBLAYERS_LAYERINDEX_NAME_core = "openembedded-core"
+diff --git a/lib/layerindexlib/tests/testdata/layer2/conf/layer.conf b/lib/layerindexlib/tests/testdata/layer2/conf/layer.conf
+index 7569d1c2172..cea7d19d950 100644
+--- a/lib/layerindexlib/tests/testdata/layer2/conf/layer.conf
++++ b/lib/layerindexlib/tests/testdata/layer2/conf/layer.conf
+@@ -1,20 +1,13 @@
+-# We have a conf and classes directory, add to BBPATH
+-BBPATH .= ":${LAYERDIR}"
+-
+-# We have a packages directory, add to BBFILES
+-BBFILES += "${LAYERDIR}/recipes-*/*/*.bb \
+-            ${LAYERDIR}/recipes-*/*/*.bbappend"
+-
+-BBFILE_COLLECTIONS += "networking-layer"
+-BBFILE_PATTERN_networking-layer := "^${LAYERDIR}/"
+-BBFILE_PRIORITY_networking-layer = "5"
++LAYERNAME = "networking-layer"
+ 
+ # This should only be incremented on significant changes that will
+ # cause compatibility issues with other layers
+-LAYERVERSION_networking-layer = "1"
++LAYERVERSION = "1"
 +
-+import itertools
-+import logging
-+import unittest
++LAYERDEPENDS = "core"
++LAYERDEPENDS += "openembedded-layer"
++LAYERDEPENDS += "meta-python"
+ 
+-LAYERDEPENDS_networking-layer = "core"
+-LAYERDEPENDS_networking-layer += "openembedded-layer"
+-LAYERDEPENDS_networking-layer += "meta-python"
++LAYERSERIES_COMPAT = "sumo"
+ 
+-LAYERSERIES_COMPAT_networking-layer = "sumo"
++BBLAYERS_LAYERINDEX_NAME_networking-layer = "networking-layer"
+diff --git a/lib/layerindexlib/tests/testdata/layer3/conf/layer.conf b/lib/layerindexlib/tests/testdata/layer3/conf/layer.conf
+index 7089071faf6..af089a7ca11 100644
+--- a/lib/layerindexlib/tests/testdata/layer3/conf/layer.conf
++++ b/lib/layerindexlib/tests/testdata/layer3/conf/layer.conf
+@@ -1,19 +1,11 @@
+-# We might have a conf and classes directory, append to BBPATH
+-BBPATH .= ":${LAYERDIR}"
+-
+-# We have recipes directories, add to BBFILES
+-BBFILES += "${LAYERDIR}/recipes*/*/*.bb ${LAYERDIR}/recipes*/*/*.bbappend"
+-
+-BBFILE_COLLECTIONS += "meta-python"
+-BBFILE_PATTERN_meta-python := "^${LAYERDIR}/"
+-BBFILE_PRIORITY_meta-python = "7"
++LAYERNAME = "meta-python"
+ 
+ # This should only be incremented on significant changes that will
+ # cause compatibility issues with other layers
+-LAYERVERSION_meta-python = "1"
++LAYERVERSION = "1"
+ 
+-LAYERDEPENDS_meta-python = "core openembedded-layer"
++LAYERDEPENDS = "core openembedded-layer"
+ 
+-LAYERSERIES_COMPAT_meta-python = "sumo"
++LAYERSERIES_COMPAT = "sumo"
+ 
+-LICENSE_PATH += "${LAYERDIR}/licenses"
++BBLAYERS_LAYERINDEX_NAME_meta-python = "meta-python"
+diff --git a/lib/layerindexlib/tests/testdata/layer4/conf/layer.conf b/lib/layerindexlib/tests/testdata/layer4/conf/layer.conf
+index 6649ee02081..974ebac002f 100644
+--- a/lib/layerindexlib/tests/testdata/layer4/conf/layer.conf
++++ b/lib/layerindexlib/tests/testdata/layer4/conf/layer.conf
+@@ -1,22 +1,11 @@
+-# We have a conf and classes directory, append to BBPATH
+-BBPATH .= ":${LAYERDIR}"
+-
+-# We have a recipes directory, add to BBFILES
+-BBFILES += "${LAYERDIR}/recipes-*/*/*.bb ${LAYERDIR}/recipes-*/*/*.bbappend"
+-
+-BBFILE_COLLECTIONS += "openembedded-layer"
+-BBFILE_PATTERN_openembedded-layer := "^${LAYERDIR}/"
+-
+-# Define the priority for recipes (.bb files) from this layer,
+-# choosing carefully how this layer interacts with all of the
+-# other layers.
+-
+-BBFILE_PRIORITY_openembedded-layer = "6"
++LAYERNAME = "openembedded-layer"
+ 
+ # This should only be incremented on significant changes that will
+ # cause compatibility issues with other layers
+-LAYERVERSION_openembedded-layer = "1"
++LAYERVERSION = "1"
 +
-+import bb
-+import bb.data
-+import bb.providers
-+
-+
-+class FakeDataCache:
-+    """
-+    Minimal stand-in for the parsed recipe cache, holding only the fields
-+    that bb.providers reads.
-+    """
-+    def __init__(self):
-+        self.pkg_pn = {}
-+        self.pkg_fn = {}
-+        self.pkg_pepvpr = {}
-+        self.pkg_dp = {}
-+        self.preferred = {}
-+
-+    def add(self, pn, pv, pe=None, pr="r0", dp=0, fn=None):
-+        if fn is None:
-+            fn = "/layer/recipes/%s/%s_%s.bb" % (pn, pn, pv)
-+        self.pkg_pn.setdefault(pn, []).append(fn)
-+        self.pkg_fn[fn] = pn
-+        self.pkg_pepvpr[fn] = (pe, pv, pr)
-+        self.pkg_dp[fn] = dp
-+        return fn
-+
-+
-+class PreferredVersionWildcardTest(unittest.TestCase):
-+    """
-+    Regression tests for PREFERRED_VERSION/REQUIRED_VERSION values ending in
-+    '%' which match more than one available version. The highest matching
-+    version must be selected, independently of the order the recipes were
-+    found in, rather than whichever matching file happened to come first.
-+    """
-+
-+    def setUp(self):
-+        self.d = bb.data.init()
-+        # Silence the expected "not available" warnings in negative tests
-+        self.logger = logging.getLogger("BitBake.Provider")
-+        self.oldlevel = self.logger.level
-+        self.logger.setLevel(logging.CRITICAL)
-+
-+    def tearDown(self):
-+        self.logger.setLevel(self.oldlevel)
-+
-+    def make_cache(self, versions, pn="foo"):
-+        cache = FakeDataCache()
-+        files = {}
-+        for pv in versions:
-+            files[pv] = cache.add(pn, pv)
-+        return cache, files
-+
-+    def best(self, cache, pn="foo"):
-+        # Returns (latest, latest_f, preferred_ver, preferred_file, required)
-+        return bb.providers.findBestProvider(pn, self.d, cache)
-+
-+    def test_wildcard_selects_highest_match(self):
-+        self.d.setVar("PREFERRED_VERSION_foo", "1.%")
-+        cache, files = self.make_cache(["1.0", "1.2", "2.0"])
-+        _, _, pref_ver, pref_file, required = self.best(cache)
-+        self.assertEqual(pref_file, files["1.2"])
-+        self.assertEqual(pref_ver, (None, "1.2", "r0"))
-+        self.assertFalse(required)
-+
-+    def test_wildcard_uses_version_ordering(self):
-+        # 1.10 > 1.9 > 1.2 by version comparison, but not by string comparison
-+        self.d.setVar("PREFERRED_VERSION_foo", "1.%")
-+        cache, files = self.make_cache(["1.2", "1.10", "1.9", "2.0"])
-+        _, _, _, pref_file, _ = self.best(cache)
-+        self.assertEqual(pref_file, files["1.10"])
-+
-+    def test_wildcard_independent_of_recipe_order(self):
-+        self.d.setVar("PREFERRED_VERSION_foo", "1.%")
-+        versions = ["1.0", "1.1", "1.3", "2.0"]
-+        for order in itertools.permutations(versions):
-+            with self.subTest(order=order):
-+                cache, files = self.make_cache(order)
-+                _, _, pref_ver, pref_file, _ = self.best(cache)
-+                self.assertEqual(pref_file, files["1.3"])
-+                self.assertEqual(pref_ver, (None, "1.3", "r0"))
-+
-+    def test_wildcard_pn_override(self):
-+        self.d.setVar("PREFERRED_VERSION:pn-foo", "1.%")
-+        cache, files = self.make_cache(["1.0", "1.5", "2.0"])
-+        _, _, _, pref_file, _ = self.best(cache)
-+        self.assertEqual(pref_file, files["1.5"])
-+
-+    def test_wildcard_longer_prefix(self):
-+        # "1.2%" matches 1.2 and 1.2.x (and also 1.20), the highest wins
-+        self.d.setVar("PREFERRED_VERSION_foo", "1.2%")
-+        cache, files = self.make_cache(["1.2", "1.2.3", "1.2.10", "1.3"])
-+        _, _, _, pref_file, _ = self.best(cache)
-+        self.assertEqual(pref_file, files["1.2.10"])
-+
-+    def test_wildcard_single_match(self):
-+        self.d.setVar("PREFERRED_VERSION_foo", "1.%")
-+        cache, files = self.make_cache(["1.4", "2.0", "3.0"])
-+        _, _, _, pref_file, _ = self.best(cache)
-+        self.assertEqual(pref_file, files["1.4"])
-+
-+    def test_exact_version_unaffected(self):
-+        self.d.setVar("PREFERRED_VERSION_foo", "1.2")
-+        cache, files = self.make_cache(["1.0", "1.2", "1.3", "2.0"])
-+        _, _, _, pref_file, _ = self.best(cache)
-+        self.assertEqual(pref_file, files["1.2"])
-+
-+    def test_wildcard_no_match_falls_back_to_latest(self):
-+        self.d.setVar("PREFERRED_VERSION_foo", "3.%")
-+        cache, files = self.make_cache(["1.0", "1.2", "2.0"])
-+        latest, latest_f, pref_ver, pref_file, required = self.best(cache)
-+        self.assertEqual(latest_f, files["2.0"])
-+        self.assertEqual(pref_file, files["2.0"])
-+        self.assertFalse(required)
-+
-+    def test_required_wildcard_selects_highest_match(self):
-+        self.d.setVar("REQUIRED_VERSION_foo", "1.%")
-+        cache, files = self.make_cache(["1.0", "1.7", "2.0"])
-+        _, _, pref_ver, pref_file, required = self.best(cache)
-+        self.assertEqual(pref_file, files["1.7"])
-+        self.assertEqual(pref_ver, (None, "1.7", "r0"))
-+        self.assertTrue(required)
-+
-+    def test_required_wildcard_no_match(self):
-+        self.d.setVar("REQUIRED_VERSION_foo", "3.%")
-+        cache, files = self.make_cache(["1.0", "2.0"])
-+        _, _, pref_ver, pref_file, required = self.best(cache)
-+        self.assertIsNone(pref_file)
-+        self.assertIsNone(pref_ver)
-+        self.assertTrue(required)
-+
-+    def test_filterproviders_wildcard(self):
-+        # The same selection must be made through filterProviders(), which is
-+        # the path taken when resolving a build dependency
-+        self.d.setVar("PREFERRED_VERSION_foo", "1.%")
-+        cache, files = self.make_cache(["1.0", "1.2", "1.10", "2.0"])
-+        eligible, _ = bb.providers.filterProviders(list(files.values()), "foo", self.d, cache)
-+        self.assertEqual(eligible[0], files["1.10"])
++LAYERDEPENDS = "core"
+ 
+-LAYERDEPENDS_openembedded-layer = "core"
++LAYERSERIES_COMPAT = "sumo"
+ 
+-LAYERSERIES_COMPAT_openembedded-layer = "sumo"
++BBLAYERS_LAYERINDEX_NAME_openembedded-layer = "openembedded-layer"
