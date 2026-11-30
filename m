@@ -1,58 +1,59 @@
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.34605.1796052546905390916
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.34872.1796052548583008814
  for <bitbake-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 07:29:07 -0800
+ Mon, 30 Nov 2026 07:29:08 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=S29PxFdy;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.52, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb61185057so67401265e9.1
-        for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 07:29:06 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=YgFy3rWo;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.42, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so64760005e9.0
+        for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 07:29:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796052545; x=1796657345; darn=lists.openembedded.org;
+        d=linuxfoundation.org; s=google; t=1796052547; x=1796657347; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=EQeLQkxkKWT+HNKptZqtLeRx7GK940/J0xUnmHmteDI=;
-        b=S29PxFdyCu0ElgVcFVkRLu+xlT4XXp664Bk58jjjm22HN0MjulAmroguuw3DjCjIWa
-         fsVoaLZV3Z77tP8SBtb0NYtb12A969dS5ybwYKxQA2CHn6GJcLGTHlL5qFmZETG75TTv
-         F8a057rHTixEVNjpcFXjee+uky7Wf744Zrj/4=
+        bh=OKB44HUUWSIYrv/VTENKZnANkpfoERV10l48/Z9cJ9E=;
+        b=YgFy3rWoDQqqI25O8n1gpVTEtOVLlHOW2IrylXNWkpMAzZnlRhds8jUIkfuKLL0wKN
+         /uPLB+iNwuiWfVTrkw4ygoxg7fgHzp3bYppZEtJAjH5ORY51zS9HhdThZFddmYigd5yI
+         hqWsHZ5kNLe4wkFCljf24Itc9gQgH4KtT1mLw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052545; x=1796657345;
+        d=1e100.net; s=20260707; t=1796052547; x=1796657347;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=EQeLQkxkKWT+HNKptZqtLeRx7GK940/J0xUnmHmteDI=;
-        b=svf1sXEauGdCjpLGPfQkdr04NaLyri82s84DNfsj4bWEsQf1wDWskHGvXggwQ1PGO4
-         q1kEU+cpQON/mEZcws69O17tR7KDEuOZ80oFc7rH7vAURbdSXDWeOI2XGIJGSvPf/oRg
-         yYZ590+NMbrID/kevRMOhvkk2QkUIFf7/C8gTqiNj3hUhuwn+0u+sm/l3LR6tCdzxn8C
-         lFWmlUKVlKeoQcNJtit3WALFcWN2vXAjExVuU+gziRGQi3aI90yYgFQdCXpdnGe7ACig
-         BMKCIIh2GlXTRl5Rs17JBafxZBKvmdoQt0I+xopJDihLkwrFrtH30Z9zvaP88M16+QyO
-         9ysA==
-X-Gm-Message-State: APuU4Z+/gxKxHIewIU62tQ0GbvpFTQvO/o9jotzRDRUpCvR6zon/1mP+
-	CBCsaoLgypdKw6HYKQ+C8y8n6jPJHwxgWd6N7UMruPB6pFP9CWQ+tYJgje3ScmjW838amwT+Scm
-	JJEJHHSA=
-X-Gm-Gg: AZFdTZe18m5sGxobotxgdNZM65DfMxcYZuIeg7GygOyoB/GH5WMxKMB52bGQwIIDCBT
-	trU29wJooC/R+C3zsdtwgHTVOeoG0eDLPDnl20zzWA5IR297o6RRenOtwAyzPmRti7KYx9hOjrI
-	lg/KufjcMJfrGsPUzPCygr963+lZ8IYNWQ9j20Lb3zU9q2BerW8sXesOvFgiXEy54Td3/Fc+sff
-	vRgKqTL17mxWBGswz5PLjI7q/Y1jcfFZ0KQ+Px9AspjfKoihcCg1/6XTx2Szpvr2c83abgutQQl
-	LR95gMCyGzJJg34X177Rc5zgO4bI/IIQvGU71TZNBCe6JacmBq09wQf0JXMHnGYmJJU8dNxPnMS
-	dRm6WNqjF9nrpFqApEgcaXk5ZaBOlfMo3Y2T2j+wR0Wo/SR+d2hB+RVOjI6YQrvnQAshvgDm1ns
-	HxiSZ9xlx7hGEHomG6bCyBc5k3pZbUp/dLj3RNvGefGEuMe9QCHj0H8CEmrQ1pGqoKsgqpH3r+l
-	X7yYry1pKjEbn/2TjwHvpF9PUAU8CYpJtsujiPHtXJEDGPLTQ4i0nhMcnQKtPBaYvSfT3Ur4uxE
-	bnh/g2zlaJEUUkXDb/NAystpdBc5idLwYOHE9v7WRPWGsPllkpE9PNzi9Q==
-X-Received: by 2002:a05:600c:3b99:b0:4a1:777b:8a12 with SMTP id 5b1f17b1804b1-4bb8880b984mr772493745e9.14.1796052544980;
-        Mon, 30 Nov 2026 07:29:04 -0800 (PST)
+        bh=OKB44HUUWSIYrv/VTENKZnANkpfoERV10l48/Z9cJ9E=;
+        b=eh9lZgtlTwePdRSWCscZtvtyUXrwZ4ERQB5JkGvRyvZa3ecfa4LaAk5//RBDcOEoaX
+         aD5+xZkVaLnKi+vM6xFePUrasxCNiah9dPVQ5RX1Z41KvqAYqkny+Svneq/v79LOW4PZ
+         7/GT5PicDsOeC94CuRDKShxdWDK6GG7GmHPwGuJf6N8tvRIDJoR7hKMo9hRvqtI0jbp8
+         yENfE2SGfUFoFA2zDmaAEojG1dhqsxiWa/DmnkcqJLa0vD+Grh2kqr7kKz2LzE2kv45g
+         49lQZ7Inq1xXMTKPE7JipMNssqknjhq7TIimTn/afuehFgBOPORrvk0q9Ie2adrXek9y
+         d11Q==
+X-Gm-Message-State: APuU4Z89HvFnqHGqNwA+qgqNCxKbqHgCPBlsumtmUPrR3F2+80jv3Nr+
+	dIH49OO4nQXxCLBIdQYVtETapEx+FE3EB4H6MyosQ5vK8y34TD8aJ/0RlC2gNA6dsBnbMO/B/ps
+	1iGxuKqg=
+X-Gm-Gg: AZFdTZdvWNPTX/es9gsjC0D7PHdPpnmEEJosokX3C6S+/zMEvNgwF1nkn4GNl6zclYh
+	4y0yiYSuBHV04G12O/C3SVthpcanlVs/n8lbzV4r7g9s/TBRC9rBU9EhPpjbHU09rkplhHIeAS5
+	YpywS8j4tevIUcy+Rfv35qgvaR6DOkVmZBIVDAS08WoAm5ynaG9BucXgNlsTXtca5Pjs7Lbd5Y/
+	gsC+5oJc2HoEzKL5JRPwWufGLD1lPq+Xha/y2BvPerp6Oq3UMNrBMkmDLC+jnXxRPKhyKemCf8M
+	ONeJ1t7DIJ96GsQtTzF6XlU6upqgzc2Fs5tL2sZ0Yu8bZnwyShsPmGhaM3fzTysN5Y3Mh/KOdqk
+	hQ/++qCzkl/IZDkPBT3J73sbCUj9IosdV4s48vFnKqXSAYDB7UqIUXjavu1C5pbQ7Xd/tZNPbMX
+	6WcsdCVlKDtpV/JOE1gc4uDqTo7LbQNJhhhrQRrb7DF+In1YQ0TjKw46fOcQih9pBJnoV0lqL0P
+	0uSGOsgPmJk5hYz0p6kcIwPB18MiFBKvyBzwqMwSND1na1tENCmC3o4WE4AVgL5Qp7J7SnpsHVd
+	n/70TqRmVhIjAOD41soS++n7yaxBwpjZxh/d2n5mEezfdDnVUfhj/6+jk4weTKvmMlTbeY0A9TO
+	iu3I=
+X-Received: by 2002:a05:600c:c086:b0:4bb:ab2c:67f7 with SMTP id 5b1f17b1804b1-4bbab2c6d69mr226040915e9.8.1796052546679;
+        Mon, 30 Nov 2026 07:29:06 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:2444:81bb:2aff:8d84])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm66033172f8f.48.2026.11.30.07.29.03
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm66033172f8f.48.2026.11.30.07.29.05
         for <bitbake-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:29:03 -0800 (PST)
+        Mon, 30 Nov 2026 07:29:05 -0800 (PST)
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: bitbake-devel@lists.openembedded.org
-Subject: [PATCH 12/17] bblayers: Switch to use layerdata and new format layers
-Date: Mon, 30 Nov 2026 15:28:42 +0000
-Message-ID: <20261130152847.3472849-12-richard.purdie@linuxfoundation.org>
+Subject: [PATCH 13/17] tests/runqueue: Add a test for RecipeCheckEvent/BB_CACHE_EXTRAVARS
+Date: Mon, 30 Nov 2026 15:28:43 +0000
+Message-ID: <20261130152847.3472849-13-richard.purdie@linuxfoundation.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130152847.3472849-1-richard.purdie@linuxfoundation.org>
 References: <20261130152847.3472849-1-richard.purdie@linuxfoundation.org>
@@ -60,242 +61,134 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <bitbake-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 15:29:12 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20501
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20502
 Content-Type: text/plain; charset="utf-8"
 
-Switch to use the new layerdata structure after the layer changes.
+Add a test for the new BB_CACHE_EXTRAVARS code and the associated
+event. Check the event is triggered and data is passed through to
+the event as expected.
 
-The output does change as layers no longer have priorities.
+Initial code was from Claude, heavily editted.
 
+AI-Generated: Uses Claude (Opus 5.5)
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- lib/bblayers/action.py | 65 +++++++++++-------------------------------
- lib/bblayers/common.py | 20 +++++++++++--
- lib/bblayers/query.py  | 41 +++++++-------------------
- 3 files changed, 44 insertions(+), 82 deletions(-)
+ .../classes/recipecheckevent.bbclass          | 16 +++++
+ lib/bb/tests/runqueue.py                      | 63 +++++++++++++++++--
+ 2 files changed, 74 insertions(+), 5 deletions(-)
+ create mode 100644 lib/bb/tests/runqueue-tests/classes/recipecheckevent.bbclass
 
-diff --git a/lib/bblayers/action.py b/lib/bblayers/action.py
-index a14f19948e1..7ee326946fa 100644
---- a/lib/bblayers/action.py
-+++ b/lib/bblayers/action.py
-@@ -4,7 +4,6 @@
- # SPDX-License-Identifier: GPL-2.0-only
+diff --git a/lib/bb/tests/runqueue-tests/classes/recipecheckevent.bbclass b/lib/bb/tests/runqueue-tests/classes/recipecheckevent.bbclass
+new file mode 100644
+index 00000000000..ec12724e712
+--- /dev/null
++++ b/lib/bb/tests/runqueue-tests/classes/recipecheckevent.bbclass
+@@ -0,0 +1,16 @@
++#
++# Test helper for BB_CACHE_EXTRAVARS: records the per-recipe values passed to
++# event handlers through bb.runqueue.RecipeCheckEvent as JSON in
++# ${TOPDIR}/extravars.json, keyed by recipe file basename.
++#
++
++addhandler extravars_test_handler
++extravars_test_handler[eventmask] = "bb.runqueue.RecipeCheckEvent"
++python extravars_test_handler() {
++    import json
++    result = {}
++    for fn, values in e.recipedata.items():
++        result[os.path.basename(fn)] = values
++    with open(e.data.expand("${TOPDIR}/extravars.json"), "w") as f:
++        json.dump(result, f, sort_keys=True)
++}
+diff --git a/lib/bb/tests/runqueue.py b/lib/bb/tests/runqueue.py
+index d8c49f8c0c0..9b4287aaf96 100644
+--- a/lib/bb/tests/runqueue.py
++++ b/lib/bb/tests/runqueue.py
+@@ -12,13 +12,14 @@ import tempfile
+ import subprocess
+ import sys
+ import time
++import json
+ 
+ #
+ # TODO:
+ # Add tests on task ordering (X happens before Y after Z)
  #
  
--import fnmatch
- import logging
- import os
- import shutil
-@@ -103,16 +102,17 @@ cleanup may still be necessary afterwards, in particular:
- * where non-recipe files (such as patches) are overwritten (the flatten
-   command will show a warning for these)
- * where anything beyond the normal layer setup has been added to
--  layer.conf (only the lowest priority number layer's layer.conf is used)
-+  layer.conf (only the first layer's layer.conf is used, so the
-+  flattened layer takes that layer's LAYERNAME and LAYERDEPENDS)
- * overridden/appended items from bbappends will need to be tidied up
- * when the flattened layers do not have the same directory structure (the
-   flatten command should show a warning when this will cause a problem)
+-class RunQueueTests(unittest.TestCase):
++class RunQueueBase(unittest.TestCase):
  
- Warning: if you flatten several layers where another layer is intended to
--be used "inbetween" them (in layer priority order) such that recipes /
--bbappends in the layers interact, and then attempt to use the new output
--layer together with that other layer, you may no longer get the same
--build results (as the layer priority order has effectively changed).
-+be used "inbetween" them such that recipes / bbappends in the layers
-+interact, and then attempt to use the new output layer together with that
-+other layer, you may no longer get the same build results (as the layer
-+ordering has effectively changed).
- """
-         if len(args.layer) == 1:
-             logger.error('If you specify layers to flatten you must specify at least two')
-@@ -212,53 +212,20 @@ build results (as the layer priority order has effectively changed).
-                         bb.utils.copyfile(appendname, fdest)
-                         first_append = fdest
+     alltasks = ['package', 'fetch', 'unpack', 'patch', 'prepare_recipe_sysroot', 'configure',
+                 'compile', 'install', 'packagedata', 'package_qa', 'package_write_rpm', 'package_write_ipk',
+@@ -53,6 +54,13 @@ class RunQueueTests(unittest.TestCase):
+                 os.remove(tasklog)
+         return tasks
  
--        # Get the regex for the first layer in our list (which is where the conf/layer.conf file will
--        # have come from)
--        first_regex = None
--        layerdir = layers[0]
--        for layername, pattern, regex, _ in self.tinfoil.cooker.bbfile_config_priorities:
--            if regex.match(os.path.join(layerdir, 'test')):
--                first_regex = regex
--                break
--
--        if first_regex:
--            # Find the BBFILES entries that match (which will have come from this conf/layer.conf file)
--            bbfiles = str(self.tinfoil.config_data.getVar('BBFILES')).split()
--            bbfiles_layer = []
--            for item in bbfiles:
--                if first_regex.match(item):
--                    newpath = os.path.join(outputdir, item[len(layerdir)+1:])
--                    bbfiles_layer.append(newpath)
--
--            if bbfiles_layer:
--                # Check that all important layer files match BBFILES
--                for root, dirs, files in os.walk(outputdir):
--                    for f1 in files:
--                        ext = os.path.splitext(f1)[1]
--                        if ext in ['.bb', '.bbappend']:
--                            f1full = os.sep.join([root, f1])
--                            entry_found = False
--                            for item in bbfiles_layer:
--                                if fnmatch.fnmatch(f1full, item):
--                                    entry_found = True
--                                    break
--                            if not entry_found:
--                                logger.warning("File %s does not match the flattened layer's BBFILES setting, you may need to edit conf/layer.conf or move the file elsewhere" % f1full)
-+        # Bitbake only looks for recipes and bbappends within a layer's recipes*
-+        # directories (and dynamic-recipes/<layername>/), check the flattened
-+        # layer's files will still be found
-+        for root, dirs, files in os.walk(outputdir):
-+            for f1 in files:
-+                if f1.endswith(('.bb', '.bbappend')):
-+                    f1full = os.path.join(root, f1)
-+                    topdir = os.path.relpath(f1full, outputdir).split(os.sep)[0]
-+                    if not (topdir.startswith('recipes') or topdir == 'dynamic-recipes'):
-+                        logger.warning("File %s is not within a recipes* directory of the flattened layer so will not be found, you may need to move it" % f1full)
- 
-         self.tinfoil.modified_files()
- 
- 
--    def get_file_layer(self, filename):
--        layerdir = self.get_file_layerdir(filename)
--        if layerdir:
--            return self.get_layer_name(layerdir)
--        else:
--            return '?'
--
--    def get_file_layerdir(self, filename):
--        layer = bb.utils.get_file_layer(filename, self.tinfoil.config_data)
--        return self.bbfile_collections.get(layer, None)
--
-     def apply_append(self, appendname, recipename):
-         with open(appendname, 'r') as appendfile:
-             with open(recipename, 'a') as recipefile:
-diff --git a/lib/bblayers/common.py b/lib/bblayers/common.py
-index f7b9cee3717..6a97476aa2a 100644
---- a/lib/bblayers/common.py
-+++ b/lib/bblayers/common.py
-@@ -8,6 +8,8 @@ import argparse
- import logging
- import os
- 
-+import bb.utils
++    def shutdown(self, tempdir):
++        # Wait for the hashserve socket to disappear else we'll see races with the tempdir cleanup
++        while (os.path.exists(tempdir + "/hashserve.sock") or os.path.exists(tempdir + "cache/hashserv.db-wal") or os.path.exists(tempdir + "/bitbake.lock")):
++            time.sleep(0.5)
 +
- logger = logging.getLogger('bitbake-layers')
- 
- 
-@@ -15,12 +17,12 @@ class LayerPlugin():
-     def __init__(self):
-         self.tinfoil = None
-         self.bblayers = []
-+        self.layerdata = {}
- 
-     def tinfoil_init(self, tinfoil):
-         self.tinfoil = tinfoil
-         self.bblayers = (self.tinfoil.config_data.getVar('BBLAYERS') or "").split()
--        layerconfs = self.tinfoil.config_data.varhistory.get_variable_items_files('BBFILE_COLLECTIONS')
--        self.bbfile_collections = {layer: os.path.dirname(os.path.dirname(path)) for layer, path in layerconfs.items()}
-+        self.layerdata = self.tinfoil.config_data.getVar('layerdata', False) or {}
- 
-     @staticmethod
-     def add_command(subparsers, cmdname, function, parserecipes=True, *args, **kwargs):
-@@ -37,3 +39,17 @@ class LayerPlugin():
- 
-     def get_layer_name(self, layerdir):
-         return os.path.basename(layerdir.rstrip(os.sep))
++class RunQueueTests(RunQueueBase):
 +
-+    def get_file_layerdir(self, filename):
-+        """Return the directory of the configured layer containing filename, or None"""
-+        layername = bb.utils.get_file_layer_from_layerdata(filename, self.layerdata)
-+        if layername:
-+            return self.layerdata[layername].path
-+        return None
+     def test_no_setscenevalid(self):
+         with tempfile.TemporaryDirectory(prefix="runqueuetest") as tempdir:
+             cmd = ["bitbake", "a1"]
+@@ -427,8 +435,53 @@ class RunQueueTests(unittest.TestCase):
+ 
+             self.shutdown(tempdir)
+ 
+-    def shutdown(self, tempdir):
+-        # Wait for the hashserve socket to disappear else we'll see races with the tempdir cleanup
+-        while (os.path.exists(tempdir + "/hashserve.sock") or os.path.exists(tempdir + "cache/hashserv.db-wal") or os.path.exists(tempdir + "/bitbake.lock")):
+-            time.sleep(0.5)
++# Test BB_CACHE_EXTRAVARS and RecipeCheckEvent
++class cacheExtraVarsTests(RunQueueBase):
 +
-+    def get_file_layer(self, filename):
-+        layerdir = self.get_file_layerdir(filename)
-+        if layerdir:
-+            return self.get_layer_name(layerdir)
-+        else:
-+            return '?'
-diff --git a/lib/bblayers/query.py b/lib/bblayers/query.py
-index 7b8d1afd719..385e965e9ca 100644
---- a/lib/bblayers/query.py
-+++ b/lib/bblayers/query.py
-@@ -25,16 +25,14 @@ def plugin_init(plugins):
- class QueryPlugin(LayerPlugin):
-     def __init__(self):
-         super(QueryPlugin, self).__init__()
--        self.collection_res = {}
++    def trigger_recipecheckevent(self, tempdir, conf, targets):
++        # Helper to write the config, run bitbake and trigger RecipeCheckEvent
++        # returning json data of the event
++        postconf = os.path.join(tempdir, "extravars.conf")
++        with open(postconf, "w") as f:
++            f.write('INHERIT += "recipecheckevent"\n' + conf)
++        result = os.path.join(tempdir, "extravars.json")
++        if os.path.exists(result):
++            os.remove(result)
++        try:
++            output = self.run_bitbakecmd(["bitbake", "-R", postconf] + targets, tempdir, cleanup=True)
++            self.assertTrue(os.path.exists(result), "RecipeCheckEvent handler did not run")
++            with open(result) as f:
++                return json.load(f)
++        finally:
++            if os.path.exists(result):
++                os.remove(result)
++
++    def test_cache_extravars(self):
++        # Check variables listed in BB_CACHE_EXTRAVARS are stored in the recipe
++        # cache and passed to RecipeCheckEvent.
++
++        conf = 'OVERRIDES = "pn-${PN}"\n' \
++               'BB_CACHE_EXTRAVARS = "EXTRAVAR_A EXTRAVAR_B EXTRAVAR_UNSET"\n' \
++               'EXTRAVAR_A = "default"\n' \
++               'EXTRAVAR_A:pn-a1 = "a1-value"\n' \
++               'EXTRAVAR_B = "${PN}-b"\n' \
++               'EXTRAVAR_UNLISTED = "should-not-appear"\n'
++        expected = {
++            "a1.bb": {"EXTRAVAR_A": "a1-value", "EXTRAVAR_B": "a1-b", "EXTRAVAR_UNSET": ""},
++            "b1.bb": {"EXTRAVAR_A": "default", "EXTRAVAR_B": "b1-b", "EXTRAVAR_UNSET": ""},
++        }
++        with tempfile.TemporaryDirectory(prefix="runqueuetest") as tempdir:
++            # b1 depends on a1, so both expected
++            data = self.trigger_recipecheckevent(tempdir, conf, ["b1"])
++            self.assertEqual(data, expected)
++
++            self.shutdown(tempdir)
++
++    def test_cache_extravars_unset(self):
++        # Without BB_CACHE_EXTRAVARS the event still fires, with no values
++        with tempfile.TemporaryDirectory(prefix="runqueuetest") as tempdir:
++            data = self.trigger_recipecheckevent(tempdir, "", ["a1"])
++            self.assertEqual(data, {"a1.bb": {}})
++
++            self.shutdown(tempdir)
  
-     def do_show_layers(self, args):
-         """show current configured layers."""
--        logger.plain("%s  %s  %s" % ("layer".ljust(20), "path".ljust(70), "priority"))
--        logger.plain('=' * 104)
--        for layer, _, regex, pri in self.tinfoil.cooker.bbfile_config_priorities:
--            layerdir = self.bbfile_collections.get(layer, None)
--            layername = layer
--            logger.plain("%s  %s  %s" % (layername.ljust(20), layerdir.ljust(70), pri))
-+        logger.plain("%s  %s  %s  %s" % ("layer".ljust(20), "path".ljust(70), "version".ljust(7), "depends"))
-+        logger.plain('=' * 113)
-+        for layername, layer in self.layerdata.items():
-+            depends = bb.utils.join_deps(layer.depends, commasep=False)
-+            logger.plain("%s  %s  %s  %s" % (layername.ljust(20), layer.path.ljust(70), str(layer.version).ljust(7), depends))
- 
-     def version_str(self, pe, pv, pr = None):
-         verstr = "%s" % pv
-@@ -65,12 +63,9 @@ are overlayed will also be listed, with a " (skipped)" suffix.
-                             classes[classfile].append(classdir)
- 
-         # Locating classes and other files is a bit more complicated than recipes -
--        # layer priority is not a factor; instead BitBake uses the first matching
--        # file in BBPATH, which is manipulated directly by each layer's
--        # conf/layer.conf in turn, thus the order of layers in bblayers.conf is a
--        # factor - however, each layer.conf is free to either prepend or append to
--        # BBPATH (or indeed do crazy stuff with it). Thus the order in BBPATH might
--        # not be exactly the order present in bblayers.conf either.
-+        # BitBake uses the first matching file in BBPATH, which is constructed
-+        # from the layer dependencies (layers come before the layers they depend
-+        # upon) so the order may not match the order present in bblayers.conf.
-         bbpath = str(self.tinfoil.config_data.getVar('BBPATH'))
-         overlayed_class_found = False
-         for (classfile, classdirs) in classes.items():
-@@ -255,22 +250,6 @@ skipped recipes will also be listed, with a " (skipped)" suffix.
- 
-         return items_listed
- 
--    def get_file_layer(self, filename):
--        layerdir = self.get_file_layerdir(filename)
--        if layerdir:
--            return self.get_layer_name(layerdir)
--        else:
--            return '?'
--
--    def get_collection_res(self):
--        if not self.collection_res:
--            self.collection_res = bb.utils.get_collection_res(self.tinfoil.config_data)
--        return self.collection_res
--
--    def get_file_layerdir(self, filename):
--        layer = bb.utils.get_file_layer(filename, self.tinfoil.config_data, self.get_collection_res())
--        return self.bbfile_collections.get(layer, None)
--
-     def remove_layer_prefix(self, f):
-         """Remove the layer_dir prefix, e.g., f = /path/to/layer_dir/foo/blah, the
-            return value will be: layer_dir/foo/blah"""
-@@ -527,12 +506,12 @@ NOTE: .bbappend files can impact the dependencies.
-         self.add_command(sp, 'show-layers', self.do_show_layers, parserecipes=False)
- 
-         parser_show_overlayed = self.add_command(sp, 'show-overlayed', self.do_show_overlayed)
--        parser_show_overlayed.add_argument('-f', '--filenames', help='instead of the default formatting, list filenames of higher priority recipes with the ones they overlay indented underneath', action='store_true')
-+        parser_show_overlayed.add_argument('-f', '--filenames', help='instead of the default formatting, list filenames of preferred recipes with the ones they overlay indented underneath', action='store_true')
-         parser_show_overlayed.add_argument('-s', '--same-version', help='only list overlayed recipes where the version is the same', action='store_true')
-         parser_show_overlayed.add_argument('--mc', help='use specified multiconfig', default='')
- 
-         parser_show_recipes = self.add_command(sp, 'show-recipes', self.do_show_recipes)
--        parser_show_recipes.add_argument('-f', '--filenames', help='instead of the default formatting, list filenames of higher priority recipes with the ones they overlay indented underneath', action='store_true')
-+        parser_show_recipes.add_argument('-f', '--filenames', help='instead of the default formatting, list filenames of preferred recipes with the ones they overlay indented underneath', action='store_true')
-         parser_show_recipes.add_argument('-r', '--recipes-only', help='instead of the default formatting, list recipes only', action='store_true')
-         parser_show_recipes.add_argument('-m', '--multiple', help='only list where multiple recipes (in the same layer or different layers) exist for the same recipe name', action='store_true')
-         parser_show_recipes.add_argument('-i', '--inherits', help='only list recipes that inherit the named class(es) - separate multiple classes using , (without spaces)', metavar='CLASS', default='')
