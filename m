@@ -1,58 +1,58 @@
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.34604.1796052545270592196
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.34605.1796052546905390916
  for <bitbake-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 07:29:05 -0800
+ Mon, 30 Nov 2026 07:29:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=a5a5KiwG;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.53, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so103348575e9.3
-        for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 07:29:05 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=S29PxFdy;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.52, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb61185057so67401265e9.1
+        for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 07:29:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796052543; x=1796657343; darn=lists.openembedded.org;
+        d=linuxfoundation.org; s=google; t=1796052545; x=1796657345; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=48bECXtVgSYZbKZIKYfGJ23wMtcS3Z5i+l56CyYcMoo=;
-        b=a5a5KiwGcO2xV6mZkcZOlGTCfOHgL0CPeDL/kCIDYPIZOPJXGHigNVfT7L8hV2qIST
-         Sup2JV5v8QHjIZZiL3w4IgnhYWQw/Vmb0jK49oCi5mGXGjwyYNXwaT7+7RWbPkMADAXe
-         bJtCyk3M3YDsMZk9l0zQOIbU6PpYV48LDYclE=
+        bh=EQeLQkxkKWT+HNKptZqtLeRx7GK940/J0xUnmHmteDI=;
+        b=S29PxFdyCu0ElgVcFVkRLu+xlT4XXp664Bk58jjjm22HN0MjulAmroguuw3DjCjIWa
+         fsVoaLZV3Z77tP8SBtb0NYtb12A969dS5ybwYKxQA2CHn6GJcLGTHlL5qFmZETG75TTv
+         F8a057rHTixEVNjpcFXjee+uky7Wf744Zrj/4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052543; x=1796657343;
+        d=1e100.net; s=20260707; t=1796052545; x=1796657345;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=48bECXtVgSYZbKZIKYfGJ23wMtcS3Z5i+l56CyYcMoo=;
-        b=XG7QafW5WjFrTiBbMHrdn8iavs4NYQXb3ywH0c1kD2GfvNyKRbRRLR5lJgcrbZzu1H
-         lz8itGcGRDatzT6JIcFkBJOVDvuFu84LLJ1hL0l0uApMKOnHQfmr6N5Or0cQI9EkaIod
-         3isBtybleMS1AG4oT044GpdLRsqrG3PaeHt4bM7cRi+CuTdmrNE4gCDzR/bPs3K3hQQN
-         kz9U8lGa8FxfBCygbV/6tWSHRhllzR/Oi1l1oShdiVaQDLIHNbiqILmNzEqIqVY+BMjo
-         SLQ3speQ0dVuwg2rymiOv1UaUXOPA8MP/xj2YR14P77k1zCjLg83xKYWp5lxRuSpWAyE
-         3QQg==
-X-Gm-Message-State: APuU4Z+N9/r56ROAzcteUvYZs2TOAgr9uYZZbGYgUFjGW+uHhzvb+XQ/
-	lPSyNhEzccItcNoCcASCO5HojXeDoEpBa2kz2FuGPkKlw43HMAR5P2kOOkqa9FgEfcM2K4EEc0K
-	Bo4F63ak=
-X-Gm-Gg: AZFdTZcwvWrNiv03mn2k2YS79/0Jpj3rMBzdRGi1LzxV4MSyFn2jV7PiIAyPu3lPLji
-	G5Z/mFwILNd51fG56CdUz/Lc7c0GIgfn3h8O/TD/J7KSP6JuKSJZYNoqrN8jUT34ezoDnj3H9oU
-	S8ZFZO6DmXNQBe62mHOm8cwdfK8e8v4eMTYDc62gsExn2NbJplfZwxI2Fx9ZjJpltXm1GAZIqS9
-	JdTczmW0O+0lsNJzHsXM1gniJaS02Rd+dNbHCJQ3QIG/GUSU3xQNXJ1MHv+hz9MQ3o6qE8eJTRr
-	GB5Zqn+apxnth6KIr9GhVfWbsm6RzuIxBXVGkE9l8tFbaTpe6svmUgh2vqNKa1ULI6iHkFh85Xl
-	VNVZ72F2di3TQqAGjZvzkKz/GAwmAtx3wyXlyi9oZ3rlo2MqsPOEQtIHqkeiwU6dMroGyW2d2km
-	IpXqivkKq4sc34a1kcJ+RXxh4EsJhttzriSUU0j9t3TS2xzK7t5hGkJNuS5AeQ4Aog+0II2cIWD
-	M6YEdeMSilvo5kECSoIUg3N/XrUz8i3X+SfdH8nchCwofmxBrKwU0Q/H+hk6UIVOnyQmpfsR0+N
-	OPWUS7HuUGIdHPwAz4Nnerz5paBKVG1EDUj2kuY5AQGkPwaDNkq/D6M/HQ==
-X-Received: by 2002:a05:600c:3ba9:b0:4a2:1050:aff with SMTP id 5b1f17b1804b1-4bb8881c741mr797157565e9.6.1796052543420;
-        Mon, 30 Nov 2026 07:29:03 -0800 (PST)
+        bh=EQeLQkxkKWT+HNKptZqtLeRx7GK940/J0xUnmHmteDI=;
+        b=svf1sXEauGdCjpLGPfQkdr04NaLyri82s84DNfsj4bWEsQf1wDWskHGvXggwQ1PGO4
+         q1kEU+cpQON/mEZcws69O17tR7KDEuOZ80oFc7rH7vAURbdSXDWeOI2XGIJGSvPf/oRg
+         yYZ590+NMbrID/kevRMOhvkk2QkUIFf7/C8gTqiNj3hUhuwn+0u+sm/l3LR6tCdzxn8C
+         lFWmlUKVlKeoQcNJtit3WALFcWN2vXAjExVuU+gziRGQi3aI90yYgFQdCXpdnGe7ACig
+         BMKCIIh2GlXTRl5Rs17JBafxZBKvmdoQt0I+xopJDihLkwrFrtH30Z9zvaP88M16+QyO
+         9ysA==
+X-Gm-Message-State: APuU4Z+/gxKxHIewIU62tQ0GbvpFTQvO/o9jotzRDRUpCvR6zon/1mP+
+	CBCsaoLgypdKw6HYKQ+C8y8n6jPJHwxgWd6N7UMruPB6pFP9CWQ+tYJgje3ScmjW838amwT+Scm
+	JJEJHHSA=
+X-Gm-Gg: AZFdTZe18m5sGxobotxgdNZM65DfMxcYZuIeg7GygOyoB/GH5WMxKMB52bGQwIIDCBT
+	trU29wJooC/R+C3zsdtwgHTVOeoG0eDLPDnl20zzWA5IR297o6RRenOtwAyzPmRti7KYx9hOjrI
+	lg/KufjcMJfrGsPUzPCygr963+lZ8IYNWQ9j20Lb3zU9q2BerW8sXesOvFgiXEy54Td3/Fc+sff
+	vRgKqTL17mxWBGswz5PLjI7q/Y1jcfFZ0KQ+Px9AspjfKoihcCg1/6XTx2Szpvr2c83abgutQQl
+	LR95gMCyGzJJg34X177Rc5zgO4bI/IIQvGU71TZNBCe6JacmBq09wQf0JXMHnGYmJJU8dNxPnMS
+	dRm6WNqjF9nrpFqApEgcaXk5ZaBOlfMo3Y2T2j+wR0Wo/SR+d2hB+RVOjI6YQrvnQAshvgDm1ns
+	HxiSZ9xlx7hGEHomG6bCyBc5k3pZbUp/dLj3RNvGefGEuMe9QCHj0H8CEmrQ1pGqoKsgqpH3r+l
+	X7yYry1pKjEbn/2TjwHvpF9PUAU8CYpJtsujiPHtXJEDGPLTQ4i0nhMcnQKtPBaYvSfT3Ur4uxE
+	bnh/g2zlaJEUUkXDb/NAystpdBc5idLwYOHE9v7WRPWGsPllkpE9PNzi9Q==
+X-Received: by 2002:a05:600c:3b99:b0:4a1:777b:8a12 with SMTP id 5b1f17b1804b1-4bb8880b984mr772493745e9.14.1796052544980;
+        Mon, 30 Nov 2026 07:29:04 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:2444:81bb:2aff:8d84])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm66033172f8f.48.2026.11.30.07.29.01
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm66033172f8f.48.2026.11.30.07.29.03
         for <bitbake-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:29:01 -0800 (PST)
+        Mon, 30 Nov 2026 07:29:03 -0800 (PST)
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: bitbake-devel@lists.openembedded.org
-Subject: [PATCH 11/17] layerindexlib/cooker: Switch to Use layerdata data struture
-Date: Mon, 30 Nov 2026 15:28:41 +0000
-Message-ID: <20261130152847.3472849-11-richard.purdie@linuxfoundation.org>
+Subject: [PATCH 12/17] bblayers: Switch to use layerdata and new format layers
+Date: Mon, 30 Nov 2026 15:28:42 +0000
+Message-ID: <20261130152847.3472849-12-richard.purdie@linuxfoundation.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130152847.3472849-1-richard.purdie@linuxfoundation.org>
 References: <20261130152847.3472849-1-richard.purdie@linuxfoundation.org>
@@ -60,247 +60,242 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <bitbake-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 15:29:12 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20500
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20501
 Content-Type: text/plain; charset="utf-8"
 
-Update to use the new layerdata structure after the layer changes.
+Switch to use the new layerdata structure after the layer changes.
 
-Update the test layers to match the new format.
+The output does change as layers no longer have priorities.
 
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- lib/layerindexlib/cooker.py                   | 31 +++++++------------
- lib/layerindexlib/tests/cooker.py             | 15 ++++++++-
- .../tests/testdata/layer1/conf/layer.conf     | 13 ++------
- .../tests/testdata/layer2/conf/layer.conf     | 23 +++++---------
- .../tests/testdata/layer3/conf/layer.conf     | 18 +++--------
- .../tests/testdata/layer4/conf/layer.conf     | 23 ++++----------
- 6 files changed, 47 insertions(+), 76 deletions(-)
+ lib/bblayers/action.py | 65 +++++++++++-------------------------------
+ lib/bblayers/common.py | 20 +++++++++++--
+ lib/bblayers/query.py  | 41 +++++++-------------------
+ 3 files changed, 44 insertions(+), 82 deletions(-)
 
-diff --git a/lib/layerindexlib/cooker.py b/lib/layerindexlib/cooker.py
-index 82d77335f9a..0af92eec51b 100644
---- a/lib/layerindexlib/cooker.py
-+++ b/lib/layerindexlib/cooker.py
-@@ -93,9 +93,7 @@ class CookerPlugin(layerindexlib.plugin.IndexPlugin):
-             # It's blank!  Nothing to process...
-             return index
+diff --git a/lib/bblayers/action.py b/lib/bblayers/action.py
+index a14f19948e1..7ee326946fa 100644
+--- a/lib/bblayers/action.py
++++ b/lib/bblayers/action.py
+@@ -4,7 +4,6 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ #
  
--        collections = d.getVar('BBFILE_COLLECTIONS')
--        layerconfs = d.varhistory.get_variable_items_files('BBFILE_COLLECTIONS')
--        bbfile_collections = {layer: os.path.dirname(os.path.dirname(path)) for layer, path in layerconfs.items()}
-+        layerdata = d.getVar('layerdata', False) or {}
- 
-         (_, bb_branch, _, _) = self._get_bitbake_info()
- 
-@@ -104,13 +102,11 @@ class CookerPlugin(layerindexlib.plugin.IndexPlugin):
-             index.branches[branchId] = layerindexlib.Branch(index, None)
-             index.branches[branchId].define_data(branchId, branch, bb_branch)
- 
--        for entry in collections.split():
--            layerpath = entry
--            if entry in bbfile_collections:
--                layerpath = bbfile_collections[entry]
-+        for entry, layer in layerdata.items():
-+            layerpath = layer.path
- 
-             layername = d.getVar('BBLAYERS_LAYERINDEX_NAME_%s' % entry) or os.path.basename(layerpath)
--            layerversion = d.getVar('LAYERVERSION_%s' % entry) or ""
-+            layerversion = layer.version or ""
-             layerurl = self._handle_git_remote(layerpath)
- 
-             layersubdir = ""
-@@ -164,6 +160,7 @@ class CookerPlugin(layerindexlib.plugin.IndexPlugin):
-             raise layerindexlib.plugin.LayerIndexPluginUrlError(self.type, url)
- 
-         d = self.layerindex.data
-+        layerdata = d.getVar('layerdata', False) or {}
- 
-         params = self.layerindex._parse_params(up.params)
- 
-@@ -199,12 +196,7 @@ class CookerPlugin(layerindexlib.plugin.IndexPlugin):
-                 branchName = index.layerBranches[layerBranchId].branch.name
-                 collection = index.layerBranches[layerBranchId].collection
- 
--                def add_dependency(layerDependencyId, index, deps, required):
--                    try:
--                        depDict = bb.utils.explode_dep_versions2(deps)
--                    except bb.utils.VersionStringException as vse:
--                        bb.fatal('Error parsing LAYERDEPENDS_%s: %s' % (collection, str(vse)))
--
-+                def add_dependency(layerDependencyId, index, depDict, required):
-                     for dep, oplist in list(depDict.items()):
-                         # We need to search ourselves, so use the _ version...
-                         depLayerBranch = index.find_collection(dep, branches=[branchName])
-@@ -225,13 +217,12 @@ class CookerPlugin(layerindexlib.plugin.IndexPlugin):
- 
-                     return layerDependencyId
- 
--                deps = d.getVar("LAYERDEPENDS_%s" % collection)
--                if deps:
--                    layerDependencyId = add_dependency(layerDependencyId, index, deps, True)
-+                layer = layerdata.get(collection)
-+                if layer and layer.depends:
-+                    layerDependencyId = add_dependency(layerDependencyId, index, layer.depends, True)
- 
--                deps = d.getVar("LAYERRECOMMENDS_%s" % collection)
--                if deps:
--                    layerDependencyId = add_dependency(layerDependencyId, index, deps, False)
-+                if layer and layer.recommends:
-+                    layerDependencyId = add_dependency(layerDependencyId, index, layer.recommends, False)
- 
-         # Need to load recipes here (requires cooker access)
-         recipeId = 0
-diff --git a/lib/layerindexlib/tests/cooker.py b/lib/layerindexlib/tests/cooker.py
-index 5ddf89aa211..04c5483783e 100644
---- a/lib/layerindexlib/tests/cooker.py
-+++ b/lib/layerindexlib/tests/cooker.py
-@@ -5,6 +5,7 @@
- 
+-import fnmatch
+ import logging
  import os
- import bb
-+import bb.cookerdata
+ import shutil
+@@ -103,16 +102,17 @@ cleanup may still be necessary afterwards, in particular:
+ * where non-recipe files (such as patches) are overwritten (the flatten
+   command will show a warning for these)
+ * where anything beyond the normal layer setup has been added to
+-  layer.conf (only the lowest priority number layer's layer.conf is used)
++  layer.conf (only the first layer's layer.conf is used, so the
++  flattened layer takes that layer's LAYERNAME and LAYERDEPENDS)
+ * overridden/appended items from bbappends will need to be tidied up
+ * when the flattened layers do not have the same directory structure (the
+   flatten command should show a warning when this will cause a problem)
  
- import layerindexlib
- from layerindexlib.tests.common import LayersTest
-@@ -26,8 +27,20 @@ class LayerIndexCookerTest(LayersTest):
-         self.d.setVar('BBPATH', new_bbpath)
+ Warning: if you flatten several layers where another layer is intended to
+-be used "inbetween" them (in layer priority order) such that recipes /
+-bbappends in the layers interact, and then attempt to use the new output
+-layer together with that other layer, you may no longer get the same
+-build results (as the layer priority order has effectively changed).
++be used "inbetween" them such that recipes / bbappends in the layers
++interact, and then attempt to use the new output layer together with that
++other layer, you may no longer get the same build results (as the layer
++ordering has effectively changed).
+ """
+         if len(args.layer) == 1:
+             logger.error('If you specify layers to flatten you must specify at least two')
+@@ -212,53 +212,20 @@ build results (as the layer priority order has effectively changed).
+                         bb.utils.copyfile(appendname, fdest)
+                         first_append = fdest
  
-         self.d = bb.parse.handle("%s/conf/bblayers.conf" % new_bbpath, self.d, True)
-+        layerdata = {}
-         for layer in self.d.getVar('BBLAYERS').split():
--            self.d = bb.parse.handle("%s/conf/layer.conf" % layer, self.d, True)
-+            ld = bb.parse.handle("%s/conf/layer.conf" % layer, self.d.createCopy(), True)
-+            layername = ld.getVar('LAYERNAME')
-+            layerdata[layername] = bb.cookerdata.Layer(
-+                path=layer,
-+                version=ld.getVar('LAYERVERSION') or "1",
-+                depends=bb.utils.explode_dep_versions2(ld.getVar('LAYERDEPENDS') or ""),
-+                recommends=bb.utils.explode_dep_versions2(ld.getVar('LAYERRECOMMENDS') or ""),
-+            )
-+            indexname = ld.getVar('BBLAYERS_LAYERINDEX_NAME_%s' % layername)
-+            if indexname:
-+                self.d.setVar('BBLAYERS_LAYERINDEX_NAME_%s' % layername, indexname)
-+        self.d.setVar('layerdata', layerdata)
- 
-         self.layerindex = layerindexlib.LayerIndex(self.d)
-         self.layerindex.load_layerindex('cooker://', load=['layerDependencies'])
-diff --git a/lib/layerindexlib/tests/testdata/layer1/conf/layer.conf b/lib/layerindexlib/tests/testdata/layer1/conf/layer.conf
-index 966d5319596..dbabd91e6c5 100644
---- a/lib/layerindexlib/tests/testdata/layer1/conf/layer.conf
-+++ b/lib/layerindexlib/tests/testdata/layer1/conf/layer.conf
-@@ -1,17 +1,10 @@
--# We have a conf and classes directory, add to BBPATH
--BBPATH .= ":${LAYERDIR}"
--# We have recipes-* directories, add to BBFILES
--BBFILES += "${LAYERDIR}/recipes-*/*/*.bb"
+-        # Get the regex for the first layer in our list (which is where the conf/layer.conf file will
+-        # have come from)
+-        first_regex = None
+-        layerdir = layers[0]
+-        for layername, pattern, regex, _ in self.tinfoil.cooker.bbfile_config_priorities:
+-            if regex.match(os.path.join(layerdir, 'test')):
+-                first_regex = regex
+-                break
 -
--BBFILE_COLLECTIONS += "core"
--BBFILE_PATTERN_core = "^${LAYERDIR}/"
--BBFILE_PRIORITY_core = "5"
-+LAYERNAME = "core"
- 
- LAYERSERIES_CORENAMES = "sumo"
- 
- # This should only be incremented on significant changes that will
- # cause compatibility issues with other layers
--LAYERVERSION_core = "11"
--LAYERSERIES_COMPAT_core = "sumo"
-+LAYERVERSION = "11"
-+LAYERSERIES_COMPAT = "sumo"
- 
- BBLAYERS_LAYERINDEX_NAME_core = "openembedded-core"
-diff --git a/lib/layerindexlib/tests/testdata/layer2/conf/layer.conf b/lib/layerindexlib/tests/testdata/layer2/conf/layer.conf
-index 7569d1c2172..cea7d19d950 100644
---- a/lib/layerindexlib/tests/testdata/layer2/conf/layer.conf
-+++ b/lib/layerindexlib/tests/testdata/layer2/conf/layer.conf
-@@ -1,20 +1,13 @@
--# We have a conf and classes directory, add to BBPATH
--BBPATH .= ":${LAYERDIR}"
+-        if first_regex:
+-            # Find the BBFILES entries that match (which will have come from this conf/layer.conf file)
+-            bbfiles = str(self.tinfoil.config_data.getVar('BBFILES')).split()
+-            bbfiles_layer = []
+-            for item in bbfiles:
+-                if first_regex.match(item):
+-                    newpath = os.path.join(outputdir, item[len(layerdir)+1:])
+-                    bbfiles_layer.append(newpath)
 -
--# We have a packages directory, add to BBFILES
--BBFILES += "${LAYERDIR}/recipes-*/*/*.bb \
--            ${LAYERDIR}/recipes-*/*/*.bbappend"
--
--BBFILE_COLLECTIONS += "networking-layer"
--BBFILE_PATTERN_networking-layer := "^${LAYERDIR}/"
--BBFILE_PRIORITY_networking-layer = "5"
-+LAYERNAME = "networking-layer"
+-            if bbfiles_layer:
+-                # Check that all important layer files match BBFILES
+-                for root, dirs, files in os.walk(outputdir):
+-                    for f1 in files:
+-                        ext = os.path.splitext(f1)[1]
+-                        if ext in ['.bb', '.bbappend']:
+-                            f1full = os.sep.join([root, f1])
+-                            entry_found = False
+-                            for item in bbfiles_layer:
+-                                if fnmatch.fnmatch(f1full, item):
+-                                    entry_found = True
+-                                    break
+-                            if not entry_found:
+-                                logger.warning("File %s does not match the flattened layer's BBFILES setting, you may need to edit conf/layer.conf or move the file elsewhere" % f1full)
++        # Bitbake only looks for recipes and bbappends within a layer's recipes*
++        # directories (and dynamic-recipes/<layername>/), check the flattened
++        # layer's files will still be found
++        for root, dirs, files in os.walk(outputdir):
++            for f1 in files:
++                if f1.endswith(('.bb', '.bbappend')):
++                    f1full = os.path.join(root, f1)
++                    topdir = os.path.relpath(f1full, outputdir).split(os.sep)[0]
++                    if not (topdir.startswith('recipes') or topdir == 'dynamic-recipes'):
++                        logger.warning("File %s is not within a recipes* directory of the flattened layer so will not be found, you may need to move it" % f1full)
  
- # This should only be incremented on significant changes that will
- # cause compatibility issues with other layers
--LAYERVERSION_networking-layer = "1"
-+LAYERVERSION = "1"
+         self.tinfoil.modified_files()
+ 
+ 
+-    def get_file_layer(self, filename):
+-        layerdir = self.get_file_layerdir(filename)
+-        if layerdir:
+-            return self.get_layer_name(layerdir)
+-        else:
+-            return '?'
+-
+-    def get_file_layerdir(self, filename):
+-        layer = bb.utils.get_file_layer(filename, self.tinfoil.config_data)
+-        return self.bbfile_collections.get(layer, None)
+-
+     def apply_append(self, appendname, recipename):
+         with open(appendname, 'r') as appendfile:
+             with open(recipename, 'a') as recipefile:
+diff --git a/lib/bblayers/common.py b/lib/bblayers/common.py
+index f7b9cee3717..6a97476aa2a 100644
+--- a/lib/bblayers/common.py
++++ b/lib/bblayers/common.py
+@@ -8,6 +8,8 @@ import argparse
+ import logging
+ import os
+ 
++import bb.utils
 +
-+LAYERDEPENDS = "core"
-+LAYERDEPENDS += "openembedded-layer"
-+LAYERDEPENDS += "meta-python"
+ logger = logging.getLogger('bitbake-layers')
  
--LAYERDEPENDS_networking-layer = "core"
--LAYERDEPENDS_networking-layer += "openembedded-layer"
--LAYERDEPENDS_networking-layer += "meta-python"
-+LAYERSERIES_COMPAT = "sumo"
  
--LAYERSERIES_COMPAT_networking-layer = "sumo"
-+BBLAYERS_LAYERINDEX_NAME_networking-layer = "networking-layer"
-diff --git a/lib/layerindexlib/tests/testdata/layer3/conf/layer.conf b/lib/layerindexlib/tests/testdata/layer3/conf/layer.conf
-index 7089071faf6..af089a7ca11 100644
---- a/lib/layerindexlib/tests/testdata/layer3/conf/layer.conf
-+++ b/lib/layerindexlib/tests/testdata/layer3/conf/layer.conf
-@@ -1,19 +1,11 @@
--# We might have a conf and classes directory, append to BBPATH
--BBPATH .= ":${LAYERDIR}"
--
--# We have recipes directories, add to BBFILES
--BBFILES += "${LAYERDIR}/recipes*/*/*.bb ${LAYERDIR}/recipes*/*/*.bbappend"
--
--BBFILE_COLLECTIONS += "meta-python"
--BBFILE_PATTERN_meta-python := "^${LAYERDIR}/"
--BBFILE_PRIORITY_meta-python = "7"
-+LAYERNAME = "meta-python"
+@@ -15,12 +17,12 @@ class LayerPlugin():
+     def __init__(self):
+         self.tinfoil = None
+         self.bblayers = []
++        self.layerdata = {}
  
- # This should only be incremented on significant changes that will
- # cause compatibility issues with other layers
--LAYERVERSION_meta-python = "1"
-+LAYERVERSION = "1"
+     def tinfoil_init(self, tinfoil):
+         self.tinfoil = tinfoil
+         self.bblayers = (self.tinfoil.config_data.getVar('BBLAYERS') or "").split()
+-        layerconfs = self.tinfoil.config_data.varhistory.get_variable_items_files('BBFILE_COLLECTIONS')
+-        self.bbfile_collections = {layer: os.path.dirname(os.path.dirname(path)) for layer, path in layerconfs.items()}
++        self.layerdata = self.tinfoil.config_data.getVar('layerdata', False) or {}
  
--LAYERDEPENDS_meta-python = "core openembedded-layer"
-+LAYERDEPENDS = "core openembedded-layer"
+     @staticmethod
+     def add_command(subparsers, cmdname, function, parserecipes=True, *args, **kwargs):
+@@ -37,3 +39,17 @@ class LayerPlugin():
  
--LAYERSERIES_COMPAT_meta-python = "sumo"
-+LAYERSERIES_COMPAT = "sumo"
- 
--LICENSE_PATH += "${LAYERDIR}/licenses"
-+BBLAYERS_LAYERINDEX_NAME_meta-python = "meta-python"
-diff --git a/lib/layerindexlib/tests/testdata/layer4/conf/layer.conf b/lib/layerindexlib/tests/testdata/layer4/conf/layer.conf
-index 6649ee02081..974ebac002f 100644
---- a/lib/layerindexlib/tests/testdata/layer4/conf/layer.conf
-+++ b/lib/layerindexlib/tests/testdata/layer4/conf/layer.conf
-@@ -1,22 +1,11 @@
--# We have a conf and classes directory, append to BBPATH
--BBPATH .= ":${LAYERDIR}"
--
--# We have a recipes directory, add to BBFILES
--BBFILES += "${LAYERDIR}/recipes-*/*/*.bb ${LAYERDIR}/recipes-*/*/*.bbappend"
--
--BBFILE_COLLECTIONS += "openembedded-layer"
--BBFILE_PATTERN_openembedded-layer := "^${LAYERDIR}/"
--
--# Define the priority for recipes (.bb files) from this layer,
--# choosing carefully how this layer interacts with all of the
--# other layers.
--
--BBFILE_PRIORITY_openembedded-layer = "6"
-+LAYERNAME = "openembedded-layer"
- 
- # This should only be incremented on significant changes that will
- # cause compatibility issues with other layers
--LAYERVERSION_openembedded-layer = "1"
-+LAYERVERSION = "1"
+     def get_layer_name(self, layerdir):
+         return os.path.basename(layerdir.rstrip(os.sep))
 +
-+LAYERDEPENDS = "core"
++    def get_file_layerdir(self, filename):
++        """Return the directory of the configured layer containing filename, or None"""
++        layername = bb.utils.get_file_layer_from_layerdata(filename, self.layerdata)
++        if layername:
++            return self.layerdata[layername].path
++        return None
++
++    def get_file_layer(self, filename):
++        layerdir = self.get_file_layerdir(filename)
++        if layerdir:
++            return self.get_layer_name(layerdir)
++        else:
++            return '?'
+diff --git a/lib/bblayers/query.py b/lib/bblayers/query.py
+index 7b8d1afd719..385e965e9ca 100644
+--- a/lib/bblayers/query.py
++++ b/lib/bblayers/query.py
+@@ -25,16 +25,14 @@ def plugin_init(plugins):
+ class QueryPlugin(LayerPlugin):
+     def __init__(self):
+         super(QueryPlugin, self).__init__()
+-        self.collection_res = {}
  
--LAYERDEPENDS_openembedded-layer = "core"
-+LAYERSERIES_COMPAT = "sumo"
+     def do_show_layers(self, args):
+         """show current configured layers."""
+-        logger.plain("%s  %s  %s" % ("layer".ljust(20), "path".ljust(70), "priority"))
+-        logger.plain('=' * 104)
+-        for layer, _, regex, pri in self.tinfoil.cooker.bbfile_config_priorities:
+-            layerdir = self.bbfile_collections.get(layer, None)
+-            layername = layer
+-            logger.plain("%s  %s  %s" % (layername.ljust(20), layerdir.ljust(70), pri))
++        logger.plain("%s  %s  %s  %s" % ("layer".ljust(20), "path".ljust(70), "version".ljust(7), "depends"))
++        logger.plain('=' * 113)
++        for layername, layer in self.layerdata.items():
++            depends = bb.utils.join_deps(layer.depends, commasep=False)
++            logger.plain("%s  %s  %s  %s" % (layername.ljust(20), layer.path.ljust(70), str(layer.version).ljust(7), depends))
  
--LAYERSERIES_COMPAT_openembedded-layer = "sumo"
-+BBLAYERS_LAYERINDEX_NAME_openembedded-layer = "openembedded-layer"
+     def version_str(self, pe, pv, pr = None):
+         verstr = "%s" % pv
+@@ -65,12 +63,9 @@ are overlayed will also be listed, with a " (skipped)" suffix.
+                             classes[classfile].append(classdir)
+ 
+         # Locating classes and other files is a bit more complicated than recipes -
+-        # layer priority is not a factor; instead BitBake uses the first matching
+-        # file in BBPATH, which is manipulated directly by each layer's
+-        # conf/layer.conf in turn, thus the order of layers in bblayers.conf is a
+-        # factor - however, each layer.conf is free to either prepend or append to
+-        # BBPATH (or indeed do crazy stuff with it). Thus the order in BBPATH might
+-        # not be exactly the order present in bblayers.conf either.
++        # BitBake uses the first matching file in BBPATH, which is constructed
++        # from the layer dependencies (layers come before the layers they depend
++        # upon) so the order may not match the order present in bblayers.conf.
+         bbpath = str(self.tinfoil.config_data.getVar('BBPATH'))
+         overlayed_class_found = False
+         for (classfile, classdirs) in classes.items():
+@@ -255,22 +250,6 @@ skipped recipes will also be listed, with a " (skipped)" suffix.
+ 
+         return items_listed
+ 
+-    def get_file_layer(self, filename):
+-        layerdir = self.get_file_layerdir(filename)
+-        if layerdir:
+-            return self.get_layer_name(layerdir)
+-        else:
+-            return '?'
+-
+-    def get_collection_res(self):
+-        if not self.collection_res:
+-            self.collection_res = bb.utils.get_collection_res(self.tinfoil.config_data)
+-        return self.collection_res
+-
+-    def get_file_layerdir(self, filename):
+-        layer = bb.utils.get_file_layer(filename, self.tinfoil.config_data, self.get_collection_res())
+-        return self.bbfile_collections.get(layer, None)
+-
+     def remove_layer_prefix(self, f):
+         """Remove the layer_dir prefix, e.g., f = /path/to/layer_dir/foo/blah, the
+            return value will be: layer_dir/foo/blah"""
+@@ -527,12 +506,12 @@ NOTE: .bbappend files can impact the dependencies.
+         self.add_command(sp, 'show-layers', self.do_show_layers, parserecipes=False)
+ 
+         parser_show_overlayed = self.add_command(sp, 'show-overlayed', self.do_show_overlayed)
+-        parser_show_overlayed.add_argument('-f', '--filenames', help='instead of the default formatting, list filenames of higher priority recipes with the ones they overlay indented underneath', action='store_true')
++        parser_show_overlayed.add_argument('-f', '--filenames', help='instead of the default formatting, list filenames of preferred recipes with the ones they overlay indented underneath', action='store_true')
+         parser_show_overlayed.add_argument('-s', '--same-version', help='only list overlayed recipes where the version is the same', action='store_true')
+         parser_show_overlayed.add_argument('--mc', help='use specified multiconfig', default='')
+ 
+         parser_show_recipes = self.add_command(sp, 'show-recipes', self.do_show_recipes)
+-        parser_show_recipes.add_argument('-f', '--filenames', help='instead of the default formatting, list filenames of higher priority recipes with the ones they overlay indented underneath', action='store_true')
++        parser_show_recipes.add_argument('-f', '--filenames', help='instead of the default formatting, list filenames of preferred recipes with the ones they overlay indented underneath', action='store_true')
+         parser_show_recipes.add_argument('-r', '--recipes-only', help='instead of the default formatting, list recipes only', action='store_true')
+         parser_show_recipes.add_argument('-m', '--multiple', help='only list where multiple recipes (in the same layer or different layers) exist for the same recipe name', action='store_true')
+         parser_show_recipes.add_argument('-i', '--inherits', help='only list recipes that inherit the named class(es) - separate multiple classes using , (without spaces)', metavar='CLASS', default='')
