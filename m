@@ -1,187 +1,176 @@
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.34880.1796052555826154419
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.36033.1796055627220956849
  for <bitbake-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 07:29:16 -0800
+ Mon, 30 Nov 2026 08:20:28 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=fHRwBefz;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.48, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-491971ac844so9231836f8f.2
-        for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 07:29:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796052554; x=1796657354; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=x0S7/Utb33/NcBmQXXmxCyhRMGIYKcyLoeeV49CZ3Y8=;
-        b=fHRwBefzlRBJjHNFZ0kWua8/yIn/My/NYQri4WcRw6FSg6BUQR1QXh5xfL6vtONGin
-         j9Tw45Qlcv0779dunP9DvTFdtR/KYgD56jIhiV2idZ7oMPP7Mzw4ZAyf0Uz2Ub2RQBEH
-         obQtEYr34LheJ/4D0Y2uQPq3eqTzWapLFxox4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052554; x=1796657354;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=x0S7/Utb33/NcBmQXXmxCyhRMGIYKcyLoeeV49CZ3Y8=;
-        b=1EZayoFXRD9iNkHwR8F/D2bIqyxytDwH0bIU8mhTP/MfI3Uf8qtTeGxPBZDrRote5c
-         //WTT6He9VWtC9oyO9wMURIKNUS0V4oEd7VygLy3kjhA16jBE+5DnaWIDVWDe8I9AL4d
-         nYOjSSK5VnNkmwvsJyqeUq2XjfsXktv9GGkVBeR4z6AJUX4FeUNW68774kTIkEby7vYX
-         0BEXsT3LAcVRiW2/PO4MzK2ZFYsWFcL1Hiki4KYF06uEZvdoZUFTt71hG011O+768Xwp
-         CrJ9AyTTHyJAqf/SZ+Uoxo+m19uerviRrRR/BV/kMRG93GxUcL2JeUdq674YkUhr4gVa
-         7PFA==
-X-Gm-Message-State: APuU4Z9YxGM1sNfvFwiXgEm3VZYBM7B4cvrtKNYgffTJsPtz9iHKhEmh
-	KjfVR25UNJh8fTik4y9XrwXsMVezDZp0PJLimH9btPJUDjD7jEhueaStOBThLQnkSeQMTrEOfmV
-	fhFK+qIc=
-X-Gm-Gg: AZFdTZdOrhvB29OtFMvSCzZ9v1SOT7iB32xvfEGYYPdQXlEDLyA4XuciFlQOA6tlVCi
-	U9vouk/tWLk85b0spquR3f2XgyfvIJ/t6iHKDdnXViYuIZHJ4qCLHoBtxl7WAnF0fBOj9imNR/q
-	nveRtiOqo7+YaS0QpCr6YrflbTeieh+8suLHPZYwUAWDJAl5zifAZcN6DsG3bZoXUMGNv7xTAC6
-	hp69eMs9mRfVoido/JjgU0WRUvahlntdsEnwIuViBHgQLcNMoDhC3Av9FslRHsretdkus3j8tQm
-	mNhYWjFEzabCmyDz7K3/fLgSVxz3muzX26E9JLdRUSpP2DXGzShRj5D3cPgup/lm+mc6PDLPWa7
-	VHjW9b3nh/vpO3BUZE3FhHEw6CbywjUy/FzJ3UxylI8TKEldm2hNXhs0bbkLftVNcohuqFzDIiZ
-	YQ0xMO4O+3LhLcYm2A1XduhdSj8/j8peESowBUeBgl79gT9mDp2wDYFNCX1/euny9Fx7TVMA3Sc
-	CXSYF9NDQWgbx1pKCkj+3phPho1sFStIae76poqtn7XuMK8AmIN4F34vrwofVDZNyFNgKXRKdzR
-	iFjZbJLNzC/iSwXZeOZWdNl8K3kRGrlt7Z6MMkxyuiZgOLZmjHFbLc8xNA==
-X-Received: by 2002:a05:6000:990:b0:493:ec0:861c with SMTP id ffacd0b85a97d-4abb0c5d53fmr63448828f8f.16.1796052553971;
-        Mon, 30 Nov 2026 07:29:13 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:2444:81bb:2aff:8d84])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm66033172f8f.48.2026.11.30.07.29.12
-        for <bitbake-devel@lists.openembedded.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:29:12 -0800 (PST)
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: bitbake-devel@lists.openembedded.org
-Subject: [PATCH 17/17] tests/layers: Add fragments tests
-Date: Mon, 30 Nov 2026 15:28:47 +0000
-Message-ID: <20261130152847.3472849-17-richard.purdie@linuxfoundation.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261130152847.3472849-1-richard.purdie@linuxfoundation.org>
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=CRLhfMMV;
+ spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: antonin.godard@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id A422AC2AC71
+	for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 16:20:34 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 74DA16007C;
+	Mon, 30 Nov 2026 16:20:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4F72311EA03E0;
+	Mon, 30 Nov 2026 17:20:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796055624; h=from:subject:date:message-id:to:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=iUl7TJykpeAsp8Sg1Kk9osC2wNLfUK4PdOT0bY2LipE=;
+	b=CRLhfMMVByBi0iTHZ8Z5WvlV3w3Db5zhd9wzCYGwnQZyf0Dp7RlNlHOxM7OxT7SSTsm+aa
+	PAPSpAygB6HyFQmo4ClhftSxuHD9T+eTG23fCQidiMw7QAimQH9krWM1y9mAkCToYE6rLa
+	OAEUTh46TbHwa08zl+KuRJO9h8bZdiF1CF/lxJj4hKdyfEt7cYYLChn9cZsVFd5JrG9O0w
+	RsfOn+Z023iHpekmIsdH/aEGpG07GTZGQIk4kgQK57nbnxcjV+I34skcUZMK7VOroyK/uK
+	d5Gbgn1sMdTG9gIWY+7noOITcJqaJDa68SBvQvJy7DMwbSs2lfx/srpTZn9SJg==
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 30 Nov 2026 17:20:22 +0100
+Message-Id: <DN8OKYCVK0DE.1EOMQLVAUZKDT@bootlin.com>
+From: "Antonin Godard" <antonin.godard@bootlin.com>
+To: <richard.purdie@linuxfoundation.org>,
+ <bitbake-devel@lists.openembedded.org>
+Subject: Re: [bitbake-devel] [PATCH 06/17] cooker: Change layer.conf
+ handling to new approach
 References: <20261130152847.3472849-1-richard.purdie@linuxfoundation.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+ <20261130152847.3472849-6-richard.purdie@linuxfoundation.org>
+In-Reply-To: <20261130152847.3472849-6-richard.purdie@linuxfoundation.org>
+X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 15:29:23 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20506
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 16:20:28 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20507
 
-Add some tests to ensure the addfragment behaviour we want is tested.
+Hi,
 
-AI-Generated: Uses Claude (Opus 5.5)
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
----
- lib/bb/tests/layers.py | 81 ++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 78 insertions(+), 3 deletions(-)
+On Mon Nov 30, 2026 at 4:28 PM CET, Richard Purdie via bitbake-devel wrote:
+[...]
+> --- a/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
+> +++ b/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
+> @@ -922,48 +922,6 @@ overview of their function and contents.
+>           You must set this variable in the external environment in order
+>           for it to work.
+> =20
+> -   :term:`BBFILE_COLLECTIONS`
+> -      Lists the names of configured layers. These names are used to find
+> -      the other ``BBFILE_*`` variables. Typically, each layer appends it=
+s
+> -      name to this variable in its ``conf/layer.conf`` file.
+> -
+> -   :term:`BBFILE_PATTERN`
+> -      Variable that expands to match files from
+> -      :term:`BBFILES` in a particular layer. This
+> -      variable is used in the ``conf/layer.conf`` file and must be suffi=
+xed
+> -      with the name of the specific layer (e.g.
+> -      ``BBFILE_PATTERN_emenlow``).
+> -
+> -   :term:`BBFILE_PRIORITY`
+> -      Assigns the priority for recipe files in each layer.
+> -
+> -      This variable is used in the ``conf/layer.conf`` file and must be
+> -      suffixed with a `_` followed by the name of the specific layer (e.=
+g.
+> -      ``BBFILE_PRIORITY_emenlow``). Colon as separator is not supported.
+> -
+> -      This variable is useful in situations where the same recipe appear=
+s
+> -      in more than one layer. Setting this variable allows you to
+> -      prioritize a layer against other layers that contain the same reci=
+pe
+> -      --- effectively letting you control the precedence for the multipl=
+e
+> -      layers. The precedence established through this variable stands
+> -      regardless of a recipe's version (:term:`PV` variable).
+> -      For example, a layer that has a recipe with a higher :term:`PV` va=
+lue but
+> -      for which the :term:`BBFILE_PRIORITY` is set to have a lower prece=
+dence
+> -      still has a lower precedence.
+> -
+> -      A larger value for the :term:`BBFILE_PRIORITY` variable results in=
+ a
+> -      higher precedence. For example, the value 6 has a higher precedenc=
+e
+> -      than the value 5. If not specified, the :term:`BBFILE_PRIORITY` va=
+riable
+> -      is set based on layer dependencies (see the :term:`LAYERDEPENDS` v=
+ariable
+> -      for more information). The default priority, if unspecified for a
+> -      layer with no dependencies, is the lowest defined priority + 1 (or=
+ 1
+> -      if no priorities are defined).
+> -
+> -      .. tip::
+> -
+> -         You can use the command bitbake-layers show-layers to list all
+> -         configured layers along with their priorities.
+> -
+>     :term:`BBFILES`
+>        A space-separated list of recipe files BitBake uses to build
+>        software.
+> @@ -1198,6 +1156,9 @@ overview of their function and contents.
+>        Allows you to use a configuration file to add to the list of
+>        command-line target recipes you want to build.
+> =20
+> +   :term:`BITBAKEDIR`
+> +      BitBake sets this to location where bitbake is being run from.
+> +
+>     :term:`BITBAKE_UI`
+>        Used to specify the UI module to use when running BitBake. Using t=
+his
+>        variable is equivalent to using the ``-u`` command-line option.
+> @@ -1375,12 +1336,13 @@ overview of their function and contents.
+>        available outside of ``layer.conf`` and references are expanded
+>        immediately when parsing of the file completes.
+> =20
+> -   :term:`LAYERDIR_RE`
+> +   :term:`LAYERDIR_<layername>`
 
-diff --git a/lib/bb/tests/layers.py b/lib/bb/tests/layers.py
-index 70767b50b6d..c55066fe109 100644
---- a/lib/bb/tests/layers.py
-+++ b/lib/bb/tests/layers.py
-@@ -19,9 +19,9 @@ import bb.utils
- 
- 
- class _LayerBuilder(bb.cookerdata.CookerDataBuilder):
--    def __init__(self, topdir):
-+    def __init__(self, topdir, skip_fragments=True):
-         cfg = types.SimpleNamespace(prefile=[], postfile=[], tracking=False,
--                                    skip_fragments=True, env={})
-+                                    skip_fragments=skip_fragments, env={})
-         super().__init__(cfg)
-         self.topdir = topdir
- 
-@@ -30,6 +30,8 @@ class _LayerBuilder(bb.cookerdata.CookerDataBuilder):
- 
- 
- class LayerTestBase(unittest.TestCase):
-+    skip_fragments = True
-+
-     CORE_CONF = """\
- LAYERNAME = "core"
- LAYERSERIES_CORENAMES = "series1 series2"
-@@ -75,7 +77,7 @@ LAYER_PASSTHROUGH_VARS_PREFIXES = "PASSVAR"
-     def parse(self):
-         self.write("conf/bblayers.conf",
-                    'BBLAYERS = "%s"\n%s' % (" ".join(self.layers), self.bblayers_extra))
--        builder = _LayerBuilder(self.topdir)
-+        builder = _LayerBuilder(self.topdir, self.skip_fragments)
-         return builder.parseConfigurationFiles([], [])
- 
-     def parse_fails(self, *expected):
-@@ -354,6 +356,79 @@ class LayerVarsConfTest(LayerTestBase):
-         self.assertIsNone(dc[""].getVar("FROM_LAYERVARS"))
- 
- 
-+class FragmentsTest(LayerTestBase):
-+    skip_fragments = False
-+
-+    # Mirrors the way OE-Core uses addfragments: it is called once before the
-+    # distro configuration (which a builtin fragment can select) and again
-+    # afterwards so the distro can enable fragments too
-+    BITBAKE_CONF = """\
-+CACHE = "${TOPDIR}/cache"
-+FRAGS_METADATA_VARS = "FRAG_SUMMARY"
-+FRAGS_BUILTIN = "distro:DISTRO"
-+addfragments conf/fragments FRAGMENTS FRAGS_METADATA_VARS FRAGS_BUILTIN
-+include conf/distro/${DISTRO}.conf
-+addfragments conf/fragments FRAGMENTS FRAGS_METADATA_VARS FRAGS_BUILTIN
-+"""
-+
-+    def setUp(self):
-+        super().setUp()
-+        self.write("core/conf/bitbake.conf", self.BITBAKE_CONF)
-+        self.write("core/conf/fragments/a.conf",
-+                   'FRAG_SUMMARY = "Fragment a"\nFRAG_A = "set"\nCOUNT += "a"\n')
-+        self.write("core/conf/fragments/b.conf",
-+                   'FRAG_SUMMARY = "Fragment b"\nFRAG_B = "set"\nCOUNT += "b"\n')
-+        self.write("core/conf/distro/mydistro.conf",
-+                   'DISTRO_SET = "1"\nFRAGMENTS += "core/a"\n')
-+
-+    def test_distro_fragment_applied(self):
-+        self.bblayers_extra = 'DISTRO = "mydistro"\n'
-+        d, _ = self.parse()
-+        self.assertEqual(d.getVar("DISTRO_SET"), "1")
-+        self.assertEqual(d.getVar("FRAG_A"), "set")
-+        self.assertEqual(d.getVarFlag("FRAG_SUMMARY", "core/a"), "Fragment a")
-+        self.assertIsNone(d.getVar("FRAG_SUMMARY"))
-+
-+    def test_fragments_applied_once(self):
-+        # distro/mydistro and core/b are seen by both addfragments calls, and
-+        # core/a is enabled by both the user and the distro
-+        self.bblayers_extra = 'FRAGMENTS = "distro/mydistro core/b core/a"\n'
-+        d, _ = self.parse()
-+        self.assertEqual(d.getVar("DISTRO"), "mydistro")
-+        self.assertEqual(d.getVar("DISTRO_SET"), "1")
-+        self.assertEqual(d.getVar("COUNT").split(), ["b", "a"])
-+
-+    def test_missing_distro_fragment_fatal(self):
-+        self.write("core/conf/distro/mydistro.conf", 'FRAGMENTS += "core/missing"\n')
-+        self.bblayers_extra = 'DISTRO = "mydistro"\n'
-+        with self.assertLogs("BitBake", level="ERROR") as logs:
-+            with self.assertRaises(bb.BBHandledException):
-+                self.parse()
-+        self.assertIn("core/missing", "\n".join(logs.output))
-+
-+    def test_recommendation_satisfied_by_distro_fragment(self):
-+        self.simple_layer("other", 'LAYER_FRAGMENT_RECOMMENDS_ANY = "core/a"\n')
-+        self.bblayers_extra = 'DISTRO = "mydistro"\n'
-+        with self.assertNoLogs("BitBake", level="WARNING"):
-+            self.parse()
-+
-+    def test_recommendation_warned_once(self):
-+        self.simple_layer("other", 'LAYER_FRAGMENT_RECOMMENDS_ANY = "core/b"\n')
-+        self.bblayers_extra = 'DISTRO = "mydistro"\n'
-+        with self.assertLogs("BitBake", level="WARNING") as logs:
-+            self.parse()
-+        warnings = [l for l in logs.output if "recommends one of the fragments" in l]
-+        self.assertEqual(len(warnings), 1, logs.output)
-+
-+    def test_recommendation_not_checked_when_skipping_fragments(self):
-+        self.skip_fragments = True
-+        self.simple_layer("other", 'LAYER_FRAGMENT_RECOMMENDS_ANY = "core/b"\n')
-+        self.bblayers_extra = 'DISTRO = "mydistro"\n'
-+        with self.assertNoLogs("BitBake", level="WARNING"):
-+            d, _ = self.parse()
-+        self.assertIsNone(d.getVar("FRAG_A"))
-+
-+
- class LayerVarsDefaultPreferenceTest(LayerTestBase):
-     """
-     End-to-end check that DEFAULT_PREFERENCE set in a layer's
+We usually don't have terms with placeholder values. I'd suggest defining i=
+t
+only as LAYERDIR:
+
+:term:`LAYERDIR`
+   This variable is automatically defined by :term:`BitBake` when parsing t=
+he
+   layers: when :term:`BitBake` reads the :term:`BBLAYERS` variable, it set=
+s
+   a new ``LAYERDIR_<layer name>`` variable containing the absolute layer p=
+ath
+   for each layer in the list. The ``<layer name>`` value is determined fro=
+m the
+   layer's :term:`LAYERNAME`.
+
+Note that I have a follow-up patch for the currently undocumented LAYER*
+variables.
+
+[...]
+> +                    if var in initial:
+> +                        orig =3D initial.getVar(var, False)
+> +                        new =3D ld.getVar(var, False)
+> +                        if orig =3D=3D new:
+> +                            continue
+> +                        if not new.startswith(orig):
+> +                            errors.append("Layer %s is overwriting varia=
+ble %s, it should only append to it" % (layer, var))
+> +                            continue
+> +                        append =3D new.removeprefix(orig)
+> +                    if var.startswith(layer_safevars):
+> +                        pass
+> +                    elif var.startswith(("BBLAYERS_LAYERINDEX_NAME", "BB=
+_GLOBAL_PYMODULES")):
+> +                        pass
+> +                    else:
+> +                        bb.warn("Variable %s is set by %s but it will be=
+ ignored" % (var, layer))
+
+
+I'd suggest printing a more useful warning message, something along:
+
+ bb.warn(f"Variable {var} is set in {layer}/conf/layer.conf and will be ign=
+ored. "
+         "Only variables part of LAYER_PASSTHROUGH_VARS_PREFIXES are allowe=
+d "
+         "to be set from the layer.conf file.")
+
+Antonin
