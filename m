@@ -1,185 +1,270 @@
-Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.20368.1795987825643722641
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.23972.1796002350951927742
  for <bitbake-devel@lists.openembedded.org>;
- Sun, 29 Nov 2026 13:30:25 -0800
+ Sun, 29 Nov 2026 17:32:31 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=Rdd/s3Zi;
- dkim=pass header.i=@messagingengine.com header.s=fm3 header.b=kvt0hfPB;
- spf=pass (domain: pbarker.dev, ip: 103.168.172.153, mailfrom: paul@pbarker.dev)
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id AB4C21400087
-	for <bitbake-devel@lists.openembedded.org>; Sun, 29 Nov 2026 16:30:24 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Sun, 29 Nov 2026 16:30:24 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm2; t=1795987824; x=1796074224; bh=tB
-	fNNKnd8PWmn7Cfoli3F20qOwnhmw/H66VVkIrquJk=; b=Rdd/s3ZixVxEBcwBqO
-	kQHgpjnoAQup5PdqS0DrKwEEnufQeT+lPbYqinJWAU7a6sVxrp1h9PiHiPJa3kIm
-	qsZmIk5X6Yb5xEraZjqi+oBgGO4LvXhfNKv5B4qVybffKPNBRbn/5d4xf1v1a1v0
-	RntwWkCg1TEfn5sGHZWT9kdWyIvV8YuArfAkWQQBC9lJ/SMEd38fu3yrEVmWE9Sb
-	EWvF5J5AmOd/zRbU1CizDmz2TUurppQiPxshwtXp2L7ztmga9/IyC81wZZoyDKox
-	7FdRAuBU34MBokmb84C/qT4bCrIfktcNezBFBJUaGu18YdEK3wwdZQKL7gv1lHUW
-	21ng==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm3; t=1795987824; x=1796074224; bh=tBfNNKnd8PWmn7Cfoli3F20qOwnh
-	mw/H66VVkIrquJk=; b=kvt0hfPBFJzt8eOSUpus+QRKvnPs5nfGVa7tWTp9Lnma
-	EyI4trp6eMV1+/kbk4s5+fv13sTbM6gVHOgfKKLfko6j0aDjSTP7xSGefACpF84P
-	ztYCa+BeMWkuylPMvzLfmEzFhza/s9hZ7KkC5J6t7Oz0SXl43tOylLdI6jf8EFL9
-	hg1pwQObudSAtKuAzcv1unVzEXh0NzwL1zQqA8BaWezBiDoMlJXSkC1IroPTXL51
-	taCM6Iv/U+VWbsl3aNYwHEfSgxdCvtu6ihH210q4Gx7k3xu7tYJM8GsfGS7/Tt/A
-	rFHpVT3EAxBHFYKFaLy3QdvmbmaZ5dwgmuip1ikBwg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pbarker.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795987824; d=pbarker.dev;
-	mf=PHBhdWxAcGJhcmtlci5kZXY+;
-	rt=PGJpdGJha2UtZGV2ZWxAbGlzdHMub3BlbmVtYmVkZGVkLm9yZz4=;
-	s=fm2:rsa-sha256:EJ6rDPA6eCWOcFG9PF2lr+TuN1ngbZglCl2F9XkdbTsvXOs
-	clZTKpbKFW++dzFnWY8v8pfU0B5KZAl3TbWy/y8ixI1MYu5b7ja+xVtZh5Wb053D
-	u22ZGlrxQQAFWiQinmeVGpvzkV2tkN1Rqz1ndJ+MGSho4tXU/fd4NUm0ZiPFzYnN
-	cn0SQUByS/LbFtB/Sce6UVIpJpSRX/yA2GEitThRqT2pNZTlFkMWJzjIAOt98DWw
-	Zk/fpqzae9mMvfvpMelS6KaPKbPdwhHv0RPjHQKUCF5/DGLE8fctevbGmpe6KC61
-	ZTUCG+dq7zYkZgQlIOsdIHMwtbc1HkqNXbtOQkw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:3MOci9McRP0nWiLaXRjRU8JJ+la+0rEO3mKqWAWO6Jc=:Lp0TE8w7OdHBqlMcTzopUMbc58YlrApMhL5jmpYsCH8=;
-X-ME-Sender: <xms:cJkMa6gLT94aLRTySXBtqevLV2-LOi7D5udUxnNXRf17p6g1AaI1hA>
-    <xme:cJkMaxCGlPNenWbBbPEbA8DIHDijp_QquPf0qnDuRlNOtdqav91azwkWlqX-NdP6c
-    0z2huTjBQZIWZCGemE2RPpBDMz6vKMnnP5zy1KM0DOD76nEv60vAHNI>
-X-ME-Received: <xmr:cJkMa_tquNHncyeCVYCHM8vI35plxn1ul4y3DlAB7LxFVuiZ2yru1IQ0Ut6Ri3wASFaH3EPBhVEnlili0yQBQmQlitmxL16SWpRTIf1E>
-X-ME-Proxy-Cause: dmFkZTEDXB2EvbVrIzundMlou6b2yPBYgSbXmD2A2kSKQBecaEVDFeYj9jx+GDiz/DX5O7
-    QUOjMz1sQVgOy4olLG2OGtlzB/5l0jKQzfnYtWinTRuZa/83ClQKb61CLxPs7ADpd6A+R+
-    C9WMBnK3TrrkVCmwtNLACrcz4Tvlpg6jtBOprwYrsfxNFrbgRFyoqHvWtSOwwfXnd++PfX
-    BVi7XG1kcSRPe9oloJHc0FG9Iv5R74ADrTHKcUr/Vp0kYmBCBPK1gz+Z1coS9jIGOPivMl
-    Gv3TgIauj3DqjLT1V9YKy5K8jJt06hIT5jo/ImOCvYL6lKrz4pIqWUVg/h37IZY8+xKjmG
-    IO/htrnditnCrZBLtE0MMgUJNuAW7hSywVAdTO9OpvOvC8/MTcaMIHBfuG7eQc69uKMhM1
-    Kr8Cb/lsvJvttgazBLOElTz0bebqVI2OeiksaPQzz8/gBLsMbqyFteTw1rBRU4+vjqsaIa
-    gqwmYuU9ZB8EHACfQzgFIEmifGWihfhDTAYzEecGSfjEduSlpTJJ4kYdXkf5ffRzDt2/zL
-    97WxRdjnojSic+rxU7rKqft67Nqh1WmRbHWx4VRjAhBiyEsDcmioPOV1vTadDxTN0fEicS
-    qx0bff+UCogp8pQmges67mmxukbE2iAyNeiKtZo77UntyK7BkDQMTOXg1qKQ
-X-ME-Proxy: <xmx:cJkMa-ZX4Wwr_cVjmoILlQXP5n0df-OS5DgQiYS7gJjbeEoBubSykQ>
-    <xmx:cJkMa6WOuTZL_VfjI9VlfgNQmBNZLykW1seyHU6Ci4Gpk04EXAOBMg>
-    <xmx:cJkMa67l3TYKYlAVw6RcmAKBfBowrF49oq4XGiOcuey4I2_v7FutYw>
-    <xmx:cJkMa9jR0TSV61OyqFjLa1GmM5U-7aVVWFxtZGIoRsykewHTZ41GdQ>
-    <xmx:cJkMa3ENfXTn4ncm6eQ6OJvGjlUezoqoE8kBf_HrKKHhjz-hwGdJTcxf>
-Feedback-ID: i51494658:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 16:30:24 -0500 (EST)
-From: Paul Barker <paul@pbarker.dev>
-Date: Sun, 29 Nov 2026 21:30:13 +0000
-Subject: [PATCH] fetch/wget: Keep the wget command line per URL
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-wget-v1-1-3566373d1d0c@pbarker.dev>
-X-B4-Tracking: v=1; b=H4sIAGSZDGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDQyNL3fL01BLdVGOLJBNLCyODFBNDJaDSgqLUtMwKsDHRsRB+cWlSVmp
- yCUivUm0tAOA6R7NoAAAA
-X-Change-ID: 20261129-wget-e38b49820d41
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=rPoUKURW;
+ spf=pass (domain: gmail.com, ip: 74.125.82.175, mailfrom: ms98.cho@gmail.com)
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38692f62b22so14585074eec.0
+        for <bitbake-devel@lists.openembedded.org>; Sun, 29 Nov 2026 17:32:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796002350; x=1796607150; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ubpijw/EbSkliCA3YTQhOiHzG61Sj5Z4txyOwr3iPI4=;
+        b=rPoUKURWy4Eo9KlqTnT3mvjhpW3pVwD8pJNigCTvVSWmtmAH218yuaym8nwtlM/fLL
+         nZQFvUf0dm3D6ad3Y0JC9gKEQ9jgktaCEXx8SMgeRjPxmJJqUpVtGAOrgMYAHvUwz/G1
+         bbxnDyFErTBt8HKkfB7SHr8ccl1r9vko9kTGxDtIQjd9azpFLTsNddX84K3SCcRyH4P+
+         hLnz0Ly3Im/66P+12OqnjS9zRz4xh96yrAK++uUHNk9OzH92pMg9T7VbgrAhigN4vT5n
+         rhAl/DMR+yPAt8jV730G1T71NZvPjn4yMqIXnXsNUTQNcaItxT2Uv7SCOisdPyAafbft
+         C3ug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796002350; x=1796607150;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ubpijw/EbSkliCA3YTQhOiHzG61Sj5Z4txyOwr3iPI4=;
+        b=0U7YcceaHy0pn+K4S9c1GqajPPkbOHt6o0eVxwbMDP+HUB5aDJtmcODqo1Rgj6a19c
+         Fk939g0bAr29xaLWbCi/Trs7/HHEWblSO3LNOBDi7URonYCvOWXRKV//GXtEEVYHO4hQ
+         1tvTK38frb56KsfEgx+9oKF6/qx6u3GgY59l4amQ1KEbnqkVCIl9QpLZtgNk8knIBvY7
+         STjLfQPSZQRk75zTWofuK0T0UGXqexFvlSPu9l9MksdYEFCajJOUJDtiVNXR1tzBLz9p
+         OXFwgcv8Uj3L19n3sLAncNs8QmpVVoFcjgKGeVp2LEgGWFrU3rEYITGE+ycLqQmVIssr
+         rSvA==
+X-Gm-Message-State: APuU4Z/MrUYV308udCoDRvVf44LdmqT9Rs7HwUNdpef0pNzICvojhqR1
+	l7+uUEJSagkBahPSonYpoXQaVBWxEkrV7yxNcayheaTTWwbPQXRO4p6tWq6ZoQt24o1Wkw==
+X-Gm-Gg: AZFdTZcBHrEg7jJE8tmHCCmFPdxWBBY/4ePfYnHM4AQ36YkinmNP7aH8pE4s3/jQRsY
+	U7T/li6rl7E2nchT+cgi2DKmTaotG9pnAmb6DvF1sLXHZS9f5DQobujm4JIaqM6Jqs9LLFn3Q4y
+	cs4O/UDyO3O1wXWOVNDXqKVeDeoIs8TyfJgBufK8Cmt/2eKZYRnIMDOvq+AcOD34M1loq35CiO1
+	WQoiSAMnAIWxpVlFJ//JKc3tjVOIMdk42rva18z8Z5BwcMZMy2rDIcB4qxE21K1xzrdfcBd/RDW
+	IYO4yioo3AHKUvVvWJP9MgpHzViL+xk1joogXWBaV+W6qF8lJTxy7wQ1yAe2KzZbbmuBBDHWwII
+	UL3+ZjhsifIgTS0nl9ROp96xSE8nrzIo+45JRiQ6Chkevj/TCrsThHmHpOfz/XEYclZDH/srgNE
+	BB9ctWMBSYkmribDXE2SiTMVuPYcSgNXT3aegRSDdcOzNnwwrPsWzf0ZQWGQVORjJYl8e8IqVRy
+	C3yoXBKePHv75o6R921LkVjfaHNTqbP+5GSI0ol4Z+pNfQRXC7jhjyV7BiqQlrDew+DPLrHjYBK
+	Igv5BxNBJwioX9kz4vEuP/jdS7oDaeVvxLDBZKApH18eR77cIelvO8yO4c2l+OWKlf9HMu5vw5D
+	oQfjVEme2
+X-Received: by 2002:a05:693c:61cc:b0:386:98bf:c6c1 with SMTP id 5a478bee46e88-38698bfddfemr30219783eec.26.1796002349989;
+        Sun, 29 Nov 2026 17:32:29 -0800 (PST)
+Return-Path: <ms98.cho@gmail.com>
+Received: from localhost.localdomain (ip68-229-58-121.lv.lv.cox.net. [68.229.58.121])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386b9bdafb5sm61491233eec.9.2026.11.29.17.32.29
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 17:32:29 -0800 (PST)
+From: "minsung.cho" <ms98.cho@gmail.com>
 To: bitbake-devel@lists.openembedded.org
-Cc: Paul Barker <paul@pbarker.dev>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1795987822; l=3439;
- i=paul@pbarker.dev; s=id_piv_33200296; h=from:subject:message-id;
- bh=Lp0TE8w7OdHBqlMcTzopUMbc58YlrApMhL5jmpYsCH8=;
- b=U1NIU0lHAAAAAQAAAGgAAAATZWNkc2Etc2hhMi1uaXN0cDI1NgAAAAhuaXN0cDI1NgAAAEEEQ
- dOfZ4fCf9WdA7cHWnYqW4P6zifYTwJ18a3l28hvdGt3M0CTKu/FWpwoh+x5E487TvYA9iW0goTM
- GGtdemFzVgAAAAZwYXRhdHQAAAAAAAAABnNoYTUxMgAAAGQAAAATZWNkc2Etc2hhMi1uaXN0cDI
- 1NgAAAEkAAAAhAJqU2oVJgTaHWV5haY4MdM3RFgqQuNq4k4EUEc7F1ywVAAAAIEvQqWvP5TmXiA
- oRGaiZeTwySeTjh0gudwJNE9MELEWf
-X-Developer-Key: i=paul@pbarker.dev; a=openssh;
- fpr=SHA256:IlqExt9TPtGqXrqYg/YPMlsWlOGC6AVubz/PwuYw6KY
+Cc: Ross.Burton@arm.com,
+	mathieu.dubois-briand@bootlin.com,
+	paul@pbarker.dev
+Subject: [PATCH v5] fetch/crate: support configurable registry and index URLs
+Date: Sun, 29 Nov 2026 17:32:13 -0800
+Message-ID: <20261130013213.41076-1-ms98.cho@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20260604212153.79056-1-ms98.cho@gmail.com>
+References: <20260604212153.79056-1-ms98.cho@gmail.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Sun, 29 Nov 2026 21:30:28 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20488
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 01:32:33 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20489
+Content-Type: text/plain; charset="utf-8"
 
-The Wget fetcher object is a singleton, so its member variables are
-shared across all sources we try to fetch with wget. So, urldata_init()
-should not be storing the command line it builds in self.basecmd as this
-gives no guarantee that download(), _fetch_index() etc will see the
-intended command line.
+The crate fetcher hardcoded the crates.io download URL and assumed every
+other host served a /name/versions JSON API, so private registries and
+Cargo sparse index mirrors could not be used.
 
-For example, running urldata_init() for an ftp URL builds a command line
-with the --passive-ftp argument present. If urldata_init() then runs for
-a http URL before download() runs for the ftp URL, the --passive-ftp
-argument will no longer be present in self.basecmd.
+Add per-host BB_CRATE_REGISTRY_URL[host] and BB_CRATE_INDEX_URL[host]
+URL templates. crates.io becomes the default templates rather than a
+separate code path. A template is used as written, so the protocol
+parameter only applies to hosts without one, and the purl
+repository_url takes its scheme from the download URL.
 
-Instead, store the command in ud.basecmd as the other fetchers do.
+[YOCTO #16276]
 
-AI-Generated: Uses Claude Code (Claude Opus 5.5)
-Signed-off-by: Paul Barker <paul@pbarker.dev>
+Signed-off-by: minsung.cho <ms98.cho@gmail.com>
 ---
- lib/bb/fetch/az.py   |  2 +-
- lib/bb/fetch/wget.py | 10 +++++-----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+v5:
+  - rebase onto master for the fetch2 -> fetch rename, the protocol
+    parameter and package_identity()
+  - take the purl repository_url scheme from the download URL
 
-diff --git a/lib/bb/fetch/az.py b/lib/bb/fetch/az.py
-index 76c411adf8e9..916c427777ae 100644
---- a/lib/bb/fetch/az.py
-+++ b/lib/bb/fetch/az.py
-@@ -48,7 +48,7 @@ class Az(Wget):
+ lib/bb/fetch/crate.py | 35 +++++++++++++---
+ lib/bb/tests/fetch.py | 95 +++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 125 insertions(+), 5 deletions(-)
+
+diff --git a/lib/bb/fetch/crate.py b/lib/bb/fetch/crate.py
+index f340f62cb..25929e6d4 100644
+--- a/lib/bb/fetch/crate.py
++++ b/lib/bb/fetch/crate.py
+@@ -24,6 +24,7 @@ import json
+ import os
+ import subprocess
+ import re
++import urllib.parse
+ from functools import cmp_to_key
+ import bb
+ from   bb.fetch import logger, UnpackError, runfetchcmd
+@@ -92,18 +93,42 @@ class Crate(Wget):
+         else:
+             proto = 'https'
  
-         # If were reaching the account transaction limit we might be refused a connection,
-         # retrying allows us to avoid false negatives since the limit changes over time
--        fetchcmd = self.basecmd + ['--retry-connrefused', '--waitretry=5']
-+        fetchcmd = ud.basecmd + ['--retry-connrefused', '--waitretry=5']
+-        # If using crates.io use the CDN directly as per https://crates.io/data-access
++        # Per-host URL templates, for example:
++        #   BB_CRATE_REGISTRY_URL[my-host] = "https://my-host/crates/{crate}/{version}/download"
++        #   BB_CRATE_INDEX_URL[my-host] = "https://my-host/index/{index_path}"
++        # An index template with {index_path} is a sparse index, otherwise a JSON versions API.
++        dl_url = d.getVarFlag('BB_CRATE_REGISTRY_URL', host)
++        index_url = d.getVarFlag('BB_CRATE_INDEX_URL', host)
++
++        # crates.io uses the CDN directly as per https://crates.io/data-access
+         if host == 'crates.io':
+             if proto != 'https':
+                 bb.warn("URL: %s does the %s protocol which is not supported by crates.io. Please change to ;protocol=https in the url." % (ud.url, proto))
+-            ud.url = "https://static.crates.io/crates/%s/%s/download" % (name, version)
+-            ud.versionsurl = 'https://index.crates.io/' + self._generate_index_path(name)
++            if not dl_url:
++                dl_url = "https://static.crates.io/crates/{crate}/{version}/download"
++            if not index_url:
++                index_url = "https://index.crates.io/{index_path}"
++
++        if dl_url:
++            ud.url = dl_url.format(crate=name, version=version)
+         else:
+             ud.url = "%s://%s/%s/%s/download" % (proto, host, name, version)
++
++        if index_url:
++            ud.crate_index_format = 'sparse' if '{index_path}' in index_url else 'api'
++            ud.versionsurl = index_url.format(crate=name, version=version,
++                                              index_path=self._generate_index_path(name))
++        else:
++            ud.crate_index_format = 'api'
+             ud.versionsurl = "%s://%s/%s/versions" % (proto, host, name)
  
-         # We need to provide a localpath to avoid wget using the SAS
-         # ud.localfile either has the downloadfilename or ud.path
-diff --git a/lib/bb/fetch/wget.py b/lib/bb/fetch/wget.py
-index a4eb9bf9838e..4db047f9426a 100644
---- a/lib/bb/fetch/wget.py
-+++ b/lib/bb/fetch/wget.py
-@@ -105,13 +105,13 @@ class Wget(FetchMethod):
-         if not ud.localfile:
-             ud.localfile = ud.host + ud.path.replace("/", ".")
+         ud.parm['downloadfilename'] = "%s-%s.crate" % (name, version)
+-        ud.crate = (name, version, None if host == 'crates.io' else "%s://%s" % (proto, host))
++        # Identify the registry by the scheme the crate is actually fetched with
++        registry = None
++        if host != 'crates.io':
++            scheme = urllib.parse.urlsplit(ud.url).scheme
++            registry = "%s://%s" % (scheme, host)
++        ud.crate = (name, version, registry)
+         if 'name' not in ud.parm:
+             ud.parm['name'] = '%s-%s' % (name, version)
  
--        self.basecmd = shlex.split(d.getVar("FETCHCMD_wget") or "") or ['wget', '--tries=2', '--timeout=100']
-+        ud.basecmd = shlex.split(d.getVar("FETCHCMD_wget") or "") or ['wget', '--tries=2', '--timeout=100']
- 
-         if ud.type == 'ftp' or ud.type == 'ftps':
--            self.basecmd.append("--passive-ftp")
-+            ud.basecmd.append("--passive-ftp")
- 
-         if not self.check_certs(d):
--            self.basecmd.append("--no-check-certificate")
-+            ud.basecmd.append("--no-check-certificate")
- 
-     def _runwget(self, ud, d, command, quiet, workdir=None):
- 
-@@ -125,7 +125,7 @@ class Wget(FetchMethod):
-     def download(self, ud, d):
-         """Fetch urls"""
- 
--        fetchcmd = self.basecmd.copy()
-+        fetchcmd = ud.basecmd.copy()
- 
-         wget2 = False
-         version = subprocess.check_output(fetchcmd + ["--version"], text=True)
-@@ -578,7 +578,7 @@ class Wget(FetchMethod):
-         Run fetch checkstatus to get directory information
+@@ -171,7 +196,7 @@ class Crate(Wget):
+         Return the latest upstream version, dispatching to the appropriate
+         parser based on the versionsurl format.
          """
-         with tempfile.TemporaryDirectory(prefix="wget-index-") as workdir, tempfile.NamedTemporaryFile(dir=workdir, prefix="wget-listing-") as f:
--            fetchcmd = self.basecmd + ["--output-document=%s" % f.name, uri]
-+            fetchcmd = ud.basecmd + ["--output-document=%s" % f.name, uri]
-             try:
-                 self._runwget(ud, d, fetchcmd, True, workdir=workdir)
-                 fetchresult = f.read()
-
----
-base-commit: f15f5ca8a3b9fe4ff00c99cfb0d6d3b29bea8120
-change-id: 20261129-wget-e38b49820d41
-
-Best regards,
---  
-Paul Barker
+-        if ud.versionsurl.startswith('https://index.crates.io/'):
++        if ud.crate_index_format == 'sparse':
+             return self._latest_versionstring_from_index(ud, d, filter_regex)
+         return self._latest_versionstring_from_api(ud, d, filter_regex)
+ 
+diff --git a/lib/bb/tests/fetch.py b/lib/bb/tests/fetch.py
+index 104ee1f68..42ddc8796 100644
+--- a/lib/bb/tests/fetch.py
++++ b/lib/bb/tests/fetch.py
+@@ -2992,6 +2992,101 @@ class FetchLocallyMissingTagFromRemote(FetcherTest):
+ 
+ 
+ class CrateTest(FetcherTest):
++    def test_crate_url_uses_crates_io_defaults(self):
++        ud = bb.fetch.FetchData("crate://crates.io/glob/0.2.11", self.d)
++
++        self.assertEqual(ud.url,
++                         "https://static.crates.io/crates/glob/0.2.11/download")
++        self.assertEqual(ud.versionsurl, "https://index.crates.io/gl/ob/glob")
++        self.assertEqual(ud.crate_index_format, "sparse")
++
++    def test_crate_custom_api_index(self):
++        self.d.setVarFlag("BB_CRATE_REGISTRY_URL", "registry.example.com",
++                          "https://registry.example.com/api/v1/crates/{crate}/{version}/download")
++        self.d.setVarFlag("BB_CRATE_INDEX_URL", "registry.example.com",
++                          "https://registry.example.com/api/v1/crates/{crate}/versions")
++        ud = bb.fetch.FetchData("crate://registry.example.com/glob/0.2.11", self.d)
++
++        self.assertEqual(ud.url,
++                         "https://registry.example.com/api/v1/crates/glob/0.2.11/download")
++        self.assertEqual(ud.versionsurl,
++                         "https://registry.example.com/api/v1/crates/glob/versions")
++        self.assertEqual(ud.crate_index_format, "api")
++
++        index = '{"versions":[{"num":"0.2.10"},{"num":"0.2.12"}]}'
++        with unittest.mock.patch("bb.fetch.crate.Crate._fetch_index", return_value=index):
++            self.assertEqual(ud.method.latest_versionstring(ud, self.d), ("0.2.12", ""))
++
++    def test_crate_url_http_scheme(self):
++        purl = "pkg:cargo/glob@0.2.11?repository_url=http%3A%2F%2Fregistry.example.com"
++
++        ud = bb.fetch.FetchData("crate://registry.example.com/glob/0.2.11;protocol=http", self.d)
++        self.assertEqual(ud.url, "http://registry.example.com/glob/0.2.11/download")
++        self.assertEqual(ud.versionsurl, "http://registry.example.com/glob/versions")
++        self.assertEqual(ud.method.package_identity(ud, self.d).purl, purl)
++
++        self.d.setVarFlag("BB_CRATE_REGISTRY_URL", "registry.example.com",
++                          "http://registry.example.com/crates/{crate}/{version}/download")
++        self.d.setVarFlag("BB_CRATE_INDEX_URL", "registry.example.com",
++                          "http://registry.example.com/index/{index_path}")
++        ud = bb.fetch.FetchData("crate://registry.example.com/glob/0.2.11", self.d)
++        self.assertEqual(ud.url, "http://registry.example.com/crates/glob/0.2.11/download")
++        self.assertEqual(ud.versionsurl, "http://registry.example.com/index/gl/ob/glob")
++        self.assertEqual(ud.crate_index_format, "sparse")
++        self.assertEqual(ud.method.package_identity(ud, self.d).purl, purl)
++
++    def test_crate_fetches_from_local_sparse_registry(self):
++        registry = os.path.join(self.tempdir, "registry")
++        crate_name = "dummycrate"
++        crate_version = "1.0.0"
++        crate_basename = "%s-%s" % (crate_name, crate_version)
++        crate_path = os.path.join(registry, "crates", crate_name,
++                                  crate_version, "download")
++        index_path = os.path.join(registry, "index", "du", "mm", crate_name)
++        source_dir = os.path.join(self.tempdir, "crate-source", crate_basename)
++        bb.utils.mkdirhier(os.path.join(source_dir, "src"))
++        bb.utils.mkdirhier(os.path.dirname(crate_path))
++        bb.utils.mkdirhier(os.path.dirname(index_path))
++
++        with open(os.path.join(source_dir, "Cargo.toml"), "w") as f:
++            f.write('[package]\nname = "%s"\nversion = "%s"\n' %
++                    (crate_name, crate_version))
++        with open(os.path.join(source_dir, "src", "lib.rs"), "w") as f:
++            f.write("pub fn answer() -> u32 { 42 }\n")
++        with tarfile.open(crate_path, "w:gz") as tar:
++            tar.add(source_dir, arcname=crate_basename)
++        with open(crate_path, "rb") as f:
++            crate_checksum = hashlib.sha256(f.read()).hexdigest()
++        with open(index_path, "w") as f:
++            f.write('{"name":"%s","vers":"%s","yanked":false}\n' %
++                    (crate_name, crate_version))
++
++        server = HTTPService(registry, host="127.0.0.1")
++        server.start()
++        try:
++            host = "127.0.0.1:%s" % server.port
++            self.d.setVarFlag("BB_CRATE_REGISTRY_URL", host,
++                              "http://%s/crates/{crate}/{version}/download" % host)
++            self.d.setVarFlag("BB_CRATE_INDEX_URL", host,
++                              "http://%s/index/{index_path}" % host)
++            self.d.setVarFlag("SRC_URI", "%s.sha256sum" % crate_basename,
++                              crate_checksum)
++            uri = "crate://%s/%s/%s" % (host, crate_name, crate_version)
++
++            fetcher = bb.fetch.Fetch([uri], self.d)
++            ud = fetcher.ud[fetcher.urls[0]]
++            self.assertEqual(ud.crate_index_format, "sparse")
++            self.assertEqual(ud.method.latest_versionstring(ud, self.d),
++                             (crate_version, ""))
++
++            fetcher.download()
++            fetcher.unpack(self.tempdir)
++            unpacked_file = os.path.join(self.tempdir, "cargo_home", "bitbake",
++                                         crate_basename, "src", "lib.rs")
++            self.assertTrue(os.path.exists(unpacked_file))
++        finally:
++            server.stop()
++
+     @skipIfNoNetwork()
+     def test_crate_url(self):
+ 
+-- 
+2.54.0 (Apple Git-157)
 
