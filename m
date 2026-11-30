@@ -1,142 +1,109 @@
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.34599.1796052538781278787
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.34600.1796052539619052924
  for <bitbake-devel@lists.openembedded.org>;
  Mon, 30 Nov 2026 07:28:59 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=P81kqrgV;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.41, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so8261302f8f.0
-        for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 07:28:58 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=QppMkT1H;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.221.50, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48dee593f18so10165472f8f.3
+        for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 07:28:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796052537; x=1796657337; darn=lists.openembedded.org;
+        d=linuxfoundation.org; s=google; t=1796052538; x=1796657338; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=8uRfNQw0YPOfMl3C+t1lDKxhf1092tLudt8OWi03IKM=;
-        b=P81kqrgVvR/A7KtikqiLl7uE1YsdyymDtD0guDAKRmzCGOgwRnCvCviJFB46kl/gpz
-         +dZHOa0gVZ+PniOsJDd4m06cV1NsPAo7gmiLOmTeaaPZrfcb8dQtUnVh6yqwhzWOyijB
-         wxxNiGbzjA820xHwZKuBWMeX45wLu22wthXCQ=
+        bh=fyHdAJilkihTrWUFgs2hxWk22EGj/r+gMA/fduXBHhE=;
+        b=QppMkT1HbTO/QQBiaaessJi+3hxHTaGCU/tikC9qGpSxHCInS8d/rYAAHXN5eINdb7
+         Xe9lCZV0/wmkHOrbO4iYxwdo2ed0lRwd1YL36+Uvl9O+6LUVVBudtpB1N+pgPdi+9itH
+         z1hSkNEG0xiPCo71UQAqaASfe6asfs3r6bIaI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052537; x=1796657337;
+        d=1e100.net; s=20260707; t=1796052538; x=1796657338;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=8uRfNQw0YPOfMl3C+t1lDKxhf1092tLudt8OWi03IKM=;
-        b=PHgXAB/TvOpDTnfqnHXUJHzxQm5HNDTGjaNxyJF4d+cWv532rJ3pdWKiCJDaAuZBVE
-         X4QOOBBvVB4lMFQfAdodp4CSvivtFGlKYSDp/wIv6uNFwipOZxNNXjePthS502QbOiFJ
-         iZOBhWd1b7OJXZQ7dkhhTjDE/rOenFYXUQjkKwOr7WMV2ne1+aaHUBcA7R8f71jwTCka
-         NK+ta0Q/Pv8Jk2l/+H24S9pUyvnQHOh1CcO+IIBPEakcoxYtAKPPZ0hrZpl3XVqJtOI1
-         n+HpeVOLEppB4M4sxH0RXmXX9WM3Tbs4D51H11OTqTpFHtd0mFD0Re/ws/8pMcempYSi
-         hmlA==
-X-Gm-Message-State: APuU4Z/YpePxPLFYYxOkOyn20dh1qLO43xDoPZvJeBllU5tWzOPNbuIp
-	B6qFJu5EQwTpur3GX+925qepe4hKDZp4w+F1E4gV6Ktjx72O/uAoYE4DWQjUrX02SuwzJRhPH3k
-	k/5rXdwo=
-X-Gm-Gg: AZFdTZdxuIJVVBClEc2tP3X2WPNWN158PIV9AueX/MRvQeJbd354triRKhMdCCX1TBP
-	qi+iWoiqBltFsukkBxeqdKhB/9sH3ppO0RUhNuuIJX1wEZ/1CgDd+TxN3i/Yu9a0JL8zurF8UdE
-	x342ZHUY3xPcmHRmrA68t3VKNBrCheZA1QWQzisT3Kh5SBvq8JS4Es47/J5kRb7l5Dr/L8G87Se
-	cZwcm3jvRUgh4qKGjVX8+JfdibnYd48E4NS8B8JCFSgGLt4744dvNPx6ljeFz/taj4ao2PbpE6t
-	nQV92qgWwNJoLdKrbpLqa818EVCCrQg/b6KnajEba/z2rm3GrmBQmHwtjuwBg7on9hZQyA2KpA3
-	jeEIYiMKqz6MiK3OhV7yuUGHSLH5QxBawzrWe2IeQK4lDqZX+7fSLagsY7+jDQLgXPmXhvC9qdI
-	y0ispAlpXiqHrl6oP/Eb+tcEep1JdxsvLg3zBK1Xcg7KwuCtBa37Kzz6vnSqdsU8HRDgIpiijTw
-	NzSYAXyotP3E4KJNi7NK3Acm8W5Ck2zGJtkbjCH5sIOWiGEkvkAeTufVTZod+dAbsoui6e+TU5U
-	WReEQ52jl872cpTeungWQD6Dt3pf+Gyop/9sNlQj+wxDnTe0V8GEyolCrg==
-X-Received: by 2002:a05:6000:1a8f:b0:499:978:251a with SMTP id ffacd0b85a97d-4abb5db73d6mr69375699f8f.54.1796052536881;
-        Mon, 30 Nov 2026 07:28:56 -0800 (PST)
+        bh=fyHdAJilkihTrWUFgs2hxWk22EGj/r+gMA/fduXBHhE=;
+        b=r7aDpj4+3Nnc3fARb0aWW/0ILGqT8uNOmcBbna4Ii9F6H8yPHLO+dI2HXAd4z9+xUk
+         8PohQhmM6keCNg/8TJ3rDpud3F4dqBCE+nM+mknCg52WzoED0mVdYEyotVBi6V+z6+NA
+         D+fFQiJFvLc3FkbZwVTV7UEJb74mB1C/e+Effa36ZcG3n4QRX1DIEAeUvA/9F8gbz2/m
+         fOcgHcyKiz66VokBd+CzxZ3HTumUnpTTrsfpF8EnLALJsR4BU187qPn4fC+HzyHLKcJC
+         Pi/WtT9N43iSnEaulJTqIPL2MEgDs90zAAC1T1MtWjS2C/eGgI1pa463FXkqkPxggsSc
+         cj4A==
+X-Gm-Message-State: APuU4Z/Aa/s/hegsyEVXvo4JwxZmz/pn5z001WjGYRbA3sYd/9IFFYD1
+	YcdOumcrqf40+iaLOSoX0JQEbZWGQ6T13oPEor5DIAs3+Z1MRXz6+F79rNBRDHpOdKzh69SpQU7
+	aQGYkCcY=
+X-Gm-Gg: AZFdTZeXD43NkmYVjTpy9EdmNL0Zg50xKSyI0ZQQEzCqA1jbEoaUlNHi40EK12to91I
+	wltPb5OF1GIP1slf/hH302U1apn37dl1EKxULbSMhC2qTzws7/vugtMNmX3ZmR0N9PsBb+jgjzz
+	SDdodSrwa5DQlI7OafQfzxR8XR2vwxe40Exst2hlO4Ducp8s9sRnMvQHDaF0jlkQsHVO4E+087h
+	qZAYf0/0gWFz7kqgvgXQGS+s1LivJ//NlTMZdaYUYkRGwfgt8AGFkzY0PvyA+HV7VmIvAOZPOLA
+	GOUNp+7RiA8pXneYThrZnRhOCtZXENJanygCgJVpfhlawegwgxMKHBSd1MusNl/Hni259+bn49W
+	zsx5sVBopWIuhh6Jl+DY0bgOxbTd+rT3gqzW/b6xZu2O1aVo0cSugQBEf6aOqx5EiOM38VY7vZS
+	JFAFCaZ89mV9Zu7A3tJo1OAMyUElSLEs2WbQsSsF8bAuJjaTuDzPCxqoDD6TIMZ7JlVmwvW0ICB
+	uQ1TYLN48iiU2brz+D43iOg1mS6W8d0jC/AfmgRpm+w6JEg2Vs4WmqnLDu0/qZ8xLP2AeHMefoe
+	xKrkVfgvj1W54LAB8xED07pHWq3wcXYvO8jgf68P8wtJIZAEauIj7F+ehw==
+X-Received: by 2002:a5d:4841:0:b0:4a6:a704:4b72 with SMTP id ffacd0b85a97d-4abb395664fmr47082817f8f.35.1796052537883;
+        Mon, 30 Nov 2026 07:28:57 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:2444:81bb:2aff:8d84])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm66033172f8f.48.2026.11.30.07.28.54
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm66033172f8f.48.2026.11.30.07.28.56
         for <bitbake-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:28:55 -0800 (PST)
+        Mon, 30 Nov 2026 07:28:57 -0800 (PST)
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: bitbake-devel@lists.openembedded.org
-Subject: [PATCH 07/17] tests/cooker: Drop obsolete collections test
-Date: Mon, 30 Nov 2026 15:28:37 +0000
-Message-ID: <20261130152847.3472849-7-richard.purdie@linuxfoundation.org>
+Subject: [PATCH 08/17] default-registry: Update for new layer names
+Date: Mon, 30 Nov 2026 15:28:38 +0000
+Message-ID: <20261130152847.3472849-8-richard.purdie@linuxfoundation.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130152847.3472849-1-richard.purdie@linuxfoundation.org>
 References: <20261130152847.3472849-1-richard.purdie@linuxfoundation.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 15:29:01 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20496
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 15:29:02 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20497
 Content-Type: text/plain; charset="utf-8"
 
-Since collections are no longer supported, the test no longer makes sense.
+With the layer changes, various layers are changing names. Update the
+fragment references to use the new names.
 
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- lib/bb/tests/cooker.py | 59 ------------------------------------------
- 1 file changed, 59 deletions(-)
+ default-registry/configurations/oe-nodistro-master.conf.json | 2 +-
+ default-registry/configurations/poky-master.conf.json        | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/lib/bb/tests/cooker.py b/lib/bb/tests/cooker.py
-index 923adc156b5..290dfc48394 100644
---- a/lib/bb/tests/cooker.py
-+++ b/lib/bb/tests/cooker.py
-@@ -306,65 +306,6 @@ with bb.tinfoil.Tinfoil() as tinfoil:
-         with self._build_dir() as builddir:
-             self._run_script(builddir, script)
- 
--
--class CookerTest(unittest.TestCase):
--    def setUp(self):
--        # At least one variable needs to be set
--        self.d = bb.data.init()
--        topdir = os.path.join(os.path.dirname(os.path.realpath(__file__)), "testdata/cooker")
--        self.d.setVar('TOPDIR', topdir)
--
--    def test_CookerCollectFiles_sublayers(self):
--        '''Test that a sublayer of an existing layer does not trigger
--           No bb files matched ...'''
--
--        def append_collection(topdir, path, d):
--            collection = path.split('/')[-1]
--            pattern = "^" + topdir + "/" + path + "/"
--            regex = re.compile(pattern)
--            priority = 5
--
--            d.setVar('BBFILE_COLLECTIONS', (d.getVar('BBFILE_COLLECTIONS') or "") + " " + collection)
--            d.setVar('BBFILE_PATTERN_%s' % (collection), pattern)
--            d.setVar('BBFILE_PRIORITY_%s' % (collection), priority)
--
--            return (collection, pattern, regex, priority)
--
--        topdir = self.d.getVar("TOPDIR")
--
--        # Priorities: list of (collection, pattern, regex, priority)
--        bbfile_config_priorities = []
--        # Order is important for this test, shortest to longest is typical failure case
--        bbfile_config_priorities.append( append_collection(topdir, 'first', self.d) )
--        bbfile_config_priorities.append( append_collection(topdir, 'second', self.d) )
--        bbfile_config_priorities.append( append_collection(topdir, 'second/third', self.d) )
--
--        pkgfns = [ topdir + '/first/recipes/sample1_1.0.bb',
--                   topdir + '/second/recipes/sample2_1.0.bb',
--                   topdir + '/second/third/recipes/sample3_1.0.bb' ]
--
--        class LogHandler(logging.Handler):
--            def __init__(self):
--                logging.Handler.__init__(self)
--                self.logdata = []
--
--            def emit(self, record):
--                self.logdata.append(record.getMessage())
--
--        # Move cooker to use my special logging
--        logger = bb.cooker.logger
--        log_handler = LogHandler()
--        logger.addHandler(log_handler)
--        collection = bb.cooker.CookerCollectFiles(bbfile_config_priorities)
--        collection.collection_priorities(pkgfns, pkgfns, self.d)
--        logger.removeHandler(log_handler)
--
--        # Should be empty (no generated messages)
--        expected = []
--
--        self.assertEqual(log_handler.logdata, expected)
--
--
- class BuildFileTest(_BitbakeSubprocessTestCase):
-     """Tests for the buildfile ("bitbake -b") mode."""
- 
+diff --git a/default-registry/configurations/oe-nodistro-master.conf.json b/default-registry/configurations/oe-nodistro-master.conf.json
+index c5d966618d4..cce21be0ad6 100644
+--- a/default-registry/configurations/oe-nodistro-master.conf.json
++++ b/default-registry/configurations/oe-nodistro-master.conf.json
+@@ -30,7 +30,7 @@
+             "description": "OpenEmbedded 'nodistro'",
+             "setup-dir-name": "oe-nodistro-master",
+             "bb-layers": ["openembedded-core/meta"],
+-            "oe-fragments": ["core/yocto/monitor-disk-space"],
++            "oe-fragments": ["oe-core/yocto/monitor-disk-space"],
+             "oe-fragments-one-of": {
+                 "machine": {
+                     "description": "Target machines",
+diff --git a/default-registry/configurations/poky-master.conf.json b/default-registry/configurations/poky-master.conf.json
+index 452d933a576..2aa901485be 100644
+--- a/default-registry/configurations/poky-master.conf.json
++++ b/default-registry/configurations/poky-master.conf.json
+@@ -35,7 +35,7 @@
+         {
+             "bb-layers": ["openembedded-core/meta","meta-yocto/meta-yocto-bsp","meta-yocto/meta-poky"],
+             "setup-dir-name": "$distro-master",
+-            "oe-fragments": ["core/yocto/monitor-disk-space"],
++            "oe-fragments": ["oe-core/yocto/monitor-disk-space"],
+             "oe-fragments-one-of": {
+                 "machine": {
+                     "description": "Target machines",
+@@ -64,7 +64,7 @@
+             {
+                 "name": "poky-with-sstate",
+                 "description": "Poky - The Yocto Project testing distribution with internet sstate acceleration. Use with caution as it requires a completely robust local network with sufficient bandwidth.",
+-                "oe-fragments": ["core/yocto/sstate-mirror-cdn"]
++                "oe-fragments": ["oe-core/yocto/sstate-mirror-cdn"]
+             }
+             ]
+         }
