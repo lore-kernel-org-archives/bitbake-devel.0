@@ -1,176 +1,76 @@
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.36033.1796055627220956849
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.13658.1796139627359837525
  for <bitbake-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 08:20:28 -0800
+ Tue, 01 Dec 2026 07:40:27 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=CRLhfMMV;
- spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: antonin.godard@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id A422AC2AC71
-	for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 16:20:34 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 74DA16007C;
-	Mon, 30 Nov 2026 16:20:24 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4F72311EA03E0;
-	Mon, 30 Nov 2026 17:20:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796055624; h=from:subject:date:message-id:to:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=iUl7TJykpeAsp8Sg1Kk9osC2wNLfUK4PdOT0bY2LipE=;
-	b=CRLhfMMVByBi0iTHZ8Z5WvlV3w3Db5zhd9wzCYGwnQZyf0Dp7RlNlHOxM7OxT7SSTsm+aa
-	PAPSpAygB6HyFQmo4ClhftSxuHD9T+eTG23fCQidiMw7QAimQH9krWM1y9mAkCToYE6rLa
-	OAEUTh46TbHwa08zl+KuRJO9h8bZdiF1CF/lxJj4hKdyfEt7cYYLChn9cZsVFd5JrG9O0w
-	RsfOn+Z023iHpekmIsdH/aEGpG07GTZGQIk4kgQK57nbnxcjV+I34skcUZMK7VOroyK/uK
-	d5Gbgn1sMdTG9gIWY+7noOITcJqaJDa68SBvQvJy7DMwbSs2lfx/srpTZn9SJg==
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 17:20:22 +0100
-Message-Id: <DN8OKYCVK0DE.1EOMQLVAUZKDT@bootlin.com>
-From: "Antonin Godard" <antonin.godard@bootlin.com>
-To: <richard.purdie@linuxfoundation.org>,
- <bitbake-devel@lists.openembedded.org>
-Subject: Re: [bitbake-devel] [PATCH 06/17] cooker: Change layer.conf
- handling to new approach
-References: <20261130152847.3472849-1-richard.purdie@linuxfoundation.org>
- <20261130152847.3472849-6-richard.purdie@linuxfoundation.org>
-In-Reply-To: <20261130152847.3472849-6-richard.purdie@linuxfoundation.org>
-X-Last-TLS-Session-Version: TLSv1.3
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=zoWtDofu;
+ spf=pass (domain: gmail.com, ip: 209.85.216.48, mailfrom: bbnpreetsingh@gmail.com)
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso4873039a91.0
+        for <bitbake-devel@lists.openembedded.org>; Tue, 01 Dec 2026 07:40:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796139627; x=1796744427; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pWXMPHCLSr16S377sXIGwg6kwk1wd4vivlkPxJXq0fM=;
+        b=zoWtDofuAn2YFB85uCVSunMZgeqNqqhoa7J4pGhSRM1yydPryYASnFyXD9rqw6EBXU
+         p8rdD8DuTO3aHYyLV2XaRgRLtQG513L8UIzNwW4vgJG2T0JhELuBebal1vpsOv10iij1
+         EayNcue03VlDmVcwv/kWQmP5pIjcRm7Xm61CSgy5DxBEh/TJyyuFzyFDHuYC4boiTCex
+         +gSoaJQU2VEfmwi8eFqeQPYBObIsqQD0+QFWtKPwIN3itxext3Kmo901iW5YAIYIiJyH
+         /9sVaKCR05bCS3maJgormS2qRDE3vMcbl9D07pZ/RQ6gqGl9P2GmQgVLpD2bkiUqRaeF
+         KzmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796139627; x=1796744427;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pWXMPHCLSr16S377sXIGwg6kwk1wd4vivlkPxJXq0fM=;
+        b=mKRmHfoQr8cvrzgxQMyxT0VmTIuDtJjLrlVUOURYy1V77USVK9oSipKu2yq2PJ3Z6z
+         Fzao3Y/HnAuaNMKss19aAO+Bn3+OaR3I1bOKtoO0Tn7I8XLGiGVmjsr8VcDXm5qbvWXu
+         9vVN1NfxdcfKJLnH2fPZDZABUmTG94mIp+Cg2ws9306U/bDKmBx8rUnJj51oASIUdB2O
+         jpo9l2aDEt5bUJyZM3e3NMdG/YG1btNkzObZ01xUrq58TOS3sFdMsjMOm7Zt8wv1O6mN
+         I6/ja2RPv1cU7aP+HxIiGMUI+7XJ6IVp7jO6Gra+gFEYM60MOpyG83w40dmH6cN4vCuj
+         8D9Q==
+X-Gm-Message-State: APuU4Z8jDxWjg4GE7Z1O+oWITpAUsUKdr7JQlMuNoyU5pQfgPe4QdZuS
+	6vcNPd0VWwwimRnHhenVWvRelKNlWWenTg1vttw/rI+BBQYLPCzNRqNRFKlJQ8fc
+X-Gm-Gg: AZFdTZdv+4rii19NdYlyTu8NiwLuVGQKveXQ5Db4XmQHTlcDEa/MdlQ+Tj36pZxkUPj
+	/D7XHqG1FsOzf6HiXSVX+1qilJJZB5Ff1GtUU5asYcPrBLuFUGQVP/hDrFAWa3m90eV9HNZcyd5
+	1ggIPu0oyD3PvyocQMvMWuMyXTrPGbZ1zBpomNHxFCXSPYGxq1PfNNqA3v1rVyYHAl9IugUWDSg
+	eQgf7m3xXv1kf6hGkEDA91bpHD6KidH4jfW/FFYUnfWLwKllJoHiBRxG0+Ru0Fsy/WkIOK35o5L
+	HhsDArNDXfKQZE7BDWCt5hk1Muy5Jrv0UNSUNaPUq1wV9qTVHdmXYu2wZNdRsMSo2OqdGsu1AC/
+	6Sb/8iuZjJajSr5iJffYoVSJFAWpMuKUXycFruIG06reCHS6We/yx8YiX/9ah9uTnW1oYj4+atT
+	dsYKtxOm1OP/XCpaih7wLoFSuA6ZLhApJyR+F+7aUF0JJiJailR8FRprdRAgtyvK1ybCqQcxRxp
+	vqf6V2W0QPdo8rsfa14zSjIh/E/kzMC2PvsVb7TLUs2GkZncbSNXaJLN8EUmli2P184pH3DN0md
+	0nmlh2n2bfCjq0cFHwNFwwpnfRl4v88zlO7n61+A6ZZJZ5lIh46RLH034DtU1hG7DxoOdmbtiqB
+	pVDjmNJbP
+X-Received: by 2002:a17:90b:4b87:b0:3b4:a63:d55c with SMTP id 98e67ed59e1d1-3b41c93b17cmr33091345a91.30.1796139626406;
+        Tue, 01 Dec 2026 07:40:26 -0800 (PST)
+Return-Path: <bbnpreetsingh@gmail.com>
+Received: from localhost.localdomain ([108.180.159.198])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cfcadffsm20199400a12.9.2026.12.01.07.40.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 07:40:26 -0800 (PST)
+From: Babanpreet Singh <bbnpreetsingh@gmail.com>
+To: bitbake-devel@lists.openembedded.org
+Cc: Richard Purdie <richard.purdie@linuxfoundation.org>,
+	Babanpreet Singh <bbnpreetsingh@gmail.com>
+Subject: Re: [PATCH v2 0/3] prserv: add --status, and make --start notice a dead server
+Date: Tue,  1 Dec 2026 15:40:24 +0000
+Message-ID: <20261201154024.6-1-bbnpreetsingh@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20260915160633.7-1-bbnpreetsingh@gmail.com>
+References: <20260915160633.7-1-bbnpreetsingh@gmail.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 30 Nov 2026 16:20:28 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20507
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Tue, 01 Dec 2026 15:40:32 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20508
+Content-Type: text/plain; charset="utf-8"
 
-Hi,
+Hi Richard,
 
-On Mon Nov 30, 2026 at 4:28 PM CET, Richard Purdie via bitbake-devel wrote:
-[...]
-> --- a/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
-> +++ b/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
-> @@ -922,48 +922,6 @@ overview of their function and contents.
->           You must set this variable in the external environment in order
->           for it to work.
-> =20
-> -   :term:`BBFILE_COLLECTIONS`
-> -      Lists the names of configured layers. These names are used to find
-> -      the other ``BBFILE_*`` variables. Typically, each layer appends it=
-s
-> -      name to this variable in its ``conf/layer.conf`` file.
-> -
-> -   :term:`BBFILE_PATTERN`
-> -      Variable that expands to match files from
-> -      :term:`BBFILES` in a particular layer. This
-> -      variable is used in the ``conf/layer.conf`` file and must be suffi=
-xed
-> -      with the name of the specific layer (e.g.
-> -      ``BBFILE_PATTERN_emenlow``).
-> -
-> -   :term:`BBFILE_PRIORITY`
-> -      Assigns the priority for recipe files in each layer.
-> -
-> -      This variable is used in the ``conf/layer.conf`` file and must be
-> -      suffixed with a `_` followed by the name of the specific layer (e.=
-g.
-> -      ``BBFILE_PRIORITY_emenlow``). Colon as separator is not supported.
-> -
-> -      This variable is useful in situations where the same recipe appear=
-s
-> -      in more than one layer. Setting this variable allows you to
-> -      prioritize a layer against other layers that contain the same reci=
-pe
-> -      --- effectively letting you control the precedence for the multipl=
-e
-> -      layers. The precedence established through this variable stands
-> -      regardless of a recipe's version (:term:`PV` variable).
-> -      For example, a layer that has a recipe with a higher :term:`PV` va=
-lue but
-> -      for which the :term:`BBFILE_PRIORITY` is set to have a lower prece=
-dence
-> -      still has a lower precedence.
-> -
-> -      A larger value for the :term:`BBFILE_PRIORITY` variable results in=
- a
-> -      higher precedence. For example, the value 6 has a higher precedenc=
-e
-> -      than the value 5. If not specified, the :term:`BBFILE_PRIORITY` va=
-riable
-> -      is set based on layer dependencies (see the :term:`LAYERDEPENDS` v=
-ariable
-> -      for more information). The default priority, if unspecified for a
-> -      layer with no dependencies, is the lowest defined priority + 1 (or=
- 1
-> -      if no priorities are defined).
-> -
-> -      .. tip::
-> -
-> -         You can use the command bitbake-layers show-layers to list all
-> -         configured layers along with their priorities.
-> -
->     :term:`BBFILES`
->        A space-separated list of recipe files BitBake uses to build
->        software.
-> @@ -1198,6 +1156,9 @@ overview of their function and contents.
->        Allows you to use a configuration file to add to the list of
->        command-line target recipes you want to build.
-> =20
-> +   :term:`BITBAKEDIR`
-> +      BitBake sets this to location where bitbake is being run from.
-> +
->     :term:`BITBAKE_UI`
->        Used to specify the UI module to use when running BitBake. Using t=
-his
->        variable is equivalent to using the ``-u`` command-line option.
-> @@ -1375,12 +1336,13 @@ overview of their function and contents.
->        available outside of ``layer.conf`` and references are expanded
->        immediately when parsing of the file completes.
-> =20
-> -   :term:`LAYERDIR_RE`
-> +   :term:`LAYERDIR_<layername>`
+This series was in master-next at the start of October, but it has
+since dropped out and isn't in master either. Did it break something?
 
-We usually don't have terms with placeholder values. I'd suggest defining i=
-t
-only as LAYERDIR:
-
-:term:`LAYERDIR`
-   This variable is automatically defined by :term:`BitBake` when parsing t=
-he
-   layers: when :term:`BitBake` reads the :term:`BBLAYERS` variable, it set=
-s
-   a new ``LAYERDIR_<layer name>`` variable containing the absolute layer p=
-ath
-   for each layer in the list. The ``<layer name>`` value is determined fro=
-m the
-   layer's :term:`LAYERNAME`.
-
-Note that I have a follow-up patch for the currently undocumented LAYER*
-variables.
-
-[...]
-> +                    if var in initial:
-> +                        orig =3D initial.getVar(var, False)
-> +                        new =3D ld.getVar(var, False)
-> +                        if orig =3D=3D new:
-> +                            continue
-> +                        if not new.startswith(orig):
-> +                            errors.append("Layer %s is overwriting varia=
-ble %s, it should only append to it" % (layer, var))
-> +                            continue
-> +                        append =3D new.removeprefix(orig)
-> +                    if var.startswith(layer_safevars):
-> +                        pass
-> +                    elif var.startswith(("BBLAYERS_LAYERINDEX_NAME", "BB=
-_GLOBAL_PYMODULES")):
-> +                        pass
-> +                    else:
-> +                        bb.warn("Variable %s is set by %s but it will be=
- ignored" % (var, layer))
-
-
-I'd suggest printing a more useful warning message, something along:
-
- bb.warn(f"Variable {var} is set in {layer}/conf/layer.conf and will be ign=
-ored. "
-         "Only variables part of LAYER_PASSTHROUGH_VARS_PREFIXES are allowe=
-d "
-         "to be set from the layer.conf file.")
-
-Antonin
+Thanks,
+Baban
