@@ -1,163 +1,196 @@
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.15365.1796143817862641432
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.15366.1796143818858752997
  for <bitbake-devel@lists.openembedded.org>;
- Tue, 01 Dec 2026 08:50:18 -0800
+ Tue, 01 Dec 2026 08:50:19 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=dlLvtrHP;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.53, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-48e47347279so7376607f8f.1
-        for <bitbake-devel@lists.openembedded.org>; Tue, 01 Dec 2026 08:50:17 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=TwbDmgyi;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.51, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso63890665e9.0
+        for <bitbake-devel@lists.openembedded.org>; Tue, 01 Dec 2026 08:50:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796143816; x=1796748616; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OKbcHGmYqCVukg+teYT1+xhTy9eFrNHycppw6H5tF0w=;
-        b=dlLvtrHPXHhzG7BcmikHpltO9mQjGfZquKXc0S5Br4ZctjVVL2Rcpqc1YIxFtkpUOO
-         Vpnni1Z9wD6GGIA9HJtuPgghNwhiqjg5ickPBxtobfIvJVL6BvvFS1KMxyPc/+RsunAa
-         bTOgLdUq+DX/OfnydnxxJeVANKrSSGdxxSdQI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796143816; x=1796748616;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=linuxfoundation.org; s=google; t=1796143817; x=1796748617; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=OKbcHGmYqCVukg+teYT1+xhTy9eFrNHycppw6H5tF0w=;
-        b=VqXUZHyCajyApOVGgpnP4Q8l9Nqxk60NfJy3UGet18/Kc6lBDSlVxKRkEDm/UMUUp3
-         tIYgIZD/ZGm/J1ZebS5UKPyQLLbzmNs7S1P4U0bB/q7g4lijDsqoBqhFPdmeB8l/c7h+
-         jRLJkr7SjYQhupT5cxHsSny5v9XO1IlENtcKbWO7p4umPToa3KQRoNlVu7QLlKyUsaZU
-         98Fus5szNxLKJM1iqql1ClKGoM4k5EAgPf6xluMZaDet8+X24aIKJahHyac9p3kKK1da
-         KpEfScyWLQgbROGX2kXDUmHv/xxpff+vbrN1QgassLXvtYRgjbwH6mlxGS/+630VXccH
-         xCzw==
-X-Gm-Message-State: APuU4Z/LSA74zEDorUfsfkfxERg/UWvMXj48C3kpTP1yzgIZZM37e4Ky
-	2MQapK4j4j1qTBI5eYCmUH5ceio41NguBSVhAMdTM1Ovx6dyOZbPr/UONOmA9Ri4uidfANpCXsF
-	JEgPtOIk=
-X-Gm-Gg: AZFdTZexpLEL2Ab2UQssE307+CllSlbJUS5r3JljBPB1mJjjjAVj1bEyagVnYNEuK56
-	KeV+FUjHip5XOojWe+904Bz+vVjzIvcTMX7IBQFOh6ohqdqni0tC194DSorXkSfbfGd3cI9QKRo
-	E1YoAS5zMG0aAD/PXeh0ODKmP/8x8AFjBDpPXgz0qoZ4Y/kl0yESGbmU107XEUFEUtebJZgEXXv
-	VNp+eS2Mf7s11DPY+s2+nEAkbVl7ozdmgirmAvDIupWSzf2+mj+r1UZkco8Z4925Tv7e07gkZ/e
-	UFSjrzJm6qEr8A7Cfeotas4VP+JHGnvxQKIVolRE6CYDy2lFq1TmgcoaCkkU+BYjMxfFm5r+7Np
-	qSa2BfZNjg+MY6sdtaRxlTzO4Lwpt1VhX4q+g++ctcbG2rEWS6NXqeF6rvtmVKIIM0idbfIPt08
-	eJ/yy/UbNMZy0GdVexyCp5WKWJH1gS1LRBWkrXKiZ+DAjjQtB5I86KUD0KH7y4TshRIdRu/jrUd
-	VufVaQGTJuKNfMJJSyqtw/O+pNFCFtoa5L9Clq1k9fHu/YYPEs7r24W1HHHTD7ammCizZmytHvf
-	ThORW/WhHpDXtiS8fzMicF6lJO2gfgFMTwQCjjxDKZif64EpKwg/iJGTag==
-X-Received: by 2002:a05:6000:18a5:b0:48a:f0cd:8712 with SMTP id ffacd0b85a97d-4abb7f3e149mr71123394f8f.50.1796143815802;
-        Tue, 01 Dec 2026 08:50:15 -0800 (PST)
+        bh=1XjHpVwHnif/3/nb4jsZd+BJPSxNB1y+SwCkApqHWKM=;
+        b=TwbDmgyiOHbEBZCJPROKoIcF5ibQEFpQ4f39tYIwaYM4o7N0ckAFKB2ZEiwq3kNhwx
+         BnzjoeUOXXiiVpXR4zefLdZeS7eBKLCL0EBjr1vrRCfkG2SFWrXZlHdVwnqTIpFLF7rT
+         poJD5Kve0Ze3k9CclrD9wQGKT0AgWYzqK+hpU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796143817; x=1796748617;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=1XjHpVwHnif/3/nb4jsZd+BJPSxNB1y+SwCkApqHWKM=;
+        b=FDZ7fj5qkY/0yVyp+MAfFxbcqZPAuftQ0jCaPlQxAQBRn6XnJwzc1qNrnkktCWRbqh
+         Q4mYRe6aAvs4l/hikVQRk5jcKy16zENJ5PZTODP9e7ewe59iooUhzeZvXDHLVdssKQYI
+         EfKzDsx3PG5/HrwZ79K0JI6eh42VD7pCyyKhpavC95l2nEfYD9KSi9qVm7HhwyJ7xVBj
+         N/34OvI1o73KEtC0soheUS13jwWocFxXf7/b0AtzqsgtnG0/S8OXH+7t9e92mIRQi915
+         oyZi83gLBm4xZMUDTB3StZZUYWJavLKXdKrxCQn3JMVgndzjmfafR86UYdREfSN+oHEs
+         3Xww==
+X-Gm-Message-State: APuU4Z/Az1dTxd7PMetdTx/feoK4UJGsLQGIe7pUrwi4yL55YZ6X+36y
+	iSBPDvANBeOsztziTsmhtQxQVXelUci+gW5nSY/mvjyrbvQ9G4OoOSv3mFR+cw10r9Iq4W48wO/
+	WCmg0sUQ=
+X-Gm-Gg: AZFdTZfqvB6FRYWFsnhBC2g6ZXKc7RfFVgEKkZZ9SQSklO+Pae9EBhpgvun8n7a7CZx
+	pHkQJaV1lAc5zDgkALSFMWnzmFsMmV9rViSSlLAKgBZBEbjCZ4VAFBPHVNUK3bkD4IKKEBBhzNf
+	chAd2odrvW0okegKADIITs+YuCF+Wo2KItfSTSXTCbT49KmTdNpaeEKKnRbJ3RRe65y5phFYY2B
+	inDq78bdemOV0RYvkDq/0bu/6jwnci2FlJmPn7Ay1c6LPf3H2agoOLqdHp+zjvPPDJpn65MotCb
+	2q9Zm4xhXeVGSOem3G0qbkLb9i5L79Pt7lawHQvW+PqfpP1SLh9YoFrllN+Za1XD4HlDyCfmDaf
+	Yl3dReZum06hVoWg6ZS9f76nD2jxW3GpeNLLCbvouAfgMA9gK65x9DkxPDfsrAtuRaV/ElALKHY
+	yOAoLpc/vl/tuae59uI/IMaen4+4nokkZ56q3W1U1tzL9a3mCaFaL5pmEgJ843YjtCK5opf1NSN
+	rAv4rodFp7igl8xnPk1iheQfs8lc7/LIyUSWZIR1z551nZ94Wl/KUQzMcHyNWhp7r+aopA7n21i
+	hUeDqFtuvMLJRpoaBFKX9dsIBaNv4afeJtV2YymSXHHbe5P+Tluv4AAo7A==
+X-Received: by 2002:a05:600c:8b83:b0:4a3:59c9:a747 with SMTP id 5b1f17b1804b1-4bb8880642cmr713845055e9.17.1796143816813;
+        Tue, 01 Dec 2026 08:50:16 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:e574:34e4:fd6e:86f3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm82559395f8f.24.2026.12.01.08.50.14
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm82559395f8f.24.2026.12.01.08.50.15
         for <bitbake-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:50:14 -0800 (PST)
+        Tue, 01 Dec 2026 08:50:16 -0800 (PST)
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: bitbake-devel@lists.openembedded.org
-Subject: [PATCH v2 1/2] ast/cookerdata: Allow addfragments to be called more than once
-Date: Tue,  1 Dec 2026 16:50:12 +0000
-Message-ID: <20261201165013.288011-1-richard.purdie@linuxfoundation.org>
+Subject: [PATCH v2 2/2] tests/layers: Add fragments tests
+Date: Tue,  1 Dec 2026 16:50:13 +0000
+Message-ID: <20261201165013.288011-2-richard.purdie@linuxfoundation.org>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261201165013.288011-1-richard.purdie@linuxfoundation.org>
+References: <20261201165013.288011-1-richard.purdie@linuxfoundation.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Tue, 01 Dec 2026 16:50:23 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20509
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Tue, 01 Dec 2026 16:50:24 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20510
 Content-Type: text/plain; charset="utf-8"
 
-Since it was implemented, one probably that has been tricky is that distros can't
-enable fragments since the distro itself can be selected by a fragment.
+Add some tests to ensure the addfragment behaviour we want is tested.
 
-Work around this by allowing the addfragments call to be called more than once.
-Fragments are only applied the first time they are seen.
-
-This means the recommends checks have to happen after bitbake.conf is parsed.
-
-The checks for inclusion look at BBINCLUDED which means if files are included
-directly by include/require, the checks also don't trigger.
-
+AI-Generated: Uses Claude (Opus 5.5)
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- .../bitbake-user-manual-metadata.rst          |  3 ++
- lib/bb/cookerdata.py                          | 30 +++++++++++++++++++
- lib/bb/parse/ast.py                           | 10 +++----
- 3 files changed, 38 insertions(+), 5 deletions(-)
+ lib/bb/tests/layers.py | 90 ++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 87 insertions(+), 3 deletions(-)
 
-diff --git a/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst b/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst
-index 3fe4489aebb..b52b5de03d8 100644
---- a/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst
-+++ b/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst
-@@ -1052,6 +1052,9 @@ bitbake will treat that as direct value assignment in its configuration::
+diff --git a/lib/bb/tests/layers.py b/lib/bb/tests/layers.py
+index 70767b50b6d..e8956d48842 100644
+--- a/lib/bb/tests/layers.py
++++ b/lib/bb/tests/layers.py
+@@ -19,9 +19,9 @@ import bb.utils
  
-    SOMEVARIABLE = "somevalue"
  
-+``addfragments`` can be called more than once with the same arguments.
-+Fragments that have already been applied are not applied again.
+ class _LayerBuilder(bb.cookerdata.CookerDataBuilder):
+-    def __init__(self, topdir):
++    def __init__(self, topdir, skip_fragments=True):
+         cfg = types.SimpleNamespace(prefile=[], postfile=[], tracking=False,
+-                                    skip_fragments=True, env={})
++                                    skip_fragments=skip_fragments, env={})
+         super().__init__(cfg)
+         self.topdir = topdir
+ 
+@@ -30,6 +30,8 @@ class _LayerBuilder(bb.cookerdata.CookerDataBuilder):
+ 
+ 
+ class LayerTestBase(unittest.TestCase):
++    skip_fragments = True
 +
- Locating Include Files
- ----------------------
+     CORE_CONF = """\
+ LAYERNAME = "core"
+ LAYERSERIES_CORENAMES = "series1 series2"
+@@ -75,7 +77,7 @@ LAYER_PASSTHROUGH_VARS_PREFIXES = "PASSVAR"
+     def parse(self):
+         self.write("conf/bblayers.conf",
+                    'BBLAYERS = "%s"\n%s' % (" ".join(self.layers), self.bblayers_extra))
+-        builder = _LayerBuilder(self.topdir)
++        builder = _LayerBuilder(self.topdir, self.skip_fragments)
+         return builder.parseConfigurationFiles([], [])
  
-diff --git a/lib/bb/cookerdata.py b/lib/bb/cookerdata.py
-index 3006c461ec7..bfde5af0681 100644
---- a/lib/bb/cookerdata.py
-+++ b/lib/bb/cookerdata.py
-@@ -228,6 +228,34 @@ def findTopdir():
+     def parse_fails(self, *expected):
+@@ -354,6 +356,88 @@ class LayerVarsConfTest(LayerTestBase):
+         self.assertIsNone(dc[""].getVar("FROM_LAYERVARS"))
  
-     return os.path.abspath(os.getcwd())
  
++class FragmentsTest(LayerTestBase):
++    skip_fragments = False
 +
-+def check_fragment_recommendations(d):
-+    """
-+    Warn about recommended fragments which aren't enabled or opted out.
++    # Mirrors the way OE-Core uses addfragments: it is called once before the
++    # distro configuration (which a builtin fragment can select) and again
++    # afterwards so the distro can enable fragments too
++    BITBAKE_CONF = """\
++CACHE = "${TOPDIR}/cache"
++FRAGS_METADATA_VARS = "FRAG_SUMMARY"
++FRAGS_BUILTIN = "distro:DISTRO"
++addfragments conf/fragments FRAGMENTS FRAGS_METADATA_VARS FRAGS_BUILTIN
++include conf/distro/${DISTRO}.conf
++addfragments conf/fragments FRAGMENTS FRAGS_METADATA_VARS FRAGS_BUILTIN
++"""
 +
-+    A fragment "<layer>/<name>" counts as enabled if <name>.conf from that
-+    layer appears in BBINCLUDED. BBINCLUDED also lists files which were only
-+    searched for along BBPATH, so the file has to exist too.
-+    """
-+    if d.getVar("_BB_SKIP_FRAGMENTS") == "1":
-+        return
-+    layerdata = d.getVar("layerdata", expand=False) or {}
-+    included = [f for f in (d.getVar("BBINCLUDED") or "").split() if f.endswith(".conf")]
++    def setUp(self):
++        super().setUp()
++        self.write("core/conf/bitbake.conf", self.BITBAKE_CONF)
++        self.write("core/conf/fragments/a.conf",
++                   'FRAG_SUMMARY = "Fragment a"\nFRAG_A = "set"\nCOUNT += "a"\n')
++        self.write("core/conf/fragments/b.conf",
++                   'FRAG_SUMMARY = "Fragment b"\nFRAG_B = "set"\nCOUNT += "b"\n')
++        self.write("core/conf/distro/mydistro.conf",
++                   'DISTRO_SET = "1"\nFRAGMENTS += "core/a"\n')
 +
-+    def is_enabled(fragment):
-+        layer, _, name = fragment.partition("/")
-+        if layer not in layerdata or not name:
-+            return False
-+        layerdir = os.path.abspath(layerdata[layer].path) + os.sep
-+        suffix = os.sep + name + ".conf"
-+        return any(f.startswith(layerdir) and f.endswith(suffix) and os.path.exists(f) for f in included)
++    def test_distro_fragment_applied(self):
++        self.bblayers_extra = 'DISTRO = "mydistro"\n'
++        d, _ = self.parse()
++        self.assertEqual(d.getVar("DISTRO_SET"), "1")
++        self.assertEqual(d.getVar("FRAG_A"), "set")
++        self.assertEqual(d.getVarFlag("FRAG_SUMMARY", "core/a"), "Fragment a")
++        self.assertIsNone(d.getVar("FRAG_SUMMARY"))
 +
-+    optedout = set((d.getVar("LAYER_FRAGMENTS_OPTED_OUT") or "").split())
-+    for layer in layerdata:
-+        wanted = layerdata[layer].fragment_recommends_any - optedout
-+        if wanted and not any(is_enabled(f) for f in wanted):
-+            bb.warn("Layer %s recommends one of the fragments %s to be enabled but none are" % (layer, str(wanted)))
++    def test_fragments_applied_once(self):
++        # distro/mydistro and core/b are seen by both addfragments calls, and
++        # core/a is enabled by both the user and the distro
++        self.bblayers_extra = 'FRAGMENTS = "distro/mydistro core/b core/a"\n'
++        d, _ = self.parse()
++        self.assertEqual(d.getVar("DISTRO"), "mydistro")
++        self.assertEqual(d.getVar("DISTRO_SET"), "1")
++        self.assertEqual(d.getVar("COUNT").split(), ["b", "a"])
 +
- @dataclasses.dataclass(repr=False)
- class Layer:
-     path: str
-@@ -680,6 +708,8 @@ class CookerDataBuilder(object):
- 
-         data.setVar('BBINCLUDED',bb.parse.get_file_depends(data))
- 
-+        check_fragment_recommendations(data)
++    def test_missing_distro_fragment_fatal(self):
++        self.write("core/conf/distro/mydistro.conf", 'FRAGMENTS += "core/missing"\n')
++        self.bblayers_extra = 'DISTRO = "mydistro"\n'
++        with self.assertLogs("BitBake", level="ERROR") as logs:
++            with self.assertRaises(bb.BBHandledException):
++                self.parse()
++        self.assertIn("core/missing", "\n".join(logs.output))
 +
-         return data, layerdata
- 
-     @staticmethod
-diff --git a/lib/bb/parse/ast.py b/lib/bb/parse/ast.py
-index c26632b8b63..ffba5d5b960 100644
---- a/lib/bb/parse/ast.py
-+++ b/lib/bb/parse/ast.py
-@@ -394,11 +394,11 @@ class AddFragmentsNode(AstNode):
-         builtin_fragments = {f[0]:f[1] for f in [f.split(':') for f in data.getVar(self.builtin_fragments_variable).split()] }
- 
-         layerdata = data.getVar("layerdata", expand=False)
--        optedout = set((data.getVar("LAYER_FRAGMENTS_OPTED_OUT") or "").split())
--        for layer in layerdata:
--            wanted = layerdata[layer].fragment_recommends_any - optedout
--            if wanted and not (wanted & set(fragments)):
--                bb.warn("Layer %s recommends one of the fragments %s to be enabled but none are" % (layer, str(wanted)))
++    def test_recommendation_satisfied_by_distro_fragment(self):
++        self.simple_layer("other", 'LAYER_FRAGMENT_RECOMMENDS_ANY = "core/a"\n')
++        self.bblayers_extra = 'DISTRO = "mydistro"\n'
++        with self.assertNoLogs("BitBake", level="WARNING"):
++            self.parse()
 +
-+        # addfragments can be called more than once, only apply fragments once
-+        enabled = (data.getVar("_BB_FRAGMENTS_ENABLED") or "").split()
-+        fragments = [f for f in fragments if f not in enabled]
-+        data.setVar("_BB_FRAGMENTS_ENABLED", " ".join(enabled + fragments))
- 
-         if not fragments:
-             return
++    def test_recommendation_needs_fragment_from_that_layer(self):
++        # core/a is enabled, but the recommendation is for other/a
++        self.simple_layer("other", 'LAYER_FRAGMENT_RECOMMENDS_ANY = "other/a"\n')
++        self.write("other/conf/fragments/a.conf", 'FRAG_OTHER_A = "set"\n')
++        self.bblayers_extra = 'DISTRO = "mydistro"\n'
++        with self.assertLogs("BitBake", level="WARNING") as logs:
++            self.parse()
++        self.assertTrue(any("recommends one of the fragments" in l for l in logs.output), logs.output)
++
++    def test_recommendation_warned_once(self):
++        self.simple_layer("other", 'LAYER_FRAGMENT_RECOMMENDS_ANY = "core/b"\n')
++        self.bblayers_extra = 'DISTRO = "mydistro"\n'
++        with self.assertLogs("BitBake", level="WARNING") as logs:
++            self.parse()
++        warnings = [l for l in logs.output if "recommends one of the fragments" in l]
++        self.assertEqual(len(warnings), 1, logs.output)
++
++    def test_recommendation_not_checked_when_skipping_fragments(self):
++        self.skip_fragments = True
++        self.simple_layer("other", 'LAYER_FRAGMENT_RECOMMENDS_ANY = "core/b"\n')
++        self.bblayers_extra = 'DISTRO = "mydistro"\n'
++        with self.assertNoLogs("BitBake", level="WARNING"):
++            d, _ = self.parse()
++        self.assertIsNone(d.getVar("FRAG_A"))
++
++
+ class LayerVarsDefaultPreferenceTest(LayerTestBase):
+     """
+     End-to-end check that DEFAULT_PREFERENCE set in a layer's
