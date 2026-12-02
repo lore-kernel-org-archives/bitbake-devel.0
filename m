@@ -1,125 +1,176 @@
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.37223.1796221531970597834
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.37225.1796221532950392360
  for <bitbake-devel@lists.openembedded.org>;
- Wed, 02 Dec 2026 06:25:32 -0800
+ Wed, 02 Dec 2026 06:25:33 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=RDO8Lcf4;
- spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: antonin.godard@bootlin.com)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=lM7gwBkD;
+ spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: antonin.godard@bootlin.com)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 9558E4E41846
-	for <bitbake-devel@lists.openembedded.org>; Wed,  2 Dec 2026 14:25:30 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 4AB981A18E6;
+	Wed,  2 Dec 2026 14:25:31 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6CC626075F;
-	Wed,  2 Dec 2026 14:25:30 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9E19711EA1B48;
-	Wed, 02 Dec 2026 15:25:29 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 17B926075F;
+	Wed,  2 Dec 2026 14:25:31 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 33EED11EA1B3D;
+	Wed, 02 Dec 2026 15:25:30 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796221529; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796221530; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=RiV+HrKFHxNZ9Wvr7HkpAOC/7HTwTJSIsnbdd116RPg=;
-	b=RDO8Lcf4ORwXuL8VlAc8CWgparhNWkihRosP10YpaOHocrkW2+MRG+A/3tkvR91RnkZK6O
-	b3KD5tomYM/JLybFLFL0oZL69nTvZqhcZG5bH1CztloUHD1MDWGH3YczArOuzEMl3AWaPM
-	GS1nb3vvF9X9PmAULzkpTi3tG8nN0nPT7emagZWYvxJEgmobP9LBSfmCg7tcRCTeOze0fM
-	1kC+e35Zw/IXgJgTpZs9+AyOwHPStC0JXr4/zwj2Clk6h9DyI55gREsn3n5qryzD0yksb+
-	1a1UZDkOL0xF8PCD90G1+Qumcl6nKb8lObxZQ8iezlEybOXlwkG5t2tIbEJELw==
+	bh=R7fC8cifb6VI3G8v9enh0jEd8JguqBeJFiwapPBobg0=;
+	b=lM7gwBkD93Rs33J89HfrzPJLhHNKKAdblYxEX6ARFaytcjESis7GN1jGOAetcm7pGPP2fr
+	IqzU89nLvdIKXf4O0HgXtaUAL6jYvc282V6+OfXvX6k3DMiiJ1t7ZM8jDpyrvbkljvm4Id
+	kiWGm8q87F+fMppJMeANvPFG3AcPxrcvXmrbhRsbSNGPOIMX2zLz5XbXNQog2Wpo2IBogQ
+	ezj9WNILpLlh/3eD6jxP5LLG9+jMwmXOAON0n8RRTOwt78czWKV/IgY/Ed6crsvmh8myXW
+	oRElIk1oWIVYGuaASXsZhCrgflpy6/g7fKTCaDglGbxFVQ7G+w1nvUxnWMBREA==
 From: Antonin Godard <antonin.godard@bootlin.com>
-Date: Wed, 02 Dec 2026 15:25:09 +0100
-Subject: [PATCH 6/9] doc/bitbake-user-manual-hello: refresh the layer
- creation walkthrough
+Date: Wed, 02 Dec 2026 15:25:10 +0100
+Subject: [PATCH 7/9] doc/bitbake-user-manual-execution: refresh the
+ Locating Recipes section
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-layer-conf-doc-changes-v1-6-266a5f5d51ad@bootlin.com>
+Message-Id: <20261202-layer-conf-doc-changes-v1-7-266a5f5d51ad@bootlin.com>
 References: <20261202-layer-conf-doc-changes-v1-0-266a5f5d51ad@bootlin.com>
 In-Reply-To: <20261202-layer-conf-doc-changes-v1-0-266a5f5d51ad@bootlin.com>
 To: bitbake-devel@lists.openembedded.org
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  docs@lists.yoctoproject.org, Antonin Godard <antonin.godard@bootlin.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2668;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4368;
  i=antonin.godard@bootlin.com; h=from:subject:message-id;
- bh=VPctjN29Xz4yq+7jrdzcK+UMRqGVKE1rHSIKHIQu/mg=;
- b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrECpKPLYTO7ETgwdmzEHNvNmFb8ulHPR37t7Dy
- GWHtG1vh3+JAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCaxAqSgAKCRDRgEFAKaOo
- Nm6WD/0UT869Y85EBQkDumey4vfyUZ5mwlkxtd1d47blAIZ1F8y0N/Lw6NqLv7KTRreHF32jDAK
- lyhSshFH4cYuu5ZkOLpxtLNA9efywjm5fGbXNKel400hLpv1UO/XfzqJYdApaPQtujrQKPOSoEH
- smDzdnj83TE/GDXjKyN/IQg/bQ+ak4asr8v+q6dZ/rEyKGVqWb5Lf313iEFQVC7GwjV0jHnfliO
- SxWhtQEzmJkxpKriORhzeTQUROZhwncLIqTccmUUHYnsx40CIYviysOBuRicWmbFJRpXz+s9XeV
- ReR58GSV/Ln0gtAUbKEKRmJaammSW2tq1F6TdmHdGL3A26hCz74e0rEZw2UlqOXHiEsG80aDj1g
- FyX3oHKhTKcIC/G7dSgChIRgWBw452GvjlMSuknhX5KjFw9OSp+5nDsDG6gNoNLsvnNyS+rnGh4
- NnfhzjSNqRufaAhHdJvPgA3HvFga4hvlhOT90PNvHbYkzImMiLRbkLxx1i1zA2hZ+fdSwc+UO86
- 1VD2NSdw14UmCFCe+w3a3/00uYQ1nVFbZkyhhUIYaosULJoNww3NoY6PdMdDHgnarAmaAKxUK18
- GO3rGiab5sym99bCW8qbb+xXzSPNkAA4PfK8dEhBcL8wm4lliaX3QrW+sOOSGDhtk5HsYXV+6JM
- LbACGm/GiieXQ4Q==
+ bh=Ese5d3HBbkr9jZAL9hQPKEQNYMvRm3HjFwfg4gYGUDc=;
+ b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrECpKIMicAm1lMSpBho8XtFZXjfQD9sZ8MpHIG
+ Dfv6gLpI36JAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCaxAqSgAKCRDRgEFAKaOo
+ NmYkEACgoswsqczX8e20gaBKukn62PaRl5A1MP2Zm0jZZjA5FOatKY3mC1sL/+095qWh1Smp88w
+ QUjE4fc+dbWzdPM1G/bn/zWmKCiMsRVQbT+buXrHN/bob0RvE1qTXhibwA4yBEEPaOT8/j9eqA5
+ nqVxwuHkPH73j++yua1KZ2nk6waw6mjjAjy0/jDH4UowNoe2xFEma7IrjPq+ula8LKNZ+ugx76h
+ 85Sl6+HdtDyju+jJJT2LXIskHbXQj7xVML8lOEFEZ81tka1nnj7nNTWCF2KIcOjtZIdbqOAIQx/
+ qT+BIZgCa2pVqhhFhgLs7sxE0ssRa0UdAudKAZQ66h4LpvLQWoDODH6R796IfhuMmlcrztUfsJ9
+ nnLIOSA8p04JiTNUow3SNlXkWBjlA9jDLVuTVaasha6b91hMd4AzFWmzmb5Ki/VZ/3Lr1FpsQf8
+ dOn6P4nC2aBE/hPjMxB9rYG3oWoUDkwGv9SRsBTHxo4tHx1xRjCpAnBU3XYXfxasQ714z3dU011
+ r9CFiHqWrSFm3XNHy4vXnsfI6cXrMWPXgRlrtC+TYKUJK/HrH9AxbqVC18NeoGcqvs2IzPYKExv
+ vLQL89fU2gOHqdLC7sJvK0a8BnMGKHKHffFkIhplvpt7QVT6HhQhX3ScA2SBNpsiWJ/EYQXq6Gh
+ kznNzLJFL0IIkwA==
 X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
  fpr=8648725188DD401BB9A0D3FFD180414029A3A836
 X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: quoted-printable
 List-Id: <bitbake-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 02 Dec 2026 14:25:41 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20520
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20521
 
-The new layer.conf format takes a minimal number of variable
-assignments - reflect it in the intro example.
+The new layer configuration format and behavior makes BitBake
+automatically find recipes, bbappends, etc. in a layer as soon as it is
+added to BBLAYERS. Rework this section to explain how a layer is
+expected to be organized. Also remove the last bit about collections, as
+this concepts is now deprecated and one should always have multiple
+layers for overlaying or appending metadata.
 
 Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
 ---
- .../bitbake-user-manual-hello.rst                  | 26 +++++++++++++---------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+ .../bitbake-user-manual-execution.rst              | 59 +++++++++-------=
+------
+ 1 file changed, 25 insertions(+), 34 deletions(-)
 
-diff --git a/doc/bitbake-user-manual/bitbake-user-manual-hello.rst b/doc/bitbake-user-manual/bitbake-user-manual-hello.rst
-index 654196ca2..a9666a507 100644
---- a/doc/bitbake-user-manual/bitbake-user-manual-hello.rst
-+++ b/doc/bitbake-user-manual/bitbake-user-manual-hello.rst
-@@ -306,16 +306,14 @@ Following is the complete "Hello World" example.
-     Move to the ``conf`` directory and create a ``layer.conf`` file that has the
-     following::
- 
--      BBPATH .= ":${LAYERDIR}"
--      BBFILES += "${LAYERDIR}/*.bb"
--      BBFILE_COLLECTIONS += "mylayer"
--      BBFILE_PATTERN_mylayer := "^${LAYERDIR_RE}/"
-+      LAYERNAME = "mylayer"
-+      LAYERVERSION = "1"
-       LAYERSERIES_CORENAMES = "hello_world_example"
--      LAYERSERIES_COMPAT_mylayer = "hello_world_example"
-+      LAYERSERIES_COMPAT = "hello_world_example"
- 
--    For information on these variables, click on :term:`BBFILES`,
--    :term:`LAYERDIR`, :term:`BBFILE_COLLECTIONS`, :term:`BBFILE_PATTERN_mylayer <BBFILE_PATTERN>`
--    or :term:`LAYERSERIES_COMPAT` to go to the definitions in the glossary.
-+    For information on these variables, click on :term:`LAYERNAME`,
-+    :term:`LAYERVERSION`, :term:`LAYERSERIES_CORENAMES` or
-+    :term:`LAYERSERIES_COMPAT` to go to the definitions in the glossary.
- 
-     .. note::
- 
-@@ -325,8 +323,14 @@ Following is the complete "Hello World" example.
-        is compatible, and add the meta-openembedded layer to your project.
- 
-     You need to create the recipe file next. Inside your layer at the
--    top-level, use an editor and create a recipe file named
--    ``printhello.bb`` that has the following::
-+    top-level, create the ``recipes-hello/hello`` directories:
+diff --git a/doc/bitbake-user-manual/bitbake-user-manual-execution.rst b/=
+doc/bitbake-user-manual/bitbake-user-manual-execution.rst
+index 95f040e44..1221d8509 100644
+--- a/doc/bitbake-user-manual/bitbake-user-manual-execution.rst
++++ b/doc/bitbake-user-manual/bitbake-user-manual-execution.rst
+@@ -181,32 +181,42 @@ execution environment.
+ Locating and Parsing Recipes
+ =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+=20
+-During the configuration phase, BitBake will have set
+-:term:`BBFILES`. BitBake now uses it to construct a
+-list of recipes to parse, along with any append files (``.bbappend``) to
+-apply. :term:`BBFILES` is a space-separated list of available files and
+-supports wildcards. An example would be::
++When parsing, BitBake will expect recipes and append files
++(``.bbappend``) to be found in directories matching the following patter=
+n:
+=20
+-  BBFILES =3D "/path/to/bbfiles/*.bb /path/to/appends/*.bbappend"
++.. code-block:: text
+=20
+-BitBake parses each
+-recipe and append file located with :term:`BBFILES` and stores the value=
+s of
+-various variables into the :term:`datastore`.
++   recipes-*/*/<recipe name>_<recipe version>.bb[append]
+=20
+-.. note::
++An example:
+=20
+-   Append files are applied in the order they are encountered in BBFILES=
+.
++.. code-block:: text
 +
-+    .. code-block::
++   meta-foo/
++   =E2=94=9C=E2=94=80=E2=94=80 conf/
++   =E2=94=82=C2=A0=C2=A0 =E2=94=94=E2=94=80=E2=94=80 layer.conf
++   =E2=94=94=E2=94=80=E2=94=80 recipes-example/
++       =E2=94=94=E2=94=80=E2=94=80 example/
++           =E2=94=94=E2=94=80=E2=94=80 example_0.1.bb
 +
-+       mkdir -p recipes-hello/hello
++BitBake parses each recipe and append file it finds and stores the value=
+s of
++various variables into the :term:`datastore`.
+=20
+ For each file, a fresh copy of the base configuration is made, then the
+ recipe is parsed line by line. Any inherit statements cause BitBake to
+ find and then parse class files (``.bbclass``) using
+-:term:`BBPATH` as the search path. Finally, BitBake
+-parses in order any append files found in :term:`BBFILES`.
++:term:`BBPATH` as the search path. Finally, BitBake parses any append fi=
+les
++found.
 +
-+    Then, in the ``hello`` directory created above, use an editor and create a
-+    recipe file named ``printhello.bb`` that has the following::
- 
-        DESCRIPTION = "Prints Hello World"
-        PN = 'printhello'
-@@ -351,7 +355,7 @@ Following is the complete "Hello World" example.
- 
-       $ cd $HOME/hello
-       $ bitbake printhello
--      ERROR: no recipe files to build, check your BBPATH and BBFILES?
-+      ERROR: Nothing PROVIDES 'printhello'
- 
-       Summary: There was 1 ERROR message shown, returning a non-zero exit code.
- 
++.. note::
++
++   The order in which append files are applied is detailed in the
++   :ref:`bitbake-user-manual/bitbake-user-manual-execution:Parsing Order
++   And Priorities` section below.
+=20
+ One common convention is to use the recipe filename to define pieces of
+ metadata. For example, in ``bitbake.conf`` the recipe name and version
+-are used to set the variables :term:`PN` and
+-:term:`PV`::
++are used to set the variables :term:`PN` and :term:`PV`::
+=20
+    PN =3D "${@bb.parse.vars_from_file(d.getVar('FILE', False),d)[0] or '=
+defaultpkgname'}"
+    PV =3D "${@bb.parse.vars_from_file(d.getVar('FILE', False),d)[1] or '=
+1.0'}"
+@@ -234,25 +244,6 @@ in the cache and the recipe and class files have not=
+ changed, BitBake is
+ able to use the cache. BitBake then reloads the cached information about
+ the recipe instead of reparsing it from scratch.
+=20
+-Recipe file collections exist to allow the user to have multiple
+-repositories of ``.bb`` files that contain the same exact package. For
+-example, one could easily use them to make one's own local copy of an
+-upstream repository, but with custom modifications that one does not
+-want upstream. Here is an example::
+-
+-  BBFILES =3D "/stuff/openembedded/*/*.bb /stuff/openembedded.modified/*=
+/*.bb"
+-  BBFILE_COLLECTIONS =3D "upstream local"
+-  BBFILE_PATTERN_upstream =3D "^/stuff/openembedded/"
+-  BBFILE_PATTERN_local =3D "^/stuff/openembedded.modified/"
+-  BBFILE_PRIORITY_upstream =3D "5"
+-  BBFILE_PRIORITY_local =3D "10"
+-
+-.. note::
+-
+-   The layers mechanism is now the preferred method of collecting code.
+-   While the collections code remains, its main use is to set layer
+-   priorities and to deal with overlap (conflicts) between layers.
+-
+ .. _bb-bitbake-providers:
+=20
+ Providers
 
--- 
+--=20
 2.56.0
 
