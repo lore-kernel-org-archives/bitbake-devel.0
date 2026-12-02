@@ -1,95 +1,83 @@
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.30860.1796193148300129843
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.35029.1796215055731429645
  for <bitbake-devel@lists.openembedded.org>;
- Tue, 01 Dec 2026 22:32:28 -0800
+ Wed, 02 Dec 2026 04:37:36 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=l99jltSu;
- spf=pass (domain: gmail.com, ip: 74.125.82.43, mailfrom: ragaprasanth@gmail.com)
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1a3c08d6928so19551329c88.0
-        for <bitbake-devel@lists.openembedded.org>; Tue, 01 Dec 2026 22:32:28 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=RUmETRqK;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.46, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so163811495e9.1
+        for <bitbake-devel@lists.openembedded.org>; Wed, 02 Dec 2026 04:37:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796193147; x=1796797947; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7OfaH4tRN2XRXMo8bkQmw2pOJjxHtglXNXzIyYEcKLk=;
-        b=l99jltSubfKb0lJrbywMlYDsry80CL1ip4S7NGdM8Ys03ntVe6GtRjV7lPJ52dO/pq
-         vGet4Lzoafpl2Hvvd5XX2p+CdQ9AQY18BSPi1lsMaOUpbuMEaUmBsWRG9y+i828tywN4
-         TFolaliGua6Z58m5GuHHEGwMe/ugM5ZKby/hIeVTFECB2zbvEuwwijPihdu4ZgZH2xUy
-         z/+jbq4ag6IeCW4VTLMEEFIB+NhJn+h4Lq5n06HKk5fD+nBE3nfeaSpzetxa7CfGV2ci
-         JrCOUxPK24mNfwzYq13k7KdM2hYQYe7gL/XYNVD6kGg9k6Zs2lBXeKAlf2c40zhbA3U7
-         1nIA==
+        d=linuxfoundation.org; s=google; t=1796215054; x=1796819854; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FxweD5cQ/qd1mU+VMV+wrxuRsLJGkHoW2DG1skZ1xAg=;
+        b=RUmETRqKiDFc8ScZXnHdNiKbBwcDwglacQKJE7JqRVBbw43loa/41uy0pN6+lP42sZ
+         eTEkuR5unmON7aHBDH0v+nq+ZXr69GRa/QWq0BBPTH+FmZRKd2pPZT9tovVD6U766Yua
+         vuaWJB3TepPT0Oe8OeBG9IjDiTNwNtR7WtqEU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796193147; x=1796797947;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7OfaH4tRN2XRXMo8bkQmw2pOJjxHtglXNXzIyYEcKLk=;
-        b=qSWb0jd5X/hysrBoTEOPIa20aU/lanA1nrshcIeEGI0QFGWiylZZnb/H0DHza4iBVQ
-         5U6UJYwyL+QNxKIkTg4Vpd6j++yRJZrvsIBu8PvjTbKZ4mbaXczUowy1g34nLpareb8F
-         9kS9YTOBxPBc2qC4SMiFMQeZHgK1uP5V1024Oty9888or0Eb1OKddt4+0sGBNb6zU7D1
-         DnlSEW+pqL7T6WxXVgMy4SniET5s2IWRKKCVsGLYxk6bi+kqgaecO8nzyjwWsMsgrdKb
-         dJAJC8TfmCxDqsfH/GkvZAdjx7hWMwud/c2oO+0myaNryRizdu+YmYjOoDnizty1Hvhs
-         oH2w==
-X-Gm-Message-State: APuU4Z/N2ReruWA0nUhJKR+c74MH7kRLczgSuEVVUW+dIKFRLTfp4qww
-	EiAErvPKLgiCbmBaFcy/smT7MNpr/wGsxQghwNX2fX000EssWwmeD9gGwY3iBw==
-X-Gm-Gg: AZFdTZeZpDi7IMh5fdU3XTOXYYSR+sCLFMeq7eFy4I1+eCAu0GqvxmTnagTj6BoPWCh
-	VqneV7LYd7x8TXBLsz0c8uG8lXBOqH0t1ejnc7+smPjMCutKdG6JTPdwtVmr/PvKewzxzbdyUwX
-	k4Af8ozgKGCLO7hUkldCQp26FOFBcEeqIWPZ20/Z6wAQ6vEXoT0pnt4MXB9FerEvNIRcK6kbKMx
-	OszSNlH8mKX3O/9q8wY/1GIUUF4RbR5YIR2ehgW4qaMMqhHIf4h6yvCdbjRSufJgXgoxdZgGDiS
-	nos50cYQ+9pTAuGbW85aPrmNxOlR8hxpWTD9f2x86IOtIhyTaDMNz9MuzsO4VSmh4vmg7W5IeDw
-	D2WGveD1V6TWAb4/vb4xeL0jM/nKZ6ZAqMyBToQM89OnvjzTX3lPTkKD5Dj8WGUH9kDIns6xUnr
-	LYiEvJRhtxk6B8x/vgsgzbZkeWh/JYI6W630YzCS+8uOTVwU+8+KnG9evQsT57RSryDggFIiR4U
-	rHN12e2mZ/T2nLinN6Jyt2fYdoJbE9pdKsQm0qw4As9tQRP8g8OX2v8jDwVJLA5fL/yKjKVfBGU
-	Ov44clrOBvlYgWQ5UW18VdvX4/xqyohvik7nzPK4jt/RnMchvK2uP27rXobZxrMteFUF3ce5KVY
-	T2nkxksiQJuk=
-X-Received: by 2002:a05:693c:8817:20b0:387:312c:1d5f with SMTP id 5a478bee46e88-387312c1dccmr1461399eec.21.1796193147532;
-        Tue, 01 Dec 2026 22:32:27 -0800 (PST)
-Return-Path: <ragaprasanth@gmail.com>
-Received: from prasanth.alps.lineo.co.jp (vpn1.lineo.co.jp. [203.141.200.204])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm76667738eec.17.2026.12.01.22.32.26
+        d=1e100.net; s=20260707; t=1796215054; x=1796819854;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=FxweD5cQ/qd1mU+VMV+wrxuRsLJGkHoW2DG1skZ1xAg=;
+        b=m2oIURg+dt9ekwACSrDYxgqaVzCHfoSzm/my7xknjp79wePNRPZbVJEJVWZnQIGNc0
+         Bad4os6x4MXJUCjnic5eYViLkI5pAI9KKWxcKQAvKOGbMQ4IaEGiDicHhfR0AHWFF4bz
+         Bq3s+37xCNY2wz2V8LJdrx0Z82XqZ3QGWtRrMjnCwuVcRF65d9keI1ygi7DueGtPZMNk
+         HnyxvXGkZNuJNlfs6kMyqR1gIMw1I4AuHuXiusoGwcbUmMkK37kV/lS2sDqzJ29jIas5
+         /3Bdd+Llwc6ytH/1YIt4HVtx7M/mxeoajOlwZfzy6dUaUyN89XdfkmlPxVboO5CwEA2A
+         cTLg==
+X-Gm-Message-State: APuU4Z8WCzQpTD6H6pIUVtAerNebExxCQ3KLwJ0V7FAn9EJdkaF6X0w1
+	dyerj1PhbrcU/jFaiZqRSPyrgZzVqpu29LfjaxOEWT2/XSgNopVt3790CZDnbGT6kBqANgbsEGq
+	MGOLoaUY=
+X-Gm-Gg: AZFdTZesaNtJjRTRNMIyl7H5qi5hJTceinxeW+r4wIRmTPnZi+XWtHw3hQTn9lXHt8i
+	52c8FomBP7+6zm7qgA3bfu3MHF5yXPbZaXhCTA6DN3jIF20Zh5yCGTru4q8J/K7hA3NHeNLbXD/
+	0Rre29V1kHEF9u/haSOXJBJT5kv8OZceNctuPSAULFpvWW3+Yh/CtZyPRd8cy+v0t+Z6fE+lCBu
+	ueZ2OovGslU53qLRkMh7H1pPRB/+fmV4jVRY5qngf55a1YGthlQRHckRwrqWVLCLfDvo8eDJWNC
+	zBHS6UzOKzcv0/6KNi4p1BlGEUO16acTQ1Ev1OGVnDjP/x5aZoSZJRjn/iEnZJAouRHQcurdm1K
+	r5cKuizDv6K8bSFzNDHvW043ld3lYEfQFYkXPzycjdPR02KG78JD6gflITCLzyyY0tywBpIi7OJ
+	abNLgXJ+4Dw6hmpF8LJIZHErFwTsbEGMLcORVsF7UTK5DsjWunnbv9ksdhZxc9rJ3+OZ2IJ+cP8
+	xkHF5Z2d1LktMKhxJd6LygXsUJFTzMBGnIxJJs5mdKqKkOfEwvjh9brXkcnvp9aUYyCIEiMs4pf
+	TzO+cwFrKsyJCE9NSeMhQeQvISVjxZeAyk1vc5Mm6L6atLKQZrVZIWJDKQ==
+X-Received: by 2002:a05:600c:154c:b0:4bb:6a78:7c42 with SMTP id 5b1f17b1804b1-4bb887c3428mr798042225e9.1.1796215053694;
+        Wed, 02 Dec 2026 04:37:33 -0800 (PST)
+Return-Path: <richard.purdie@linuxfoundation.org>
+Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:4afb:ca07:c420:e54d])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b39b6sm1023614955e9.12.2026.12.02.04.37.32
+        for <bitbake-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 22:32:27 -0800 (PST)
-From: Prasanth R <ragaprasanth@gmail.com>
+        Wed, 02 Dec 2026 04:37:32 -0800 (PST)
+From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: bitbake-devel@lists.openembedded.org
-Cc: Prasanth R <ragaprasanth@gmail.com>
-Subject: [PATCH] utils: fix NameError in profile_function()
-Date: Wed,  2 Dec 2026 15:32:19 +0900
-Message-Id: <20261202063219.3544589-1-ragaprasanth@gmail.com>
-X-Mailer: git-send-email 2.34.1
+Subject: [PATCH] cookerdata: Don't show a warning for BB_LAYER_FILTER_FUNC
+Date: Wed,  2 Dec 2026 12:37:31 +0000
+Message-ID: <20261202123731.697628-1-richard.purdie@linuxfoundation.org>
+X-Mailer: git-send-email 2.55.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 02 Dec 2026 06:32:30 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20512
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 02 Dec 2026 12:37:43 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20513
 Content-Type: text/plain; charset="utf-8"
 
-With "bitbake -P main" (or "-P idle") the profile is written, but the
-server then fails with "NameError: name 'serverlog' is not defined",
-because serverlog() is in bb.server.process. Call it from there, as
-bb.utils already does elsewhere.
+BB_LAYER_FILTER_FUNC is handled specially and we shouldn't show a warning when
+it is set.
 
-Tested with "bitbake -P main -p": the server now exits cleanly and logs
-where the profile was saved.
-
-AI-Generated: Uses Claude
-Signed-off-by: Prasanth R <prasanth.r@lineo.co.jp>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- lib/bb/utils.py | 2 +-
+ lib/bb/cookerdata.py | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/bb/utils.py b/lib/bb/utils.py
-index 046bf4b..6210db2 100644
---- a/lib/bb/utils.py
-+++ b/lib/bb/utils.py
-@@ -1488,7 +1488,7 @@ def profile_function(profile, function, output_fn, process=True):
-         prof.dump_stats(output_fn)
-         if process:
-             process_profilelog(output_fn)
--            serverlog("Raw profiling information saved to %s and processed statistics to %s.report*" % (output_fn, output_fn))
-+            bb.server.process.serverlog("Raw profiling information saved to %s and processed statistics to %s.report*" % (output_fn, output_fn))
-         return ret
-     else:
-         return function()
--- 
-2.43.0
-
+diff --git a/lib/bb/cookerdata.py b/lib/bb/cookerdata.py
+index bfde5af0681..0078d0c0351 100644
+--- a/lib/bb/cookerdata.py
++++ b/lib/bb/cookerdata.py
+@@ -531,7 +531,7 @@ class CookerDataBuilder(object):
+             for layer in sorted(datastores):
+                 ld = datastores[layer]
+                 for var in ld:
+-                    if var.startswith(("LAYERNAME", "LAYERDEPENDS", "LAYERRECOMMENDS", "LAYERVERSION", "LAYERSERIES_COMPAT", "LAYERSERIES_CORENAMES", "LAYERDIR",  "LAYER_FRAGMENT_RECOMMENDS_ANY", "LAYER_PASSTHROUGH_VARS_PREFIXES")):
++                    if var.startswith(("LAYERNAME", "LAYERDEPENDS", "LAYERRECOMMENDS", "LAYERVERSION", "LAYERSERIES_COMPAT", "LAYERSERIES_CORENAMES", "LAYERDIR",  "LAYER_FRAGMENT_RECOMMENDS_ANY", "LAYER_PASSTHROUGH_VARS_PREFIXES", "BB_LAYER_FILTER_FUNC")):
+                         continue
+                     if var.startswith(("BBFILE_COLLECTIONS", "BBFILE_PRIORITY", "BBFILE_PATTERN")):
+                         bb.warn("Support for %s was removed and the variable is being ignored but is set by layer %s" % (var, layer))
