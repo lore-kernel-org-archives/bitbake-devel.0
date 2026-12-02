@@ -1,85 +1,134 @@
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.37213.1796221528998115871
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.36794.1796221533393408539
  for <bitbake-devel@lists.openembedded.org>;
- Wed, 02 Dec 2026 06:25:29 -0800
+ Wed, 02 Dec 2026 06:25:33 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=MKcZ9g0k;
- spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: antonin.godard@bootlin.com)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=Igtz5lgc;
+ spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: antonin.godard@bootlin.com)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 9B05F4E41845
-	for <bitbake-devel@lists.openembedded.org>; Wed,  2 Dec 2026 14:25:26 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 9A266C01332
+	for <bitbake-devel@lists.openembedded.org>; Wed,  2 Dec 2026 14:25:42 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6831E6075F;
-	Wed,  2 Dec 2026 14:25:26 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CB34111EA1B47;
-	Wed, 02 Dec 2026 15:25:24 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9BAB16075F;
+	Wed,  2 Dec 2026 14:25:31 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E866E11EA1B4F;
+	Wed, 02 Dec 2026 15:25:30 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796221526; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=cQjHtVyAptllcU1Q9GTvkAgtW/jy/IHis16Al/gZNhc=;
-	b=MKcZ9g0ky6vEza1QJVk+TSHlHeL/GvJ77Db9CdTPqnvj7VLWBtNb33015kRMpHg6Rvc8wg
-	MV/e9pilKvKX9YrTwcmtM1HZs0Guae2pRVuCtumhjmaYVgOUTRYg2cATRkaxP4L1aRuz/h
-	4mzJwBjMVhpVBcpW8Ii4JTZ5K9oLL3i1f3YDtxIhj5Ur5oZFmU1U/IfpDqQsMQszcj9vY3
-	mYg93An7P9ibkvpSpTx4MaRYVBQbPU7WECnLLYNWPIt/dYUDUjvVZTFGjC4JuZyYr5uYDc
-	n1MYZSn4UTq8LHsVAtUOXg664Bc39ur4X76E5fHuhQw6oqLPHUHrbmc9t3lxPw==
+	t=1796221531; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=0gsZQYeZzH1vb7ZehhOrODvVFMlHUH2BrChcWS2k7S0=;
+	b=Igtz5lgcZnrVyX97sdvKc8+JTp9DNkU1pC37kNUP7qXyORkImtAn52ec02oNOvIameqtGx
+	CGazoRF8aDAMcmloYvgAZy0bf2absikgAe8xHZKJy2XyaxQ2+tQ4ewZbcujRA32VoYnxoL
+	f3Rdgbd8yhy6IJ8CuCEnLtu6GabVg/A8nV7V28IN4rsIiATQfadWmTeIMPfdOKbf+OZL4E
+	TZKeG7Ms24+QU0cCxgI0AM5WQBiaDclVwwD01zGuVjyt4BmfDDHO3pLe1D8pijwvwtQ4L4
+	I+0tpnXaEc9U7r76t328Q0okXzen8J3gRROpGkSBlCJIPP6X9yoW16nn0xYLCw==
 From: Antonin Godard <antonin.godard@bootlin.com>
-Subject: [PATCH 0/9] doc: refresh after layer configuration format changes
-Date: Wed, 02 Dec 2026 15:25:03 +0100
-Message-Id: <20261202-layer-conf-doc-changes-v1-0-266a5f5d51ad@bootlin.com>
+Date: Wed, 02 Dec 2026 15:25:11 +0100
+Subject: [PATCH 8/9] doc/bitbake-user-manual-execution: add a Dynamic
+ Recipes section
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBCF4auUWTuQNFCiVxEXyWSiI5JIxopSe
- ndju/zgvX8B5SascBoWaPwWlVo67GEAuoVyZZTUDaMZJ2udwUf4ckOqJWOqhPtI0VufYzi6xOS
- gn5+Ns3y28PmyW+d4Z3r9a7CuPx3vLz56AAAA
-X-Change-ID: 20261130-layer-conf-doc-changes-818fba93dec3
+Message-Id: <20261202-layer-conf-doc-changes-v1-8-266a5f5d51ad@bootlin.com>
+References: <20261202-layer-conf-doc-changes-v1-0-266a5f5d51ad@bootlin.com>
+In-Reply-To: <20261202-layer-conf-doc-changes-v1-0-266a5f5d51ad@bootlin.com>
 To: bitbake-devel@lists.openembedded.org
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  docs@lists.yoctoproject.org, Antonin Godard <antonin.godard@bootlin.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1437;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2298;
  i=antonin.godard@bootlin.com; h=from:subject:message-id;
- bh=iuhOEjzFSJOt4lW1e+bjApKZgiODAMzo6symU0of/r4=;
- b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrECpIiuZEiE+oaXCGbmpKhitycKEEsntKQcEdP
- Tzqs6UoL6GJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCaxAqSAAKCRDRgEFAKaOo
- NhQDEACvb0U3NvKlUndGWKTPfmtq8I8zVnA+Gna0oksVjbwCYBgZ4J+Aw2dmaZoxUf7f92vvKA3
- VQkykIcbXXGMiHGRUgxp56OL4tjJrQsGnoLI/BMU/5ZJ0vvcCrfthyNfgsPlf05tDuSoX23LEk1
- z4wELIJ2Yy6JX/WxEtz77iesAUfikUJ8pdtn+VuROhgAZo3d9tWOj7HIiOqpLRSiIWDZDAe+Bc5
- ZaNQFAl6NEAlYSR/Ji5wksT/lbX19aUFhftO7RmxpehbGeqSvW9rR7m0ll6J3lcv7Cr9nmYboBV
- 3SLQ8bFOy7A0GueGQRH25BL52xgPDK2a9DR8i1xMid/gt9L8VNmsY+jA3i/iyEInmPPAcyfJMEu
- LQmH13hziYG9zMiK376py90eJs9Z1riMZcaBEqSq8L+MLyhUEJGiUZ399SQwnNSOjUs/ZIF3pZB
- 2BsAEYGFpeNph5qnuVrsKG1/l5259+eYBpR5sKtbPiPVT6CXL/py7yQIJ5xcgxXFPjx16r9mTMe
- TF8JJn0Md8NqdWSZL3TmnfiMRCq7t1++rkg2sfPh2YGs7RkioP3CzQ7Sqco5/rLbO0qO2J6/bQs
- qiBz9iGTGpFL6s0mHTtVuZn6/l0ATNag+BWO9k5U29oLHjKHDZwP8sxq8i8WhHW+/T5ipuevgoC
- sNFbkvC69Vs+nmQ==
+ bh=wBUtMmfF8sz1L/Gpoqs2OcoMRUyEYHuz6wiDjUTuc80=;
+ b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrECpL4fUDtXMq04mAIJKg/yS5V7jXrz7QznkqW
+ 8irP7cU6K6JAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCaxAqSwAKCRDRgEFAKaOo
+ NoerEACiRh5adR3W22uTqh1BJMldiq8TbeAqP/2XwQ6dE0F/zvio93O6/6H4N93cgthb7ycXd42
+ 53cSqIV/NOHJC2Kt8qVn2oNoXlR6jzOhppHSI9JUNBE1yJCFkmJH18PMQUQ0TPd/Z4uylYtWZxt
+ BugXeFU1rQYXMo1TgUGerWvATfMZ3nCBfJMF5J6aokxQqj+bpIn9dOrtIMzHQ4IEeLoEIaJj2wl
+ DNWS++yy/qRf2PItQCio3J9/cjl7fXZNWgYmqF9XTg6W3VQPef/MiDT/fbXuTkN17lHFIbgdQay
+ 5J+FbIU/73+qJNSwWYTN7FRav3aphlkHt8slMRnlTvZv0c9oq+hwzooXwKhC3Pbzjk+WeaToKOQ
+ B9Vp3LlyBoKjyZ0nvv+ENk88r30JWdtJiljfw9iXTuVaqLDN1iFsfxFQ5pXtK9LdV6lv/g770yh
+ NtzSX7/OECRqJH7vAhKDL4huvC5DpWnJXS+azmBo3vt+/8mwhQjUxfAqmgj0nroylv12cAco261
+ 63TnQ/sFFcdidFIxnLpJA3HF/HkWX6tIpy/vOnS486FV7MgMXoUszoxLAD7+fDVLrx9F3C1I866
+ dOf/Cgw3kYLN0vOV9gV3uuFPY8TdgPJOk4MBzaMzrB8EP08bT9+l6hiUjvz4UxwdojS8/F764PY
+ fHugq4o130OBwRg==
 X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
  fpr=8648725188DD401BB9A0D3FFD180414029A3A836
 X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: quoted-printable
 List-Id: <bitbake-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 02 Dec 2026 14:25:41 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20514
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20522
+
+Add a section explaining the "dynamic recipes" concept (named after the
+dynamic-recipes directory name), how it works and how to organize files
+in this directory.
 
 Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
 ---
-Antonin Godard (9):
-      doc/bitbake-user-manual-ref-variables: document LAYERSERIES_CORENAMES
-      doc/bitbake-user-manual-ref-variables: rework the DEFAULT_PREFERENCE definition
-      doc/bitbake-user-manual-ref-variables: refresh LAYER* variables
-      doc/bitbake-user-manual-ref-variables: BBMASK: refresh definition
-      doc/bitbake-user-manual-ref-variables: drop documentation for BBFILES_DYNAMIC
-      doc/bitbake-user-manual-hello: refresh the layer creation walkthrough
-      doc/bitbake-user-manual-execution: refresh the Locating Recipes section
-      doc/bitbake-user-manual-execution: add a Dynamic Recipes section
-      doc/bitbake-user-manual-execution: add a Parsing Order and Priorities section
+ .../bitbake-user-manual-execution.rst              | 37 ++++++++++++++++=
+++++++
+ 1 file changed, 37 insertions(+)
 
- .../bitbake-user-manual-execution.rst              | 149 ++++++++++++++++----
- .../bitbake-user-manual-hello.rst                  |  26 ++--
- .../bitbake-user-manual-ref-variables.rst          | 152 ++++++++++-----------
- .../svg/layer-dependencies-1.mmd                   |  14 ++
- .../svg/layer-dependencies-1.svg                   |   1 +
- .../svg/layer-dependencies-2.mmd                   |  15 ++
- .../svg/layer-dependencies-2.svg                   |   1 +
- 7 files changed, 236 insertions(+), 122 deletions(-)
----
-base-commit: 4a1b464811e14dd8ad311e86d7299c8d98dd4428
-change-id: 20261130-layer-conf-doc-changes-818fba93dec3
+diff --git a/doc/bitbake-user-manual/bitbake-user-manual-execution.rst b/=
+doc/bitbake-user-manual/bitbake-user-manual-execution.rst
+index 1221d8509..7fdf61c23 100644
+--- a/doc/bitbake-user-manual/bitbake-user-manual-execution.rst
++++ b/doc/bitbake-user-manual/bitbake-user-manual-execution.rst
+@@ -244,6 +244,43 @@ in the cache and the recipe and class files have not=
+ changed, BitBake is
+ able to use the cache. BitBake then reloads the cached information about
+ the recipe instead of reparsing it from scratch.
+=20
++Dynamic Recipes and Append Files
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D
++
++"Dynamic" recipes and bbappends are *always* located in the ``dynamic-re=
+cipes/``
++directory of a layer, located at the root of the layer. This directory c=
+an be
++used to add additional recipes and bbappends that should be parsed *if a=
+nd only
++if* another layer is part of the currently enabled layers (part of :term=
+:`BBLAYERS`).
++
++.. note::
++
++   Before BitBake version 2.22, this feature used to be called "dynamic
++   layers".
++
++The expected content of ``dynamic-recipes`` is to have one directory nam=
+ed after
++the layer name (:term:`LAYERNAME`) for which you need to include dynamic
++metadata.
++
++For example, the following ``example_0.1.bbappend`` file below only appl=
+ies when
++the ``meta-bar`` layer is part of the enabled layers (in :term:`BBLAYERS=
+`):
++
++.. code-block:: text
++
++   meta-foo/
++   =E2=94=9C=E2=94=80=E2=94=80 conf/
++   =E2=94=82=C2=A0=C2=A0 =E2=94=94=E2=94=80=E2=94=80 layer.conf
++   =E2=94=94=E2=94=80=E2=94=80 dynamic-recipes/
++    =C2=A0=C2=A0 =E2=94=94=E2=94=80=E2=94=80 meta-bar/
++    =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=E2=94=94=E2=94=80=E2=94=80=
+ example_0.1.bbappend
++
++The file organization of ``meta-bar/`` is up to the user. BitBake will
++recursively try to find recipes or append files in this directory.
++
++.. note::
++
++   The ``dynamic-recipes/`` directory cannot contain classes or configur=
+ation
++   files. Its content is limited to recipes or bbappends.
++
+ .. _bb-bitbake-providers:
+=20
+ Providers
+
+--=20
+2.56.0
 
