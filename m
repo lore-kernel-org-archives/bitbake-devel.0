@@ -1,123 +1,124 @@
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.37221.1796221531337234234
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.37223.1796221531970597834
  for <bitbake-devel@lists.openembedded.org>;
- Wed, 02 Dec 2026 06:25:31 -0800
+ Wed, 02 Dec 2026 06:25:32 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=wW9OKog1;
- spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: antonin.godard@bootlin.com)
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=RDO8Lcf4;
+ spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: antonin.godard@bootlin.com)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id EDC031A18E4
-	for <bitbake-devel@lists.openembedded.org>; Wed,  2 Dec 2026 14:25:29 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 9558E4E41846
+	for <bitbake-devel@lists.openembedded.org>; Wed,  2 Dec 2026 14:25:30 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C2A506075F;
-	Wed,  2 Dec 2026 14:25:29 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 19DFD11EA18CB;
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6CC626075F;
+	Wed,  2 Dec 2026 14:25:30 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9E19711EA1B48;
 	Wed, 02 Dec 2026 15:25:29 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
 	t=1796221529; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=YPPsFKwTiJm3jveJ/FmtivOFrD9XlOI8euAGJyH4Y+I=;
-	b=wW9OKog1+lWpfRRBse4uJHQGfpFztZImLhL4JWvuWwV+ru2ezMKb7zAsPU9/DtEygoRgHn
-	cBghwuvBAujEFNruE4kfkIuLIjEhSVHv1QWHniAbihmd1hIUVCC14+LGUy6RNa3DOUF73Y
-	K7AgUF2TplSyQr7LX+zDWnzHLxtxaof9LFn+4gx/amdr2Tz0H84c/wcfGQHMlxq3RWNVyw
-	C7hRcUVvL7dHiGDD/FuMk2++3uPVDFlantZvjtUD/1isRI/7vTmQuGYpvTeLab5PCK+/9i
-	oZyks1nAd3YI9hBPhneo6TrhuXif/cUx8JU32P2elsBkK8ftnnlb/mZVBc4sYg==
+	bh=RiV+HrKFHxNZ9Wvr7HkpAOC/7HTwTJSIsnbdd116RPg=;
+	b=RDO8Lcf4ORwXuL8VlAc8CWgparhNWkihRosP10YpaOHocrkW2+MRG+A/3tkvR91RnkZK6O
+	b3KD5tomYM/JLybFLFL0oZL69nTvZqhcZG5bH1CztloUHD1MDWGH3YczArOuzEMl3AWaPM
+	GS1nb3vvF9X9PmAULzkpTi3tG8nN0nPT7emagZWYvxJEgmobP9LBSfmCg7tcRCTeOze0fM
+	1kC+e35Zw/IXgJgTpZs9+AyOwHPStC0JXr4/zwj2Clk6h9DyI55gREsn3n5qryzD0yksb+
+	1a1UZDkOL0xF8PCD90G1+Qumcl6nKb8lObxZQ8iezlEybOXlwkG5t2tIbEJELw==
 From: Antonin Godard <antonin.godard@bootlin.com>
-Date: Wed, 02 Dec 2026 15:25:08 +0100
-Subject: [PATCH 5/9] doc/bitbake-user-manual-ref-variables: drop
- documentation for BBFILES_DYNAMIC
+Date: Wed, 02 Dec 2026 15:25:09 +0100
+Subject: [PATCH 6/9] doc/bitbake-user-manual-hello: refresh the layer
+ creation walkthrough
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-layer-conf-doc-changes-v1-5-266a5f5d51ad@bootlin.com>
+Message-Id: <20261202-layer-conf-doc-changes-v1-6-266a5f5d51ad@bootlin.com>
 References: <20261202-layer-conf-doc-changes-v1-0-266a5f5d51ad@bootlin.com>
 In-Reply-To: <20261202-layer-conf-doc-changes-v1-0-266a5f5d51ad@bootlin.com>
 To: bitbake-devel@lists.openembedded.org
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  docs@lists.yoctoproject.org, Antonin Godard <antonin.godard@bootlin.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2781;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2668;
  i=antonin.godard@bootlin.com; h=from:subject:message-id;
- bh=dDBS2m27BN+MeETwf0EUdtW3n0fNji1wXmXab43Es98=;
- b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrECpKXGCXGYdhKcQomT5wDkbarrPk76trOFTe/
- +hjnuivYSKJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCaxAqSgAKCRDRgEFAKaOo
- NkFuEACkdI6tx1b6JfYVA2qvMFM4FCMk4JoUO0wBFLQ18NTaG9UIG+E7z7Dcsn4D35Lsu7IygMo
- KdeFDnXLLGOJTXlTELubciP03sRDeawE8CmJ8flYnF8Y15OGjU9u0ocxyDPHZxL6r1O7xQywMQ8
- 9Wxpt90Hk5Bn/shHkKrhyVSEi2HBR5/6ukcW5a3KkVpX2zdTx47ZxlUkv9ESW+f1kuKFy3aetbh
- eZi2SRIvZE5Z9RyFaL+E38iN4NXQfkSy950SZVDiGJDa66YSpy8GNbBnciyB05qqZx3WdTsXZLJ
- cjhTomszfnnq7KavPBz0luOCiue1LGPQ+zgeMwe4WMuaFa8DlaRfWXK22yI+51t9+0q7uUlXG0p
- Lp0qgK22XA+oOWJOByozXuBAZUETqmdEcsJbt7Hk6IxTk4ONOSTt+98akR2H3e+lEcPV3XPrgPN
- xS3HIEADgP9m+Vez1mcOG7ipz0+1TjIjoznrrYCO8Zz3pPOGc7sdXTVWKX9bvbPH4bp31oc4ojm
- g/fGZ7xQEWakzRl15Igr+yUXuks90/XnyL9lxBVmaQk0nedaEkbqu9wT8mxNYDXYZDseT+d60p3
- 254ine6DwwnlKzlzrTa8F2fzl/4XnEeaDFWj+KK1Ou8/yI7XTk62bSc0tV+Hpg9V2i1Xb8XSAge
- ueYcdykkA+7D3Lg==
+ bh=VPctjN29Xz4yq+7jrdzcK+UMRqGVKE1rHSIKHIQu/mg=;
+ b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrECpKPLYTO7ETgwdmzEHNvNmFb8ulHPR37t7Dy
+ GWHtG1vh3+JAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCaxAqSgAKCRDRgEFAKaOo
+ Nm6WD/0UT869Y85EBQkDumey4vfyUZ5mwlkxtd1d47blAIZ1F8y0N/Lw6NqLv7KTRreHF32jDAK
+ lyhSshFH4cYuu5ZkOLpxtLNA9efywjm5fGbXNKel400hLpv1UO/XfzqJYdApaPQtujrQKPOSoEH
+ smDzdnj83TE/GDXjKyN/IQg/bQ+ak4asr8v+q6dZ/rEyKGVqWb5Lf313iEFQVC7GwjV0jHnfliO
+ SxWhtQEzmJkxpKriORhzeTQUROZhwncLIqTccmUUHYnsx40CIYviysOBuRicWmbFJRpXz+s9XeV
+ ReR58GSV/Ln0gtAUbKEKRmJaammSW2tq1F6TdmHdGL3A26hCz74e0rEZw2UlqOXHiEsG80aDj1g
+ FyX3oHKhTKcIC/G7dSgChIRgWBw452GvjlMSuknhX5KjFw9OSp+5nDsDG6gNoNLsvnNyS+rnGh4
+ NnfhzjSNqRufaAhHdJvPgA3HvFga4hvlhOT90PNvHbYkzImMiLRbkLxx1i1zA2hZ+fdSwc+UO86
+ 1VD2NSdw14UmCFCe+w3a3/00uYQ1nVFbZkyhhUIYaosULJoNww3NoY6PdMdDHgnarAmaAKxUK18
+ GO3rGiab5sym99bCW8qbb+xXzSPNkAA4PfK8dEhBcL8wm4lliaX3QrW+sOOSGDhtk5HsYXV+6JM
+ LbACGm/GiieXQ4Q==
 X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
  fpr=8648725188DD401BB9A0D3FFD180414029A3A836
 X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 02 Dec 2026 14:25:40 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20519
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 02 Dec 2026 14:25:41 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20520
 
-This variable no longer needs to be set, in fact BitBake now expects
-dynamic metadata to be stored in "dynamic-recipes" at the root of the
-layer, and doesn't need to set BBFILES_DYNAMIC for that to work. Drop
-the docs for it.
+The new layer.conf format takes a minimal number of variable
+assignments - reflect it in the intro example.
 
 Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
 ---
- .../bitbake-user-manual-ref-variables.rst          | 39 ----------------------
- 1 file changed, 39 deletions(-)
+ .../bitbake-user-manual-hello.rst                  | 26 +++++++++++++---------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst b/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
-index 5b163b74e..d05c901f4 100644
---- a/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
-+++ b/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
-@@ -931,45 +931,6 @@ overview of their function and contents.
-       For details on the syntax, see the documentation by following the
-       previous link.
+diff --git a/doc/bitbake-user-manual/bitbake-user-manual-hello.rst b/doc/bitbake-user-manual/bitbake-user-manual-hello.rst
+index 654196ca2..a9666a507 100644
+--- a/doc/bitbake-user-manual/bitbake-user-manual-hello.rst
++++ b/doc/bitbake-user-manual/bitbake-user-manual-hello.rst
+@@ -306,16 +306,14 @@ Following is the complete "Hello World" example.
+     Move to the ``conf`` directory and create a ``layer.conf`` file that has the
+     following::
  
--   :term:`BBFILES_DYNAMIC`
--      Activates content depending on presence of identified layers.  You
--      identify the layers by the collections that the layers define.
--
--      Use the :term:`BBFILES_DYNAMIC` variable to avoid ``.bbappend`` files whose
--      corresponding ``.bb`` file is in a layer that attempts to modify other
--      layers through ``.bbappend`` but does not want to introduce a hard
--      dependency on those other layers.
--
--      Additionally you can prefix the rule with "!" to add ``.bbappend`` and
--      ``.bb`` files in case a layer is not present.  Use this avoid hard
--      dependency on those other layers.
--
--      Use the following form for :term:`BBFILES_DYNAMIC`::
--
--         collection_name:filename_pattern
--
--      The following example identifies two collection names and two filename
--      patterns::
--
--         BBFILES_DYNAMIC += "\
--             clang-layer:${LAYERDIR}/bbappends/meta-clang/*/*/*.bbappend \
--             core:${LAYERDIR}/bbappends/openembedded-core/meta/*/*/*.bbappend \
--         "
--
--      When the collection name is prefixed with "!" it will add the file pattern in case
--      the layer is absent::
--
--         BBFILES_DYNAMIC += "\
--             !clang-layer:${LAYERDIR}/backfill/meta-clang/*/*/*.bb \
--         "
--
--      This next example shows an error message that occurs because invalid
--      entries are found, which cause parsing to fail::
--
--         ERROR: BBFILES_DYNAMIC entries must be of the form {!}<collection name>:<filename pattern>, not:
--         /work/my-layer/bbappends/meta-security-isafw/*/*/*.bbappend
--         /work/my-layer/bbappends/openembedded-core/meta/*/*/*.bbappend
--
-    :term:`BBINCLUDED`
-       Contains a space-separated list of all of all files that BitBake's
-       parser included during parsing of the current file.
+-      BBPATH .= ":${LAYERDIR}"
+-      BBFILES += "${LAYERDIR}/*.bb"
+-      BBFILE_COLLECTIONS += "mylayer"
+-      BBFILE_PATTERN_mylayer := "^${LAYERDIR_RE}/"
++      LAYERNAME = "mylayer"
++      LAYERVERSION = "1"
+       LAYERSERIES_CORENAMES = "hello_world_example"
+-      LAYERSERIES_COMPAT_mylayer = "hello_world_example"
++      LAYERSERIES_COMPAT = "hello_world_example"
+ 
+-    For information on these variables, click on :term:`BBFILES`,
+-    :term:`LAYERDIR`, :term:`BBFILE_COLLECTIONS`, :term:`BBFILE_PATTERN_mylayer <BBFILE_PATTERN>`
+-    or :term:`LAYERSERIES_COMPAT` to go to the definitions in the glossary.
++    For information on these variables, click on :term:`LAYERNAME`,
++    :term:`LAYERVERSION`, :term:`LAYERSERIES_CORENAMES` or
++    :term:`LAYERSERIES_COMPAT` to go to the definitions in the glossary.
+ 
+     .. note::
+ 
+@@ -325,8 +323,14 @@ Following is the complete "Hello World" example.
+        is compatible, and add the meta-openembedded layer to your project.
+ 
+     You need to create the recipe file next. Inside your layer at the
+-    top-level, use an editor and create a recipe file named
+-    ``printhello.bb`` that has the following::
++    top-level, create the ``recipes-hello/hello`` directories:
++
++    .. code-block::
++
++       mkdir -p recipes-hello/hello
++
++    Then, in the ``hello`` directory created above, use an editor and create a
++    recipe file named ``printhello.bb`` that has the following::
+ 
+        DESCRIPTION = "Prints Hello World"
+        PN = 'printhello'
+@@ -351,7 +355,7 @@ Following is the complete "Hello World" example.
+ 
+       $ cd $HOME/hello
+       $ bitbake printhello
+-      ERROR: no recipe files to build, check your BBPATH and BBFILES?
++      ERROR: Nothing PROVIDES 'printhello'
+ 
+       Summary: There was 1 ERROR message shown, returning a non-zero exit code.
+ 
 
 -- 
 2.56.0
