@@ -1,103 +1,74 @@
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1186.1796252138125055356
+Received: from mail.fris.de (mail.fris.de [116.203.77.234])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.12287.1796298395023570361
  for <bitbake-devel@lists.openembedded.org>;
- Wed, 02 Dec 2026 14:55:38 -0800
+ Thu, 03 Dec 2026 03:46:35 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=WOgAJDvS;
- spf=pass (domain: arm.com, ip: 217.140.110.172, mailfrom: ross.burton@arm.com)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C6B9F1516
-	for <bitbake-devel@lists.openembedded.org>; Wed,  2 Dec 2026 14:55:34 -0800 (PST)
-Received: from cesw-amp-gbt-1s-m12830-04.lab.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 365433F86F
-	for <bitbake-devel@lists.openembedded.org>; Wed,  2 Dec 2026 14:55:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796252137; bh=lye5kRLlqrxJXXuAh+iiOFDMu91NvZRTMwsZOtTysSA=;
-	h=From:To:Subject:Date:From;
-	b=WOgAJDvS46Ypeul2U/t9gmIRWdMNZ5H4uxMT38Ir3/xcGbbcWSFufs9O6kM1dwOJG
-	 orRsct5sdGygZye8237kOFyU7ihEYqTD8yB+IVKzKKnUvNXI1lZe4PgglLHbu9Kp4b
-	 pvLgtAvvFAyDRcwyY7JhB3KWN704x3UhAMzuPlcM=
-From: Ross Burton <ross.burton@arm.com>
+ dkim=fail reason="dkim: body hash did not verify" header.i=@fris.de header.s=mail header.b=ld2f4ukC;
+ spf=pass (domain: fris.de, ip: 116.203.77.234, mailfrom: frieder@fris.de)
+From: Frieder Schrempf <frieder@fris.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
+	t=1796298392;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=Jq6FDt0n5Wjyi747RAtyv5H7Aq37oV5tE/Jtxo9SI7I=;
+	b=ld2f4ukCqW0gOYP4Yh6mS8fvfnvXRfGLybXa79SSlcR7xtGxkaOfyuJu7qtSx+esa00j8Z
+	S+V161h2AfjSkImh15LFYIafyzEGG0VJxo/iTEuojgFZ9YyS4vaY6jrOwVhpr0puama8rS
+	8IwF1j8A7vljJvaC1EX0cfVVCU8WykyfpKerRxoKgE16MW0f+pvMjzffUxnA9L1FnPKyK8
+	sWNjyfEtVrw6XMhshmuREe9WPDe9U3QN4F4DSictPTbz44loVGXzg6R0pd9yLTqsPDwiGt
+	R8Ev13NSeCqprOhRIR6gHwL89SkiWqytXoblEVj+oEikPeMO7ejwerNKXN5T5A==
 To: bitbake-devel@lists.openembedded.org
-Subject: [RFC PATCH] bb/fetch: prefer bsdunzip (from libarchive) when unpacking zip files
-Date: Wed,  2 Dec 2026 22:55:34 +0000
-Message-ID: <20261202225534.577768-1-ross.burton@arm.com>
-X-Mailer: git-send-email 2.43.0
+Cc: Eberhard Stoll <eberhard.stoll@kontron.de>,
+	Frieder Schrempf <frieder.schrempf@kontron.de>
+Subject: [PATCH] fetch/wget: Fix netrc auth under pseudo
+Date: Thu,  3 Dec 2026 12:46:22 +0100
+Message-ID: <20261203114622.2237041-1-frieder@fris.de>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-ARM-No-Footer: NoDisclaimer
 Content-Transfer-Encoding: quoted-printable
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 02 Dec 2026 22:55:47 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20525
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Thu, 03 Dec 2026 11:46:43 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20526
+Content-Type: text/plain; charset="utf-8"
 
-The classic unzip was last released in 2009[1] and obviously
-unmaintained.  There are a number of alternatives we could use:
-- libarchive's bsdunzip (designed to be a drop-in replacement for unzip)
-- 7z (also supports zip files)
-- Python's zipfile module (API has an entry point to unpack)
+From: Eberhard Stoll <eberhard.stoll@kontron.de>
 
-All of these are actually a performance improvement over unzip:
+checkstatus() calls netrc.netrc() without a path, so Python checks that
+~/.netrc is owned by getuid(). Under pseudo getuid() is 0, the check
+fails, the NetrcParseError is ignored and no auth is sent. Fakeroot
+setscene tasks then get HTTP 401 from an authenticated sstate mirror
+("No sstate archive obtainable"). Pass the path explicitly to skip the
+owner and permission checks, which the wget binary doesn't do either.
 
-Benchmark 1: unzip github.com.u-root.u-root@v0.14.0.zip
-  Time (mean =C2=B1 =CF=83):     650.6 ms =C2=B1   2.5 ms
+Tested with an authenticated sstate mirror on Yocto 6.0: fakeroot
+setscene tasks now fetch.
 
-Benchmark 1: bsdunzip github.com.u-root.u-root@v0.14.0.zip
-  Time (mean =C2=B1 =CF=83):     337.0 ms =C2=B1   2.0 ms
-
-Benchmark 1: 7z x github.com.u-root.u-root@v0.14.0.zip
-  Time (mean =C2=B1 =CF=83):     446.0 ms =C2=B1   9.7 ms
-
-Benchmark 1: python3 -mzipfile --extract github.com.u-root.u-root@v0.14.0=
-.zip .
-  Time (mean =C2=B1 =CF=83):     465.3 ms =C2=B1   2.1 ms
-
-However, the zip unpacking code exposes a 'dos' parameter which unpacks
-text files with native line endings instead of the original line endings,
-which is occasionally used when dealing with zip files from Windows
-environments.
-
-We probably want to keep this functionality, so that rules out 7z. We
-could implement a zipfile-based unpacker directly in the fetcher code
-that supports this functionality, but the easiest approach is to prefer
-bsdunzip if it's present.  This lets users of bitbake choose between
-either sticking with unzip, or using libarchive instead.
-
-[1] Info-Zip unzip 6.0, April 2009, https://infozip.sourceforge.net/UnZip=
-.html
-
-Signed-off-by: Ross Burton <ross.burton@arm.com>
+AI-Generated: Uses Claude Code
+Signed-off-by: Eberhard Stoll <eberhard.stoll@kontron.de>
+Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.de>
 ---
- lib/bb/fetch/__init__.py | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ lib/bb/fetch/wget.py | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/lib/bb/fetch/__init__.py b/lib/bb/fetch/__init__.py
-index f67955a674..6f55971900 100644
---- a/lib/bb/fetch/__init__.py
-+++ b/lib/bb/fetch/__init__.py
-@@ -22,6 +22,7 @@ import dataclasses
- import subprocess
- import pickle
- import shlex
-+import shutil
- import weakref
- import bb.utils
- import bb.checksum
-@@ -1597,7 +1598,12 @@ class FetchMethod(object):
-                 except ValueError as exc:
-                     bb.fatal("Invalid value for 'dos' parameter for %s: =
-%s" %
-                              (file, urldata.parm.get('dos')))
--                cmd =3D ['unzip', '-q', '-o']
-+                # Prefer libarchive's bsdunzip, fall back to unzip
-+                if shutil.which("bsdunzip"):
-+                    cmd =3D ["bsdunzip"]
-+                else:
-+                    cmd =3D ["unzip"]
-+                cmd +=3D ['-q', '-o']
-                 if dos:
-                     cmd.append('-a')
-                 cmd.append(file)
+diff --git a/lib/bb/fetch/wget.py b/lib/bb/fetch/wget.py
+index 4db047f94..b2f440608 100644
+--- a/lib/bb/fetch/wget.py
++++ b/lib/bb/fetch/wget.py
+@@ -481,7 +481,10 @@ class Wget(FetchMethod):
+=20
+                 try:
+                     import netrc
+-                    auth_data =3D netrc.netrc().authenticators(urllib.pa=
+rse.urlparse(uri).hostname)
++                    # Explicit path: skip the owner check, which fails u=
+nder
++                    # pseudo where getuid() is 0
++                    netrc_path =3D os.path.join(os.path.expanduser("~"),=
+ ".netrc")
++                    auth_data =3D netrc.netrc(netrc_path).authenticators=
+(urllib.parse.urlparse(uri).hostname)
+                     if auth_data:
+                         login, _, password =3D auth_data
+                         add_basic_auth("%s:%s" % (login, password), r)
 --=20
-2.43.0
+2.56.1
 
