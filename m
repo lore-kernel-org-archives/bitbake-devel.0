@@ -1,329 +1,213 @@
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5077.1796428197074090653
+Received: from mail-oi1-f172.google.com (mail-oi1-f172.google.com [209.85.167.172])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.6914.1796435706178974531
  for <bitbake-devel@lists.openembedded.org>;
- Fri, 04 Dec 2026 15:49:57 -0800
+ Fri, 04 Dec 2026 17:55:06 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@snap.com header.s=google header.b=MeHkIAP8;
- spf=pass (domain: snapchat.com, ip: 209.85.128.44, mailfrom: ecordonnier@snapchat.com)
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso14701635e9.0
-        for <bitbake-devel@lists.openembedded.org>; Fri, 04 Dec 2026 15:49:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796428195; cv=none;
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=gWIznpvX;
+ spf=pass (domain: gmail.com, ip: 209.85.167.172, mailfrom: giancarlo.cicellyn@gmail.com)
+Received: by mail-oi1-f172.google.com with SMTP id 5614622812f47-4e4a4d77e5bso1882952b6e.0
+        for <bitbake-devel@lists.openembedded.org>; Fri, 04 Dec 2026 17:55:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796435705; cv=none;
         d=google.com; s=arc-20260327;
-        b=sixJ8/xDnfxrETNoIxrtmyy3UgJoivkMo3vtBnCMdcNvFooQUuyPYJFEjaLPyMd6JX
-         4vkDX40WBCNnxd5riDWOAGtIUrSQWhu+v8MFDvmxAG1OmBDC8oPgYzkPlLjCJx2iREdp
-         OLuVM56mjT5XrHmnrCRd1wrxMQFJtsrjxFZsQ3HTBzkwmlfEP2huG8zt430+CZwBzwLF
-         4rSimtRRv5nDJ+NrISMTzqff1fYcrnuH265JOdCeN6sFMozqOklrp61doZZE+7X7GMzP
-         hcJS6k6+bIj51uc04diCEY9raZStegdsbqGkFUyy0tJTeRclWPrDEop/tNf28ZcbImdL
-         bjTg==
+        b=boQQylQsW6SYRDJkXViB05Q/HUA7NNy+bIgx9PRAgopRXoZoud5VyVHQyR05rPZpMI
+         bC+E/aD7cb3tI/VYlxDh6PgzGVeBBeJtQlAl1I+c8qiy+oOKxVXiIIpgVzPbfFqCxxJb
+         4n4hwt4gDNHjgh+vZCHwJ8qnrR8g/N0K+Jyr9deqfP9QvBNiQJ+FD4CLgk4zBC4ndEKk
+         YHctk5vB611hQd4qLuaupKVasS75xnOCbnV5vs2r85WxMVWk3CYo5BFwHKd+rpfPT4sA
+         7+unwbVcjnviOrZF8PsJbpPQex8Rd5udACrvt2MfkgOIFIweN9gDAYdzL8usJd0ZAgXT
+         v2gQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=ZjLEruoNgO0HIk6ViTzo7QmQQwbptng2s4egeYU2034=;
-        fh=RUGD4bteL4KXEV5W1w3o0UCMeIWQN52jxk18+UaWkxo=;
-        b=M2SRVD6NVottjRtm9riG9sUyIewAUIzn7NF/zzl7H5u84ZvzgW+0qNmk1c/IIId3Wy
-         ognxvpZ6NX2KyzLod8SOVxNikJZkbz1BB7Vh0mwe9trLIF+4chVhnSL4RURUJO31P1nK
-         dtV8pnU0dQt6Xn6YaCUYKNwBofuTIVgMsRGgPTqyEr97x9b+B+Kc/WJ5h59EDbBXfxqD
-         bbwNjXR/X5TfeJPYEAWDcXxqrLDcNXgNkV6Xp4xXMVfeCD7W7sRv2t6uBCZM3AW90prj
-         MLEnpPPQn755ipeBYWTUuTBiYSI3bfDbpJaBi/NtnzOUPEhRA4UE/ySJeP/GxTGssxjZ
-         wawg==;
+        bh=T9YxT3zczAbE7Slkr2MwE79zPGQEJj7XY6LOQWY/DrU=;
+        fh=mIP7MXK4dhSZuDAZjDJnGIWFnNfUJ9dnu1kHaC6kGpk=;
+        b=TY38gE0879KnA2ZqIHHMzXCzxrZUNth82gGvQrXg9jnse/x/4owfuaAwOYcRhAuyDI
+         wpDQT6RbjA/JdDHKiFAAKi7wA7JOda2LCt4Q8TbK1IwmRAd1TAD7k+N5RcHxXbyfBRf0
+         3fzs7gtiepDNkI4pYqoQyMUyUI0qbuSoZCveF3qDpQpFmX92HA9Y8LavZ04Lbn0UWya3
+         1WZEHk8BsONYX5XQATSH0vkpi+YedaicH4S8IGgZW0Ttjj54RhL5UaRfJqqf8JARkQxs
+         IBSu7yJTilaUcr2qD4plSavde8zy0EgIZoWhk3kzm67IH1degTdZcK2t2gX+SGHpg6HO
+         heFg==;
         darn=lists.openembedded.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=snap.com; s=google; t=1796428195; x=1797032995; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796435705; x=1797040505; darn=lists.openembedded.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZjLEruoNgO0HIk6ViTzo7QmQQwbptng2s4egeYU2034=;
-        b=MeHkIAP8Lxyi24OV9vEBR3oVc0eB9n/thET8j3B+V57ziZtjwQngl5Q0qUVE4nH6WT
-         6xMkkppDj3NTbHf0WCjcYOYqsGtuFK+Q6PZiVm5q5DmHz2UmMhehTWWtvoVL8NaY9I03
-         VOUwAr7BWyProAF8b4ZF6Z6nvpOT1StUSopQU=
+        bh=T9YxT3zczAbE7Slkr2MwE79zPGQEJj7XY6LOQWY/DrU=;
+        b=gWIznpvXE6HNOYgGcPhnNykYkdvwxUqvtkfYo8Bd+fu5Q8ciCBAgFASlxQ325JkEU1
+         NIcWt8NFSAMYff3O47nn+LjSiEFMFh91a4xPRvTeMJVQ3tyFcUPoMLumWbIUIr8BmY4c
+         HElhLmsuf9XCmf4O2NdvthzANsaWqlAq7UpaKlxQisfzYa+D+iokoiyMsDdKiiB47eu5
+         tRpTHJIAUsToUDqUeHSTLlQpJtl97i7XNy1qjUMQhCABrg0Of2v5htqtA1K6PInSLsKK
+         dyqK30shANPwFxSz4allGA/XNCnSZ3LaTkcBCkIj0v1gEQmp6+mcxkvcjWnazatm0zEU
+         2jsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796428195; x=1797032995;
+        d=1e100.net; s=20260707; t=1796435705; x=1797040505;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=ZjLEruoNgO0HIk6ViTzo7QmQQwbptng2s4egeYU2034=;
-        b=UipPNXywHy6P6YA6CGqdqB+RbrFWRaPmumBprYPey4wryuAwE08CuYup+3b3dkletI
-         B2Y/jGCFhIqbocjmi8feQi0AnjR+R/jrUC+us5ngk8oUX27/59rc6oVW0XJpBoDJk+EK
-         Wn6gK9fnZ2jKW8UT00q0fluxfBQeISLcYGUCboHHyUw0uaGSodI4UHcvCpBC02xpQ0V7
-         WK+0GEpADtCElClFkN77P9qksC5mpe/oKp6/W//OnmwaSAxY1M8OJw1rUyj6iozcfXrG
-         CUwfoaFVnO6StDAeuR04PaawAGXQc69NvWXj+81XyAZna30pxK8hH/TBwZlxTUI18Zsi
-         GCYA==
-X-Gm-Message-State: APuU4Z9dyG1fFhp4G4nLiCsn+h7Z0CisnOAGc/qlHjYhs/PA9nf38JxO
-	uch5OOd8S9CukNAIpW2Oy4jvl3oBRZrz+U4Lta9+RxH/BusoZ7Ecx8WCc6idG+nQea3AKfSAMI1
-	ZscJXp4Yv8SCuPeuZzEd1h8usobi14Nwno5Se14GzUw==
-X-Gm-Gg: AZFdTZeeO5mZs2NSREzl8hm9E2hbm2B0U08WTZ6DnGn1atqMvQbDOBUmhjyAMNHXXso
-	ZjJaV+NscIr8jsQe+0TduT0/98WEcbuF6x39qDu1yQmdTb2phl6aCB99R0qCBA7nhstk1J+N41V
-	rzGLsXRnYWqjnsNdXNCv3Mz9aqJahAL7noer9y828dPcHItWcsbIIm9Em409Y1tAl/600nTo0DI
-	/d6SKhfN0JVOzfUQcx0PQ4HJgwQWILQESlhVKJJmYiTDfqYe2MMS0b99Y6n1g4fL+MtVpTR8rEF
-	Vk9Dw1s+URymawH2qOUzw8gQ2fbnC7uGty3mgPCy568taD/RYOCtmqTldI2Vvj7oHhSVkkJxq98
-	Ss3SjNmP+ElWYWk5XDuVvTsOMtDMGGGYjqufeERZIQKJBQNRr2AGM0JHRRpcjed7m00SyzKC7+D
-	gzG6+97Wla6Zv4L+vGqPm9ZfCBtYPV
-X-Received: by 2002:a05:600c:5027:b0:4bb:6626:5a25 with SMTP id
- 5b1f17b1804b1-4bbeb8be480mr67033715e9.20.1796428195305; Fri, 04 Dec 2026
- 15:49:55 -0800 (PST)
+        bh=T9YxT3zczAbE7Slkr2MwE79zPGQEJj7XY6LOQWY/DrU=;
+        b=YeaiF9oyuh76SDiGi0ASGonsVyfRCnvS1egVueeqs6LZwH7Qq9iYrVxAq9wCu66kwt
+         xOvw7pAgfKrTINIuQP2Vi90JWYlJt91aHhUhPWxbSYS/vwDuP1myFQAxCpavDck7rQS/
+         oMNBsLOYrAUbIGOf180npeOHOk7o9EP0RsGHJFQ2NC5EspfMF8X+Kcv6nw3nvvtIrq/I
+         TjkCj0nLhCgaeGqfRvTvKPDCMnC2p+InvdalwwmlnD+LnhuYE52Otj0nR69K6AxZSVmr
+         Fcg96N7uaHsdPKiLchwXcsXnH5VIWbL+GgBv2nCeb2zwph4xAS36HF5IXT512mG7MGcN
+         7qYQ==
+X-Gm-Message-State: APuU4Z+qe0lNGd46WjQ8L2BOnh7x7z70mK/WgXTYBY1OBppmL9JNivoC
+	CyQriYz0aItrErKElZMEsS14IhRwXFrElY9vSLZxKBVA6tmeXe9RhGecUAWzlBIQAdb+id44WK1
+	lp+9VCw3f4klWFWi94mZETiUWTwuDi0w=
+X-Gm-Gg: AZFdTZe6j3RQ/Wtrk5KJS8XG9KPESNO/1gpSpLxw6+5oKXRur7O1aCYbNvhk+lQBiMu
+	H9TUnto5S5q5jrJAwdyzxM0fovqK6se3B0RIn2R/GjZRePd1g9WKFjJD+U9V59hQF/9pQHpz/6+
+	S+96NdfBAIuASU06MVVk8mwhZjwJccQwFiHUzj+AaFCY+OmnEMwRsBFT91fayhXlLG3kXda2yKM
+	b5UjxeM11VxJ3K/leA7BTmNDcVBVKb8KqR0wf6tITSBR6yFDDXBXaeeWtPE9VtTsUQyQ9Uk5CWb
+	6njQ9zdSs8jhenMFvRYAA1/n1lAPF4K7y5eX08twpsHzItqcG0rg05Ha+yFoqWAE/YYA/VjsGRl
+	Qa04lstD11YOIrNm8HdSE+K0ck/UnzYl5+YdjXoIrv2xjBKTXl1hxjPFnNxibILDqBtsb8ZK4/3
+	d5Wk+Hp4KreiAE3ZbV5etrcza1n6Ggo0XnMAP3oqbLIaMHE0kqxi3nrvtpVvruFFqqCkTfis3od
+	wTEUafA3Ym4hQlT4Vb8ywPTbBZxV7u56nAXV0rWqP+mj6c+BUei6rRj3A==
+X-Received: by 2002:a05:6820:2227:b0:71b:cfe9:5ec with SMTP id
+ 006d021491bc7-71bf20616c8mr2861927eaf.27.1796435705247; Fri, 04 Dec 2026
+ 17:55:05 -0800 (PST)
 MIME-Version: 1.0
-References: <20260928125051.2483039-1-ecordonnier@snap.com>
- <20260928125051.2483039-3-ecordonnier@snap.com> <DMXD1FDZAIFH.170S6L7DXU6FC@pbarker.dev>
-In-Reply-To: <DMXD1FDZAIFH.170S6L7DXU6FC@pbarker.dev>
-From: Etienne Cordonnier <ecordonnier@snap.com>
-Date: Sat, 5 Dec 2026 00:49:43 +0100
-X-Gm-Features: Aa3M54qwg3LgpaP_oE8hJSapPL1sHMsfcK60wdF8UE_1G5_koGLmB9FM97UHPHc
-Message-ID: <CAHUKmYb9aXmijQHzGoGv_U1ix4cuHKt17mtHQa8hxPXH3J_M7Q@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] fetch/wget: Reuse the checkstatus() urllib opener
-To: Paul Barker <paul@pbarker.dev>
-Cc: bitbake-devel@lists.openembedded.org
-Content-Type: multipart/alternative; boundary="00000000000072445b0661d788dd"
+References: <20261204230358.533865-1-giancarlo.cicellyn@gmail.com> <CANNYZj8ncPv67fDKTS2D9dPbkeX+o=CMut6yK6Y7GQiddevUZQ@mail.gmail.com>
+In-Reply-To: <CANNYZj8ncPv67fDKTS2D9dPbkeX+o=CMut6yK6Y7GQiddevUZQ@mail.gmail.com>
+From: Giancarlo Cicellyn Comneno <giancarlo.cicellyn@gmail.com>
+Date: Sat, 5 Dec 2026 02:54:54 +0100
+X-Gm-Features: Aa3M54rL9aMU-vfTLoLQY1oj_7kws_j5vxxeTNGKuQZAl6NHAFLYxAoVFPmEwkQ
+Message-ID: <CAK46CgQ_07hj7-_Rj75nitt7msFpf1ubK0G4gvs7v83+nR4P=w@mail.gmail.com>
+Subject: Re: [bitbake-devel] [PATCH] bitbake-setup: support exporting
+ configuration templates as JSON
+To: Alexander Kanavin <alex.kanavin@gmail.com>
+Cc: bitbake-devel@lists.openembedded.org, 
+	Richard Purdie <richard.purdie@linuxfoundation.org>, Paul Barker <paul@pbarker.dev>
+Content-Type: multipart/alternative; boundary="00000000000012bd390661d94813"
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Fri, 04 Dec 2026 23:49:57 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20533
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Sat, 05 Dec 2026 01:55:10 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20534
 
---00000000000072445b0661d788dd
+--00000000000012bd390661d94813
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-I went through the handlers in checkstatus() and I don't think so.
-As far as I can tell the opener holds no per-host or per-request state.
+This requirement originates from the ongoing bitbake-setup integration work
+in the VS Code BitBake extension:
+https://github.com/yoctoproject/vscode-bitbake/issues/530
 
-On the other hand, looking at this patch again, the speed gain is quite
-minimal. If you have security concerns, I would drop the patch.
+In August, Enguerrand proposed an initialization workflow in which the
+extension presents the available configurations and fragment choices
+through VS Code QuickPick prompts before invoking bitbake-setup init.
 
-=C3=89tienne
+The relevant design discussion is here:
+https://github.com/yoctoproject/vscode-bitbake/issues/530#issuecomment-5293176033
 
-On Tue, Nov 17, 2026 at 9:58=E2=80=AFAM Paul Barker <paul@pbarker.dev> wrot=
-e:
+The current registry listing provides template identifiers and metadata,
+but not the template contents needed for those prompts.
 
-> On Mon Sep 28, 2026 at 1:50 PM BST, ecordonnier wrote:
-> > From: Etienne Cordonnier <ecordonnier@snap.com>
-> >
-> > checkstatus() builds a new urllib opener with its redirect, proxy and
-> > connection cache handlers on every call, although sstate.bbclass calls =
-it
-> > for every object in an sstate mirror check with the same settings. Keep
-> > the opener on the FetchConnectionCache, keyed on the certificate checki=
-ng
-> > setting and the fetcher environment, and rebuild it only when those
-> > change. A connection cache is only used by one thread at a time, so no
-> > locking is needed.
-> >
-> > Checking 2,114 objects on the Yocto sstate mirror with BB_NUMBER_THREAD=
-S
-> =3D "8"
-> > reduced the time to task execution from 26.9s to 25.1s on average.
+Enguerrand also suggested extending bitbake-setup itself:
+https://github.com/yoctoproject/vscode-bitbake/issues/530#issuecomment-5295164589
+
+I investigated a Wrynose-specific workaround based on non-interactive
+diagnostics, but subsequent experiments exposed limitations that make it
+unsuitable as a reliable general-purpose inspection interface.
+
+The proposed patch addresses this specific integration requirement while
+avoiding duplication of the existing BitBake registry fetching mechanism in
+TypeScript.
+
+I can revise the commit message to document this context in a v2.
+
+Regarding the AI policy, I acknowledge the requirements and take
+responsibility for the submitted changes as always.
+
+AI disclosure: ChatGPT (GPT-6.2) assisted in drafting this response.
+
+Regards,
+Giancarlo
+
+Il giorno sab 5 dic 2026 alle ore 00:18 Alexander Kanavin <
+alex.kanavin@gmail.com> ha scritto:
+
+> On Sat, 5 Dec 2026 at 00:04, Giancarlo Cicellyn Comneno via bitbake-devel
+> <giancarlo.cicellyn=gmail.com@lists.openembedded.org> wrote:
 >
-> This is about a 7% performance improvement, so would be good to have.
+>> The list command can export registry metadata as JSON, but does not
+>> provide the contents of an individual configuration template. External
+>> tools therefore cannot inspect its configuration and fragment choices
+>> without initializing a setup or duplicating registry fetching logic.
+>>
 >
-> The question is, what state do the urlllib opener and the handler
-> instances maintain across requests? Is there risk of credentials or
-> headers intended for one host being inappropriately sent with the
-> request to a different host?
+> This seems like another one of those submissions where AI both invented
+> the problem, and made a solution for it. You need to justify the patch with
+> more detailed, specific use cases than the above.
 >
-> Someone needs to look at this and confirm that it doesn't introduce any
-> security risks.
+> I'd also note that Yocto project now does have AI policy, and it requires
+> strict disclosure of AI generated responses in mailing lists, so you can't
+> anymore ask your AI to carry the conversation, and hope that no one notices.
 >
-> >
-> > AI-Generated: Uses Claude Code (Claude Opus 5.5)
-> > Signed-off-by: Etienne Cordonnier <ecordonnier@snap.com>
-> > ---
-> >  lib/bb/fetch/__init__.py |  2 ++
-> >  lib/bb/fetch/wget.py     | 22 +++++++++++++++-------
-> >  2 files changed, 17 insertions(+), 7 deletions(-)
-> >
-> > diff --git a/lib/bb/fetch/__init__.py b/lib/bb/fetch/__init__.py
-> > index 55ab710f3..0eb660685 100644
-> > --- a/lib/bb/fetch/__init__.py
-> > +++ b/lib/bb/fetch/__init__.py
-> > @@ -2090,6 +2090,8 @@ class FetchConnectionCache(object):
-> >      """
-> >      def __init__(self):
-> >          self.cache =3D {}
-> > +        # urllib openers built by the wget fetcher, see
-> Wget.checkstatus()
-> > +        self.opener_cache =3D {}
-> >
-> >      def get_connection_name(self, host, port, connection_id=3DNone):
-> >          if connection_id is None:
-> > diff --git a/lib/bb/fetch/wget.py b/lib/bb/fetch/wget.py
-> > index fe2de25d3..9cb4a4f32 100644
-> > --- a/lib/bb/fetch/wget.py
-> > +++ b/lib/bb/fetch/wget.py
-> > @@ -435,13 +435,21 @@ class Wget(FetchMethod):
-> >          # to scope the changes to the build_opener request, which is
-> when the
-> >          # environment lookups happen.
-> >          with bb.utils.environment(**newenv):
-> > -            context =3D self.ssl_context(d)
-> > -            handlers =3D [FixedHTTPRedirectHandler,
-> > -                        HTTPMethodFallback,
-> > -                        urllib.request.ProxyHandler(),
-> > -                        CacheHTTPHandler(),
-> > -                        CacheHTTPSHandler(context=3Dcontext)]
-> > -            opener =3D urllib.request.build_opener(*handlers)
-> > +            opener =3D None
-> > +            if connection_cache is not None:
-> > +                opener_key =3D (check_certs,
-> tuple(sorted(newenv.items())))
-> > +                opener =3D connection_cache.opener_cache.get(opener_ke=
-y)
-> > +
-> > +            if opener is None:
-> > +                context =3D self.ssl_context(d)
-> > +                handlers =3D [FixedHTTPRedirectHandler,
-> > +                            HTTPMethodFallback,
-> > +                            urllib.request.ProxyHandler(),
-> > +                            CacheHTTPHandler(),
-> > +                            CacheHTTPSHandler(context=3Dcontext)]
-> > +                opener =3D urllib.request.build_opener(*handlers)
-> > +                if connection_cache is not None:
-> > +                    connection_cache.opener_cache[opener_key] =3D open=
-er
-> >
-> >              try:
-> >                  parts =3D urllib.parse.urlparse(ud.url.split(";")[0])
->
->
->
-> Best regards,
->
-> --
-> Paul Barker
->
+> Alex
 >
 
---00000000000072445b0661d788dd
+
+-- 
+Cordialmente,
+*Giancarlo Cicellyn Comneno*
+
+--00000000000012bd390661d94813
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">I went through the handlers in checkstatus() and I don&#39=
-;t think so.<br>As far as I can tell the opener holds no per-host or per-re=
-quest state.<br><br>On the other hand, looking at this patch again, the spe=
-ed gain is quite minimal. If you have security concerns, I would drop the p=
-atch.<br><br>=C3=89tienne</div><br><div class=3D"gmail_quote gmail_quote_co=
-ntainer"><div dir=3D"ltr" class=3D"gmail_attr">On Tue, Nov 17, 2026 at 9:58=
-=E2=80=AFAM Paul Barker &lt;<a href=3D"mailto:paul@pbarker.dev">paul@pbarke=
-r.dev</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"ma=
-rgin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:=
-1ex">On Mon Sep 28, 2026 at 1:50 PM BST, ecordonnier wrote:<br>
-&gt; From: Etienne Cordonnier &lt;<a href=3D"mailto:ecordonnier@snap.com" t=
-arget=3D"_blank">ecordonnier@snap.com</a>&gt;<br>
-&gt;<br>
-&gt; checkstatus() builds a new urllib opener with its redirect, proxy and<=
-br>
-&gt; connection cache handlers on every call, although sstate.bbclass calls=
- it<br>
-&gt; for every object in an sstate mirror check with the same settings. Kee=
-p<br>
-&gt; the opener on the FetchConnectionCache, keyed on the certificate check=
-ing<br>
-&gt; setting and the fetcher environment, and rebuild it only when those<br=
->
-&gt; change. A connection cache is only used by one thread at a time, so no=
-<br>
-&gt; locking is needed.<br>
-&gt;<br>
-&gt; Checking 2,114 objects on the Yocto sstate mirror with BB_NUMBER_THREA=
-DS =3D &quot;8&quot;<br>
-&gt; reduced the time to task execution from 26.9s to 25.1s on average.<br>
-<br>
-This is about a 7% performance improvement, so would be good to have.<br>
-<br>
-The question is, what state do the urlllib opener and the handler<br>
-instances maintain across requests? Is there risk of credentials or<br>
-headers intended for one host being inappropriately sent with the<br>
-request to a different host?<br>
-<br>
-Someone needs to look at this and confirm that it doesn&#39;t introduce any=
-<br>
-security risks.<br>
-<br>
-&gt;<br>
-&gt; AI-Generated: Uses Claude Code (Claude Opus 5.5)<br>
-&gt; Signed-off-by: Etienne Cordonnier &lt;<a href=3D"mailto:ecordonnier@sn=
-ap.com" target=3D"_blank">ecordonnier@snap.com</a>&gt;<br>
-&gt; ---<br>
-&gt;=C2=A0 lib/bb/fetch/__init__.py |=C2=A0 2 ++<br>
-&gt;=C2=A0 lib/bb/fetch/wget.py=C2=A0 =C2=A0 =C2=A0| 22 +++++++++++++++----=
----<br>
-&gt;=C2=A0 2 files changed, 17 insertions(+), 7 deletions(-)<br>
-&gt;<br>
-&gt; diff --git a/lib/bb/fetch/__init__.py b/lib/bb/fetch/__init__.py<br>
-&gt; index 55ab710f3..0eb660685 100644<br>
-&gt; --- a/lib/bb/fetch/__init__.py<br>
-&gt; +++ b/lib/bb/fetch/__init__.py<br>
-&gt; @@ -2090,6 +2090,8 @@ class FetchConnectionCache(object):<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 &quot;&quot;&quot;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 def __init__(self):<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 self.cache =3D {}<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 # urllib openers built by the wget fetche=
-r, see Wget.checkstatus()<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 self.opener_cache =3D {}<br>
-&gt;=C2=A0 <br>
-&gt;=C2=A0 =C2=A0 =C2=A0 def get_connection_name(self, host, port, connecti=
-on_id=3DNone):<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if connection_id is None:<br>
-&gt; diff --git a/lib/bb/fetch/wget.py b/lib/bb/fetch/wget.py<br>
-&gt; index fe2de25d3..9cb4a4f32 100644<br>
-&gt; --- a/lib/bb/fetch/wget.py<br>
-&gt; +++ b/lib/bb/fetch/wget.py<br>
-&gt; @@ -435,13 +435,21 @@ class Wget(FetchMethod):<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 # to scope the changes to the build_=
-opener request, which is when the<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 # environment lookups happen.<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 with bb.utils.environment(**newenv):=
-<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 context =3D self.ssl_contex=
-t(d)<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 handlers =3D [FixedHTTPRedi=
-rectHandler,<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 HTTPMethodFallback,<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 urllib.request.ProxyHandler(),<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 CacheHTTPHandler(),<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 CacheHTTPSHandler(context=3Dcontext)]<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 opener =3D urllib.request.b=
-uild_opener(*handlers)<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 opener =3D None<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if connection_cache is not =
-None:<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 opener_key =
-=3D (check_certs, tuple(sorted(newenv.items())))<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 opener =3D co=
-nnection_cache.opener_cache.get(opener_key)<br>
-&gt; +<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if opener is None:<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 context =3D s=
-elf.ssl_context(d)<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 handlers =3D =
-[FixedHTTPRedirectHandler,<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 HTTPMethodFallback,<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 urllib.request.ProxyHandler(),<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 CacheHTTPHandler(),<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 CacheHTTPSHandler(context=3Dcontext)]<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 opener =3D ur=
-llib.request.build_opener(*handlers)<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if connection=
-_cache is not None:<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- connection_cache.opener_cache[opener_key] =3D opener<br>
-&gt;=C2=A0 <br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 try:<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 parts =
-=3D urllib.parse.urlparse(ud.url.split(&quot;;&quot;)[0])<br>
-<br>
-<br>
-<br>
-Best regards,<br>
-<br>
--- <br>
-Paul Barker<br>
-<br>
-</blockquote></div>
+<div dir=3D"ltr"><p>This requirement originates from the ongoing bitbake-se=
+tup integration work in the VS Code BitBake extension:=C2=A0<a href=3D"http=
+s://github.com/yoctoproject/vscode-bitbake/issues/530" style=3D"background-=
+color:transparent">https://github.com/yoctoproject/vscode-bitbake/issues/53=
+0</a></p><p>In August, Enguerrand proposed an initialization workflow in wh=
+ich the extension presents the available configurations and fragment choice=
+s through VS Code QuickPick prompts before invoking bitbake-setup init.</p>=
+<p>The relevant design discussion is here:=C2=A0<a href=3D"https://github.c=
+om/yoctoproject/vscode-bitbake/issues/530#issuecomment-5293176033" style=3D=
+"background-color:transparent">https://github.com/yoctoproject/vscode-bitba=
+ke/issues/530#issuecomment-5293176033</a></p><p>The current registry listin=
+g provides template identifiers and metadata, but not the template contents=
+ needed for those prompts.</p><p>Enguerrand also suggested extending bitbak=
+e-setup itself:=C2=A0<a href=3D"https://github.com/yoctoproject/vscode-bitb=
+ake/issues/530#issuecomment-5295164589" style=3D"background-color:transpare=
+nt">https://github.com/yoctoproject/vscode-bitbake/issues/530#issuecomment-=
+5295164589</a></p><p>I investigated a Wrynose-specific workaround based on =
+non-interactive diagnostics, but subsequent experiments exposed limitations=
+ that make it unsuitable as a reliable general-purpose inspection interface=
+.</p><p>The proposed patch addresses this specific integration requirement =
+while avoiding duplication of the existing BitBake registry fetching mechan=
+ism in TypeScript.</p><p>I can revise the commit message to document this c=
+ontext in a v2.</p><p>Regarding the AI policy, I acknowledge the requiremen=
+ts and take responsibility for the submitted changes as always.</p><p>AI di=
+sclosure: ChatGPT (GPT-6.2) assisted in drafting this response.</p><p>Regar=
+ds,<br>Giancarlo</p></div><br><div class=3D"gmail_quote gmail_quote_contain=
+er"><div dir=3D"ltr" class=3D"gmail_attr">Il giorno sab 5 dic 2026 alle ore=
+ 00:18 Alexander Kanavin &lt;<a href=3D"mailto:alex.kanavin@gmail.com">alex=
+.kanavin@gmail.com</a>&gt; ha scritto:<br></div><blockquote class=3D"gmail_=
+quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,=
+204);padding-left:1ex"><div dir=3D"ltr"><div dir=3D"ltr"><div dir=3D"ltr">O=
+n Sat, 5 Dec 2026 at 00:04, Giancarlo Cicellyn Comneno via bitbake-devel &l=
+t;giancarlo.cicellyn=3D<a href=3D"mailto:gmail.com@lists.openembedded.org" =
+target=3D"_blank">gmail.com@lists.openembedded.org</a>&gt; wrote:</div><div=
+ class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0p=
+x 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">Th=
+e list command can export registry metadata as JSON, but does not<br>
+provide the contents of an individual configuration template. External<br>
+tools therefore cannot inspect its configuration and fragment choices<br>
+without initializing a setup or duplicating registry fetching logic.<br></b=
+lockquote><div><br></div><div>This seems like another one of those submissi=
+ons where AI both invented the problem, and made a solution for it. You nee=
+d to justify the patch with more detailed, specific use cases than the abov=
+e.</div><div><br></div><div>I&#39;d also note that Yocto project now does h=
+ave AI policy, and it requires strict disclosure of AI generated responses =
+in mailing lists, so you can&#39;t anymore ask your AI to carry the convers=
+ation, and hope that no one notices.</div><div><br></div><div>Alex</div></d=
+iv></div>
+</div>
+</blockquote></div><div><br clear=3D"all"></div><div><br></div><span class=
+=3D"gmail_signature_prefix">-- </span><br><div dir=3D"ltr" class=3D"gmail_s=
+ignature"><div dir=3D"ltr"><div><div dir=3D"ltr"><div dir=3D"ltr"><div dir=
+=3D"ltr"><div dir=3D"ltr"><div dir=3D"ltr"><div dir=3D"ltr"><div dir=3D"ltr=
+"><div dir=3D"ltr"><div><div>Cordialmente,<br></div><b>Giancarlo Cicellyn C=
+omneno</b><br></div><span></span></div><div dir=3D"ltr"><span><span></span>=
+</span></div></div></div></div></div></div></div></div></div></div></div>
 
---00000000000072445b0661d788dd--
+--00000000000012bd390661d94813--
