@@ -1,298 +1,139 @@
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.12496.1796633258904290105
+Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.25])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.14984.1796646045878516929
  for <bitbake-devel@lists.openembedded.org>;
- Mon, 07 Dec 2026 00:47:39 -0800
+ Mon, 07 Dec 2026 04:20:46 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=STHZlcUf;
- spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: antonin.godard@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 705F64E418F1
-	for <bitbake-devel@lists.openembedded.org>; Mon,  7 Dec 2026 08:47:37 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3F4DA602E2
-	for <bitbake-devel@lists.openembedded.org>; Mon,  7 Dec 2026 08:47:37 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7C3B011EA1BF6;
-	Mon, 07 Dec 2026 09:47:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796633256; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=e7aYcQkV7Ufx1hzDegE06UiOvxEzOrfYmiFlQ/+ZZCE=;
-	b=STHZlcUfbFMniprE1NypT8KT807mUSuBzzk27jxC8Zb4PNtm0wcXR167OKiB2deL1Gryva
-	bY/JCwN9X6sA+tboeM0ZxFrDcME9+8ShOTYYMONS+h0233jPT3tE3fVxfIGYoNrS9TC5OM
-	kixKPgEs+HaS0E6bTal+m1lWKUBubDjkTfZH0E4wj5sPTRWLgBbDeL8D2XPNqlZONItLHT
-	JpuBVIDMjcpptdiTXX4W249vqDuhxLxkJQ3bh8ayBWH97+uwSen42horh/fo455j/iKcIG
-	93jpvKJHNojmfBWJtNXTCicAHPXhzTARxDKPrLAmrvJBXDBm4TCUm1PEywa/Xw==
-From: Antonin Godard <antonin.godard@bootlin.com>
-Date: Mon, 07 Dec 2026 09:47:22 +0100
-Subject: [PATCH 2/2] bin: add argcomplete support for most bitbake programs
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-argcomplete-v1-2-f2a77c59d460@bootlin.com>
-References: <20261207-argcomplete-v1-0-f2a77c59d460@bootlin.com>
-In-Reply-To: <20261207-argcomplete-v1-0-f2a77c59d460@bootlin.com>
+ dkim=fail reason="dkim: body hash did not verify" header.i=@leica-geosystems.com header.s=selector1 header.b=nN3bgg2g;
+ spf=permerror, err=parse error for token &{10 18 %{i}._ip.%{h}._ehlo.%{d}._spf.vali.email}: invalid domain name (domain: leica-geosystems.com, ip: 52.101.65.25, mailfrom: johannes.schneider@leica-geosystems.com)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=CofNJw2cACFTDd4wS9HFTMQk4sFFscZrxi4bFuP8REqaHPWw9zZs5+ZLvNV5oUlzeKho4E2adeaURVqxek26vTxKz9dwGa8X30OBdu/gXtM8JW+nEieS1YSgLE/7Of+25ZTsDF6c3qqTNjvRqRKCeyxl7xiVxIEGbK5eC/pQZu1ojOg+/t0Nwc+XUT33771ZeU7GxBIGrXiL3e2ZLuA8C3wXGMa2umoB62OyPFcWgRDsuzKMALtHQHiSDCpD/F6cmA8ajrFKpEzZrJskAgC/jnhqHNh80pxG+NdLs5buwtP4kht4+EmjoXkmZe6FDvnqs8IkTYp8AR6ERltAEcuYSQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Q0LOrb6YpanLJBJmkvqAAM8Gz/qhqnfqOBxzo/aWpfI=;
+ b=oRaMdPZfb+a7FeDPU0r2DkK8x7SzHMrGIJD14FxbiTGQVnBzUV7zK7YSGxpIgXGqnTfnQIl5zmLkYzOKREa0JdDt7sPQsvwZsgjpQXiJ/zkC4B548ipbBMAT6oCm4Ir418AODtohh2LYGNlKgYQpNfe1HHATUwheV33XeGakc7pUr5Nwpl99IjyzjHSzzyhJl+PJkM48BP/7d4B+n4WP8JnxveaAv/4+UO8w0bzuLuJIk71zq6x5BcyO69rJwcvo8ZufY+MoTw4X5SxGL7BSJBpGKTewA395nmgHCr1NWn/f3V4gQPe18DljCNWUJHgsb89sF6uc/7ySEwx9e/64JQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 193.8.40.99) smtp.rcpttodomain=lists.openembedded.org
+ smtp.mailfrom=leica-geosystems.com; dmarc=pass (p=reject sp=reject pct=100)
+ action=none header.from=leica-geosystems.com; dkim=none (message not signed);
+ arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=leica-geosystems.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Q0LOrb6YpanLJBJmkvqAAM8Gz/qhqnfqOBxzo/aWpfI=;
+ b=nN3bgg2g4tYw2ALtVY+peVHj+y2UT86BSN0QsdQJg3kwER/x3TH1lXVqmXZ7lwQDnRTdRDqIx6dd3cooBjVGVjG30sgB1t3187hGGc26ID/Te+LJ3iCewUKffCe91nS22ifM66jdGeNiYvNL9KWUPmE0gQIwWEg7j/KuSYMy8/I=
+Received: from AS9PR04CA0035.eurprd04.prod.outlook.com (2603:10a6:20b:46a::18)
+ by PA1PR06MB9115.eurprd06.prod.outlook.com (2603:10a6:102:45d::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 12:20:35 +0000
+Received: from AM7PEPF00000057.EURPRD83.prod.outlook.com
+ (2603:10a6:20b:46a:cafe::14) by AS9PR04CA0035.outlook.office365.com
+ (2603:10a6:20b:46a::18) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
+ Dec 2026 12:20:35 +0000
+X-MS-Exchange-Authentication-Results: spf=pass (sender IP is 193.8.40.99)
+ smtp.mailfrom=leica-geosystems.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=leica-geosystems.com;
+Received-SPF: Pass (protection.outlook.com: domain of leica-geosystems.com
+ designates 193.8.40.99 as permitted sender) receiver=protection.outlook.com;
+ client-ip=193.8.40.99; helo=hexagon.com; pr=C
+Received: from hexagon.com (193.8.40.99) by
+ AM7PEPF00000057.mail.protection.outlook.com (10.167.242.43) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.2 via Frontend Transport; Mon, 7 Dec 2026 12:20:34 +0000
+Received: from aherlnxbspsrv01.lgs-net.com ([10.61.228.61]) by hexagon.com with Microsoft SMTPSVC(10.0.17763.1697);
+	 Mon, 7 Dec 2026 13:20:33 +0100
+From: Johannes Schneider <johannes.schneider@leica-geosystems.com>
 To: bitbake-devel@lists.openembedded.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Antonin Godard <antonin.godard@bootlin.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7567;
- i=antonin.godard@bootlin.com; h=from:subject:message-id;
- bh=h+gjwjjrvN6BrVYwLdwWpMOLPk7jqkmElU4ug38Lnms=;
- b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrFnKd6K6pKMLwPw91MbOqf67VI6ITf4pxwjewR
- /LAw/2pYIaJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCaxZynQAKCRDRgEFAKaOo
- NujqEACq65RdnoFgjXfn0FPoG9FL5+XIIA7ine3P0nX0EN3YHB82Mu6pwS9k7JqGOp6X87G3Ht5
- GTzMkEvow5VElJiXwkHp03DKF7V+fKj4gsceAjOQXdH6P/QUIiMdqBZurmwmoSm+ISw0PwVFsZw
- AzFVBkNwy2CVABskcM8ra2rJ4IJeAEwpnV18IqWUr22hb2jKHJyh+ErI7WO65EPImcm7NcZfx/m
- +6XBp6pxpHX49feIq+vpFwWgINlvE9pwIytj9SjNCDrNVU2dJAOREZo3Sw0fsqhEQItjQ8TCjH/
- dDxmlLSfThRMt0F4C1PZ6lIxF9LDnuRVfKWKKYkrvNhPhiC1ztFGVtiCin7GovmquaRtRscYr6j
- m4Qu4u/vtMKIOd5OhPYxhFI7fkfYTBSiYN4KhR4uWSQO3jpLd/y//w+nxhTbUmtdVViIdwxngOW
- 6xgEFmFJtUeB19grecqwj+5/Ss/EsZ3a9nOFhhdXFkISyZpV5qTStS4+RjzM7maI9q5m9GcG88Z
- xIa2BtMmofCvCoKN+6pf9NdD1e92B4tuyNZH5RFY3WiyBHfCwZ/Hsh6Pu4Ub+qQu23TB9Ng2Kva
- 20iD+GexksxQtpWupp7A4gstMNo8TMS+M1J2wVyox7xVWH/+CT0sEU8o9Y1U2SLdgQcPBclUmDO
- rqQW4yNY+sdkk6Q==
-X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
- fpr=8648725188DD401BB9A0D3FFD180414029A3A836
-X-Last-TLS-Session-Version: TLSv1.3
+CC: johannes.schneider@leica-geosystems.com,
+	Florian Schmaus <florian.schmaus@codasip.com>,
+	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
+	Richard Purdie <richard.purdie@linuxfoundation.org>
+Subject: [2.8][PATCH] fetch: Add GIT_CONFIG_GLOBAL to FETCH_EXPORT_VARS
+Date: Mon,  7 Dec 2026 12:20:33 +0000
+Message-ID: <20261207122033.4105397-1-johannes.schneider@leica-geosystems.com>
+X-Mailer: git-send-email 2.43.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Return-Path: johannes.schneider@leica-geosystems.com
+X-OriginalArrivalTime: 07 Dec 2026 12:20:33.0932 (UTC) FILETIME=[5BA3F4C0:01DD8645]
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AM7PEPF00000057:EE_|PA1PR06MB9115:EE_
+X-MS-Office365-Filtering-Correlation-Id: a0547552-55e4-4c8f-942a-08df545c7e38
+X-SET-LOWER-SCL-SCANNER: YES
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|376014|23010399003|1800799024|36860700016|11063799006|6133799003|261009223027099003|261021123027099003|261021133027099003|261021135927099003|261021121427099003|261021130227099003|18002099003|261102123227099003|261102130727099003|56012099006|261026121527099003|261026130827099003|261022113327099003|261026140227099003|261022115727099003|261026135527099003|261022075727099003|261022105027099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: Pct+YqbUTUlf3NAb3bK/VgX6pfN8UCiUV0dnEQ7GJK8hLaRxc6f8J+bGFGpdT+A3cXuJhQW8hz2oe5BcdcB4460EXqztgZ/0GYBXYE+vMZTVuIo3L5bTKNTCwP2QaFwlQJ+sfjw62CnztaJWSuhsrRPc3KrHWyHCyCtl1djfLLRlZfu2/MVQmiGhz+rEO2wC4cwDGGnz5DO5JCSKMgSnrghPX1UAfGHrbcryPjFDDxC/p2wwuxfBWny6+gH85GcweD0iqa2DAxsHPNq+TUksGWB15IuS5MWBfORFgBHLvYlLxWm0xrh2IU7GOz0LMDiMAfs9NiqxXhNR2BmP1QFNUvn3zKr5fApmAElkxNVBmojux7bqlcF8u7+nPPBItYUxtiWhep4kXEvm6khdq2XCIoqfvfFa3bZE1G89weqKXmBvIZ0+cRcWgK6w9dSi4HBUmA3ORXQwwRHX7bsWggE0zylq6a+QeXO3cZB3ap8xMdUnSzLHvZmDDEPhhZPVwukcUtrpk1i4kD4ckonGzyN1WW3VaW6zOvKwwftD0WSdbL8Zzw3whKOSLVXCkcWpZ7VH5IWygLp+XYi1NIsAxOFAZ9PMc79IZL6ysBPM4G8NcFS80njKTuD4m3TOBJ4dhkYQT2B8mWq7R1Vui0Jx91aEq/LplnI67AROtVppyXLKQZxv/FopaG+s/RD40GH6HiEUt9SP/aDxerNxj+kNKASjLw==
+X-Forefront-Antispam-Report: CIP:193.8.40.99;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:hexagon.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(376014)(23010399003)(1800799024)(36860700016)(11063799006)(6133799003)(261009223027099003)(261021123027099003)(261021133027099003)(261021135927099003)(261021121427099003)(261021130227099003)(18002099003)(261102123227099003)(261102130727099003)(56012099006)(261026121527099003)(261026130827099003)(261022113327099003)(261026140227099003)(261022115727099003)(261026135527099003)(261022075727099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: n5pBd8odbCGK6tRV+nV+mnZiRvc2nP9ngVlTyFpNOQTBhOyFIxdi6dKJ3dbuvgAKP91R/miVImAO3TUqDDxBMSV8OQt1jYGCEWGg250CURz2jYDiPjD57BwaJQvgUDwvaMU6OW5kQDC958icsYePcTMPh+LZIK0fmz79eqafBE3XLkljXpEEkZsHmzGCzUOAI4u2aOi50hsY8O4+84LJq4/SyDriTn66YmkiU7YyN+iRrs7pAsWlf6J84e64+VjrsHfXqbGDTxdiQhaxrFd4PgxtqQuvJK0jm4aGHTaQ4olbXOeTWmmXhyAaxLkjTcw16WtB6npDwoDY1apH1wlrPFxPsI48Qa6KTX61nv8oLWiCh/MtQQ+E+CVjSD1rZ7ffTjpRF0Zw1p8nhmIa+iCxjei2l8MFyYG6oB6SQ1k4Kt9yvMtxgL6A5SoRq2V2H/HZ
+X-OriginatorOrg: leica-geosystems.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 12:20:34.0926
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a0547552-55e4-4c8f-942a-08df545c7e38
+X-MS-Exchange-CrossTenant-Id: 1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a;Ip=[193.8.40.99];Helo=[hexagon.com]
+X-MS-Exchange-CrossTenant-AuthSource: AM7PEPF00000057.EURPRD83.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR06MB9115
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 07 Dec 2026 08:47:44 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20542
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 07 Dec 2026 12:20:47 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20544
+Content-Type: text/plain; charset="utf-8"
 
-Use bb.utils.try_autocomplete() to provide users with completion support
-when they have argcomplete installed and configured on their host. This
-is added for programs that use the argparse Python module for parsing
-arguments, which is the only backend supported by this module.
+From: Florian Schmaus <florian.schmaus@codasip.com>
 
-Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
+Many CI setups rely on the GIT_CONFIG_GLOBAL environment variable to
+define project-specific gitconfigs, often to inject credentials using
+git's url.<base>.insteadOf configuration.
+
+However, BitBake restricts the environment variables passed to the
+fetch task to a fixed list (FETCH_EXPORT_VARS). Because
+GIT_CONFIG_GLOBAL is missing from this default list, the variable is
+stripped from the environment.
+
+Add GIT_CONFIG_GLOBAL to FETCH_EXPORT_VARS to natively support this
+credential injection method (and GIT_CONFIG_GLOBAL in general). This
+also eliminates confusion for users who expect the variable to
+propagate after adding it to `BB_ENV_PASSTHROUGH_ADDITIONS`, only to
+find it has no effect during the fetch task.
+
+Signed-off-by: Florian Schmaus <florian.schmaus@codasip.com>
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+(cherry picked from commit 4c378445969853d6aff4694d937b9af47c7f7300)
+
+AI-Generated: Uses Claude Code (claude-sonnet-5-5) for the backport
+Signed-off-by: Johannes Schneider <johannes.schneider@leica-geosystems.com>
 ---
- bin/bitbake            | 5 ++++-
- bin/bitbake-diffsigs   | 4 ++++
- bin/bitbake-getvar     | 5 +++++
- bin/bitbake-hashclient | 4 ++++
- bin/bitbake-hashserv   | 5 +++++
- bin/bitbake-layers     | 3 +++
- bin/bitbake-prserv     | 3 +++
- bin/bitbake-setup      | 4 ++++
- 8 files changed, 32 insertions(+), 1 deletion(-)
+Backport of master commit 4c3784459 (also in 2.18) to the 2.8 LTS branch, f=
+or the same reason: CI setups that inject git credentials via a GIT_CONFIG_=
+GLOBAL gitconfig cannot reach the fetcher. Clean cherry-pick.
 
-diff --git a/bin/bitbake b/bin/bitbake
-index 71bc3791a..a2ad9b2d8 100755
---- a/bin/bitbake
-+++ b/bin/bitbake
-@@ -1,4 +1,5 @@
- #!/usr/bin/env python3
-+# PYTHON_ARGCOMPLETE_OK
- #
- # Copyright (C) 2003, 2004  Chris Larson
- # Copyright (C) 2003, 2004  Phil Blundell
-@@ -22,8 +23,9 @@ try:
- except RuntimeError as exc:
-     sys.exit(str(exc))
- 
-+import bb.utils
- from bb import cookerdata
--from bb.main import bitbake_main, BitBakeConfigParameters, BBMainException
-+from bb.main import bitbake_main, BitBakeConfigParameters, BBMainException, create_bitbake_parser
- 
- bb.utils.check_system_locale()
- 
-@@ -33,6 +35,7 @@ if __name__ == "__main__":
-     if __version__ != bb.__version__:
-         sys.exit("Bitbake core library version and program version mismatch!")
-     try:
-+        bb.utils.try_autocomplete(create_bitbake_parser())
-         sys.exit(bitbake_main(BitBakeConfigParameters(sys.argv),
-                               cookerdata.CookerConfiguration()))
-     except BBMainException as err:
-diff --git a/bin/bitbake-diffsigs b/bin/bitbake-diffsigs
-index 99660d5cc..516036f8b 100755
---- a/bin/bitbake-diffsigs
-+++ b/bin/bitbake-diffsigs
-@@ -1,4 +1,5 @@
- #!/usr/bin/env python3
-+# PYTHON_ARGCOMPLETE_OK
- 
- # bitbake-diffsigs / bitbake-dumpsig
- # BitBake task signature data dump and comparison utility
-@@ -22,6 +23,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(sys.argv[0])), '
- import bb.tinfoil
- import bb.siggen
- import bb.msg
-+import bb.utils
- from bb import __version__ as libbb_version
- 
- __version__ = "2.20.0"
-@@ -155,6 +157,8 @@ else:
-                         help="Second signature file to compare",
-                         action="store", nargs='?')
- 
-+bb.utils.try_autocomplete(parser)
-+
- options = parser.parse_args()
- if is_dump:
-     options.color = 'never'
-diff --git a/bin/bitbake-getvar b/bin/bitbake-getvar
-index 7f4d37456..71a417a69 100755
---- a/bin/bitbake-getvar
-+++ b/bin/bitbake-getvar
-@@ -1,4 +1,5 @@
- #! /usr/bin/env python3
-+# PYTHON_ARGCOMPLETE_OK
- #
- # Copyright (C) 2021 Richard Purdie
- #
-@@ -19,6 +20,7 @@ sys.path[0:0] = [os.path.join(topdir, 'lib')]
- 
- import bb.providers
- import bb.tinfoil
-+import bb.utils
- from bb import __version__ as libbb_version
- 
- __version__ = "2.20.0"
-@@ -35,6 +37,9 @@ if __name__ == "__main__":
-     parser.add_argument('--value', help='Only report the value, no history and no variable name', action="store_true")
-     parser.add_argument('-q', '--quiet', help='Silence bitbake server logging', action="store_true")
-     parser.add_argument('--ignore-undefined', help='Suppress any errors related to undefined variables', action="store_true")
-+
-+    bb.utils.try_autocomplete(parser)
-+
-     args = parser.parse_args()
- 
-     if not args.value:
-diff --git a/bin/bitbake-hashclient b/bin/bitbake-hashclient
-index ce5fd173f..553eb0a5d 100755
---- a/bin/bitbake-hashclient
-+++ b/bin/bitbake-hashclient
-@@ -1,4 +1,5 @@
- #! /usr/bin/env python3
-+# PYTHON_ARGCOMPLETE_OK
- #
- # Copyright (C) 2019 Garmin Ltd.
- #
-@@ -43,6 +44,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'lib
- 
- import hashserv
- import bb.asyncrpc
-+import bb.utils
- from bb import __version__ as libbb_version
- 
- if __version__ != libbb_version:
-@@ -419,6 +421,8 @@ def main():
-     ping_parser.add_argument("-q", "--quiet", action="store_true", help="Don't print each ping; only print results")
-     ping_parser.set_defaults(func=handle_ping)
- 
-+    bb.utils.try_autocomplete(parser)
-+
-     args = parser.parse_args()
- 
-     logger = logging.getLogger('hashserv')
-diff --git a/bin/bitbake-hashserv b/bin/bitbake-hashserv
-index 3e68b6a20..9d8e8e68d 100755
---- a/bin/bitbake-hashserv
-+++ b/bin/bitbake-hashserv
-@@ -1,4 +1,5 @@
- #! /usr/bin/env python3
-+# PYTHON_ARGCOMPLETE_OK
- #
- # Copyright (C) 2018 Garmin Ltd.
- #
-@@ -12,6 +13,8 @@ import argparse
- import sqlite3
- import warnings
- 
-+import bb.utils
-+
- __version__ = "2.20.0"
- 
- warnings.simplefilter("default")
-@@ -134,6 +137,8 @@ The following permissions are supported by the server:
-         help="Enable SO_REUSEPORT, allowing multiple servers to bind to the same port for load balancing",
-     )
- 
-+    bb.utils.try_autocomplete(parser)
-+
-     args = parser.parse_args()
- 
-     logger = logging.getLogger("hashserv")
-diff --git a/bin/bitbake-layers b/bin/bitbake-layers
-index c1eafb22c..da2d166d6 100755
---- a/bin/bitbake-layers
-+++ b/bin/bitbake-layers
-@@ -1,4 +1,5 @@
- #!/usr/bin/env python3
-+# PYTHON_ARGCOMPLETE_OK
- 
- # This script has subcommands which operate against your bitbake layers, either
- # displaying useful information, or acting against them.
-@@ -27,6 +28,7 @@ sys.path[0:0] = [os.path.join(topdir, 'lib')]
- import bb.tinfoil
- import bb.cooker
- import bb.msg
-+import bb.utils
- from bb import __version__ as libbb_version
- 
- if __version__ != libbb_version:
-@@ -100,6 +102,7 @@ def main():
-             logger.error("No commands registered - missing plugins?")
-             sys.exit(1)
- 
-+        bb.utils.try_autocomplete(parser)
-         args = parser.parse_args(unparsed_args, namespace=global_args)
- 
-         if getattr(args, 'parserecipes', False):
-diff --git a/bin/bitbake-prserv b/bin/bitbake-prserv
-index 8ba246c07..183554d56 100755
---- a/bin/bitbake-prserv
-+++ b/bin/bitbake-prserv
-@@ -1,4 +1,5 @@
- #!/usr/bin/env python3
-+# PYTHON_ARGCOMPLETE_OK
- #
- # Copyright BitBake Contributors
- #
-@@ -15,6 +16,7 @@ __version__ = "2.20.0"
- 
- sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), "lib"))
- 
-+import bb.utils
- import prserv
- import prserv.serv
-  
-@@ -88,6 +90,7 @@ def main():
-         help="Upstream PR service (host:port)",
-     )
- 
-+    bb.utils.try_autocomplete(parser)
-     args = parser.parse_args()
-     init_logger(os.path.abspath(args.log), args.loglevel)
- 
-diff --git a/bin/bitbake-setup b/bin/bitbake-setup
-index 6b02558cc..8336ef11c 100755
---- a/bin/bitbake-setup
-+++ b/bin/bitbake-setup
-@@ -1,4 +1,5 @@
- #!/usr/bin/env python3
-+# PYTHON_ARGCOMPLETE_OK
- 
- #
- # SPDX-License-Identifier: GPL-2.0-only
-@@ -29,6 +30,7 @@ sys.path[0:0] = [os.path.join(os.path.dirname(bindir), 'lib')]
- import bb.msg  # noqa: E402
- import bb.fetch  # noqa: E402
- import bb.process  # noqa: E402
-+import bb.utils  # noqa: E402
- from bb import __version__ as libbb_version # noqa: E402
- 
- if __name__ == "__main__":
-@@ -1404,6 +1406,8 @@ def main():
-     parser_settings_unset.add_argument("section", metavar="<section>", help="Section in a settings file, typically 'default'")
-     parser_settings_unset.add_argument("setting", metavar="<setting>", help="The setting to remove")
- 
-+    bb.utils.try_autocomplete(parser)
-+
-     args = parser.parse_args()
- 
-     if args.debug:
+Tested on 2.8.1 through oe-init-build-env and 'bitbake -b <recipe> -c fetch=
+' against a git-over-HTTP server requiring basic auth: with this change a g=
+itconfig url.<base>.insteadOf supplied via GIT_CONFIG_GLOBAL authenticates;=
+ without it the fetch fails with 401.
 
--- 
-2.56.0
+ lib/bb/fetch2/__init__.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/lib/bb/fetch2/__init__.py b/lib/bb/fetch2/__init__.py
+index e89f5be2a..1413059bd 100644
+--- a/lib/bb/fetch2/__init__.py
++++ b/lib/bb/fetch2/__init__.py
+@@ -859,6 +859,7 @@ FETCH_EXPORT_VARS =3D ['HOME', 'PATH',
+                      'FTPS_PROXY', 'ftps_proxy',
+                      'NO_PROXY', 'no_proxy',
+                      'ALL_PROXY', 'all_proxy',
++                     'GIT_CONFIG_GLOBAL',
+                      'GIT_PROXY_COMMAND',
+                      'GIT_SSH',
+                      'GIT_SSH_COMMAND',
+--=20
+2.53.0
 
