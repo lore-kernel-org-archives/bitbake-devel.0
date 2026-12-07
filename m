@@ -1,104 +1,94 @@
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.12280.1796633258225297193
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.12495.1796633258355322376
  for <bitbake-devel@lists.openembedded.org>;
  Mon, 07 Dec 2026 00:47:39 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=Vsl9ZVh0;
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=x4CkBneH;
  spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: antonin.godard@bootlin.com)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 39EC24E418E6
+	by smtpout-03.galae.net (Postfix) with ESMTPS id C2C8F4E418EF
 	for <bitbake-devel@lists.openembedded.org>; Mon,  7 Dec 2026 08:47:36 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0F9E8602E2
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9912A602E2
 	for <bitbake-devel@lists.openembedded.org>; Mon,  7 Dec 2026 08:47:36 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D065911EA1BD5;
-	Mon, 07 Dec 2026 09:47:34 +0100 (CET)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EB1DB11EA1BF0;
+	Mon, 07 Dec 2026 09:47:35 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796633255; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=oXARhSojdO4SQ78esN9+MxDAAFuScx0TrUjtzoHa1Xw=;
-	b=Vsl9ZVh0Zux+jKedY1E72NKxabkOb8SNP6o1gETKygjOOKkHcaMZkKmGnvou4SmKU+qgoi
-	tiilj5nJ8ISLHCY6BBk/JB5qDcOSy7V+GbkFhSvAUG+gybUhe3KgiFGON9gKwMp/mRAowH
-	2UL6gkb8B0rMm6yjZZuO9BfRQkpqVmCW1eVM3rsUNpWA0k7NHrdNw1bftO0WCEACh/kFjp
-	ufFZJyRRQcuDJErj9fptzZ7LYTvTKg8/4GhxF0xxE8nGHcX1R60I8qLR4GVvLQnCjp/Uid
-	0YamEtqtQrn7OseVDEZLOxB+Wkzh8gV3SvInOhrMxYkQnR5HWzKLfu3HjKjmRA==
+	t=1796633256; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=LgRKX12QbWsDy3fkqvhe5xAcQJlsoBEzBA5bdnDyDBM=;
+	b=x4CkBneHufgRnXUzHQekFoy8TtlisU/JUDypCyEvoMhNtIszhMXfSnbjqsK/0r3rsN3iJ+
+	pPI1B6L+77GgJnhG5alBOV91h620iIPsja5KdUGXXchmIFS656wUr0Khn4nID4mttkUJry
+	+BDiiQN/K8K1z7KYA6e+YNxTZbVeeVkKHz1CYtXRc5WCRzjfTUyJesseR8uT4Zs9cTo9Tt
+	JWGR0WCgm7CmVn8PT9UscNhiZiTrBJ6knEZoD6gBez1COCtGUCGMo3Eb5fpTbdnwXuyUy0
+	blq+FQY4Q8lw7ThRF9aAZRnj+0R2lfJfXXj0gUADjwtOixxuRWSFIFSKc+u2nA==
 From: Antonin Godard <antonin.godard@bootlin.com>
-Subject: [PATCH 0/2] Add optional auto-completion support for bitbake
- programs
-Date: Mon, 07 Dec 2026 09:47:20 +0100
-Message-Id: <20261207-argcomplete-v1-0-f2a77c59d460@bootlin.com>
+Date: Mon, 07 Dec 2026 09:47:21 +0100
+Subject: [PATCH 1/2] lib/bb/utils.py: add a helper for argcomplete
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwqEMBBF0a1IjQ2kImTgVqQHSXzaJf5IbBHEv
- Rvb4Rnce1JCFCSqi5MidkmyzBlcFhS+bu6hpM0mo41loyvlYh+WaR2xQcFbx5Zb41lTLtaITo7
- /rfm8Tj8/IGzPgq7rBjESZulvAAAA
-X-Change-ID: 20261203-argcomplete-eb6a161d2b10
+Message-Id: <20261207-argcomplete-v1-1-f2a77c59d460@bootlin.com>
+References: <20261207-argcomplete-v1-0-f2a77c59d460@bootlin.com>
+In-Reply-To: <20261207-argcomplete-v1-0-f2a77c59d460@bootlin.com>
 To: bitbake-devel@lists.openembedded.org
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  Antonin Godard <antonin.godard@bootlin.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1365;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1062;
  i=antonin.godard@bootlin.com; h=from:subject:message-id;
- bh=W2ts891YJ23H3bWiwDloTl//+VnYKQClvQmOuX5JzK0=;
- b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrFnKd2iSzjVR02dqy6fPax1a8aKWzSR+uf0RI3
- bsysJfjPWaJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCaxZynQAKCRDRgEFAKaOo
- NuqJEACg5S3TOiSmdMo0i8XnYKx3RUG0cKQAL/rw7GmAwzcC6DwD1Z+0k8u8X5lT/PtuzGY7UiP
- soUTyfIyp3qortsFT5FrvPYk95LP1hGXO1MeGrd6ObPolPDMiPl14Vgmq7BgQ2BSVLQnhdqtKg/
- /HdFVBh0huSvoucVGv8JUcboS7afH7RxaHkr+pJBvUUu5G7/II2KEfS62fSN3iLJtEAvwLi4kuf
- T0gWYKDvg0LHb/4u6YhzB/+uVkg4yKAbld1ojIWUEVYe8hipPAHCdBJVgfOdWx3l3kGQulQF2bx
- HR7dI85z96DWTw6SUag0J8a1be4zAQmdKJ3yGTuYc2nU4b50M2u4DXFf7B9t/+Kaw6b2nZ2JRfY
- Hels588QdL2lDJqMSTV+BK04jli3vfOrMFt9au5r1WLbi3d6q1FXU/9RwTXtLXarF087capbGYt
- B+y1Xl+qA6nnjJ0wLGP1lNIcRnZlfyEyflWYr0j4LhrboDjQ3jy5rrycwNRlG4f11jML4DMul/p
- cjFbVXo/qINsIknjLCkXDE9TNNDlCyKNDqDgVLzJagvSf/2gAm0reZPFilEnzTKa1FeQWQPdoWM
- DE6pbaBM9H/yCblmuHi1/KOKlr8s2Cx35pfM6ck/MBpbxmSWqeXbRBgZ1LcW4W+QjKmorkaGbqX
- SwH3pibo9OTZfwg==
+ bh=guAhY938oeAjZWc+k+YIvKiAYRa1Emse9W/es//MJc8=;
+ b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrFnKdumpzJQhEtMH8jntFz2YVE05qkeE0F1nIX
+ zvji6PjQP2JAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCaxZynQAKCRDRgEFAKaOo
+ NlKlD/9lwwJB8Et9eGkROu1X7fARCf1cCPCrk1R3tORr6Hgbt2hypda21zuM6CaDAXSeyvvYjGf
+ sD3I4hrNgzWvwBR4gemQKsOODfmLbuhj+l6BrXM4PjDF9zHc2JUsUtvMtLAWbzuulUNXM0RZ9io
+ XfvBAJdEN5fhRSU5CIisWqcQ/ouylfn0HF2JEfj1z0hc6Xg5FaE+BlhPH+fhjmowFP1CbxraLV3
+ cOSNrPMjiyUzyhZu/7+v0h39SFcdJcufjr0tKw8EdyNkoZd0KfKSgm+tZBFZgqO8hwfaSuzHaMV
+ Yfd4YVFi6fCMxMFEPVcgV3HT4Jixh+4ok8kx3ZhDVdOPnxV3JZ2sMfpRZndrhO8FnXpiTF97TQc
+ MqYrWCGMXYL8WmgUcJ0+/c9PLy30YrfZi+L7T5tmhyTmi+6aLZqcIwKa+rkWjrAbFxhsjJF/pll
+ hfVPjqJEC6cFuCFqTeOZ4/2YiBexkqG3eiWGWEUcTsWfR9DoHNfE7iEC7nqYROlSOdpbVQpF6Bd
+ SHSNja4Aq4430nfklm+GHMm9eHmKegdPiZSiVggZZoo2G1Vop3Rsg0bQQ3ur/MdY9CIqHXN6rgb
+ KZfGxCTIep13ujSVywtodmG/OXwHGIRZ+GRL75a/eNzCl2nkbndEHTcsY1ErvAbOvoIvpgdin8H
+ UiMkWi68T5KsUlQ==
 X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
  fpr=8648725188DD401BB9A0D3FFD180414029A3A836
 X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <bitbake-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 07 Dec 2026 08:47:43 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20541
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20543
 
-This series:
+Add bb.utils.try_autocomplete(parser), a helper for providing
+auto-completion with argcomplete. argcomplete[1] provides a completion
+hook that dynamically pulls the completion out of the program itself (if
+the parser comes from Python's argparse), and provides it to bash or
+zsh. This hook is only run when the user has argcomplete installed and
+enabled on its host.
 
-1. adds a helper to make it possible for the bitbake programs in bin/ to
-   offer auto-completion to users with argcomplete.
-2. add a call to this helper to programs in bin/ that use argparse.
-
-argcomplete[1] is a Python utility that can be installed on most systems[2]
-and be enabled globally with:
-
- $ sudo activate-global-python-argcomplete
-
-Or per-program by adding:
-
- eval "$(register-python-argcomplete my-python-app)"
-
-to a .bashrc/.zshrc.
-
-Users that don't have argcomplete are not affected by this change, the
-helper quietly `pass`es and the program moves on.
+This helper is user in a later commit.
 
 [1]: https://pypi.org/project/argcomplete/
-[2]: https://pkgs.org/search/?q=argcomplete
 
 Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
 ---
-Antonin Godard (2):
-      lib/bb/utils.py: add a helper for argcomplete
-      bin: add argcomplete support for most bitbake programs
+ lib/bb/utils.py | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
- bin/bitbake            | 5 ++++-
- bin/bitbake-diffsigs   | 4 ++++
- bin/bitbake-getvar     | 5 +++++
- bin/bitbake-hashclient | 4 ++++
- bin/bitbake-hashserv   | 5 +++++
- bin/bitbake-layers     | 3 +++
- bin/bitbake-prserv     | 3 +++
- bin/bitbake-setup      | 4 ++++
- lib/bb/utils.py        | 7 +++++++
- 9 files changed, 39 insertions(+), 1 deletion(-)
----
-base-commit: d9773f7a91b09d5ebe04549d300d0937bc626aff
-change-id: 20261203-argcomplete-eb6a161d2b10
+diff --git a/lib/bb/utils.py b/lib/bb/utils.py
+index 7a8ed606d..b38a03b8c 100644
+--- a/lib/bb/utils.py
++++ b/lib/bb/utils.py
+@@ -2360,3 +2360,10 @@ def split_file_checksums(filelist):
+             words.append("")
+         return words
+     return _file_checksums_regex.split(filelist)
++
++def try_autocomplete(parser):
++    try:
++        import argcomplete
++        argcomplete.autocomplete(parser)
++    except ImportError:
++        pass
+
+-- 
+2.56.0
 
