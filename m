@@ -1,507 +1,240 @@
-Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5456.1796475663230264503
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.10328.1796622546688061621
  for <bitbake-devel@lists.openembedded.org>;
- Sat, 05 Dec 2026 05:01:03 -0800
+ Sun, 06 Dec 2026 21:49:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=aIpIBWcc;
- spf=pass (domain: gmail.com, ip: 209.85.160.49, mailfrom: giancarlo.cicellyn@gmail.com)
-Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-48eee44b908so868865fac.1
-        for <bitbake-devel@lists.openembedded.org>; Sat, 05 Dec 2026 05:01:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796475662; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gojg1sMDbKSiL8taRLCUftp7sBGXHaxXQDcKhdKi6RbDrs9/egvg6cBr5V2HpnFdOL
-         S/GVR7ie59/a5zeHyZgdkoKsCzXBVdypd1clWFZSrkg+YKfA2ovlnxTpGQMAgZn+Z7rV
-         Mhy8A5c0JMHfzkOxd9+4DpBieyMuenpip2We9DxPbbG+SxM2SMD+4lWQd5UxiihrUMRW
-         arnlpPuZO9FyCoXpojlvn1au2ExOS2Kl/QiVL6qikQluIPCRmQeOYMLPWROm0TPLJUIs
-         IvXKhzuCxSM/QNbiHJ875FJV22SzY9DQBIHv00d9JWIa2wXiMm593/bQmFYSIUV7wfX7
-         yhHQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=l09X43gUlgOBqyQkEudFYwtvnBJEiF6/bl2RzxlcS60=;
-        fh=fq/V3kgkD3lN5aiULDDZs+KBgRWbAME2oqHxeKyDf9c=;
-        b=DiNocyLiOANRWlg7eCaCsTRGd9kW99s+upIqXKODFTpt+tDdiblEpCnmz0EaCAJ506
-         7PB01UfDrDOoDsRSR4tlhQY0yyEqoFHBxxL2m5a+ixpsNssyTnzA2xMRQQms4PQisGne
-         q+MhPuKixg5VEJLdomCS1DHhNsBtGHkxpNrzpzR+h0oXPNHNfvXxvRLeEannHT0KVJQi
-         yhq/Dgqh2Ue3w5a5ZcprT6Qoob6Zhno/4CwnNklIwKB/Gm1BNXTAdIQIjLFoeLTpUOnK
-         YR5KY2fHqcw37XN3saPEJ+LAXPt9WS0qyeyiapj4lDtwL2Uul3VKgqSIfmbZwhONjh00
-         X70Q==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@wkennington-com.20260707.gappssmtp.com header.s=20260707 header.b=WKYrn8X8;
+ spf=none, err=permanent DNS error (domain: wkennington.com, ip: 209.85.216.46, mailfrom: william@wkennington.com)
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b413997581so1703901a91.2
+        for <bitbake-devel@lists.openembedded.org>; Sun, 06 Dec 2026 21:49:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796475662; x=1797080462; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=l09X43gUlgOBqyQkEudFYwtvnBJEiF6/bl2RzxlcS60=;
-        b=aIpIBWcc0yrSCJ1d8a8niD1hImgG5XWipy0GbGaOMVvQJNQELiWbJYPYH+l6vqqFQY
-         dnxsQdC2WdhyHnsAigEzIL7fLu6BA3EDwkNVz6vXa54cqfYmBUm/2Tfc2gK1gacDnfAh
-         7xquFS/Pcow8YhP4JdvLMULmI1eNawP2Ica0Uar4jFIC/5jf5LAceCOhwtYB1uMm2w4L
-         2PMGv6u1Wd6gAv+WeB13vQeQFkh1vR9k70dnu/v9NZ5UxQ/N9OGcpVzfk4v022pJlzfz
-         xcmMlcXdDEKlOaP1owb+YNhuYaT8tdZuXjAVDroPjyJZwQQ3RQT5cmnEPsf4ejPuY2D3
-         +G1g==
+        d=wkennington-com.20260707.gappssmtp.com; s=20260707; t=1796622546; x=1797227346; darn=lists.openembedded.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=YhEItM/9eQiH/0t0iictooAyxmAqTLkPhMiPLhYQvlw=;
+        b=WKYrn8X8+/zg22FPCsQ6cSHQHJtsbcweTVIwQjLygj9O546XsSL68QW0pufR/UxyHh
+         XZIm1x1KIR23Tob3qDfkZbJbdksbRJAkMjp0/Q98LxhovIqfOcsi5ZjIRwM3dleMLXTH
+         VGDjuUcgdw5qCEFTkKtYumpTqeCtd0Ck++WN3QvePV3B1EAMt3HR2OXLi2Slh4LlEm/q
+         kgliWWrvxy8ebvayRXT8rrnWWCgIAtLrnjgDxWQtaxyZDgLtWwsybdxlIevRlEHyXTDR
+         BxrTv9TvJwvyuQ3ARopttVyZd2nwB/1UEtfuPWfFxfZEdyhd5ynjkX4DH8YCMpPkCvOM
+         62TQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796475662; x=1797080462;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=l09X43gUlgOBqyQkEudFYwtvnBJEiF6/bl2RzxlcS60=;
-        b=MDmSJ//CKVZyY2HEYz50tiyJhzi5/rZWd6czookTyWUZEuu95xNsPfRAabHM+1lxlP
-         PFsJIot9iwCmcTskhhJXEzl/NPm3dN03La1SY+PQhXQc99o2V8WY840ioA3zgtTOWXGn
-         xG77dN//b+LLu0aJFIJfWzdMZkBwHM/VkUOzblHUhh1Fv5iBhozuA6LGZa/4No6XUUH0
-         qFumlJS47lqnZkY5B4GDINChTSXPIOZDeOotvKqC0HLxDT75gzEBhqAL/Jm8JLhiisjk
-         dI9P6Ec6WAGAFnFO7dugUIXKI+jc+ZjVa4hTx5AwiTlTC8ddpCazTTtjCt1kiThcolQt
-         pWxQ==
-X-Forwarded-Encrypted: i=1; AL+hErHPjhjLWCWM83lHHfIycoYpB3Sc77JBPon4/0VRrKBqQgMzFwRrVbhw1RsGGhRKrINlAjGN4G+Lf9BZAead@lists.openembedded.org
-X-Gm-Message-State: APuU4Z8zRd44fDbXqgSBNAPk4M0zx9qhrTGQcl5U3wtpLwQWPurgHX/e
-	63+R4rOWjNESaNOWAp3Ki3S9f8XjgWOPl/g3afuOG1mpUA7tCSZnHs85IiEfhadSW5pZkmLRVPU
-	oT/QUlTBf21HyLMYmffTy7eN6dUkqGnXnk0ewTN0=
-X-Gm-Gg: AZFdTZf77rW/OpkJ+HjRxx/jCSDo5C9qlBwSFstOhiSlC+Gs5a5d7FYCfpdlQzkKC/j
-	QVQ9HPTDOQ/I//cmGZhiEbY2o4wH8ejWjx1qiHq56/cYoZuBJMfJrwbOkLjKsP6tptkMEcVjpJM
-	fqKEzuDgvZ30AJ4LJ4y5Lr17alq6/NHNzOmsQD2c79LGYkXNamAtpij0mUdynNMrNJKVWiIuJAu
-	V242+abb6RkC+Uqnb7tm31nGDqWx4OiG+fT3BBoI/Ha4h5MjrCTelIguRDBd6Eby00/pehM4epW
-	dw04+ayC5UgkCCKiAm/e8epeTNpv8XXNsX8+WYr6J05SJTiSmp8ePqUUBG2E4Ru7eQMsOZSwAaL
-	izpEBVBKx49Mb0saanbBURysBdrYsse8FrtAFdSd/wjQrevUC95XHUT6jPBF2xrLStN0/OEqJA7
-	bq7Ik9141KKeDfURrHtb3NGuWpvfQ4rJgnZLRIUE+xR2Dr4BT8grmR0qIubyYBu1aj5NQuvznxj
-	8faoC9jVRUobk4MydGOtniqiSyx2bfsfr4=
-X-Received: by 2002:a05:6820:822:b0:6d8:1b5b:3a7d with SMTP id
- 006d021491bc7-71bf203a83amr4103335eaf.22.1796475662272; Sat, 05 Dec 2026
- 05:01:02 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796622546; x=1797227346;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=YhEItM/9eQiH/0t0iictooAyxmAqTLkPhMiPLhYQvlw=;
+        b=KAKdnM5AM7uHZNRu+0iSUvTumQcGSLM8qx8qqJvo2sD026NDviE4E5h/KLSq7LMBKY
+         0uIep4tVwXl+hf0FIR4MDFrxldOy+CYF4rS0huwV/VdOt9IiHzFuVmPIwLyUtX8I+2yL
+         SNpb04g4nSJgKQyBn0oEXk9uaJtVAA2h8ZX6p1FFeTAS85XrdmyRTVTLC+Fbv9+Dyw4/
+         GZmoyPp0klFMt+9Ka/ROOrlUiJ6mnqNZCpMbU/gnIcgU8q/zsrpMcLLIoq+oUzS69/Pe
+         OJgk5124b6UEw+wC2l+8UKO/724SQADb6wY/Q93NogIlGQPn1MsEtoZk09z6R3MFFd9v
+         yW2A==
+X-Gm-Message-State: AB4q+uFSkSkeHQ4XKaIGCeN+r4LIKyK63z+HJkKasy0KBeYnKC3xkCMD
+	c03XBLSnRfEMRwPlmqCS4/QhUBX7iE8U0RQhUxipcqmdUv4FFtDhkFZfyk3O2+reWqNpBz/j2Lr
+	cl4UR
+X-Gm-Gg: AZFdTZdgD2fwmK3pjnuyRgOl192n/yTbwI+MyQapTRz+2aBZlTVI4DErOJyrQEjb41F
+	oHsHACJNQ9ywZFbVM8qTxn7mjzgHrAOD5RbcHpqT40QIQ5gM4bUX4kFgoqsQso0jhybQ4Gomwd8
+	YzYzAU+RO4p2+DS5g2QS/pnXvOO5fumsqmAcqMyDpQg48klLqVHNxlneZZe/A5tWN3/sGWPHGDO
+	zUTWtBEIY5RwMUAfr0l4S84gjwbFcxXf3Z29MHYbqDFGOIBM6nhSZ1+BhFXzEITDpz/79yvBbiL
+	V+fnO7HexJveAIxLcIFRKAOV52pELIPKHNpGmfrJG24wuDdm8+yb5XQOM17d23BjsLEaC32CP2W
+	ZN5Zul7uF6pOTSGQo+J00yvfnh8rduJlQtbbaJtWEzjjXi7a8PIulF4E/6WOtTPDFJoz7KVoAZ7
+	F/ynI31/Lo9D0AFeq3doNMMvtON8+Pf1BvfCQleJXFupPIm3/gn+Km5KM3hVXT8IyvrDKA/aGyc
+	HZoWBreadFDcUwWD+NnEdgtesgoB1NsnGqHGmcg/N2x1VGu/z2M45yjZAKy+LfJJPlQrtHEkKx/
+	11TQuwgCywh1ZC9tm4ke1bqxMJPZ4/+Q41VsqPsjqGX2lcJm0k2mTJwtuVIwomTXkIPwKNkUFCZ
+	tb22BQ3mF8w==
+X-Received: by 2002:a17:90b:2d0b:b0:3a8:c0cd:57f3 with SMTP id 98e67ed59e1d1-3b5e0624366mr8107952a91.18.1796622545506;
+        Sun, 06 Dec 2026 21:49:05 -0800 (PST)
+Return-Path: <william@wkennington.com>
+Received: from wak.svl.corp.google.com ([2a00:79e0:2ed2:c:4074:369b:a492:eb37])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm20690232a91.0.2026.12.06.21.49.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 21:49:05 -0800 (PST)
+From: "William Kennington" <william@wkennington.com>
+Date: Sun, 06 Dec 2026 21:49:04 -0800
+Subject: [PATCH] runqueue: Skip setscene tasks whose shared stamp is already valid
 MIME-Version: 1.0
-References: <20261204230358.533865-1-giancarlo.cicellyn@gmail.com>
- <CANNYZj8ncPv67fDKTS2D9dPbkeX+o=CMut6yK6Y7GQiddevUZQ@mail.gmail.com>
- <CAK46CgQ_07hj7-_Rj75nitt7msFpf1ubK0G4gvs7v83+nR4P=w@mail.gmail.com>
- <CANNYZj-C0=YGSfSLZTD5fGRh42bab3RzN9+EeAPqsDNjqWPrdQ@mail.gmail.com>
- <CAK46CgQNAF+FYAX6EoiAx-z0Fdo0M2Ff8C8M0qiF-09iXBHvOw@mail.gmail.com> <DNCT4G0DLMO6.36OEQV0D0NHSL@pbarker.dev>
-In-Reply-To: <DNCT4G0DLMO6.36OEQV0D0NHSL@pbarker.dev>
-From: Giancarlo Cicellyn Comneno <giancarlo.cicellyn@gmail.com>
-Date: Sat, 5 Dec 2026 14:00:51 +0100
-X-Gm-Features: Aa3M54qeRW4p9a7LIqY46TbiqjTX3kNKmctzcnGinTZTTub5SGp6rOIJOPdjlAA
-Message-ID: <CAK46CgSwo37gw2AKA13sCmXeOZGDtpOqVvL9gmiUeWVz13fZxA@mail.gmail.com>
-Subject: Re: [bitbake-devel] [PATCH] bitbake-setup: support exporting
- configuration templates as JSON
-To: Paul Barker <paul@pbarker.dev>
-Cc: Alexander Kanavin <alex.kanavin@gmail.com>, bitbake-devel@lists.openembedded.org
-Content-Type: multipart/alternative; boundary="000000000000b28d230661e295ed"
+Message-Id: <20261206-b4-shared-tmpdir-multiconfig-setscene-v1-1-00a24ea3885a@wkennington.com>
+X-B4-Tracking: v=1; b=H4sIAM9IFmsC/x3NwQqDMAyA4VeRnBdIq3jYq4wdaptqYFZJOhmI7
+ 77i8bv8/wnGKmzw7E5QPsRkKw3u0UFcQpkZJTWDJz86TyNOA9oSlBPWdU+iuH4/VeJWssxoXC1
+ yYQw9TZSyo54dtNaunOV3f17v6/oDGm9hVXcAAAA=
+X-Change-ID: 20261206-b4-shared-tmpdir-multiconfig-setscene-a30b0df103e1
+To: bitbake-devel@lists.openembedded.org
+Cc: "William A. Kennington III" <william@wkennington.com>
+X-Mailer: b4 0.14.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Sat, 05 Dec 2026 13:01:05 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20538
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 07 Dec 2026 06:08:20 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20539
 
---000000000000b28d230661e295ed
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Multiconfigs which share TMPDIR share stamp files. The intent, from
+"runqueue: Ensure setscene tasks with overlapping stamps don't parallel
+execute", is that the first task executes and later ones see a valid
+stamp and are skipped.
 
-I would have genuinely enjoyed participating in discussions about the
-=E2=80=9Chow=E2=80=9D, had I not been subjected to personal accusations.
+That does not happen when the first one ran as a real task and a
+dependency has a stamp specific to the multiconfig, as do_packagedata
+has in OE-Core through stamp-extra-info. A setscene stamp only has to
+exist, but checking a normal stamp also walks the dependencies, and the
+second multiconfig has no do_packagedata stamp yet. The shared stamp is
+not seen as valid, so the setscene task runs. In OE-Core that removes
+and reinstalls the shared sstate output while tasks of the first
+multiconfig may be using it. Seen when building an image for two
+machines with the same package architecture:
 
-Accepting technical criticism does not mean having to accept personal
-insinuations. If a maintainer has every right to challenge an architectural
-solution, a contributor has an equal right to defend their intellectual
-dignity.
+  NOTE: Running task 11802 of 12222 (mc:opi5-server:...wak-shell-image.bb:do_rootfs)
+  NOTE: Running setscene task 4333 of 4465 (mc:rock5b-server:...opkg-utils_0.7.0.bb:do_package_write_ipk_setscene)
+  ERROR: mc:opi5-server:wak-shell-image-1.0-r0 do_rootfs: The sstate manifest for task 'opkg-utils:package_write_ipk' (multilib variant '') could not be found.
 
-Asking both parties to drop their accusations, without distinguishing
-between the person who made them and the person who was simply trying to
-defend themselves, risks putting accusation and self-defense on the same
-footing.
+Remember the stamp files of tasks which ran or were found valid in this
+build and skip a setscene task whose stamp file is one of them. The
+name includes the extra-info and, for the hash based signature handlers,
+the hash, so tasks with a different TMPDIR, hash or extra-info are not
+affected.
 
-Open discussion should be an integral part of collaboration, even when it
-concerns human behavior rather than just code.
+The failure above depends on timing. The new test shows the extra
+setscene tasks without OE-Core and fails without this change.
 
-Otherwise, we are always free to choose whom and what we devote our time to=
-.
+AI-Generated: Uses Gemini
+Signed-off-by: William A. Kennington III <william@wkennington.com>
+---
+Tested with:
+- bitbake-selftest bb.tests.runqueue on d9773f7a9 (27 tests OK; before
+  this change, test_multiconfig_shared_tmpdir_setscene failed with extra
+  package_write_rpm_setscene and package_write_ipk_setscene tasks).
+- A 7-machine shared-TMPDIR OE-Core build on 0861e6e5b (two arm64 and
+  five x86_64 multiconfigs). After cleansstate on 10 shared recipes for
+  one machine per architecture and cleaning the image targets, all 40
+  redundant package_write_ipk_setscene and package_qa_setscene tasks
+  dropped to 0 while the 50 machine-scoped packagedata_setscene tasks
+  still ran. The fatal do_rootfs missing-manifest error did not trigger
+  on the unpatched reruns.
+---
+ lib/bb/runqueue.py       | 13 +++++++++++++
+ lib/bb/tests/runqueue.py | 50 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 63 insertions(+)
 
-So rest assured, dear *Supreme Judge* and *Prosecuting Counsel*: I shall
-take my leave.
+diff --git a/lib/bb/runqueue.py b/lib/bb/runqueue.py
+index edb6c7d01..604a7e127 100644
+--- a/lib/bb/runqueue.py
++++ b/lib/bb/runqueue.py
+@@ -100,6 +100,10 @@ def pending_hash_index(tid, rqdata):
+     h = rqdata.runtaskentries[tid].unihash
+     return pn + ":" + taskname + h
+ 
++def stampfile_from_tid(tid):
++    (mc, fn, taskname, taskfn) = split_tid_mcfn(tid)
++    return bb.parse.siggen.stampfile_mcfn(taskname, taskfn)
++
+ class RunQueueStats:
+     """
+     Holds statistics on the tasks handled by the associated runQueue
+@@ -2138,6 +2142,8 @@ class RunQueueExecute:
+     def task_complete(self, task):
+         self.stats.taskCompleted()
+         bb.event.fire(runQueueTaskCompleted(task, self.stats, self.rq), self.cfgData)
++        if task in self.rqdata.runq_setscene_tids:
++            self.sqdata.validstamps.add(stampfile_from_tid(task))
+         self.task_completeoutright(task)
+         self.runq_tasksrun.add(task)
+ 
+@@ -2307,6 +2313,11 @@ class RunQueueExecute:
+                 self.sq_task_skip(task)
+                 return True
+ 
++            if stampfile_from_tid(task) in self.sqdata.validstamps:
++                logger.debug2('Stamp for task %s was already run or found valid by a task sharing it, so skip it', task)
++                self.sq_task_skip(task)
++                return True
++
+             if self.cooker.configuration.skipsetscene:
+                 logger.debug2('No setscene tasks should be executed. Skipping %s', task)
+                 self.sq_task_failoutright(task)
+@@ -2947,6 +2958,7 @@ class SQData(object):
+         self.outrightfail = set()
+         # A list of normal tasks a setscene task covers
+         self.sq_covered_tasks = {}
++        self.validstamps = set()
+ 
+ def build_scenequeue_data(sqdata, rqdata, sqrq):
+ 
+@@ -3169,6 +3181,7 @@ def update_scenequeue_data(tids, sqdata, rqdata, rq, cooker, stampcache, sqrq, s
+ 
+         if stamppresent:
+             sqdata.stamppresent.add(tid)
++            sqdata.validstamps.add(stampfile_from_tid(tid))
+             sqrq.sq_task_skip(tid)
+             logger.debug2("%s has a valid stamp, skipping" % (tid))
+             continue
+diff --git a/lib/bb/tests/runqueue.py b/lib/bb/tests/runqueue.py
+index 9b4287aaf..9473d4693 100644
+--- a/lib/bb/tests/runqueue.py
++++ b/lib/bb/tests/runqueue.py
+@@ -300,6 +300,56 @@ class RunQueueTests(RunQueueBase):
+ 
+             self.shutdown(tempdir)
+ 
++    def test_multiconfig_shared_tmpdir_setscene(self):
++        # Multiconfigs sharing TMPDIR share stamps. Once a task has run or been
++        # found valid for one multiconfig, its setscene variant must not run for
++        # another, even when a dependency has a multiconfig specific stamp (as
++        # do_packagedata does in OE-Core).
++        extraenv = {
++            "BBMULTICONFIG" : "mc-1 mc_2",
++            "BB_SIGNATURE_HANDLER" : "basichash"
++        }
++        conf = 'TMPDIR = "${TOPDIR}"\n' \
++               'do_packagedata[stamp-extra-info] = "${BB_CURRENT_MC}"\n' \
++               'do_build[stamp-extra-info] = "${BB_CURRENT_MC}"\n' \
++               'do_build[recrdeptask] += "do_packagedata"\n'
++
++        def run(tempdir, targets, sstatevalid=""):
++            postconf = os.path.join(tempdir, "sharedtmpdir.conf")
++            with open(postconf, "w") as f:
++                f.write(conf)
++            cmd = ["bitbake", "-R", postconf] + targets
++            return self.run_bitbakecmd(cmd, tempdir, sstatevalid, extraenv=extraenv, cleanup=True)
++
++        # mc-1 runs the real tasks, mc_2 only needs its own packagedata
++        with tempfile.TemporaryDirectory(prefix="runqueuetest") as tempdir:
++            tasks = run(tempdir, ["mc:mc-1:a1", "mc:mc_2:a1"])
++            expected = ['mc-1:a1:' + x for x in self.alltasks] + \
++                       ['mc_2:a1:packagedata_setscene', 'mc_2:a1:build']
++            self.assertEqual(set(tasks), set(expected))
++
++            self.shutdown(tempdir)
++
++        # a1 was already built for one multiconfig, in either order
++        for first, other in (("mc-1", "mc_2"), ("mc_2", "mc-1")):
++            with tempfile.TemporaryDirectory(prefix="runqueuetest") as tempdir:
++                run(tempdir, ["mc:%s:a1" % first])
++                tasks = run(tempdir, ["mc:mc-1:b1", "mc:mc_2:b1"])
++                expected = ['mc-1:b1:' + x for x in self.alltasks] + \
++                           [other + ':a1:packagedata_setscene', 'mc_2:b1:packagedata_setscene', 'mc_2:b1:build']
++                self.assertEqual(set(tasks), set(expected))
++
++                self.shutdown(tempdir)
++
++        # A setscene task skipped as not needed for mc-1 never created its
++        # stamp so it must still run when mc_2 asks for it
++        with tempfile.TemporaryDirectory(prefix="runqueuetest") as tempdir:
++            tasks = run(tempdir, ["mc:mc-1:a1", "mc:mc_2:a1:do_package"], self.a1_sstatevalid)
++            self.assertIn('mc_2:a1:package_setscene', tasks)
++            self.assertNotIn('mc-1:a1:package_setscene', tasks)
++
++            self.shutdown(tempdir)
++
+     def test_multiconfig_bbmask(self):
+         # This test validates that multiconfigs can independently mask off
+         # recipes they do not want with BBMASK. It works by having recipes
 
-A community's right to establish its own terms of collaboration is entirely
-compatible with a contributor's right to choose where to invest their time.
+---
+base-commit: d9773f7a91b09d5ebe04549d300d0937bc626aff
+change-id: 20261206-b4-shared-tmpdir-multiconfig-setscene-a30b0df103e1
 
-And I have plenty of other things to do.
+Best regards,
+-- 
+William A. Kennington III <william@wkennington.com>
 
-*[AI disclosure: ChatGPT assisted me in expressing my thoughts in English.
-The decision to leave is entirely human]*
-
-Unsubscribe.
-
-
-Il giorno sab 5 dic 2026 alle ore 13:44 Paul Barker <paul@pbarker.dev> ha
-scritto:
-
-> On Sat Dec 5, 2026 at 10:34 AM GMT, Giancarlo Cicellyn Comneno wrote:
-> > Alex,
-> > I find it rather ironic that "Homo sapiens" invented open-source softwa=
-re
-> > to foster collaboration, only to turn a discussion about 22 lines of co=
-de
-> > into a trial of the contributor's intentions.
-> > Unfortunately, *you have accompanied those technical observations with
-> > personal insinuations that, in my opinion, do nothing to foster
-> > constructive collaboration.*
-> > Perhaps this is one of humanity's recurring problems: confusing
-> competence
-> > with superiority, rigor with intransigence, and authority with the righ=
-t
-> to
-> > humiliate others.
-> >
-> > *Technical competence does not necessarily guarantee interpersonal
-> > intelligence.*
-> > Fortunately, I have also had the pleasure of collaborating with
-> *Enguerrand*
-> > within this very same project. His openness, patience, and willingness =
-to
-> > engage in constructive dialogue demonstrate that technical rigor and
-> mutual
-> > respect can coexist. That is the kind of open-source community I enjoy
-> > contributing to.
-> >
-> > Regards,
-> > *ChatGPT*
-> >
-> > *[Human disclosure: Giancarlo assisted in reviewing this response!
-> > ahahhahahaha]*
->
-> Hi folks,
->
-> This discussion is becoming very unhelpful. Both of you need to drop the
-> accusations and take a step back.
->
-> Giancarlo, we do need contributors to engage with the community and not
-> just act as a proxy between an LLM chat and the mailing list. Using AI
-> tools to assist you is fine, but you still need to apply judgement and
-> think about the context maintainers need to assess a contribution.
-> Remember that AI tools are often good at describing the *how*, but often
-> not the *why*.
->
-> I share Alex's concerns about having two implementations for the
-> interactive selection of bitbake-setup configurations. However I also
-> understand that GUI tools often want a GUI way of doing things. We
-> should consider what logic can be shared between bitbake-setup and
-> vscode-bitbake. This does need some design and collaboration.
->
-> >
-> > Il giorno sab 5 dic 2026 alle ore 09:03 Alexander Kanavin <
-> > alex.kanavin@gmail.com> ha scritto:
-> >
-> >> On Sat, 5 Dec 2026 at 02:55, Giancarlo Cicellyn Comneno <
-> >> giancarlo.cicellyn@gmail.com> wrote:
-> >>
-> >>> This requirement originates from the ongoing bitbake-setup integratio=
-n
-> >>> work in the VS Code BitBake extension:
-> >>> https://github.com/yoctoproject/vscode-bitbake/issues/530
-> >>>
-> >>> In August, Enguerrand proposed an initialization workflow in which th=
-e
-> >>> extension presents the available configurations and fragment choices
-> >>> through VS Code QuickPick prompts before invoking bitbake-setup init.
-> >>>
-> >>> The relevant design discussion is here:
-> >>>
-> https://github.com/yoctoproject/vscode-bitbake/issues/530#issuecomment-52=
-93176033
-> >>>
-> >>> The current registry listing provides template identifiers and
-> metadata,
-> >>> but not the template contents needed for those prompts.
-> >>>
-> >>> Enguerrand also suggested extending bitbake-setup itself:
-> >>>
-> https://github.com/yoctoproject/vscode-bitbake/issues/530#issuecomment-52=
-95164589
-> >>>
-> >>> I investigated a Wrynose-specific workaround based on non-interactive
-> >>> diagnostics, but subsequent experiments exposed limitations that make
-> it
-> >>> unsuitable as a reliable general-purpose inspection interface.
-> >>>
-> >>> The proposed patch addresses this specific integration requirement
-> while
-> >>> avoiding duplication of the existing BitBake registry fetching
-> mechanism in
-> >>> TypeScript.
-> >>>
-> >>
-> >> The patch mentions none of this. Did a human look at it before
-> submission?
-> >> I suspect not.
-> >>
-> >> The proposal is "give us the json, and we'll reimplement both
-> >> configuration template handling and interactive selection logic". Doin=
-g
-> >> that is non-trivial, and you'll end up something that needs ongoing
-> >> maintenance and can be a source of subtle behaviour differences, or th=
-e
-> >> json changing between the interactive selection and bitbake-setup
-> >> invocation in non-interactive mode to actually set up a build. Right
-> now, I
-> >> am not agreeing with the idea.
-> >>
-> >> I would like to first have a conversation (with actual humans,
-> >> including Enguerrand and Adrian) about how the interactive selection
-> part
-> >> should be handled. Can't vscode just run bitbake-setup in a interactiv=
-e
-> >> window, and let it do its job? Is it possible for bitbake-setup to
-> handle
-> >> the logic, and coordinate UI prompts through some IPC mechanism? Shoul=
-d
-> we
-> >> rework btibake-setup to provide a python library with an API, which
-> would
-> >> allow alternative interaction UIs?
-> >>
-> >> I can revise the commit message to document this context in a v2.
-> >>>
-> >>> Regarding the AI policy, I acknowledge the requirements and take
-> >>> responsibility for the submitted changes as always.
-> >>>
-> >>> AI disclosure: ChatGPT (GPT-6.2) assisted in drafting this response.
-> >>>
-> >> I'd also like to point you to this section of the policy:
-> >>
-> >>  "*The project will not accept automated contributions which rely
-> >> completely on AI generation without any significant human involvement,
-> >> judgement or review."*
-> >>
-> >> I am not seeing evidence of significant human involvement in either th=
-e
-> >> patch or 'this response'. You need to show clearly what you, the human=
-,
-> >> did, and why your part is indeed significant. Even framing AI's
-> response in
-> >> a hand-written note, such as "Apologies for not providing any context,=
- I
-> >> have asked AI to summarize that, here it is:" would've been much bette=
-r.
-> >>
-> >> Alex
-> >>
->
->
->
-> Best regards,
->
-> --
-> Paul Barker
->
->
-
---=20
-Cordialmente,
-*Giancarlo Cicellyn Comneno*
-
---000000000000b28d230661e295ed
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><p>I would have genuinely enjoyed participating in discuss=
-ions about the =E2=80=9Chow=E2=80=9D, had I not been subjected to personal =
-accusations.</p><p>Accepting technical criticism does not mean having to ac=
-cept personal insinuations. If a maintainer has every right to challenge an=
- architectural solution, a contributor has an equal right to defend their i=
-ntellectual dignity.</p><p>Asking both parties to drop their accusations, w=
-ithout distinguishing between the person who made them and the person who w=
-as simply trying to defend themselves, risks putting accusation and self-de=
-fense on the same footing.</p><p>Open discussion should be an integral part=
- of collaboration, even when it concerns human behavior rather than just co=
-de.</p><p>Otherwise, we are always free to choose whom and what we devote o=
-ur time to.</p><p>So rest assured, dear <b>Supreme Judge</b> and <b>Prosecu=
-ting Counsel</b>: I shall take my leave.</p><p>A community&#39;s right to e=
-stablish its own terms of collaboration is entirely compatible with a contr=
-ibutor&#39;s right to choose where to invest their time.</p><p>And I have p=
-lenty of other things to do.</p><p><i>[AI disclosure: ChatGPT assisted me i=
-n expressing my thoughts in English. The decision to leave is entirely huma=
-n]</i></p><p>Unsubscribe.</p><p></p></div><br><div class=3D"gmail_quote gma=
-il_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">Il giorno sab 5 d=
-ic 2026 alle ore 13:44 Paul Barker &lt;<a href=3D"mailto:paul@pbarker.dev">=
-paul@pbarker.dev</a>&gt; ha scritto:<br></div><blockquote class=3D"gmail_qu=
-ote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,20=
-4);padding-left:1ex">On Sat Dec 5, 2026 at 10:34 AM GMT, Giancarlo Cicellyn=
- Comneno wrote:<br>
-&gt; Alex,<br>
-&gt; I find it rather ironic that &quot;Homo sapiens&quot; invented open-so=
-urce software<br>
-&gt; to foster collaboration, only to turn a discussion about 22 lines of c=
-ode<br>
-&gt; into a trial of the contributor&#39;s intentions.<br>
-&gt; Unfortunately, *you have accompanied those technical observations with=
-<br>
-&gt; personal insinuations that, in my opinion, do nothing to foster<br>
-&gt; constructive collaboration.*<br>
-&gt; Perhaps this is one of humanity&#39;s recurring problems: confusing co=
-mpetence<br>
-&gt; with superiority, rigor with intransigence, and authority with the rig=
-ht to<br>
-&gt; humiliate others.<br>
-&gt;<br>
-&gt; *Technical competence does not necessarily guarantee interpersonal<br>
-&gt; intelligence.*<br>
-&gt; Fortunately, I have also had the pleasure of collaborating with *Engue=
-rrand*<br>
-&gt; within this very same project. His openness, patience, and willingness=
- to<br>
-&gt; engage in constructive dialogue demonstrate that technical rigor and m=
-utual<br>
-&gt; respect can coexist. That is the kind of open-source community I enjoy=
-<br>
-&gt; contributing to.<br>
-&gt;<br>
-&gt; Regards,<br>
-&gt; *ChatGPT*<br>
-&gt;<br>
-&gt; *[Human disclosure: Giancarlo assisted in reviewing this response!<br>
-&gt; ahahhahahaha]*<br>
-<br>
-Hi folks,<br>
-<br>
-This discussion is becoming very unhelpful. Both of you need to drop the<br=
->
-accusations and take a step back.<br>
-<br>
-Giancarlo, we do need contributors to engage with the community and not<br>
-just act as a proxy between an LLM chat and the mailing list. Using AI<br>
-tools to assist you is fine, but you still need to apply judgement and<br>
-think about the context maintainers need to assess a contribution.<br>
-Remember that AI tools are often good at describing the *how*, but often<br=
->
-not the *why*.<br>
-<br>
-I share Alex&#39;s concerns about having two implementations for the<br>
-interactive selection of bitbake-setup configurations. However I also<br>
-understand that GUI tools often want a GUI way of doing things. We<br>
-should consider what logic can be shared between bitbake-setup and<br>
-vscode-bitbake. This does need some design and collaboration.<br>
-<br>
-&gt;<br>
-&gt; Il giorno sab 5 dic 2026 alle ore 09:03 Alexander Kanavin &lt;<br>
-&gt; <a href=3D"mailto:alex.kanavin@gmail.com" target=3D"_blank">alex.kanav=
-in@gmail.com</a>&gt; ha scritto:<br>
-&gt;<br>
-&gt;&gt; On Sat, 5 Dec 2026 at 02:55, Giancarlo Cicellyn Comneno &lt;<br>
-&gt;&gt; <a href=3D"mailto:giancarlo.cicellyn@gmail.com" target=3D"_blank">=
-giancarlo.cicellyn@gmail.com</a>&gt; wrote:<br>
-&gt;&gt;<br>
-&gt;&gt;&gt; This requirement originates from the ongoing bitbake-setup int=
-egration<br>
-&gt;&gt;&gt; work in the VS Code BitBake extension:<br>
-&gt;&gt;&gt; <a href=3D"https://github.com/yoctoproject/vscode-bitbake/issu=
-es/530" rel=3D"noreferrer" target=3D"_blank">https://github.com/yoctoprojec=
-t/vscode-bitbake/issues/530</a><br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; In August, Enguerrand proposed an initialization workflow in w=
-hich the<br>
-&gt;&gt;&gt; extension presents the available configurations and fragment c=
-hoices<br>
-&gt;&gt;&gt; through VS Code QuickPick prompts before invoking bitbake-setu=
-p init.<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; The relevant design discussion is here:<br>
-&gt;&gt;&gt; <a href=3D"https://github.com/yoctoproject/vscode-bitbake/issu=
-es/530#issuecomment-5293176033" rel=3D"noreferrer" target=3D"_blank">https:=
-//github.com/yoctoproject/vscode-bitbake/issues/530#issuecomment-5293176033=
-</a><br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; The current registry listing provides template identifiers and=
- metadata,<br>
-&gt;&gt;&gt; but not the template contents needed for those prompts.<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; Enguerrand also suggested extending bitbake-setup itself:<br>
-&gt;&gt;&gt; <a href=3D"https://github.com/yoctoproject/vscode-bitbake/issu=
-es/530#issuecomment-5295164589" rel=3D"noreferrer" target=3D"_blank">https:=
-//github.com/yoctoproject/vscode-bitbake/issues/530#issuecomment-5295164589=
-</a><br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; I investigated a Wrynose-specific workaround based on non-inte=
-ractive<br>
-&gt;&gt;&gt; diagnostics, but subsequent experiments exposed limitations th=
-at make it<br>
-&gt;&gt;&gt; unsuitable as a reliable general-purpose inspection interface.=
-<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; The proposed patch addresses this specific integration require=
-ment while<br>
-&gt;&gt;&gt; avoiding duplication of the existing BitBake registry fetching=
- mechanism in<br>
-&gt;&gt;&gt; TypeScript.<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;<br>
-&gt;&gt; The patch mentions none of this. Did a human look at it before sub=
-mission?<br>
-&gt;&gt; I suspect not.<br>
-&gt;&gt;<br>
-&gt;&gt; The proposal is &quot;give us the json, and we&#39;ll reimplement =
-both<br>
-&gt;&gt; configuration template handling and interactive selection logic&qu=
-ot;. Doing<br>
-&gt;&gt; that is non-trivial, and you&#39;ll end up something that needs on=
-going<br>
-&gt;&gt; maintenance and can be a source of subtle behaviour differences, o=
-r the<br>
-&gt;&gt; json changing between the interactive selection and bitbake-setup<=
-br>
-&gt;&gt; invocation in non-interactive mode to actually set up a build. Rig=
-ht now, I<br>
-&gt;&gt; am not agreeing with the idea.<br>
-&gt;&gt;<br>
-&gt;&gt; I would like to first have a conversation (with actual humans,<br>
-&gt;&gt; including Enguerrand and Adrian) about how the interactive selecti=
-on part<br>
-&gt;&gt; should be handled. Can&#39;t vscode just run bitbake-setup in a in=
-teractive<br>
-&gt;&gt; window, and let it do its job? Is it possible for bitbake-setup to=
- handle<br>
-&gt;&gt; the logic, and coordinate UI prompts through some IPC mechanism? S=
-hould we<br>
-&gt;&gt; rework btibake-setup to provide a python library with an API, whic=
-h would<br>
-&gt;&gt; allow alternative interaction UIs?<br>
-&gt;&gt;<br>
-&gt;&gt; I can revise the commit message to document this context in a v2.<=
-br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; Regarding the AI policy, I acknowledge the requirements and ta=
-ke<br>
-&gt;&gt;&gt; responsibility for the submitted changes as always.<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; AI disclosure: ChatGPT (GPT-6.2) assisted in drafting this res=
-ponse.<br>
-&gt;&gt;&gt;<br>
-&gt;&gt; I&#39;d also like to point you to this section of the policy:<br>
-&gt;&gt;<br>
-&gt;&gt;=C2=A0 &quot;*The project will not accept automated contributions w=
-hich rely<br>
-&gt;&gt; completely on AI generation without any significant human involvem=
-ent,<br>
-&gt;&gt; judgement or review.&quot;*<br>
-&gt;&gt;<br>
-&gt;&gt; I am not seeing evidence of significant human involvement in eithe=
-r the<br>
-&gt;&gt; patch or &#39;this response&#39;. You need to show clearly what yo=
-u, the human,<br>
-&gt;&gt; did, and why your part is indeed significant. Even framing AI&#39;=
-s response in<br>
-&gt;&gt; a hand-written note, such as &quot;Apologies for not providing any=
- context, I<br>
-&gt;&gt; have asked AI to summarize that, here it is:&quot; would&#39;ve be=
-en much better.<br>
-&gt;&gt;<br>
-&gt;&gt; Alex<br>
-&gt;&gt;<br>
-<br>
-<br>
-<br>
-Best regards,<br>
-<br>
--- <br>
-Paul Barker<br>
-<br>
-</blockquote></div><div><br clear=3D"all"></div><div><br></div><span class=
-=3D"gmail_signature_prefix">-- </span><br><div dir=3D"ltr" class=3D"gmail_s=
-ignature"><div dir=3D"ltr"><div><div dir=3D"ltr"><div dir=3D"ltr"><div dir=
-=3D"ltr"><div dir=3D"ltr"><div dir=3D"ltr"><div dir=3D"ltr"><div dir=3D"ltr=
-"><div dir=3D"ltr"><div><div>Cordialmente,<br></div><b>Giancarlo Cicellyn C=
-omneno</b><br></div><span></span></div><div dir=3D"ltr"><span><span></span>=
-</span></div></div></div></div></div></div></div></div></div></div></div>
-
---000000000000b28d230661e295ed--
