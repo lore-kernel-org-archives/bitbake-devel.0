@@ -1,115 +1,124 @@
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.40.1796833470360865201
+Received: from AM0PR83CU005.outbound.protection.outlook.com (AM0PR83CU005.outbound.protection.outlook.com [52.101.69.30])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.6276.1796850769868153763
  for <bitbake-devel@lists.openembedded.org>;
- Wed, 09 Dec 2026 08:24:31 -0800
+ Wed, 09 Dec 2026 13:12:50 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=Ik8oqTE8;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.51, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so9861745e9.2
-        for <bitbake-devel@lists.openembedded.org>; Wed, 09 Dec 2026 08:24:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796833469; x=1797438269; darn=lists.openembedded.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:to:from:subject:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=sgNrKHfbIsYvjYytqWn8aY0mryLZT+6bUSTVht0R6OY=;
-        b=Ik8oqTE8DBu3nxY82q/zvxLhvg8hrZs65SusV/T8gtTR2F3Zt5/xWEGoGOv4Q1Gq00
-         0v8hRb9qsspIPW3mTGSEPyJumW8eGdWjUWk3hRbcxZw9TEfvx7aWJb7+DICJ1HMpj/AS
-         9nYVDFfqflT5uaXqJiua1AYRuJ8d74lIXEqGE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796833469; x=1797438269;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sgNrKHfbIsYvjYytqWn8aY0mryLZT+6bUSTVht0R6OY=;
-        b=WlrFHeRZsgcks4OMmcT4Gi6n6o6K5JUhpHbjt6jNYWB9CyaDRAznGkSQXs1cdPaSQH
-         qiH9m/mqinn3de8x4H3UXlvcl8tYlQHcjoUpLvVxPg2slFeko9mTxN/8aoOEO9Lwe+hY
-         5nuOBIqXZZv3jTA2+79bScN0qfooC6skf1ir+1QHCGae0HlGvNLzIWzQuQRRUIqVj9mJ
-         63SxvPk02WpqDCxIuw9J2Y1BH1DWNyAQp91Houj4NlexczNzt8KYThcUNwFJM+mToOIH
-         AJ9XJ6ckfUvFSfBZgvgVxzY0e2eFgRPBzG+3pnb2oH7n1QHx3WK3evAUlaO1HZN7aInH
-         z4cg==
-X-Forwarded-Encrypted: i=1; AL+hErEHomggd7j5RdzgENbiPq4523dRVI4qUijyke4yDOdB3OMRkGa3vu3wZX89ReraeYdYRH7eWmBvvN3AbsVI@lists.openembedded.org
-X-Gm-Message-State: APuU4Z+KO4h3GsdWbYvbdZCWzmzwHMAmI7zxV4rUxwCOFk4dccFO9UNX
-	rL8MoCyR+AoP3t2Y7ob1G8rQarzBuXam/dJ0c4ElyMZOSQpsgk2w39A5Un+aUKjZEpo=
-X-Gm-Gg: AZFdTZdGmZbIAwdSh0kSdNH6LuGAoYkha1xyX4zpVe5jrMU/tCjpvapNBtI2mv+2038
-	hg8g/aeGu83uu7hwciUu+LBm5ibFvMnNEwaM7TzAdzOQG66WdO5n4tcs3EOR9KC5qKVwDQ7d7eE
-	Uo3ukAocZr+mbh6KGvYLmbTFg2Iy/dQKEOQPnnhTbo2POCz7/QVNNisQxeUdr5PkewKiZCoxywA
-	ruJGtFQTL7Pq+MOV9e9FZwZlaQd8KJrp1dE6dVXOiPX8cyua1j12Zr2pFqx4FyyVqz8W6DpCHb9
-	eYSvjha4sQONzFxO6dV6oIffWvjNO0a30OPs+pGTRW+fHdE7exd84Qwry8BtN/oFrdVbSp1/94c
-	dhZ3ib4X8DX0yMr3aYBXpGd3WzoFtFvQR9TP1s0L0HufceXw0rXJbotJj1PMLf/YNliYA/OdJLj
-	3+BDhd4qGHiO9ytutr++NPczhEobZYYctI8VQkGJUJuazYIp6DSRs1xIn5ahg2MuR3ErbTEenuf
-	bunw0/Z4VATqVi+FXzozuofiPknnzJTt44wyvNGpG1ZEhk69SLFFC6c+dqPTPeYIBIY083Oj9UM
-	ySJGYHAt4fsuvePcpCG/phb3Y8zOzDw0gw2X99vTAvuBhkDYnefbCYMy7D2ZFZDpwkvrYJ/CzSl
-	uxKNT8F9dTvF0KZD9qzBgCzRA6HQMW+0=
-X-Received: by 2002:a05:600c:4e8f:b0:4a2:c2b:a91b with SMTP id 5b1f17b1804b1-4bc0ed14c54mr61316225e9.10.1796833468626;
-        Wed, 09 Dec 2026 08:24:28 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from ?IPv6:2001:8b0:aba:5f3c:0:fb9e:1a0a:403d? ([2001:8b0:aba:5f3c:0:fb9e:1a0a:403d])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0edc66a1sm48805605e9.2.2026.12.09.08.24.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 08:24:28 -0800 (PST)
-Message-ID: <34f6020d97d5e3fa9c59cb483247f0f09a517991.camel@linuxfoundation.org>
-Subject: Re: [bitbake-devel] [PATCH] runqueue: Skip setscene tasks whose
- shared stamp is already valid
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: william@wkennington.com, bitbake-devel@lists.openembedded.org
-Date: Wed, 09 Dec 2026 16:24:27 +0000
-In-Reply-To: <20261206-b4-shared-tmpdir-multiconfig-setscene-v1-1-00a24ea3885a@wkennington.com>
-References: <20261206-b4-shared-tmpdir-multiconfig-setscene-v1-1-00a24ea3885a@wkennington.com>
-Content-Type: text/plain; charset="UTF-8"
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=xxjzNsjN;
+ spf=pass (domain: est.tech, ip: 52.101.69.30, mailfrom: jaipaul.cheernam@est.tech)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Us6DB7LtZdOnzUwP48JlGO9ItYLe4Gk4vpnq0ynSTPf+lvlqGeBseCnaQVplYGzbdxEGvt6ECVgxwKHqgOR9eZrrOsmU1n96vrZ5JgI+tL4Gz0hqbkeQKgrbt8WFYCTQODP7mjopNY/C4IcYduZaeQKfrbjruhNAAkisD6EwthZxbuIlqtqWEHd+J8Xkp6rRB9seFJYA4uvzy20ph1/tTGEqiPsynzTGdlU7QlIoXqxMSeU6GF23XEJhY15nc6R/UclyxrYbekI2n5Bq2qH5KVFR3uSb5jnGPAeHJ7Tu/4eRyx71qbFx097PYnd6HjmrHCU9KmZtDWxfOb3R84Zpig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/weBgyJAWg0RjcrcLmSi1o2OXzEDyTh7CxRL7ZXZbbE=;
+ b=MPdqmFYpt0AWv/DW3PrZcKJ5vJBO7LpqrAcP1YUlU4RyVW6ZvQrzPUncLI3oYEtvXMMvTAthIGaAk9gGclHpIYYIEB5SE+W9lnVBAgIpkUvpS4vbXPVh3KLQPbwYSFfpkDcojK60v4BhToQVWozY9STsTnoQuF8+btf2+a29K/7laGLUtUL5pPIhfSA/LT49laEnTO8rJHnjEwpnQsPuDKeJ1UDWpg57OrIOAeonG/R8VzEImURAvc0iSacEyj1Ftp+8mq3Pnsm4eozLLpBsffVAntuL8cirEANuKulViyx7XVu5LxlmJF8QbFxMUhn454bV5hE1hiRDvNhc8ykINw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
+ dkim=pass header.d=est.tech; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/weBgyJAWg0RjcrcLmSi1o2OXzEDyTh7CxRL7ZXZbbE=;
+ b=xxjzNsjN8GtLqDv3mYjjUCxz5+hTZ9xNoWUyJtYFPK1rPfkRJp4qsaigjmsPEs7G3xEAEVzRvExVPL4qCVJy0WgwauoQCtEJdoRlvp5Q1KjWP2//7DqA+TCIGIS9yWaxxAx5zHTZoibu/nyZEIDR3Y7TsbJAF/5+NykBjgt0rOJmITLsULPF3e1bmJLMj17A26WraNU5pPdy9ks0PQ1b7froU1OnRRGnPmT2ukvCmPltUTzPDGU0RX8wM55+hZ/2xrIs9DAx3AMXK8pl5NOPEX/kEfGJ8DbJOQ6n8ikI6CCiW0hDv9hIwS04Qsv0H2leBRl7VEKbQPO4/6FHGBmWqg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=est.tech;
+Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
+ by DB8P189MB0885.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 9 Dec 2026
+ 21:12:45 +0000
+Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+ ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+ ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 21:12:45 +0000
+From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+To: bitbake-devel@lists.openembedded.org
+CC: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+Subject: [PATCH 0/2] fetch: skip pre-release versions in upstream version checks
+Date: Wed,  9 Dec 2026 22:12:35 +0100
+Message-ID: <20261209211237.46296-1-jaipaul.cheernam@est.tech>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-10build1 
+X-ClientProxiedBy: DB8P191CA0029.EURP191.PROD.OUTLOOK.COM
+ (2603:10a6:10:130::39) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:20b:6c0::19)
+Return-Path: jaipaul.cheernam@est.tech
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|DB8P189MB0885:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 72658a97-05dc-4922-b8a1-5b445b114397
+request-id: 84696cfe-7651-400f-fd21-08df56392b67
+X-MS-Office365-Filtering-Correlation-Id: 84696cfe-7651-400f-fd21-08df56392b67
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|10067099003|56012099006|261028144727099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261102123227099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info: 9PNBKf6A83kxc6FUd00OYLdcyAX8C1d3/01wF4qDoVB4/iCm3Zxf2q6q7F2JL65mb/LvbkkirtDDqLtgu9er46MEBJO9NYBOO8wEz9/rXYrOehrmuWWiSaUCqXBB9GOw0KimJuDL0ziIfv7bDeF+FJvYZJR0kC9gVyTUBjiLVADhoAArp6XAIOIkbqNh6MD/rSaKoOJHuKay6NZ12rBfgrHOqcgeYT/YbRQt0CP7Qn+AA5ojiX9kUl84QkpRUinNMfdfJ6NK4GBpzmFeC6ShKQt49YhgGy6hIs7G8x8VVtwvENHvG8WzatcAw6UK67kOYx7thC6o3csf+2F2VHw3h2v6w0UAv/bRkGGLDskgGfSBRtVeqK0+GizogudtOjUG2Jv2GfLtVgk1JfmHhOG+Zc0LOZTWdOQU562fVdfDN5c6e+culBVUHpeuHMo02wfQaUUN5HlpQ9jEKQGJj8c/MqedO/Fg8OjXvq+JhflTAkrRvR3b5fEPkGauq8jqlbgk6Xg5ZwpUJKs5ZlH1At9lEJsChpxZLaPpThWPK7vk5RVr7VvaY3SjHGGFGAVNafuEAfl0aOd+2Yj1PcxNKxOVMQkE1u/h8Bk15X9R+9UYrvMubLG8wAi98YBeMQvjKEWImTJmOOUFs779zVQDo1jqy/n+QlE9ow00sp5VgBcyHJ0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261102123227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ZLrEvA6o2izeXNFHxgNLtBxqrtcXLJkqWYb1do/t623P46iiOzAy5SmJJXwQ?=
+ =?us-ascii?Q?uEcg5vh8bKN4dshP5/3n4i3KE0oZ4fiTwOtL433o+WsffBtGO/1R2QggH8b5?=
+ =?us-ascii?Q?MQUGRd/AYQXc4GZWY9cc8wLSijmKX6x1U/wCtM4b4jT/tn4KjSOYsZrXUp1J?=
+ =?us-ascii?Q?t6kgRAe2oUiYt8LHQPj7f+zHaNJQGcZaNCLnjLQyaOd2EXbFVh4VGei2RW4U?=
+ =?us-ascii?Q?uc56TPNleo/htqhcyOLYyEmpwjeVLxnHhuQ8RmQfZuIjMNfACByuDRX2amnr?=
+ =?us-ascii?Q?FBOLaoXC8Zj3tHMZBVqRpoOp0k0uYjkbV1gxasIdU0nzMlozxJCa7DkHlDpq?=
+ =?us-ascii?Q?kqCugKIxPXVTvNlv7kZ0RqfdlOC/nrwzR4NONwi0de9h0EVbeEMTUAKVkxyM?=
+ =?us-ascii?Q?0jxD8dLP4Svxdwdgo2vVJX2Ed4VEfAI3fv7s3paHHLoRV0Lk3uDt5806yPrj?=
+ =?us-ascii?Q?nggJwCy4EM+wyBO4W4oVtVjidpgGmsu2lK2PNkK9YOhr9vjz9OWf7NsmW64/?=
+ =?us-ascii?Q?KYWfkZuvt0VgBvHQR7crqVTp4pzRaFgQk5f22VgCQ9vJOBzRw1vkFMErdfoJ?=
+ =?us-ascii?Q?SpuTIW9JN/Q9pUloIZBrlPg0WiC59gsArUCRiIjUoslp52e9Aiu9IiS7ZtTT?=
+ =?us-ascii?Q?r4lVdIzsRuCjSPPKh5rnTs50ikoV0OY9TLJdlZXncl5J+SFAbHHRs17nKtES?=
+ =?us-ascii?Q?9y/ZrY9OePZxmJSIlrwjm9CXxwgRKW/9tn/ML8gCjE2PniPYTMt0F87TG8DK?=
+ =?us-ascii?Q?1NpL1rOypO0n8KfZTAvrBNIyx57QQSqU5mMqeE6KKlj0sUSoJTKRHPUipglD?=
+ =?us-ascii?Q?ZKnfcdF9xJypYuTVF34AoHF/aiqf7IQq3WtciKgV7auLpDE6Jx5SpCt4z/Sg?=
+ =?us-ascii?Q?Z2n2+aARCeH3XX+Mgwy45eMyIwih1yFmyZa1XbvYQDv014xKq0jryoZUgfSK?=
+ =?us-ascii?Q?8F8RPEJexEKyz2kuf6HT2Qyp3edpRJDNih2TFXHQCpTwNbue+qfsJu4lwQNs?=
+ =?us-ascii?Q?dMV572nR3aATSrIwpb37GMzyTq2H7NpqJ8gNCLKA9tX1oOwMgUHK/xGcHqXj?=
+ =?us-ascii?Q?cNtaBb8c6yNO46P3La9/ozjzvWSiMMm+XlaYDlAkrzA6+zB4KLLUtUL6v/zY?=
+ =?us-ascii?Q?D2hPRiTwILHQOLPX6k3789cJSEr3jj13DPmF9nb/NF4QmuZFvVDzgyBtL0Bs?=
+ =?us-ascii?Q?9el8bGGRFe1WQ2g5eQxMFMR4iG2iAkuQrdohF//K322YKjTndUSFnigvnsus?=
+ =?us-ascii?Q?uuTxrhZa2otheq/cAhtK5Iiguj5+7xiZEFQaLVkv1oKqVXZPDsz0w/ACvCrv?=
+ =?us-ascii?Q?TqLL6Buh1QanAFwzAz/24nc1IIACnn8Tcpw4cVXms6T28hIBwoOKMHS5HS64?=
+ =?us-ascii?Q?mFyyvJjKXLGvDHxbQKJz+uGW1eU7kHmUCXubcY7A+3clXiEAc1DeUZmXruzC?=
+ =?us-ascii?Q?nqOtGvfinHIIyyUrOpVy74wWVI/0NBGCP+Vy+Phv0MpVs2BBo5TNFLnkpsM6?=
+ =?us-ascii?Q?GC1FBv5GnGkfXFxtOMTzH+9TTQiLXOPFuEofn6k5G6EIuFRuyOWvXf/coMBu?=
+ =?us-ascii?Q?F9TwpErEzYGhExG5/6N04us6tSG0v+9KhY+A0sBCS+45nr+wwLaBHLKttzzY?=
+ =?us-ascii?Q?qKJLhLN4En0QUnEuQCzT0ZR+JeAYcZDC3MVBzrxUFO2S+dYowWww8gs5M0Yb?=
+ =?us-ascii?Q?tBF0whUxVi8pZ7S2ufPgNFNT01J1x0zXevAV3a+xSr/5x2mJWSSQCCl/Fgo4?=
+ =?us-ascii?Q?oRtDHhc8fcpXamn3GZ3F6itOZcl6OEI=3D?=
+X-OriginatorOrg: est.tech
+X-MS-Exchange-CrossTenant-Network-Message-Id: 84696cfe-7651-400f-fd21-08df56392b67
+X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 21:12:45.3055
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: cOvxLQHXhgvr5DRX4FUn0ZY38BNbfPy4um5yvUhkipiLWANYMpcwGQFPub40YCLRTBXJo594twbpN/FJ1ahK6L80n5jcO6qDV+RdY3Uvx8Q=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8P189MB0885
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 09 Dec 2026 16:24:37 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20545
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 09 Dec 2026 21:12:51 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20546
+Content-Type: text/plain; charset="utf-8"
 
-On Sun, 2026-12-06 at 21:49 -0800, William Kennington via bitbake-devel wro=
-te:
-> Multiconfigs which share TMPDIR share stamp files. The intent, from
-> "runqueue: Ensure setscene tasks with overlapping stamps don't parallel
-> execute", is that the first task executes and later ones see a valid
-> stamp and are skipped.
->=20
-> That does not happen when the first one ran as a real task and a
-> dependency has a stamp specific to the multiconfig, as do_packagedata
-> has in OE-Core through stamp-extra-info. A setscene stamp only has to
-> exist, but checking a normal stamp also walks the dependencies, and the
-> second multiconfig has no do_packagedata stamp yet. The shared stamp is
-> not seen as valid, so the setscene task runs. In OE-Core that removes
-> and reinstalls the shared sstate output while tasks of the first
-> multiconfig may be using it. Seen when building an image for two
-> machines with the same package architecture:
->=20
-> =C2=A0 NOTE: Running task 11802 of 12222 (mc:opi5-server:...wak-shell-ima=
-ge.bb:do_rootfs)
-> =C2=A0 NOTE: Running setscene task 4333 of 4465 (mc:rock5b-server:...opkg=
--utils_0.7.0.bb:do_package_write_ipk_setscene)
-> =C2=A0 ERROR: mc:opi5-server:wak-shell-image-1.0-r0 do_rootfs: The sstate=
- manifest for task 'opkg-utils:package_write_ipk' (multilib variant '') cou=
-ld not be found.
->=20
-> Remember the stamp files of tasks which ran or were found valid in this
-> build and skip a setscene task whose stamp file is one of them. The
-> name includes the extra-info and, for the hash based signature handlers,
-> the hash, so tasks with a different TMPDIR, hash or extra-info are not
-> affected.
->=20
-> The failure above depends on timing. The new test shows the extra
-> setscene tasks without OE-Core and fails without this change.
->=20
-> AI-Generated: Uses Gemini
-> Signed-off-by: William A. Kennington III <william@wkennington.com>
+wget reports pre-release tags as upgrades (e.g. grub-2.18-rc1 as 2.18).
+Patch 1 skips them in wget; patch 2 makes git use the same marker list.
 
-This sounds like a misconfiguration. If you share a TMPDIR, the stamps
-should either be totally separate or match taskhashes. In this case the
-taskhashes sound like they're not matching and the build runs into
-issues.
+Testing:
+- new bitbake-selftest cases (fail without the patches)
+- devtool check-upgrade-status -a on oe-Core: same results with and
+  without the series; with grub without anchored regex it now reports
+  MATCH instead of 2.18
 
-The test injecting BB_CURRENT_MC into the stamps sound totally wrong
-too, we never do that anywhere in OE-Core?
+Jaipaul Cheernam (2):
+  fetch/wget: skip pre-release versions in latest_versionstring
+  fetch/git: use the same pre-release markers as wget
 
-Cheers,
+ lib/bb/fetch/__init__.py                      |  5 ++
+ lib/bb/fetch/git.py                           |  6 +-
+ lib/bb/fetch/wget.py                          | 30 ++++++++-
+ .../prerelease/files/index.html               | 14 ++++
+ .../prerelease/releases/index.html            | 14 ++++
+ lib/bb/tests/fetch.py                         | 64 ++++++++++++++++++-
+ 6 files changed, 126 insertions(+), 7 deletions(-)
+ create mode 100644 lib/bb/tests/fetch-testdata/prerelease/files/index.html
+ create mode 100644 lib/bb/tests/fetch-testdata/prerelease/releases/index.h=
+tml
 
-Richard
