@@ -1,127 +1,117 @@
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.18713.1796902349500539365
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.18926.1796902555679396363
  for <bitbake-devel@lists.openembedded.org>;
- Thu, 10 Dec 2026 03:32:29 -0800
+ Thu, 10 Dec 2026 03:35:55 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=NhENKPVl;
- spf=pass (domain: gmail.com, ip: 209.85.222.169, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94958650b09so190564085a.1
-        for <bitbake-devel@lists.openembedded.org>; Thu, 10 Dec 2026 03:32:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796902348; cv=none;
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=HMiK2iG5;
+ spf=pass (domain: gmail.com, ip: 209.85.160.173, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55b8cd4e2abso20836741cf.1
+        for <bitbake-devel@lists.openembedded.org>; Thu, 10 Dec 2026 03:35:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796902555; cv=none;
         d=google.com; s=arc-20260327;
-        b=Esj1IcI2W9IGhZ+HAwmYbUqo6Z34ZxCMz7GUHlaL0gkWpayOxCpbHnF04gIhlbh22p
-         +ILM+hrDvNw0sfJEDjbqVjyTaPBkKEvO2j7gSurFiAJo84rrRXnwogLqLwRwZ6gI/cCg
-         blOw0FEspiuI7rWYX3mqZEhVyCJ3VnqbM/Abiunf88hAj8Zyq3JGy2tJP768bQqbHC9v
-         Q+mcH+PyvvKxWx0aKkYvjAu5WtQDQ0+ZCC0TP2xuD3FxSQNE6H5erNzZRUE7CmR8X5bE
-         7P0C5zujUtceFrVcDk75jkMATGzN9nA5eaTgYO2+uqZpXBdvLun633KKr+fqGxy94M/c
-         ZWaA==
+        b=HwF0X9jf+SCtbjTlNU8ajiuyK2C2lqQTRRUBkLggTNnx0+buEGAK0g5NXZUkj3QAR8
+         fN/cNzPF9dZ2bJ0oDh2rEKFK29LmAajFEaoakKyWahgtftB/7d2IePFyTGlzxUUZBgR4
+         zX6qAiI3zyHECrJeD3hg+MUnl2ITNLc1EacefRl2LPKELE6NsbEVYCyhhxNqumPk9RXx
+         hb1rel9vdE7TKQdD1pRBhWAI2XUoG/ERUEGkm+RJjpVOG+y4fo5aDshDLV9p0boWvHes
+         gl0mZO/ccZYwi3Xv0oxFkAAfXdudnuUKjmNmV3MysQt/DJvFiczZipGtYZJZI5tRj9Th
+         dIYw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=UEjfW2mEAZ7Y7F+9fJbagH9rys95hM7nrv7GtSjohl8=;
+        bh=DIypurwEo6oyRdLUXi33PSdQeHZXJlN4Eeu2U8jC2w0=;
         fh=1sPeGJstHoXKVbb5/jKcge0GMtYJBQA5lpzd8iKNszQ=;
-        b=mLRyB70sivWxEw6hRXNaBAImT2tCiBScbDT4lCAYqnjPCAZZ8W7/aglaK+y+OfSEPH
-         7RzcB77ZLDc5+zEv01Hvprr7lYl5ONcsrzTt0zMoN2Ncalr/6S6NGUbSYo2/qNr6XAXK
-         QXDGlkz8mkTTdQH37xKJynvZ71c+8R/X6QKLP3RdHLkc0CE5d3T/dGFLYOwJ8eO6U9a7
-         Mpae4tWjqIfof125sbhJ0jziarJR70HTJsrXHGK9NebKqkIfunevTj9L19QIJl1Nx4JP
-         p4SFjT+vNKN52RU/xRVKM2D3q3i4asnE1nw8ETyd8v6oNWxHre4Wf6mg3ngx0kTMSh5c
-         +ahA==;
+        b=Qom00K24cF6My1Ft2Jw+gkPlN6pSzXJh+klPv5KJaW08HuB6ZR7HhXl1s6yL1R5Opj
+         +STkRJQ1wWecZU/JA0fp5cX+RRU6Km1uX8n0cpdEa98egJX27FSSI8chMe4FF16VNqoS
+         xBEQMOir4UfXX8mNFi1FNR45ginKqlL8gceyACQEbpeD8a+Qb00/+BOxpAlJIS4hc+sh
+         7DDVuoHbZS9URUxbWB7EkBCn1lZZv4+0OkmQT2ZCBnNCgioSfM4AFPtDFIPnHHslDeqz
+         9twd1AYx4fPsVrySXcnZRd802Vt9ZSzt+X7/fRJQ9YdxME8OmC9635u3SbW3dzLkihpj
+         ICHQ==;
         darn=lists.openembedded.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796902348; x=1797507148; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796902555; x=1797507355; darn=lists.openembedded.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UEjfW2mEAZ7Y7F+9fJbagH9rys95hM7nrv7GtSjohl8=;
-        b=NhENKPVlqtcc3avpn43exeulinCW57d7QiCoFvX4Ey/cvQ7wZx9/yV2RFwdHnOn3RF
-         JtT5U8M6i1wROCLyN511ANGtQJKGnw6wNdghMBGg3cSq8HNTGzbzive/Vg/NHLOwQaUw
-         r2SJEsq5AwHgKxxP/XcyvPxMD0cWgw8CNU27XLuizmVL4DTYMTuE1no3dmQ5/uvRIyW+
-         452B93++sr9pzT86ABAwiWA0aVnqXRelHR/JExsw768iAyUllMJzjHUtpJExG4xvXFCC
-         rw9/aN8n1458OXVhvPRHvmkvDIMZ+aMv3ereKpld25OHLzOnRJzaZWqDpxj8QoMSjl7j
-         9f4Q==
+        bh=DIypurwEo6oyRdLUXi33PSdQeHZXJlN4Eeu2U8jC2w0=;
+        b=HMiK2iG5N1llKgXQwj3ZQNgDFKkltD9hUM81aQzPhccKth/kYr7K+NaxcjXQAgjvAO
+         i727v/A6wHZpLwzRDD89brDNWsnjZbMbCVMjwGcgDubv8QHqTbNJ9Yli8VE7N+Noq4Xx
+         hlhZ210ZM5+jWs2y9Gw7vsdmVBAx6IKJKENGf2OKVfboU9oDiCbA357DC1tPtEzgeiw4
+         4ssGT3DP1ioBl/3260LSiManUzbbe3B9cHtjP2CokGWL4snrDLLIgKwe8uuvsKY1rZrk
+         /foflX+hdEyJWWN7dSxTKUlR3CXvjwNscGldcqpYwIZypA/eRbvwQjmBrtTlpqFX9wvf
+         BQ3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796902348; x=1797507148;
+        d=1e100.net; s=20260707; t=1796902555; x=1797507355;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=UEjfW2mEAZ7Y7F+9fJbagH9rys95hM7nrv7GtSjohl8=;
-        b=x+RmaXLvhKKhIRT/Yw1GkwMVAIDUz/uPdsBmzgM3XK9AjVurLY5/rnunc85hTinxG+
-         OKF3WARBew0Jc79mm2xa94CR7AhaXhxw2OAKZJq6lw06Y2jnlRJxEl1WcIc1ROnioG9Q
-         NzmAUPC8/3fJIu/aR0YVJq9w8vZeGcOdiB99GcNAOps7nsoj6j2n9vBGte476lcvJmWC
-         gPICgKLRBKN36LCDD7i/LdRCJptrQZQhe/2gzDRT1ggvUVIA7Qxh6Hk8BcQUE/FZsp2D
-         jty51O6CG2QLBIja2fIEYlYqkF1gUrAx4+39/aqDHjknAs0BDAMxROHI/2xgia7Nwrp4
-         OeDA==
-X-Gm-Message-State: APuU4Z8uGhHCexljyT8rCVLtz1KQg7aygnCnItcDhdBqbhSS1RaFaQh2
-	8Lk74uxo4csKWb15JGEzzY4gkkQyXyu1muwVMUehvJEqYWFxYdoO+o7uFYDhW7HHwNIKp2NdwTB
-	AqA9wKsZf1NW/z+9GEzJUMAVSIMUJPdU=
-X-Gm-Gg: AZFdTZfgFdTA1oRKzBgeC01VUXJV9XpDnLA8RRnC47Tger0gDArhzxLpp+2jk+zFPrj
-	m9lj8UgJHlUZuttD5e0tPM2JBQn1yDha8b2ub7CNotGG5xBo/XGQCkZ0eXIuDoLS7/a5O6kIX7K
-	hdEVo7+1U0ORuNklL6lvfnJsHnA5rUHCMTA3BCECFDbsnhj3KRy6jui4jVvOhDJ1PBTchwekU2c
-	VNDGJvIIQV45ycivn9EeFObHW5hI9Xq/5HqU+fsBWNvlt5ujwtcmY90eFmnbhwAft41uBPolYNE
-	Uc3tgGWC++20zuQuUB7Iufiv8dtzMmzcUUJ2gUPjELXEydSRiIbY0va7UXhUyFrBjIVYlyz4nHZ
-	volbccjOfX5+9sinMus94nFJQ0kCBIg6dx7JPFqTgF91QztVeA7/zeOvSE88QInNqF39xrkk=
-X-Received: by 2002:a05:620a:6606:b0:93f:334e:df21 with SMTP id
- af79cd13be357-94ac2f66da3mr916608085a.62.1796902348343; Thu, 10 Dec 2026
- 03:32:28 -0800 (PST)
+        bh=DIypurwEo6oyRdLUXi33PSdQeHZXJlN4Eeu2U8jC2w0=;
+        b=gM618f0WIJc37DdhF57GrGs2/3LMIKhjsNPqltdSxdDCdqu8brmMFJbv9YK2jPr57p
+         kF+L0FVGXF5wj97Y4FuXitXaCBeDt53cCjVcLzU95+5iArYA0a5s94xufmJIHJ6dWmts
+         eyxBdiJ5eho2CQCwg4bNqk4VR8uAWHucy86hpIcg5mBzLSNziwH962uQIhpQQv9Tw0+I
+         QrgA0cftRL6XBwCUEH07Th7MCa8Ty0F0iG93RfjKkU8TOxOFOfsYD5kZ/2PwwvIfZ1Oo
+         vIdx7X8D0LQFVPYLuu+xybIbSLCQnmaNNfLMsF1vDm+MZZdr0PBvCVtKv0YZYpldKEb6
+         mlbg==
+X-Gm-Message-State: APuU4Z/NDOKzcE0dxCkYfuB6oCVvDFq6lxJev3IE/P/KpmdD8YnhW9En
+	QXvvoqfDJ7gJMaSE9hjHKnR0QX1ICPKS1XwzrZ+x7ejOCVBT+HaEoY2rCMKvvZZ5QVUwx4xQy+6
+	csmTdVmQR4y0YuBgiE0H8ywhLFt2WZXY=
+X-Gm-Gg: AZFdTZeume4TdrE5dtyLQr7Iap0GDP/yJXiMor3hWzQAxbjOKAt5LEoDbHMO285bcUc
+	z2TRGBB9Z4WvO1yVll/FbISQjl/os/blNVTA5q7HEgyL7OVyCTQBu6gnZ/XQ4tkRwmZf6NXMqvY
+	ndQa8POrGoqsuOtN/+TUveA5PnlqUREXGtEMqaNE2NdLd90M1w4GDtfB5OXzfnS5UDYZj68LShZ
+	NLjHVlNHsuv6B7KTblcvSl+EQ8AQuu6cJhb3+uQupxiZ/HIZ5AT3mXqecBeK5wsBX/6Eyb48RhH
+	3VCmpUZ4YhfnlOyCRCOl6/veen21QJ98X9eOfaSw71u4XvB+5pp64iCRb5Ky7CEMZbVsLbHH/Yr
+	EIkb030Yw4AmqBFP4AYkMJj+K9bSc/mFFsLLrD7/t/12vCcc1JTsf9vgwCj6pcbfHoruAJP0=
+X-Received: by 2002:a05:622a:613:b0:55c:7541:8db1 with SMTP id
+ d75a77b69052e-55e7da31397mr81315991cf.32.1796902554648; Thu, 10 Dec 2026
+ 03:35:54 -0800 (PST)
 MIME-Version: 1.0
-References: <20261209211237.46296-1-jaipaul.cheernam@est.tech> <20261209211237.46296-2-jaipaul.cheernam@est.tech>
-In-Reply-To: <20261209211237.46296-2-jaipaul.cheernam@est.tech>
+References: <20261209211237.46296-1-jaipaul.cheernam@est.tech> <20261209211237.46296-3-jaipaul.cheernam@est.tech>
+In-Reply-To: <20261209211237.46296-3-jaipaul.cheernam@est.tech>
 From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Thu, 10 Dec 2026 12:32:15 +0100
-X-Gm-Features: Aa3M54r1YSwAjADuiCif1vQO2X8fgqFdJ1Y0LgNT6-cFfK7c7EP55EcWbGSCWfU
-Message-ID: <CANNYZj8ZcHc5gyHQ4ukDMvAZj_1uS2kjOTnhmLd0qTQ5FuafcA@mail.gmail.com>
-Subject: Re: [bitbake-devel] [PATCH 1/2] fetch/wget: skip pre-release versions
- in latest_versionstring
+Date: Thu, 10 Dec 2026 12:35:43 +0100
+X-Gm-Features: Aa3M54rhOqnpoSO9OqY-aXEEos3GJVI3PYwyRUNEzqMkECsXkRoUp8xozHEgmQw
+Message-ID: <CANNYZj-AGmPCcgn+ijU+y7qQNw8PySdpVE08C+B=rrSLLgRDzQ@mail.gmail.com>
+Subject: Re: [bitbake-devel] [PATCH 2/2] fetch/git: use the same pre-release
+ markers as wget
 To: jaipaul.cheernam@est.tech
 Cc: bitbake-devel@lists.openembedded.org
-Content-Type: multipart/alternative; boundary="0000000000002b4f61066245ee62"
+Content-Type: multipart/alternative; boundary="000000000000774715066245faad"
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Thu, 10 Dec 2026 11:32:34 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20555
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Thu, 10 Dec 2026 11:36:04 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20556
 
---0000000000002b4f61066245ee62
+--000000000000774715066245faad
 Content-Type: text/plain; charset="UTF-8"
 
 On Wed, 9 Dec 2026 at 22:12, Jaipaul Cheernam via bitbake-devel
 <jaipaul.cheernam=est.tech@lists.openembedded.org> wrote:
 
-> +# Markers of non-release versions, skipped by latest_versionstring(). They
-> +# must be standalone words so that e.g. "src" or "prebuilt" do not match.
-> +PRERELEASE_MARKERS = r"(alpha|beta|rc|pre|final)(?![a-z])"
-> +prerelease_re = re.compile(r"(?<![a-z])" + PRERELEASE_MARKERS,
-> re.IGNORECASE)
-> +    # Pre-release markers, either right after the match (e.g. a regex that
-> +    # stops at "2.18" in "grub-2.18-rc1") or inside the captured version
-> +    # (e.g. a greedy regex capturing "3_4_0rc1").
-> +    _prerelease_suffix_re = re.compile(r"^[-_.~]?" + PRERELEASE_MARKERS,
-> re.IGNORECASE)
-> +
-> +    def _is_prerelease(self, regex, s):
-> +        """
-> +        Return True if the version matched by regex in s is a pre-release
-> +        """
-> +        m = regex.search(s)
-> +        if not m or 'pver' not in m.groupdict() or m.group('pver') is
-> None:
-> +            return False
-> +        if prerelease_re.search(m.group('pver')):
-> +            return True
-> +        return bool(self._prerelease_suffix_re.match(s[m.end():]))
+>          rev_tag_re = re.compile(r"([0-9a-f]{40,64})\s+refs/tags/(.*)")
+>          pver_re = re.compile(d.getVar('UPSTREAM_CHECK_GITTAGREGEX') or
+> r"(?P<pver>([0-9][\.|_]?)+)")
+> -        nonrel_re = re.compile(r"(alpha|beta|rc|final)+")
+>
+
+This (or commonly defined prerelease_re) should be similarly folded into
+pver_re (the default after the 'or').
 
 
-I think this is needlessly complicated. You can simply tweak pver_regex to
-not match anything which has the suffix? There are examples in core that
-exclude particular patterns using (?!pattern) syntax.
+> -            # Ignore non-released branches
+> -            if nonrel_re.search(tag):
+> +            # Ignore non-released branches (shared with the wget fetcher)
+> +            if prerelease_re.search(tag):
+>                  continue
 
-        # match version
-        pver_regex = r"(([A-Z]*\d+[a-zA-Z]*[\.\-_]*)+)"
 
-Also, 'final' probably shouldn't be there?
+I was going to fix this code. The problem with it is that it completely
+excludes everything that happens to have alpha/beta/rc/final in the
+version, which may or may not be correct thing to do, and it can't be
+overriden via UPSTREAM_CHECK_GITTAGREGEX. Sometimes we actually do want to
+track betas or release candidates. The above suggested tweak addresses that.
 
 Alex
 
---0000000000002b4f61066245ee62
+--000000000000774715066245faad
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -130,40 +120,31 @@ Content-Transfer-Encoding: quoted-printable
  via bitbake-devel &lt;jaipaul.cheernam=3D<a href=3D"mailto:est.tech@lists.=
 openembedded.org">est.tech@lists.openembedded.org</a>&gt; wrote:<br></div><=
 blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-l=
-eft:1px solid rgb(204,204,204);padding-left:1ex">+# Markers of non-release =
-versions, skipped by latest_versionstring(). They<br>
-+# must be standalone words so that e.g. &quot;src&quot; or &quot;prebuilt&=
-quot; do not match.<br>
-+PRERELEASE_MARKERS =3D r&quot;(alpha|beta|rc|pre|final)(?![a-z])&quot;<br>
-+prerelease_re =3D re.compile(r&quot;(?&lt;![a-z])&quot; + PRERELEASE_MARKE=
-RS, re.IGNORECASE)<br>+=C2=A0 =C2=A0 # Pre-release markers, either right af=
-ter the match (e.g. a regex that<br>
-+=C2=A0 =C2=A0 # stops at &quot;2.18&quot; in &quot;grub-2.18-rc1&quot;) or=
- inside the captured version<br>
-+=C2=A0 =C2=A0 # (e.g. a greedy regex capturing &quot;3_4_0rc1&quot;).<br>
-+=C2=A0 =C2=A0 _prerelease_suffix_re =3D re.compile(r&quot;^[-_.~]?&quot; +=
- PRERELEASE_MARKERS, re.IGNORECASE)<br>
-+<br>
-+=C2=A0 =C2=A0 def _is_prerelease(self, regex, s):<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 &quot;&quot;&quot;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 Return True if the version matched by regex in=
- s is a pre-release<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 &quot;&quot;&quot;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 m =3D regex.search(s)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 if not m or &#39;pver&#39; not in m.groupdict(=
-) or m.group(&#39;pver&#39;) is None:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return False<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 if prerelease_re.search(m.group(&#39;pver&#39;=
-)):<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return True<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 return bool(self._prerelease_suffix_re.match(s=
-[m.end():]))</blockquote><div><br></div><div>I think this is needlessly com=
-plicated. You can simply tweak pver_regex to not match anything which has t=
-he suffix? There are examples in core that exclude particular patterns usin=
-g (?!pattern) syntax.</div><div></div><div><div><br></div><div>=C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 # match version<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 pver_regex=
- =3D r&quot;(([A-Z]*\d+[a-zA-Z]*[\.\-_]*)+)&quot;</div></div><div><br></div=
-><div>Also, &#39;final&#39; probably shouldn&#39;t be there?</div><div><br>=
-</div><div>Alex=C2=A0</div></div></div>
+eft:1px solid rgb(204,204,204);padding-left:1ex">=C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0rev_tag_re =3D re.compile(r&quot;([0-9a-f]{40,64})\s+refs/tags/(.=
+*)&quot;)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0pver_re =3D re.compile(d.getVar(&#39;UPST=
+REAM_CHECK_GITTAGREGEX&#39;) or r&quot;(?P&lt;pver&gt;([0-9][\.|_]?)+)&quot=
+;)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 nonrel_re =3D re.compile(r&quot;(alpha|beta|rc=
+|final)+&quot;)<br></blockquote><div><br></div><div>This (or commonly defin=
+ed prerelease_re) should be similarly folded into pver_re (the default afte=
+r the &#39;or&#39;).</div><div>=C2=A0</div><blockquote class=3D"gmail_quote=
+" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);=
+padding-left:1ex">
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 # Ignore non-released branches<b=
+r>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if nonrel_re.search(tag):<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 # Ignore non-released branches (=
+shared with the wget fetcher)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if prerelease_re.search(tag):<br=
+>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0continue</blo=
+ckquote><div><br></div><div>I was going to fix this code. The problem with =
+it is that it completely excludes everything that happens to have alpha/bet=
+a/rc/final in the version, which may or may not be correct thing to do, and=
+ it can&#39;t be overriden via=C2=A0UPSTREAM_CHECK_GITTAGREGEX. Sometimes w=
+e actually do want to track betas or release candidates. The above suggeste=
+d tweak addresses that.</div><div><br></div><div>Alex</div></div></div>
 
---0000000000002b4f61066245ee62--
+--000000000000774715066245faad--
