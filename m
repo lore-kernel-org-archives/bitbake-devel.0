@@ -1,272 +1,169 @@
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9658.1796859842691109219
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.18713.1796902349500539365
  for <bitbake-devel@lists.openembedded.org>;
- Wed, 09 Dec 2026 15:44:03 -0800
+ Thu, 10 Dec 2026 03:32:29 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=GDjV0xzZ;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.50, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso24301f8f.1
-        for <bitbake-devel@lists.openembedded.org>; Wed, 09 Dec 2026 15:44:02 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=NhENKPVl;
+ spf=pass (domain: gmail.com, ip: 209.85.222.169, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94958650b09so190564085a.1
+        for <bitbake-devel@lists.openembedded.org>; Thu, 10 Dec 2026 03:32:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796902348; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Esj1IcI2W9IGhZ+HAwmYbUqo6Z34ZxCMz7GUHlaL0gkWpayOxCpbHnF04gIhlbh22p
+         +ILM+hrDvNw0sfJEDjbqVjyTaPBkKEvO2j7gSurFiAJo84rrRXnwogLqLwRwZ6gI/cCg
+         blOw0FEspiuI7rWYX3mqZEhVyCJ3VnqbM/Abiunf88hAj8Zyq3JGy2tJP768bQqbHC9v
+         Q+mcH+PyvvKxWx0aKkYvjAu5WtQDQ0+ZCC0TP2xuD3FxSQNE6H5erNzZRUE7CmR8X5bE
+         7P0C5zujUtceFrVcDk75jkMATGzN9nA5eaTgYO2+uqZpXBdvLun633KKr+fqGxy94M/c
+         ZWaA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=UEjfW2mEAZ7Y7F+9fJbagH9rys95hM7nrv7GtSjohl8=;
+        fh=1sPeGJstHoXKVbb5/jKcge0GMtYJBQA5lpzd8iKNszQ=;
+        b=mLRyB70sivWxEw6hRXNaBAImT2tCiBScbDT4lCAYqnjPCAZZ8W7/aglaK+y+OfSEPH
+         7RzcB77ZLDc5+zEv01Hvprr7lYl5ONcsrzTt0zMoN2Ncalr/6S6NGUbSYo2/qNr6XAXK
+         QXDGlkz8mkTTdQH37xKJynvZ71c+8R/X6QKLP3RdHLkc0CE5d3T/dGFLYOwJ8eO6U9a7
+         Mpae4tWjqIfof125sbhJ0jziarJR70HTJsrXHGK9NebKqkIfunevTj9L19QIJl1Nx4JP
+         p4SFjT+vNKN52RU/xRVKM2D3q3i4asnE1nw8ETyd8v6oNWxHre4Wf6mg3ngx0kTMSh5c
+         +ahA==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796859841; x=1797464641; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=CMKXszsekRH4/0iB+6pTwYy3YV+24WWLh8r6T9m7A3o=;
-        b=GDjV0xzZ6WmikXm0EXvIv3cZxJ0TBM6PwEY58ihjCMJT9VrChkaGNRUZBUKR8tkj1P
-         1mUSsmGozsHbvagpliC98rmOVkT73NjqweVlB6txE35CuMvPbCW+DJiLd4n8nGu8yiv/
-         ZrqpgaF++3naFP9nQKZ+sBFcHaXlcxi4P3tuE=
+        d=gmail.com; s=20260707; t=1796902348; x=1797507148; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UEjfW2mEAZ7Y7F+9fJbagH9rys95hM7nrv7GtSjohl8=;
+        b=NhENKPVlqtcc3avpn43exeulinCW57d7QiCoFvX4Ey/cvQ7wZx9/yV2RFwdHnOn3RF
+         JtT5U8M6i1wROCLyN511ANGtQJKGnw6wNdghMBGg3cSq8HNTGzbzive/Vg/NHLOwQaUw
+         r2SJEsq5AwHgKxxP/XcyvPxMD0cWgw8CNU27XLuizmVL4DTYMTuE1no3dmQ5/uvRIyW+
+         452B93++sr9pzT86ABAwiWA0aVnqXRelHR/JExsw768iAyUllMJzjHUtpJExG4xvXFCC
+         rw9/aN8n1458OXVhvPRHvmkvDIMZ+aMv3ereKpld25OHLzOnRJzaZWqDpxj8QoMSjl7j
+         9f4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796859841; x=1797464641;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=CMKXszsekRH4/0iB+6pTwYy3YV+24WWLh8r6T9m7A3o=;
-        b=EW7dB2bjfAsThmN0AULtlxFGbgadY+8cM4GUeMlMct5wRz79yA2dPx/rTfTf3wIkRl
-         IttaarALDMaEgb9n1h6V1mY4lso9TUZRdrK+nTifzBSeFIn9OYpfuIShObfK6asdKz+6
-         cq9uRlAjBiQIp2cYrkj1yDd2+4S6Rl/ZZt2ZBimyikzjXGQ3OYiOuF7W8FIqCSKS+aVX
-         /k2STIkk6S8fEYJIWiw8qerkWc1b0cRNh/0e1wiQMa4jE6aHIXuLEijSK3xMM1PXZL9R
-         SPsM5uXXsH43AOvzyQ22GxbXCwZeZBxAsxlmVeUEI2czt3B9xTIJwUX51FCO2H6yMI1P
-         TJgg==
-X-Gm-Message-State: APuU4Z+C4m6HVdZk5FwORVjcbNCN3HleAelFCXQkcrCfX19jJsGjVUf7
-	iloUZDKrpGgkE6gRKGchHXzyu48mTd4bA5/XqwyF65FhsjGQ8tpDU/pVSDP4uZIGvFF2f5zIwto
-	1u4dRuZk=
-X-Gm-Gg: AZFdTZd5ASE9+N6LToeczvBZS5r+hmVB82w7kNjaK3C81neJKCinXvUxPWA2P/aRbVZ
-	tA0OeQtMi9G/WQ91F9vQH4CsdHTbA4SShhe+XStZGqIZaEACuXvnMdC3cIx9eMwvgWC5UDPOEW+
-	y9N+t72E2XbwX7dMxwWxE/3jet62C/W5Ov1Um9EHhDHsXVTc0onUEsLNN9xSlhWc+nivdylNzeB
-	F9Kag6z4N8tDScvQzeAq4IB04oD/BWS6X6CFtlD/J3jWJNfLmF/hAY/H/lffyADVUmWTthiKpZv
-	XBATG06I7CK4aNJe2cb3jVKt/0eYvror1fcM+D6E8dMauIqhsUYBAnrKNdcC59T9BQSQGgSVIc7
-	W41utjuUQTosuFiO7Qo6ZI32GVp1/3yyKKfy5tjtMMUGabbCh4kP0AzGcS+YpHgV+g8rszctbrM
-	0r1JEIe9lP6QMF+Rb3r9j3zgBcGpLkNvks5YASUGhotfwsP0PJm1jm30hjngABXx6PgHiPlpJdg
-	iR7GHzwh6VxfUgyIYdCRB/BCVO2yna8cNVnNSKbJUcvmAVErqn/yQxbQAo9GRB4DnDdt1YgkgvX
-	lZv5gYaIvb00bjdVi2eHtZOqrxvW5UALBks72er9OZ23k+Qtqo+BDdL9D6PNCbk7bZVW2nSLxvJ
-	K
-X-Received: by 2002:a05:600d:604d:b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bc0ed3d983mr77461535e9.31.1796859840960;
-        Wed, 09 Dec 2026 15:44:00 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:0:fb9e:1a0a:403d])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a975066sm14554345e9.1.2026.12.09.15.43.56
-        for <bitbake-devel@lists.openembedded.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 15:43:57 -0800 (PST)
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: bitbake-devel@lists.openembedded.org
-Subject: [PATCH 6/6] build: Use getBoolFlag() for noexec/nostamp/fakeroot/network task flags
-Date: Wed,  9 Dec 2026 23:43:42 +0000
-Message-ID: <20261209234342.1546612-6-richard.purdie@linuxfoundation.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261209234342.1546612-1-richard.purdie@linuxfoundation.org>
-References: <20261209234342.1546612-1-richard.purdie@linuxfoundation.org>
+        d=1e100.net; s=20260707; t=1796902348; x=1797507148;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=UEjfW2mEAZ7Y7F+9fJbagH9rys95hM7nrv7GtSjohl8=;
+        b=x+RmaXLvhKKhIRT/Yw1GkwMVAIDUz/uPdsBmzgM3XK9AjVurLY5/rnunc85hTinxG+
+         OKF3WARBew0Jc79mm2xa94CR7AhaXhxw2OAKZJq6lw06Y2jnlRJxEl1WcIc1ROnioG9Q
+         NzmAUPC8/3fJIu/aR0YVJq9w8vZeGcOdiB99GcNAOps7nsoj6j2n9vBGte476lcvJmWC
+         gPICgKLRBKN36LCDD7i/LdRCJptrQZQhe/2gzDRT1ggvUVIA7Qxh6Hk8BcQUE/FZsp2D
+         jty51O6CG2QLBIja2fIEYlYqkF1gUrAx4+39/aqDHjknAs0BDAMxROHI/2xgia7Nwrp4
+         OeDA==
+X-Gm-Message-State: APuU4Z8uGhHCexljyT8rCVLtz1KQg7aygnCnItcDhdBqbhSS1RaFaQh2
+	8Lk74uxo4csKWb15JGEzzY4gkkQyXyu1muwVMUehvJEqYWFxYdoO+o7uFYDhW7HHwNIKp2NdwTB
+	AqA9wKsZf1NW/z+9GEzJUMAVSIMUJPdU=
+X-Gm-Gg: AZFdTZfgFdTA1oRKzBgeC01VUXJV9XpDnLA8RRnC47Tger0gDArhzxLpp+2jk+zFPrj
+	m9lj8UgJHlUZuttD5e0tPM2JBQn1yDha8b2ub7CNotGG5xBo/XGQCkZ0eXIuDoLS7/a5O6kIX7K
+	hdEVo7+1U0ORuNklL6lvfnJsHnA5rUHCMTA3BCECFDbsnhj3KRy6jui4jVvOhDJ1PBTchwekU2c
+	VNDGJvIIQV45ycivn9EeFObHW5hI9Xq/5HqU+fsBWNvlt5ujwtcmY90eFmnbhwAft41uBPolYNE
+	Uc3tgGWC++20zuQuUB7Iufiv8dtzMmzcUUJ2gUPjELXEydSRiIbY0va7UXhUyFrBjIVYlyz4nHZ
+	volbccjOfX5+9sinMus94nFJQ0kCBIg6dx7JPFqTgF91QztVeA7/zeOvSE88QInNqF39xrkk=
+X-Received: by 2002:a05:620a:6606:b0:93f:334e:df21 with SMTP id
+ af79cd13be357-94ac2f66da3mr916608085a.62.1796902348343; Thu, 10 Dec 2026
+ 03:32:28 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261209211237.46296-1-jaipaul.cheernam@est.tech> <20261209211237.46296-2-jaipaul.cheernam@est.tech>
+In-Reply-To: <20261209211237.46296-2-jaipaul.cheernam@est.tech>
+From: Alexander Kanavin <alex.kanavin@gmail.com>
+Date: Thu, 10 Dec 2026 12:32:15 +0100
+X-Gm-Features: Aa3M54r1YSwAjADuiCif1vQO2X8fgqFdJ1Y0LgNT6-cFfK7c7EP55EcWbGSCWfU
+Message-ID: <CANNYZj8ZcHc5gyHQ4ukDMvAZj_1uS2kjOTnhmLd0qTQ5FuafcA@mail.gmail.com>
+Subject: Re: [bitbake-devel] [PATCH 1/2] fetch/wget: skip pre-release versions
+ in latest_versionstring
+To: jaipaul.cheernam@est.tech
+Cc: bitbake-devel@lists.openembedded.org
+Content-Type: multipart/alternative; boundary="0000000000002b4f61066245ee62"
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 09 Dec 2026 23:44:07 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20554
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Thu, 10 Dec 2026 11:32:34 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20555
 
-These were treated as set whenever present, so "0" enabled them (with
-only the YP #13808 warning). Read them with getBoolFlag() and record
-noexec/nostamp/fakeroot in task_deps only when True, so the existing
-membership checks keep working. Set them to True in bitbake's own
-classes, tests and documentation, add a parse test, and bump the cache
-version since task_deps contents change.
+--0000000000002b4f61066245ee62
+Content-Type: text/plain; charset="UTF-8"
 
-AI-Generated: Uses Claude Opus 5.5
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
----
- bin/bitbake-worker                            |  2 +-
- classes/base.bbclass                          |  6 ++---
- .../bitbake-user-manual-metadata.rst          | 10 +++----
- lib/bb/build.py                               | 14 +++++-----
- lib/bb/cache.py                               |  2 +-
- lib/bb/tests/layers.py                        |  2 +-
- lib/bb/tests/parse.py                         | 27 +++++++++++++++++++
- 7 files changed, 45 insertions(+), 18 deletions(-)
+On Wed, 9 Dec 2026 at 22:12, Jaipaul Cheernam via bitbake-devel
+<jaipaul.cheernam=est.tech@lists.openembedded.org> wrote:
 
-diff --git a/bin/bitbake-worker b/bin/bitbake-worker
-index ef9f257b56f..6af030b96d9 100755
---- a/bin/bitbake-worker
-+++ b/bin/bitbake-worker
-@@ -287,7 +287,7 @@ def fork_off_task(cfg, data, databuilder, workerdata, extraconfigdata, runtask):
- 
-                 bb.utils.set_process_name("%s:%s" % (the_data.getVar("PN"), taskname.replace("do_", "")))
- 
--                if not bb.utils.to_boolean(the_data.getVarFlag(taskname, 'network')):
-+                if not the_data.getBoolFlag(taskname, 'network'):
-                     if bb.utils.is_local_uid(uid):
-                         logger.debug("Attempting to disable network for %s" % taskname)
-                         bb.utils.disable_network(uid, gid)
-diff --git a/classes/base.bbclass b/classes/base.bbclass
-index 18093961a9d..948412fd219 100644
---- a/classes/base.bbclass
-+++ b/classes/base.bbclass
-@@ -36,7 +36,7 @@ bbfatal() {
- }
- 
- addtask showdata
--do_showdata[nostamp] = "1"
-+do_showdata[nostamp] = True
- python do_showdata() {
-     import sys
-     # emit variables and shell functions
-@@ -48,7 +48,7 @@ python do_showdata() {
- }
- 
- addtask listtasks
--do_listtasks[nostamp] = "1"
-+do_listtasks[nostamp] = True
- python do_listtasks() {
-     import sys
-     for e in bb.data.keys(d):
-@@ -58,7 +58,7 @@ python do_listtasks() {
- 
- addtask build
- do_build[dirs] = "${TOPDIR}"
--do_build[nostamp] = "1"
-+do_build[nostamp] = True
- python base_do_build () {
-     bb.note("The included, default BB base.bbclass does not define a useful default task.")
-     bb.note("Try running the 'listtasks' task against a .bb to see what tasks are defined.")
-diff --git a/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst b/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst
-index 141eba66d2f..6af02bd722b 100644
---- a/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst
-+++ b/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst
-@@ -1603,7 +1603,7 @@ Additionally, the ``do_printdate`` task becomes dependent upon the
-    :ref:`[nostamp] <bitbake-user-manual/bitbake-user-manual-metadata:Variable Flags>`
-    variable flag, as follows::
- 
--      do_printdate[nostamp] = "1"
-+      do_printdate[nostamp] = True
- 
-    You can also explicitly run the task and provide the
-    -f option as follows::
-@@ -1667,7 +1667,7 @@ If you want dependencies such as these to remain intact, use the
- ``[noexec]`` varflag to disable the task instead of using the
- ``deltask`` command to delete it::
- 
--   do_b[noexec] = "1"
-+   do_b[noexec] = True
- 
- Passing Information Into the Build Task Environment
- ---------------------------------------------------
-@@ -1789,7 +1789,7 @@ functionality of the task:
-    released. You can use this variable flag to accomplish mutual
-    exclusion.
- 
---  ``[network]``: When set to "1", allows a task to access the network. By
-+-  ``[network]``: When set to ``True``, allows a task to access the network. By
-    default, only the ``do_fetch`` task is granted network access. Recipes
-    shouldn't access the network outside of ``do_fetch`` as it usually
-    undermines fetcher source mirroring, image and licence manifests, software
-@@ -1798,12 +1798,12 @@ functionality of the task:
-    which prevents executables from gaining privileges through
-    file capabilities.
- 
---  ``[noexec]``: When set to "1", marks the task as being empty, with
-+-  ``[noexec]``: When set to ``True``, marks the task as being empty, with
-    no execution required. You can use the ``[noexec]`` flag to set up
-    tasks as dependency placeholders, or to disable tasks defined
-    elsewhere that are not needed in a particular recipe.
- 
---  ``[nostamp]``: When set to "1", tells BitBake to not generate a
-+-  ``[nostamp]``: When set to ``True``, tells BitBake to not generate a
-    stamp file for a task, which implies the task should always be
-    executed.
- 
-diff --git a/lib/bb/build.py b/lib/bb/build.py
-index e9b2a92dc93..466aaf2b4ad 100644
---- a/lib/bb/build.py
-+++ b/lib/bb/build.py
-@@ -770,7 +770,7 @@ def _exec_task(fn, task, d, quieterr):
- 
-     event.fire(TaskSucceeded(task, fn, logfn, localdata), localdata)
- 
--    if not localdata.getVarFlag(task, 'nostamp', False) and not localdata.getVarFlag(task, 'selfstamp', False):
-+    if not localdata.getBoolFlag(task, 'nostamp', False) and not localdata.getBoolFlag(task, 'selfstamp', False):
-         make_stamp(task, localdata)
- 
-     return 0
-@@ -912,13 +912,13 @@ def add_tasks(tasklist, d):
-             if not name in task_deps:
-                 task_deps[name] = {}
-             if name in flags:
--                deptask = d.expand(flags[name])
-                 if name in ['noexec', 'fakeroot', 'nostamp']:
--                    if deptask != '1':
--                        bb.warn("In a future version of BitBake, setting the '{}' flag to something other than '1' "
--                                "will result in the flag not being set. See YP bug #13808.".format(name))
--
--                task_deps[name][task] = deptask
-+                    # Boolean flags are only recorded when True so that
-+                    # checking for the task in task_deps[name] works
-+                    if d.getBoolFlag(task, name):
-+                        task_deps[name][task] = True
-+                else:
-+                    task_deps[name][task] = d.expand(flags[name])
-         getTask('mcdepends')
-         getTask('depends')
-         getTask('rdepends')
-diff --git a/lib/bb/cache.py b/lib/bb/cache.py
-index 67c3f14ccc1..dc07a3c764a 100644
---- a/lib/bb/cache.py
-+++ b/lib/bb/cache.py
-@@ -27,7 +27,7 @@ import shutil
- 
- logger = logging.getLogger("BitBake.Cache")
- 
--__cache_version__ = "157"
-+__cache_version__ = "158"
- 
- def getCacheFile(path, filename, mc, data_hash):
-     mcspec = ''
-diff --git a/lib/bb/tests/layers.py b/lib/bb/tests/layers.py
-index e68ac240856..98dcdcab2ff 100644
---- a/lib/bb/tests/layers.py
-+++ b/lib/bb/tests/layers.py
-@@ -479,7 +479,7 @@ python do_build() {
- }
- addtask build
- do_build[dirs] = "${B}"
--do_build[nostamp] = "1"
-+do_build[nostamp] = True
- do_build[deptask] = "do_build"
- """
- 
-diff --git a/lib/bb/tests/parse.py b/lib/bb/tests/parse.py
-index 97ad4fc2b07..3bd7f201ac6 100644
---- a/lib/bb/tests/parse.py
-+++ b/lib/bb/tests/parse.py
-@@ -352,6 +352,33 @@ OVERRIDES = "testoverride"
-                     with self.assertRaises(bb.parse.ParseError):
-                         bb.parse.handle(f.name, self.d)['']
- 
-+    boolean_task_flags = """
-+do_a() {
-+    :
-+}
-+do_b() {
-+    :
-+}
-+addtask a
-+addtask b
-+do_a[noexec] = True
-+do_a[nostamp] = True
-+do_b[noexec] = False
-+"""
-+    def test_parse_boolean_task_flags(self):
-+        # (AI-generated, Claude Opus 5.5)
-+        # Parsing a recipe runs bb.build.add_tasks(), which populates _task_deps
-+        with self.parsehelper(self.boolean_task_flags) as f:
-+            d = bb.parse.handle(f.name, self.d)['']
-+        task_deps = d.getVar('_task_deps', False)
-+        self.assertEqual(task_deps['noexec'], {'do_a': True})
-+        self.assertEqual(task_deps['nostamp'], {'do_a': True})
-+        self.assertIs(d.getBoolFlag('do_a', 'task'), True)
-+
-+        with self.parsehelper(self.boolean_task_flags.replace("do_b[noexec] = False", 'do_b[noexec] = "1"')) as f:
-+            with self.assertRaises(bb.data_smart.BoolValueError):
-+                bb.parse.handle(f.name, self.d)
-+
-     def test_parse_boolean_values_override_append_rejected(self):
-         for content in ('A = True\nA:append = " x"\n', 'A = True\nA:prepend = "x "\n',
-                         'A = True\nA:remove = "x"\n'):
+> +# Markers of non-release versions, skipped by latest_versionstring(). They
+> +# must be standalone words so that e.g. "src" or "prebuilt" do not match.
+> +PRERELEASE_MARKERS = r"(alpha|beta|rc|pre|final)(?![a-z])"
+> +prerelease_re = re.compile(r"(?<![a-z])" + PRERELEASE_MARKERS,
+> re.IGNORECASE)
+> +    # Pre-release markers, either right after the match (e.g. a regex that
+> +    # stops at "2.18" in "grub-2.18-rc1") or inside the captured version
+> +    # (e.g. a greedy regex capturing "3_4_0rc1").
+> +    _prerelease_suffix_re = re.compile(r"^[-_.~]?" + PRERELEASE_MARKERS,
+> re.IGNORECASE)
+> +
+> +    def _is_prerelease(self, regex, s):
+> +        """
+> +        Return True if the version matched by regex in s is a pre-release
+> +        """
+> +        m = regex.search(s)
+> +        if not m or 'pver' not in m.groupdict() or m.group('pver') is
+> None:
+> +            return False
+> +        if prerelease_re.search(m.group('pver')):
+> +            return True
+> +        return bool(self._prerelease_suffix_re.match(s[m.end():]))
+
+
+I think this is needlessly complicated. You can simply tweak pver_regex to
+not match anything which has the suffix? There are examples in core that
+exclude particular patterns using (?!pattern) syntax.
+
+        # match version
+        pver_regex = r"(([A-Z]*\d+[a-zA-Z]*[\.\-_]*)+)"
+
+Also, 'final' probably shouldn't be there?
+
+Alex
+
+--0000000000002b4f61066245ee62
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div class=3D"gmail_quote gmail_quote_container"><div dir=
+=3D"ltr" class=3D"gmail_attr">On Wed, 9 Dec 2026 at 22:12, Jaipaul Cheernam=
+ via bitbake-devel &lt;jaipaul.cheernam=3D<a href=3D"mailto:est.tech@lists.=
+openembedded.org">est.tech@lists.openembedded.org</a>&gt; wrote:<br></div><=
+blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-l=
+eft:1px solid rgb(204,204,204);padding-left:1ex">+# Markers of non-release =
+versions, skipped by latest_versionstring(). They<br>
++# must be standalone words so that e.g. &quot;src&quot; or &quot;prebuilt&=
+quot; do not match.<br>
++PRERELEASE_MARKERS =3D r&quot;(alpha|beta|rc|pre|final)(?![a-z])&quot;<br>
++prerelease_re =3D re.compile(r&quot;(?&lt;![a-z])&quot; + PRERELEASE_MARKE=
+RS, re.IGNORECASE)<br>+=C2=A0 =C2=A0 # Pre-release markers, either right af=
+ter the match (e.g. a regex that<br>
++=C2=A0 =C2=A0 # stops at &quot;2.18&quot; in &quot;grub-2.18-rc1&quot;) or=
+ inside the captured version<br>
++=C2=A0 =C2=A0 # (e.g. a greedy regex capturing &quot;3_4_0rc1&quot;).<br>
++=C2=A0 =C2=A0 _prerelease_suffix_re =3D re.compile(r&quot;^[-_.~]?&quot; +=
+ PRERELEASE_MARKERS, re.IGNORECASE)<br>
++<br>
++=C2=A0 =C2=A0 def _is_prerelease(self, regex, s):<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 &quot;&quot;&quot;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 Return True if the version matched by regex in=
+ s is a pre-release<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 &quot;&quot;&quot;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 m =3D regex.search(s)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 if not m or &#39;pver&#39; not in m.groupdict(=
+) or m.group(&#39;pver&#39;) is None:<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return False<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 if prerelease_re.search(m.group(&#39;pver&#39;=
+)):<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return True<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 return bool(self._prerelease_suffix_re.match(s=
+[m.end():]))</blockquote><div><br></div><div>I think this is needlessly com=
+plicated. You can simply tweak pver_regex to not match anything which has t=
+he suffix? There are examples in core that exclude particular patterns usin=
+g (?!pattern) syntax.</div><div></div><div><div><br></div><div>=C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 # match version<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 pver_regex=
+ =3D r&quot;(([A-Z]*\d+[a-zA-Z]*[\.\-_]*)+)&quot;</div></div><div><br></div=
+><div>Also, &#39;final&#39; probably shouldn&#39;t be there?</div><div><br>=
+</div><div>Alex=C2=A0</div></div></div>
+
+--0000000000002b4f61066245ee62--
