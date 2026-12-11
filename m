@@ -1,216 +1,85 @@
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.7877.1796979567431906594
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.9169.1796985787217037421
  for <bitbake-devel@lists.openembedded.org>;
- Fri, 11 Dec 2026 00:59:27 -0800
+ Fri, 11 Dec 2026 02:43:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=cxSTZWdD;
- spf=pass (domain: gmail.com, ip: 209.85.208.49, mailfrom: moczulski@gmail.com)
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so504746a12.1
-        for <bitbake-devel@lists.openembedded.org>; Fri, 11 Dec 2026 00:59:27 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=HIY8fWfQ;
+ spf=pass (domain: gmail.com, ip: 209.85.218.54, mailfrom: moczulski@gmail.com)
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c527383d51eso88175866b.0
+        for <bitbake-devel@lists.openembedded.org>; Fri, 11 Dec 2026 02:43:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796979565; x=1797584365; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QaCrkowFhL4ey4WkcBh5gJ0kgPD0dnfSmSwbxsrekwQ=;
-        b=cxSTZWdDYzLA2S6xf8vcBE06aZKpD3GO4amVbmgbPM/DliyugkRv/IIL6/swJcuKef
-         szcr9uKabb75GT/l3ny2//ygEyWrrXmKKIQjJQLMnnIZtjkPaAwvtsDIzlkroPg5HHL/
-         XtWVkgWMIpK29b6wvv5ZDKzpXQWCAbdrM9tVeSvh5QyYk4sL/JZuYiyXyIwCiaTuQRmt
-         cTTvm/4gBdWzpcMYJW44DZkqugAAueUPsCx7Ac/cwcJYyenK6fpiNKhNrI1633XwL0a3
-         /hydJBHwTEn5+1mqKYd8ir2sHqyXR5vUwFAfWbx5Za4nihg9lauCwkhq1QwYYd10gQxP
-         8zag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979565; x=1797584365;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796985786; x=1797590586; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QaCrkowFhL4ey4WkcBh5gJ0kgPD0dnfSmSwbxsrekwQ=;
-        b=M4RilNajm30V/1jOAqdis7/CWp43sFAQstzNZUkq/yb77/bAjLGt+dTIXAt1dWj+RD
-         d7d0cw46V5n8IeVE8hQFxBZDbysIkoGnlX7nmcrO3cRpAJ4PRZCVDAebg5A5m1nZBFbc
-         xVKtkH/O/qb7T2b4bHnKxjffjUWraew590Vv4/FH0r2qD2ofs8TpA+yQ5UNdfZcvnkVi
-         3oUjHSGq5juasLOaH8DnGAwHVB7aiVQb668oEVFkPtw5pL2SLkx6/zPVQ0wPQ8v1iysQ
-         qqtg5KtzIq2BZIKeniKICKfSma+2Fz5/DhEhNh1fbpWQeNHprYgpEdvvFH0ywwaxBJWe
-         Nwvg==
-X-Gm-Message-State: AB4q+uE3wdvoLVsJyto+O6KBkCYKvTaspm35ESQizT7+gxVeKAfc1S88
-	zWZWeq10ch07m/p/HPi+zJJyZn/v1ggJ474DBAdEBpoOgbQFbjFYDdsrPdh1pA==
-X-Gm-Gg: AZFdTZcxrQl7YPuMNM9C9GBNTwdnBN4a/pPcW9WOstJo4WGR+Li/roNQr8aPKkSrkmf
-	PAE2jddO2TNGQI31LEQxEIO+3vh83EAcqXhk4XIffO4TytF2uy3jqkY6RGe9O3EKxo5j8UPyKGl
-	NJjy4IDr59TVQLX9bOq/CxMN0d4qsEKm4y3nEwHzU84Wzp+FT+21lb5nVww68Tr1VCFbscnDLYJ
-	MvqGsSbUSgWlyMDtOFPjHwu+A0qfoOrUAA0cUgoUdoSo/2Tt0ygpaMvQc9B33Gc3EJIbf2bjAyi
-	W4p85i59nSuwJ7kohO+s5azKO1rZ8wk+ltCRHPXiPLdEHmIlNk5s54ooPuCTk3dXcDxJi46d71B
-	vSTNc+Cn2kzv2XOsjtHfwko/zGTRHwESkot5issr4bl5LIaAC/64za1XmufOt0MvgyuMNAFXROE
-	+LZFGgXIWYNT+czYVHH+mXMZ9+fqplR4EbqscEsO8RAJhZR2l15rKqW6CT+9yxbPHqNWwvZrWPw
-	m4L6GHdiN79mSNj4DkU1jk5YnqYwwKnw8MMMDcVuzOATzzlTU5QrZ3YDbhUHMLNNph3Hg68aFPI
-	0u/CiI9hO14jBXFQnsV9VKB66K539pg2pimegCggKB1VaYqCPsyLNdU6su1/+wE2T3Nfx+d29CM
-	1InFHQC5wlQrWX9gjbaKYCvHdG3sfULz3IwDU21mVyHgU1VaI6whX/a8daRgU
-X-Received: by 2002:a17:907:1b06:b0:c52:490d:70e0 with SMTP id a640c23a62f3a-c55d11aea68mr142014766b.37.1796979565273;
-        Fri, 11 Dec 2026 00:59:25 -0800 (PST)
+        bh=w6QxNsPlfPq97YoRB4Vbg9AgqZJGllwL0NHGkQGXE1A=;
+        b=HIY8fWfQh8bRtkX8iMuNWPNAkOY3uWxiigpS/q9kKRaOmS7PHDHyasd5F5PXTKO2Sz
+         DuH+WX6UcyO1kRo383EZVdeE6O3Nc/PNnRvNtbxTsaNA5gF+Z0VL8xx94WL/XdUDzZGb
+         n6imOyM8x2TckWRjVDjBnlnop6VJL0e0LY55Xfe/cHSmTG9QA0AOCOIbNijhcVowwcPh
+         hL+I36uNVVptTxfAuRn1swQQyNMMHNRBh2yUrG22Lt5zrwPSqLzrpFKx2AplcXgVbSxV
+         I8kQof4SEYkPJSU+sCrDfGsJ09+wQlVOlnJOKORHkOdknwe0mAh0QxeBP3npXpjDOZEb
+         19AA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796985786; x=1797590586;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=w6QxNsPlfPq97YoRB4Vbg9AgqZJGllwL0NHGkQGXE1A=;
+        b=j8AGwhFFImox89O9zG8taxwDg18mupcq8FKNoRLBPnBZGSKqq8FRHpxdwpnCFrd/nJ
+         WSPa05EUEIAk997Xe7y7KXT5lWFUsFAJVulPW5hXk1ny0znRoDKi7F90sDTL/fWo6X4j
+         7aToLaYzrcpYYGNVUqYGbFAz3qFLO6hn6RV/KnyEv972FiwX//nU3CtH67F4dc2AcLn0
+         pN0pI2O9E0UsL9iQZesTyfm1T/iYWR8lo5gB/kgDj3EmjQGzl0v5IoqhZyEmfnuMb/7i
+         mzbU+YThrBb2/SYp91hRGFbX333EU8kxw1iaxI2ESthiWhuyJ+Z8p6y50m4LGW5Kai4x
+         1M2Q==
+X-Gm-Message-State: AB4q+uEcJPof8eEwXs3CszTd/zOPhyit8zf/WRGuhKQieTe2yUupNgnK
+	2bqpApn2C2plsD8NmMRZ3KKWutIzoh8OVf4TDNLLlVKPF4GqUZB1Gq/EgHLk7A==
+X-Gm-Gg: AZFdTZfP8XO0QjprwO8h03YlxwsxdvvGl/R1J++Tmore6+sm6T3uOZyXJznvZYH3ExN
+	FKlzKKZml3MaWUe7lkfSmzMSiP/M31gF/LeQhjDSrHZCl5oTMEdPvB6wbUd2hZdt1weli0zq3vx
+	SNQNsFYy2hcuMcDCfs/jZRViv9WUjP3VAjem/SXdKj4vKQDWAz4n6Gymt9AhzhJta/v3x6+8jZI
+	2NTCkgfqHoC/qRBBpHGbj6962tecqb6bMwaKaQ1FDR3tvLK4HGhokoMfD2BOHY75hFcpybmP0P7
+	UNENYoaozUDB13azNrabsfFz5jWQaDGc+cqLmRmxW2+KsNGTYhwtZTj5XgCQQEWaH+tmdwudYzS
+	4XexGbRa/h/Jra9Cs2/0dYTNhkmiy+TURz+bp+atFfyxz7bExeR8ZhTy4qPi2ACwNtFsApRDc5N
+	rUjvOgASX3ZbHfSvRDqp11rEhOqa9WtAaVk2drONF4H2A6aL63fzWaMndYPQy7f6xTarS8DKsq3
+	DerTU2RRZTvyuTuaih9KM4DepZGtcjgvs+PSB9EnM/qdz7kxmoQRgXTX90sRqHKAtIDF5KLGYjG
+	ly5nxU1HYeAB7BR/sAU91De5BLvZrhpJZSEeHL2oERf1Ze3zXrgQvsZZopmko/judAGjOEI4M5Q
+	ZmfhSHcZz0DBKCkkTiQ==
+X-Received: by 2002:a17:907:9282:b0:c42:4557:4532 with SMTP id a640c23a62f3a-c55d6eaba9emr90084466b.5.1796985785408;
+        Fri, 11 Dec 2026 02:43:05 -0800 (PST)
 Return-Path: <moczulski@gmail.com>
-Received: from omen (188.147.166.128.mobile.static.t-mobile.pl. [188.147.166.128])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0bc943fsm58209866b.79.2026.12.11.00.59.24
+Received: from bartosz-moczulski-eq-1861 ([2a09:bac6:5068:2dc::49:21a])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0bc65e6sm66779466b.72.2026.12.11.02.43.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 00:59:24 -0800 (PST)
+        Fri, 11 Dec 2026 02:43:05 -0800 (PST)
 From: Bartosz Moczulski <moczulski@gmail.com>
 To: bitbake-devel@lists.openembedded.org
-Cc: Bartosz Moczulski <moczulski@gmail.com>
-Subject: [PATCH] fetch: Let gitsm submodules use premirrors with BB_FETCH_PREMIRRORONLY
-Date: Fri, 11 Dec 2026 09:59:04 +0100
-Message-ID: <20261211085905.74876-1-moczulski@gmail.com>
+Cc: Tiago Vasconcelos <tiago.mlb.vasconcelos@gmail.com>
+Subject: Re: [PATCH] fetch/gitsm: Fix submodule premirror fetch with BB_FETCH_PREMIRRORONLY
+Date: Fri, 11 Dec 2026 11:43:00 +0100
+Message-ID: <20261211104300.3927882-1-moczulski@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204132502.306778-1-tiago.mlb.vasconcelos@gmail.com>
+References: <20261204132502.306778-1-tiago.mlb.vasconcelos@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Fri, 11 Dec 2026 08:59:36 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20558
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Fri, 11 Dec 2026 10:43:11 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20559
 Content-Type: text/plain; charset="utf-8"
 
-try_mirror_url() processes a premirror tarball with BB_NO_NETWORK forced
-to "1" so that git can't fetch upstream. For gitsm:// this also fetches
-the submodules, whose nested Fetch objects take the forced "1" as their
-own setting and refuse even their premirror attempt. Every gitsm://
-recipe then fails with an http(s):// premirror, even if it holds valid
-mirror tarballs. Record the real setting next to the forced one and use
-it for a nested fetch's premirror attempt; its upstream attempt stays
-disabled. Tested with bitbake-selftest; without the fix the new tests
-fail with:
+Hi Tiago,
 
-  gitsm: submodule download failed: NetworkAccess Network access disabled
-  through BB_NO_NETWORK (or set indirectly due to use of
-  BB_FETCH_PREMIRRORONLY) but access requested with command
-  /usr/bin/env wget ...
+Sorry, I missed your patch and sent a fix for the same issue today:
+https://lists.openembedded.org/g/bitbake-devel/message/20558
 
-Fixes: 1b1321f2b60c ("bitbake: fetch: Fix BB_FETCH_PREMIRRORONLY for git mirror tarballs")
-AI-Generated: Uses Claude Code (Claude Opus 5.5)
-Signed-off-by: Bartosz Moczulski <moczulski@gmail.com>
----
- lib/bb/fetch/__init__.py |  9 ++++
- lib/bb/tests/fetch.py    | 90 ++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 99 insertions(+)
+On current master, each fix passes the other's tests. One difference:
+yours restores BB_NO_NETWORK for MIRRORS downloads too, and a nested
+submodule fetch inherits that. So if a submodule's upstream fails
+without a network check (e.g. a stale file:// URL), it is downloaded
+from an http:// MIRRORS server, i.e. over the network despite
+BB_FETCH_PREMIRRORONLY. I have a test reproducing it and can send it.
 
-diff --git a/lib/bb/fetch/__init__.py b/lib/bb/fetch/__init__.py
-index 6f5597190..e0fb87dc2 100644
---- a/lib/bb/fetch/__init__.py
-+++ b/lib/bb/fetch/__init__.py
-@@ -1105,6 +1105,10 @@ def try_mirror_url(fetch, origud, ud, ld, check = False):
- 
-         if bb.utils.to_boolean(ld.getVar("BB_FETCH_PREMIRRORONLY")):
-             ld = ld.createCopy()
-+            # Keep the real setting for fetches nested in the processing
-+            # below, such as gitsm submodules (see Fetch.download())
-+            ld.setVar("__BB_PREMIRRORONLY_NO_NETWORK",
-+                      "1" if bb.utils.to_boolean(ld.getVar("BB_NO_NETWORK")) else "0")
-             ld.setVar("BB_NO_NETWORK", "1")
- 
-         if origud.mirrortarballs and os.path.basename(ud.localpath) in origud.mirrortarballs and os.path.basename(ud.localpath) != os.path.basename(origud.localpath):
-@@ -1935,6 +1939,11 @@ class Fetch(object):
- 
-         network = self.d.getVar("BB_NO_NETWORK")
-         premirroronly = bb.utils.to_boolean(self.d.getVar("BB_FETCH_PREMIRRORONLY"))
-+        outer_network = self.d.getVar("__BB_PREMIRRORONLY_NO_NETWORK")
-+        if premirroronly and outer_network is not None:
-+            # Nested in try_mirror_url(): try premirrors with the real
-+            # setting, upstream stays disabled below
-+            network = outer_network
- 
-         checksum_missing_messages = []
-         for u in urls:
-diff --git a/lib/bb/tests/fetch.py b/lib/bb/tests/fetch.py
-index 6f30ade5b..faf30464a 100644
---- a/lib/bb/tests/fetch.py
-+++ b/lib/bb/tests/fetch.py
-@@ -4077,6 +4077,96 @@ class FetchPremirroronlyBrokenTarball(FetcherTest):
-         output = "".join(logs.output)
-         self.assertFalse(" not a git repository (or any parent up to mount point /)" in output)
- 
-+class FetchPremirroronlyGitsmHTTPTest(FetcherTest):
-+    """Test BB_FETCH_PREMIRRORONLY for gitsm:// with an http:// premirror
-+    holding mirror tarballs for 'outer' (in SRC_URI) and 'inner' (its
-+    submodule).
-+
-+    try_mirror_url() processes outer's tarball with the network disabled, so
-+    that git can't top it up from upstream. That processing fetches inner
-+    with a nested Fetch, which must still reach the premirror (network
-+    access too) while its upstream step stays disabled. BB_NO_NETWORK = "1"
-+    set by the user still wins for the nested fetch. file:// premirrors
-+    never check network access, hence the http:// one.
-+    """
-+
-+    def setUp(self):
-+        super(FetchPremirroronlyGitsmHTTPTest, self).setUp()
-+        self.mirrordir = os.path.join(self.tempdir, "mirrors")
-+        os.mkdir(self.mirrordir)
-+        workdir = os.path.join(self.tempdir, "work")
-+
-+        innerdir = os.path.join(workdir, "inner")
-+        os.makedirs(innerdir)
-+        self.git_init(cwd=innerdir)
-+        with open(os.path.join(innerdir, "inner-file"), "w") as f:
-+            f.write("inner content\n")
-+        self.git(["add", "inner-file"], cwd=innerdir)
-+        self.git(["commit", "-m", "inner"], cwd=innerdir)
-+
-+        outerdir = os.path.join(workdir, "outer")
-+        os.makedirs(outerdir)
-+        self.git_init(cwd=outerdir)
-+        self.git(["-c", "protocol.file.allow=always", "submodule", "add", innerdir, "inner"], cwd=outerdir)
-+        # Point the submodule at a host that doesn't exist, so neither
-+        # repository can come from anywhere but the premirror.
-+        self.git(["config", "-f", ".gitmodules", "submodule.inner.url", "https://git.invalid/inner"], cwd=outerdir)
-+        self.git(["add", ".gitmodules"], cwd=outerdir)
-+        self.git(["commit", "-m", "outer"], cwd=outerdir)
-+        self.srcrev = self.git(["rev-parse", "HEAD"], cwd=outerdir).strip()
-+
-+        # Mirror tarballs, laid out as bitbake's own build_mirror_data() does.
-+        for src, name in ((outerdir, "git2_git.invalid.outer.tar.gz"),
-+                          (innerdir, "git2_git.invalid.inner.tar.gz")):
-+            bare = os.path.join(workdir, name + ".git")
-+            self.git(["clone", "--bare", "--mirror", src, bare], cwd=workdir)
-+            bb.process.run(["tar", "-czf", os.path.join(self.mirrordir, name), "."], cwd=bare)
-+
-+        self.server = HTTPService(self.mirrordir, host="127.0.0.1")
-+        self.server.start()
-+        self.d.setVar("PREMIRRORS", "gitsm://.*/.* http://127.0.0.1:%s/" % self.server.port)
-+        self.d.setVar("BB_FETCH_PREMIRRORONLY", "1")
-+        self.d.setVar("SRCREV", self.srcrev)
-+        self.recipe_url = "gitsm://git.invalid/outer;protocol=https;branch=master"
-+
-+    def tearDown(self):
-+        self.server.stop()
-+        super(FetchPremirroronlyGitsmHTTPTest, self).tearDown()
-+
-+    def test_submodules_from_premirror(self):
-+        """Test that inner comes from the premirror along with outer."""
-+        self.d.setVar("BB_NO_NETWORK", "0")
-+        fetcher = bb.fetch.Fetch([self.recipe_url], self.d)
-+        fetcher.download()
-+        fetcher.unpack(self.unpackdir)
-+        self.assertTrue(os.path.exists(os.path.join(self.unpackdir, "git", "inner", "inner-file")))
-+
-+    def test_no_network_still_wins(self):
-+        """Test that BB_NO_NETWORK = "1" keeps inner's http:// premirror out
-+        of reach. Outer comes from a file:// premirror, so the fetch gets as
-+        far as the nested fetch of inner.
-+        """
-+        self.d.setVar("BB_NO_NETWORK", "1")
-+        self.d.setVar("PREMIRRORS",
-+                      "gitsm://git.invalid/outer.* file://%s \n" % self.mirrordir +
-+                      "gitsm://.*/.* http://127.0.0.1:%s/" % self.server.port)
-+        fetcher = bb.fetch.Fetch([self.recipe_url], self.d)
-+        with self.assertRaises(bb.fetch.NetworkAccess):
-+            fetcher.download()
-+        # Outer did come through: it was the fetch of inner that was refused.
-+        self.assertTrue(os.path.isdir(os.path.join(self.dldir, "git2", "git.invalid.outer")))
-+
-+    def test_submodule_missing_from_premirror(self):
-+        """Test that inner's upstream stays disabled if its tarball is missing."""
-+        os.remove(os.path.join(self.mirrordir, "git2_git.invalid.inner.tar.gz"))
-+        self.d.setVar("BB_NO_NETWORK", "0")
-+        fetcher = bb.fetch.Fetch([self.recipe_url], self.d)
-+        with self.assertRaises(bb.fetch.NetworkAccess) as cm:
-+            fetcher.download()
-+        # Refused at the upstream clone, not at the premirror's wget
-+        self.assertIn("https://git.invalid/inner", str(cm.exception))
-+        self.assertNotIn("wget", str(cm.exception))
-+
- class GoModTest(FetcherTest):
- 
-     @skipIfNoNetwork()
+Yours came first, so I'm happy to drop mine, or to help merge the two
+(your shallow submodule test covers something mine doesn't).
+
+Regards,
+Bartosz
