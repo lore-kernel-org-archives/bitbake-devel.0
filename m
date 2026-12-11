@@ -1,170 +1,118 @@
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.19347.1797016181232772133
+Received: from AM0PR02CU008.outbound.protection.outlook.com (AM0PR02CU008.outbound.protection.outlook.com [52.101.72.54])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.20836.1797020557061984604
  for <bitbake-devel@lists.openembedded.org>;
- Fri, 11 Dec 2026 11:09:41 -0800
+ Fri, 11 Dec 2026 12:22:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@snap.com header.s=google header.b=QFkbR3HU;
- spf=pass (domain: snapchat.com, ip: 209.85.221.50, mailfrom: ecordonnier@snapchat.com)
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-491971ac844so984219f8f.2
-        for <bitbake-devel@lists.openembedded.org>; Fri, 11 Dec 2026 11:09:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=snap.com; s=google; t=1797016180; x=1797620980; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ritym34J6w/etQLvyIIdoM83Db7Yg5BkJz7RP2Q+zrc=;
-        b=QFkbR3HU2QTo89aIqV80ysQM6a6JCPybqNQyyRD3MsHRY80FjHLjWRin68wOKTjDHh
-         ysdEDEpR1Dm5oaai7zAh5gw1BaPpUPoxIHebdAJ/0wU52q07U/ozW7TRRCqeBBptxfG6
-         +VNNFePNZqoZYnmH8jvrmEBLUPfCYziNjiuR8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797016180; x=1797620980;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ritym34J6w/etQLvyIIdoM83Db7Yg5BkJz7RP2Q+zrc=;
-        b=ZMK09AtrNb1oczsA0arjiGrqGuHiNIi4fZoO7PRXtAnfG4wfvrbXDaMTemkdHMfMjX
-         DgUPLSbvDB7Wd51ZUEkLiZPkgmyje7stsbL7PnBIOfMIx2/JqipwQUKw6bt6gyOTEvV1
-         l+bHRhApbIv848mI9VfyOjxF8RRyCH9tH14E7+EOcOK+KW/HgLdEsgUZRmx6AdhjhuEI
-         sqYIq6nInZlcIzp39/LJ0VHo5L9zYV6h3CuiTarS7q3RQc569K2xF+t+3TFtRAKxdi0Z
-         oZ0QYrG5E4aVtH8BoKPB4KPSWc8IWN4E2JUX1JnZsg3xWHl3hHExj/DNSU1nqOIGDE5G
-         9p0Q==
-X-Gm-Message-State: AB4q+uF2WbOol+JebmwwB+P5qdCKqlhQLkeQWoMns0NFCMK1+kYpunmA
-	M/wF6jRVayERwF4KD96x2cg9c0gxLfHcfvvadoJw0qntQcNRjmv31zZw4uSj3QHv8pXO5IpeU4H
-	JHBPxmCQ=
-X-Gm-Gg: AZFdTZehlzqA9smcJBpewK/D0O3hLWLxdkq5iQe1i17E5bDTPttbablzTp/YAypgq1a
-	iQHK+GXHSFYXupiWwYBbwL2STHrLwdWOndQPvV69nHfK3BTnG4T3uan6/r1hXvMCKT2EpjPSg5+
-	LlDK1jQUC1R4Jo/4vFxZcQVzU9PXCLm9pRPe9nqmNDWOfbsubebMF+2WF3MonsxSbF5/ylO9cr3
-	g44YKYmtYYIOcqGkV27OSj9A0oygF3F3ANt/k0AcEg3P4INQvsjgNjDteMlOPkMqfRD6figDAhO
-	9gqekCDGd+cHNwUaojbEnv+CEryjOVBZjJScjD3wGK0FyY5Ze96ealRbyDqWuJQFsm9T729xt8v
-	CJAbPtCRRjZYUfZdWFk0bJR/rJkAO40EdAkXi1D+WjiBav/UN7Uq5Z+1zFPZHrLzgC3DCu9e6Rz
-	/uV2FKViGVgDCnOtFW+vW9rDFPVxDNYU42wL44N3Q4lMl6iky16iATJtjibniEiqH1xh3ulTL+G
-	9F9CAvySD11yz0V4bo6hwvi/UMQRzQfbl0O+o5lFzo7Rq95ivgWnBFPY41+TOZoZUQpTjqXFnmP
-	0Rq3OYJDHDwZg9Dq6hkkT8mzrCiqf+okjzaOFKKak5RMST7g6ey2BO8KmOWz/kOTxCV6zq+VIDo
-	e64Y8bJTozOAcnzuivkeuH8B0YqvjW376IhFbZCH0nINTLtXL2yyJys9CDQ==
-X-Received: by 2002:a05:6000:5c1:b0:4e4:5e8c:5270 with SMTP id ffacd0b85a97d-4e45e8c52e4mr1817365f8f.45.1797016179096;
-        Fri, 11 Dec 2026 11:09:39 -0800 (PST)
-Return-Path: <ecordonnier@snapchat.com>
-Received: from LBM9V6C4 (80-108-196-96.cable.dynamic.surfer.at. [80.108.196.96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342534683sm7142993f8f.41.2026.12.11.11.09.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 11:09:37 -0800 (PST)
-From: ecordonnier@snap.com
-To: bitbake-devel@lists.openembedded.org
-Cc: Olivier Schonken <oschonken@snap.com>,
-	Etienne Cordonnier <ecordonnier@snap.com>
-Subject: [PATCH] fetch2/gcp: treat all transient GCS errors as a fetch failure
-Date: Fri, 11 Dec 2026 20:09:20 +0100
-Message-ID: <20261211190920.1974869-1-ecordonnier@snap.com>
-X-Mailer: git-send-email 2.53.0
+ dkim=fail reason="dkim: body hash did not verify" header.i=@axis.com header.s=selector1 header.b=iHck7KcI;
+ spf=pass (domain: axis.com, ip: 52.101.72.54, mailfrom: peter.kjellerstedt@axis.com)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NyqlS0K1Hf/BUEHqKo814IC14PfcUJWgH/02Ln1ckWH3Iphb+7SJAf/paAs0jTbLgXrIUF6s+gVsuruyolprL35twV4IeZPFbAuV2ZfDm4zNZ0W8wNWZfqHbFbO6skeDiUskDcVFk6npuj8oXVCL1Ew8O6LmBLvEn6XCCTZhI+hwYWfiXitmxzjICT3hcWmSJRqipaa2sDLOxyaml6Qv/VLu59y7ohIm7MKvb2Uf7B46zwaEd6gDlWX0om2U6paNC9kXD9ymeUN3kZzDlWfB5Ax8K8/MgIeDXjoXxis7W4OW5SoXQ2mRFO/i9Qp4y41kAxXxsN3dhcV9kOXRYBNb8A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QxNmIyY7MzQFU6j4KTl5NXAT7Clt5jtSQ5TauK1DPRY=;
+ b=eOgCFE0rNwxBEa776aPJtkr4NydPzjRCLygxERR7PzZJ5xc1Mrn81/KcJIBcb6DhN2eL3+NusnaDM75kwYY6YJG5ACWKkWlDKCDblBGKP06ulqkzdtqPyq6bNp7ercu1z+z+i+8RaxfJDLHA9/1pYpuB/7W7GuhNBKX0GInmQEGwW8sdcJIelhikq8ZsSDE5ANj9LwyBNF+L7EXT8PAOQglUfbMJDVF5JCSkcS02kXYR90bih8GOgCKp+ZAg6tCC92yknjx1vnZa2NUcVftpiiSFnEjGdWXL0GM4Ddhko7WN1+qWESD0y6tlNrnHkvlO7xY/KC9RuTS2dKeTnNEKRQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 195.60.68.100) smtp.rcpttodomain=lists.openembedded.org
+ smtp.mailfrom=axis.com; dmarc=pass (p=none sp=none pct=100) action=none
+ header.from=axis.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=QxNmIyY7MzQFU6j4KTl5NXAT7Clt5jtSQ5TauK1DPRY=;
+ b=iHck7KcIPND5Blsyk/pCpH2HXyCySZa4yHW4vRlpOEXwP38o3/t7jBdACh4MsDlS2Ed7+KdvLWjM2P0Y2oPrGunqwmf4Ikrpatmzh+91aPbzH+GtViR7nqgL3F6MBcPLW0r2nDDHgdjyuunIqv+tDP7OIbLYhx/LGhHqFiU9Ulk=
+Received: from DUZP191CA0063.EURP191.PROD.OUTLOOK.COM (2603:10a6:10:4fa::7) by
+ PAWPR02MB9830.eurprd02.prod.outlook.com (2603:10a6:102:2e8::5) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.15; Fri, 11 Dec 2026 20:22:28 +0000
+Received: from MAD0EPF000008C0.eurprd05.prod.outlook.com
+ (2603:10a6:10:4fa:cafe::99) by DUZP191CA0063.outlook.office365.com
+ (2603:10a6:10:4fa::7) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 11 Dec 2026 20:22:28 +0000
+X-MS-Exchange-Authentication-Results: spf=pass (sender IP is 195.60.68.100)
+ smtp.mailfrom=axis.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=axis.com;
+Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
+ 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
+ client-ip=195.60.68.100; helo=mail.axis.com; pr=C
+Received: from mail.axis.com (195.60.68.100) by
+ MAD0EPF000008C0.mail.protection.outlook.com (10.167.241.196) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 20:22:26 +0000
+Received: from SE-MAILARCH01W.axis.com (10.20.40.15) by se-mail10w.axis.com
+ (10.20.40.10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.1748.39; Fri, 11 Dec
+ 2026 21:22:25 +0100
+Received: from se-mail10w.axis.com (10.20.40.10) by SE-MAILARCH01W.axis.com
+ (10.20.40.15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.61; Fri, 11 Dec
+ 2026 21:22:25 +0100
+Received: from se-intmail02x.se.axis.com (10.4.3.243) by se-mail10w.axis.com
+ (10.20.40.10) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Fri, 11 Dec 2026 21:22:25 +0100
+Received: from pc56063-2339.se.axis.com (pc56063-2339.se.axis.com [10.92.3.2])
+	by se-intmail02x.se.axis.com (Postfix) with ESMTP id 918411ED2
+	for <bitbake-devel@lists.openembedded.org>; Fri, 11 Dec 2026 21:22:25 +0100 (CET)
+Received: by pc56063-2339.se.axis.com (Postfix, from userid 14323)
+	id 85D301265B0; Fri, 11 Dec 2026 21:22:25 +0100 (CET)
+From: Peter Kjellerstedt <pkj@axis.com>
+To: <bitbake-devel@lists.openembedded.org>
+Subject: [PATCH] hashserv: server: Avoid dereferencing None in get_unihash()
+Date: Fri, 11 Dec 2026 21:22:18 +0100
+Message-ID: <20261211202218.2426106-1-pkj@axis.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Return-Path: peter.kjellerstedt@axis.com
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MAD0EPF000008C0:EE_|PAWPR02MB9830:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9b19b8d7-fe02-4296-4d1b-08df57c478f5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|36860700016|82310400026|23010399003|1800799024|11063799006|261021123027099003|261021121427099003|261022105027099003|18002099003|56012099006|261028144727099003|261026140227099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: D0UDYpnFmtcnnq/5nTRpeJS0FMQrkUgaRli3LbfWRN+EbtOPwGfbRA+D1U/0V0vagq5ds6pacEb7P/O8Ol3MKewb3tiX4M7sidRLRHhcLl3BFYUsFuzPNcrC15dA7n7n31z76LQ9h2sirS4C5KaCxr8EA1CcDQWoU564EbUGKfp74DA2FR/2soW9Lle8E0Uu18xpMDPcVZtgUhTm08I3mowljtYEUxkhvyMa9QrSdO3FUjXVbD7FE+uLVwH2Eekx2t3zfS20G658bFrc3MIzXxxL8pwVLz5cDdraXmRqeEBLAsGntsbx05+kK20A+iCaYJddwS3XxfkzalpRupyaIHZWVFCokusppxSu7kf6Sz740WKNIVXniX/k6pYr5tGXkwJluTiDhe9widraGAdgiKHuhNnLa+Glp8dtS58U6A/2UlZym2Z+5xsobe6SDu+zGVjPY4LYYAokpUJIaaPqCJ9zxes8pfftaN1jTfCJkp3nLnNzqlINTBEcBb42CY9i5PlVity/5AmH+8c4BvVy+72jkjogNu++FBvCEezIq8nmowtIq9+Z5bcXlbZnLrEmVaV2SUsv6L95WRbN4oGu03K6c9NVLDMi+rtgLB9gnavLfAfemsO6s6RaVRTpNuVhI431Pyss7qx2/cnuUOGQJpAIoLdfvdPop72Gbt7r3aGN4tY/4lCesmqJFmzHn3u4Li3OpiuyNT6lNGzzIy829g==
+X-Forefront-Antispam-Report: CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(82310400026)(23010399003)(1800799024)(11063799006)(261021123027099003)(261021121427099003)(261022105027099003)(18002099003)(56012099006)(261028144727099003)(261026140227099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: I140CxswdV61H966cYw1INdG4JCzbg5/994KWBV763oJ8EFIjFobLGIB8z/6A3rVV5r3kL9DK0Lu0DaOqy10vl1dFRgaRaOpT0cJeSzrL5I6OilNGSGpRTzZSDSdhyl7mmACQTzLqRUoR5GSIDFyGsZwhBAYvdtzLoH3yhPrYxZjM+f7DBMcp7fChIAUcxzF8A/Nd1Fr3/yMunQP/Rt0AGmARJSKf+Qi7aKqzItkzTc+Kx8y5UC3orHiZyH+2H3E7gCHuVQWnX0qCE+ZYmS590nf0SYyo+Pl+T584cdW6dp6WsFRnxlHZUU38gM/eCjVOGSGduCyAd4T9oiB12Wfg4f/qc8PxvGwRFeLexbDdVO2Zm2yASFBBRnsG2/JnzuRTU4YfAWCqDbn++y7Ig4xabdMW0tcY61UBDBIv09vS3MpET7TMg1dxy9y1HA4m2F2
+X-OriginatorOrg: axis.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 20:22:26.3551
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9b19b8d7-fe02-4296-4d1b-08df57c478f5
+X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
+X-MS-Exchange-CrossTenant-AuthSource: MAD0EPF000008C0.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR02MB9830
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Fri, 11 Dec 2026 19:09:49 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20562
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Fri, 11 Dec 2026 20:22:40 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20563
 Content-Type: text/plain; charset="utf-8"
 
-From: Olivier Schonken <oschonken@snap.com>
+self.upstream_client.get_taskhash() can return None, which trigges a
+`TypeError: 'NoneType' object is not subscriptable` error when trying to
+access d["method"].
 
-Only GatewayTimeout was caught.  A dropped connection (requests
-ConnectionError, "Remote end closed connection without response") during
-an sstate mirror check reached sstate.bbclass's generic exception handler,
-which logs bb.error(), so a build whose tasks all succeeded still failed.
-
-Catch the errors that mean the service could not answer (connection
-errors, timeouts, 5xx, 429) in checkstatus() and download(), warn, and
-raise FetchError: a mirror check counts as a cache miss, and a download
-falls back to the next mirror, as for GatewayTimeout before.
-
-AI-Generated: Uses Claude Code (Claude Opus 5.5)
-Signed-off-by: Olivier Schonken <oschonken@snap.com>
-Signed-off-by: Etienne Cordonnier <ecordonnier@snap.com>
+Signed-off-by: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
 ---
- lib/bb/fetch/gcp.py | 40 +++++++++++++++++++++++++++-------------
- 1 file changed, 27 insertions(+), 13 deletions(-)
+ lib/hashserv/server.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/lib/bb/fetch/gcp.py b/lib/bb/fetch/gcp.py
-index dd85b9fd2..edda28fbd 100644
---- a/lib/bb/fetch/gcp.py
-+++ b/lib/bb/fetch/gcp.py
-@@ -24,6 +24,24 @@ from bb.fetch import FetchMethod
- from bb.fetch import FetchError
- from bb.fetch import logger
- 
-+
-+def _transient_gcp_errors():
-+    """
-+    Errors that mean the GCS service could not answer (dropped connection,
-+    timeout, 5xx, throttling), not that the object is missing. The GCS client
-+    retries some of them itself; whatever is left is reported as a FetchError,
-+    so a mirror check counts as a cache miss and a download falls back to the
-+    next mirror instead of failing the build.
-+    """
-+    import requests.exceptions
-+    from google.api_core import exceptions as gexc
-+    return (gexc.GatewayTimeout, gexc.ServiceUnavailable, gexc.InternalServerError,
-+            gexc.BadGateway, gexc.TooManyRequests,
-+            requests.exceptions.ConnectionError, requests.exceptions.Timeout,
-+            requests.exceptions.ChunkedEncodingError,
-+            ConnectionError, TimeoutError)
-+
-+
- class GCP(FetchMethod):
-     """
-     Class to fetch urls via GCP's Python API.
-@@ -57,7 +75,7 @@ class GCP(FetchMethod):
-         Fetch urls using the GCP API.
-         Assumes localpath was called first.
-         """
--        from google.api_core.exceptions import GatewayTimeout, NotFound
-+        from google.api_core.exceptions import NotFound
-         logger.debug2(f"Trying to download gs://{ud.host}{ud.path} to {ud.localpath}")
-         if self.gcp_client is None:
-             self.get_gcp_client()
-@@ -71,13 +89,12 @@ class GCP(FetchMethod):
-             blob.download_to_filename(ud.localpath)
-         except NotFound:
-             raise FetchError("The GCP API threw a NotFound exception")
--        except GatewayTimeout as e:
--            # The GCS client already retries GatewayTimeout internally.
-+        except _transient_gcp_errors() as e:
-             # Raise FetchError so mirror fallback can proceed.
-             logger.warning(
--                f"GCP API GatewayTimeout while downloading gs://{ud.host}{ud.path}: {e}"
-+                f"GCP API {type(e).__name__} while downloading gs://{ud.host}{ud.path}: {e}"
-             )
--            raise FetchError(f"Transient GCP API GatewayTimeout for gs://{ud.host}{ud.path}")
-+            raise FetchError(f"Transient GCP API {type(e).__name__} for gs://{ud.host}{ud.path}")
- 
-         # Additional sanity checks copied from the wget class (although there
-         # are no known issues which mean these are required, treat the GCP API
-@@ -95,8 +112,6 @@ class GCP(FetchMethod):
-         """
-         Check the status of a URL.
-         """
--        from google.api_core.exceptions import GatewayTimeout
--
-         logger.debug2(f"Checking status of gs://{ud.host}{ud.path}")
-         if self.gcp_client is None:
-             self.get_gcp_client()
-@@ -107,14 +122,13 @@ class GCP(FetchMethod):
-         path = ud.path.lstrip("/")
-         try:
-             exists = self.gcp_client.bucket(ud.host).blob(path).exists()
--        except GatewayTimeout as e:
--            # The GCS client already retries GatewayTimeout internally.
--            # Surface a normal checkstatus failure and warn so the timeout
--            # is visible to operators.
-+        except _transient_gcp_errors() as e:
-+            # Surface a normal checkstatus failure and warn so the error is
-+            # visible to operators.
-             logger.warning(
--                f"GCP API GatewayTimeout while checking gs://{ud.host}{ud.path}; treating as unavailable: {e}"
-+                f"GCP API {type(e).__name__} while checking gs://{ud.host}{ud.path}; treating as unavailable: {e}"
-             )
--            raise FetchError(f"Transient GCP API GatewayTimeout for gs://{ud.host}{ud.path}")
-+            raise FetchError(f"Transient GCP API {type(e).__name__} for gs://{ud.host}{ud.path}")
- 
-         if exists == False:
-             raise FetchError(f"The GCP API reported that gs://{ud.host}{ud.path} does not exist")
--- 
-2.53.0
-
+diff --git a/lib/hashserv/server.py b/lib/hashserv/server.py
+index d9c30bdb8..48e185574 100644
+--- a/lib/hashserv/server.py
++++ b/lib/hashserv/server.py
+@@ -413,7 +413,8 @@ class ServerClient(bb.asyncrpc.AsyncServerConnection):
+                 d =3D {k: row[k] for k in row.keys()}
+             elif self.upstream_client is not None:
+                 d =3D await self.upstream_client.get_taskhash(method, task=
+hash)
+-                await self.insert_unihash(d["method"], d["taskhash"], d["u=
+nihash"])
++                if d is not None:
++                    await self.insert_unihash(d["method"], d["taskhash"], =
+d["unihash"])
+=20
+         return d
+=20
