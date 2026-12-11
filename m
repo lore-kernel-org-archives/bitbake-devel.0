@@ -1,85 +1,83 @@
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9169.1796985787217037421
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.9153.1796985859544074349
  for <bitbake-devel@lists.openembedded.org>;
- Fri, 11 Dec 2026 02:43:07 -0800
+ Fri, 11 Dec 2026 02:44:19 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=HIY8fWfQ;
- spf=pass (domain: gmail.com, ip: 209.85.218.54, mailfrom: moczulski@gmail.com)
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c527383d51eso88175866b.0
-        for <bitbake-devel@lists.openembedded.org>; Fri, 11 Dec 2026 02:43:06 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=OIKt4hj0;
+ spf=pass (domain: gmail.com, ip: 209.85.218.50, mailfrom: moczulski@gmail.com)
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c559930c761so121572566b.2
+        for <bitbake-devel@lists.openembedded.org>; Fri, 11 Dec 2026 02:44:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796985786; x=1797590586; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796985858; x=1797590658; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=w6QxNsPlfPq97YoRB4Vbg9AgqZJGllwL0NHGkQGXE1A=;
-        b=HIY8fWfQh8bRtkX8iMuNWPNAkOY3uWxiigpS/q9kKRaOmS7PHDHyasd5F5PXTKO2Sz
-         DuH+WX6UcyO1kRo383EZVdeE6O3Nc/PNnRvNtbxTsaNA5gF+Z0VL8xx94WL/XdUDzZGb
-         n6imOyM8x2TckWRjVDjBnlnop6VJL0e0LY55Xfe/cHSmTG9QA0AOCOIbNijhcVowwcPh
-         hL+I36uNVVptTxfAuRn1swQQyNMMHNRBh2yUrG22Lt5zrwPSqLzrpFKx2AplcXgVbSxV
-         I8kQof4SEYkPJSU+sCrDfGsJ09+wQlVOlnJOKORHkOdknwe0mAh0QxeBP3npXpjDOZEb
-         19AA==
+        bh=mdIVzdpJNYzX68QWAa7qDItnQG+7YRln+eqsF3+EuZU=;
+        b=OIKt4hj0+KkwPum8vRsBdJB2VfGxMlLTHgDckmS9SwAFT3xRtiyn1ewKSgu8TQ5OtV
+         iqHV8gi9Sryp55IcuLvDv0tttFLUJ3y4Ce/42ZRG7kB5APbNoAByp+sl26r3RS5KGSiS
+         vwsgxFyBYk6lgMhX1x5WrideLO4GTS2vmmWutrKBS85+8wdW75xh8PpQFMvtbfqotg5p
+         +7DAP+7u9/uqdzP+5snup/xVq/pQnSgGIQsoWn2Xnwc18oXHkD+tUPO3s+mB3MEUd7bw
+         0QhKqItdr4X0FWu4B6hE4E6Zls2w7ALHcnRQo/mUcGfEabu4AodMFxoQ/nTFl5ZEdiQj
+         a0Kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796985786; x=1797590586;
+        d=1e100.net; s=20260707; t=1796985858; x=1797590658;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w6QxNsPlfPq97YoRB4Vbg9AgqZJGllwL0NHGkQGXE1A=;
-        b=j8AGwhFFImox89O9zG8taxwDg18mupcq8FKNoRLBPnBZGSKqq8FRHpxdwpnCFrd/nJ
-         WSPa05EUEIAk997Xe7y7KXT5lWFUsFAJVulPW5hXk1ny0znRoDKi7F90sDTL/fWo6X4j
-         7aToLaYzrcpYYGNVUqYGbFAz3qFLO6hn6RV/KnyEv972FiwX//nU3CtH67F4dc2AcLn0
-         pN0pI2O9E0UsL9iQZesTyfm1T/iYWR8lo5gB/kgDj3EmjQGzl0v5IoqhZyEmfnuMb/7i
-         mzbU+YThrBb2/SYp91hRGFbX333EU8kxw1iaxI2ESthiWhuyJ+Z8p6y50m4LGW5Kai4x
-         1M2Q==
-X-Gm-Message-State: AB4q+uEcJPof8eEwXs3CszTd/zOPhyit8zf/WRGuhKQieTe2yUupNgnK
-	2bqpApn2C2plsD8NmMRZ3KKWutIzoh8OVf4TDNLLlVKPF4GqUZB1Gq/EgHLk7A==
-X-Gm-Gg: AZFdTZfP8XO0QjprwO8h03YlxwsxdvvGl/R1J++Tmore6+sm6T3uOZyXJznvZYH3ExN
-	FKlzKKZml3MaWUe7lkfSmzMSiP/M31gF/LeQhjDSrHZCl5oTMEdPvB6wbUd2hZdt1weli0zq3vx
-	SNQNsFYy2hcuMcDCfs/jZRViv9WUjP3VAjem/SXdKj4vKQDWAz4n6Gymt9AhzhJta/v3x6+8jZI
-	2NTCkgfqHoC/qRBBpHGbj6962tecqb6bMwaKaQ1FDR3tvLK4HGhokoMfD2BOHY75hFcpybmP0P7
-	UNENYoaozUDB13azNrabsfFz5jWQaDGc+cqLmRmxW2+KsNGTYhwtZTj5XgCQQEWaH+tmdwudYzS
-	4XexGbRa/h/Jra9Cs2/0dYTNhkmiy+TURz+bp+atFfyxz7bExeR8ZhTy4qPi2ACwNtFsApRDc5N
-	rUjvOgASX3ZbHfSvRDqp11rEhOqa9WtAaVk2drONF4H2A6aL63fzWaMndYPQy7f6xTarS8DKsq3
-	DerTU2RRZTvyuTuaih9KM4DepZGtcjgvs+PSB9EnM/qdz7kxmoQRgXTX90sRqHKAtIDF5KLGYjG
-	ly5nxU1HYeAB7BR/sAU91De5BLvZrhpJZSEeHL2oERf1Ze3zXrgQvsZZopmko/judAGjOEI4M5Q
-	ZmfhSHcZz0DBKCkkTiQ==
-X-Received: by 2002:a17:907:9282:b0:c42:4557:4532 with SMTP id a640c23a62f3a-c55d6eaba9emr90084466b.5.1796985785408;
-        Fri, 11 Dec 2026 02:43:05 -0800 (PST)
+        bh=mdIVzdpJNYzX68QWAa7qDItnQG+7YRln+eqsF3+EuZU=;
+        b=uVdkfc+2PV0mYgHcEfzz5EibL0aAjwGjuRxJ559fPX7elUjb5bvDsLiDTFTDQPqHaM
+         B+TDj+EUJzejIL6pmhMkzdUwf5hU/6okWX4X4I7hva+arirQKxp1Ri3NBjzo1zQPqbSd
+         6aB/3M+B6Iju3EfyrAxeWqTbLxrkG8YoCJ0mdScfjbV4lu6VDvc1SEQYR8Pr6PYrlHZg
+         hVMVzxQEuyWP4f70LvzlxgekScFPG9cpSt8AhMhGegRLT1jUs/ywbVUuizlspmeO68T8
+         kLEtJXxANubV0X82juBb08/t+ZIWdZNn2F5IRIzHkcA7Hqh8CEOoK/mZwDrxw9Rh57+G
+         WwCA==
+X-Gm-Message-State: APuU4Z+xJR5snGH1noemZNsEsyEM0YWiOPXBQHoSV9mdxfIdlLCsIm+D
+	5iUZ/PNefshapavklCa12ij8wXh8V3htwm+97NcYo0sodgszW7UcSaIGkMohg0u9
+X-Gm-Gg: AZFdTZfJPdAPRvAv9PbRC364nvxG/ZaKnzw7Iv32UX4MTJpWxi9uEYdv0DhIxx7huSh
+	6LR04wWUfU/QvQLz5tRxRadGHsq5eVifKk1l2bShvfheZ3/4M42RKpBvp3YfrEdcTle0Z8G71vK
+	9PyaGWKiAyn3Tuyof0SwNC/++ad2hSOm+rXf5UQj2onz1nTNXzutq2hkIHqyZmo0DPY7A3WQcRe
+	8cikMgUqVRRyKfezGL0ih/p+NX6bL/yu59L9d8TitTG5N+rSPN2Ek8/hSBR8h/UFA0i8usosE3r
+	IRKtJ1VpT91lLxGsksEaovexsmw6eHdiCohxE6aJ97VU4bHucd+ypajkSH79ArjvwWWXnPFUq2v
+	5WoJrgaayzBGoPnucY4pJMseCRpB1JQCLF55tWfdFADN0l/YHiU7lN2WUyyBp6UoWzCp8K9p9q5
+	UlKOvRYyvNRyW14jF77iNzenhqpOjLGElS7Y62TeTnIdv7hbTAwxjf+VWT2JXntU+mcpqKaBjCM
+	wWQ1050tnr86rBQR+zfWFF3Jrb8LVPKW5QygYwOttOXMDK/X5cMGq+lfzce3yBU7LFVdWahJW72
+	jhzyCQPYatWr9Im7hwp+0LpigKvAJy2VkGbV3UO4y4aPmIzpPsB69cTmdpLDHGvJMe/e2lUlADi
+	sNy6I1alufGnTs4wY3w==
+X-Received: by 2002:a17:906:9fcf:b0:c49:b393:f1ab with SMTP id a640c23a62f3a-c55d11998c3mr146527566b.30.1796985857905;
+        Fri, 11 Dec 2026 02:44:17 -0800 (PST)
 Return-Path: <moczulski@gmail.com>
 Received: from bartosz-moczulski-eq-1861 ([2a09:bac6:5068:2dc::49:21a])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0bc65e6sm66779466b.72.2026.12.11.02.43.04
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0656a69sm66454866b.6.2026.12.11.02.44.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:43:05 -0800 (PST)
+        Fri, 11 Dec 2026 02:44:17 -0800 (PST)
 From: Bartosz Moczulski <moczulski@gmail.com>
 To: bitbake-devel@lists.openembedded.org
 Cc: Tiago Vasconcelos <tiago.mlb.vasconcelos@gmail.com>
-Subject: Re: [PATCH] fetch/gitsm: Fix submodule premirror fetch with BB_FETCH_PREMIRRORONLY
-Date: Fri, 11 Dec 2026 11:43:00 +0100
-Message-ID: <20261211104300.3927882-1-moczulski@gmail.com>
+Subject: Re: [PATCH] fetch: Let gitsm submodules use premirrors with BB_FETCH_PREMIRRORONLY
+Date: Fri, 11 Dec 2026 11:44:10 +0100
+Message-ID: <20261211104410.3928351-1-moczulski@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204132502.306778-1-tiago.mlb.vasconcelos@gmail.com>
-References: <20261204132502.306778-1-tiago.mlb.vasconcelos@gmail.com>
+In-Reply-To: <20261211085905.74876-1-moczulski@gmail.com>
+References: <20261211085905.74876-1-moczulski@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Fri, 11 Dec 2026 10:43:11 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20559
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Fri, 11 Dec 2026 10:44:21 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20560
 Content-Type: text/plain; charset="utf-8"
 
-Hi Tiago,
+Note to reviewers: Tiago Vasconcelos sent a fix for the same issue on
+4 December, which I missed:
 
-Sorry, I missed your patch and sent a fix for the same issue today:
-https://lists.openembedded.org/g/bitbake-devel/message/20558
+  https://lists.openembedded.org/g/bitbake-devel/message/20528
 
-On current master, each fix passes the other's tests. One difference:
-yours restores BB_NO_NETWORK for MIRRORS downloads too, and a nested
-submodule fetch inherits that. So if a submodule's upstream fails
-without a network check (e.g. a stale file:// URL), it is downloaded
-from an http:// MIRRORS server, i.e. over the network despite
-BB_FETCH_PREMIRRORONLY. I have a test reproducing it and can send it.
+The two patches pass each other's tests. I've replied on that thread with
+the details and one difference: with that patch, a gitsm submodule whose
+upstream fails without a network check can still be downloaded from
+an http:// MIRRORS server under BB_FETCH_PREMIRRORONLY, while with this
+one it can't.
 
-Yours came first, so I'm happy to drop mine, or to help merge the two
-(your shallow submodule test covers something mine doesn't).
+Please treat this as an alternative to Tiago's patch, not a second fix
+to apply on top of it.
 
-Regards,
 Bartosz
