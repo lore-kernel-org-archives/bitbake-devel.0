@@ -1,141 +1,179 @@
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.52050.1797157260895227374
+Received: from mta-65-226.siemens.flowmailer.net (mta-65-226.siemens.flowmailer.net [185.136.65.226])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.62077.1797196282621903399
  for <bitbake-devel@lists.openembedded.org>;
- Sun, 13 Dec 2026 02:21:01 -0800
+ Sun, 13 Dec 2026 13:11:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=KfhnDheR;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.45, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc36889656so6823465e9.0
-        for <bitbake-devel@lists.openembedded.org>; Sun, 13 Dec 2026 02:21:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797157259; x=1797762059; darn=lists.openembedded.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=NsEk+Dy+1qfKkAlnKkfzIkEsajw/gmW4tHDOnJjHqKI=;
-        b=KfhnDheRinw3qHDgSuoXuOAO3BD8JOP7GF7KcosMwzd9QIShIRq4jHVz+qIzmQ94LP
-         +S3vXM3V9nRd6tyI/xpI6IBOSpJ0F32zFogsLXmvz9w1llWoXlzCLZmo9e5vnpInYdl6
-         nZvD5sRDwMxftEaWf1KSTWU920g+52zqQuiy4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797157259; x=1797762059;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NsEk+Dy+1qfKkAlnKkfzIkEsajw/gmW4tHDOnJjHqKI=;
-        b=W9E4UACN8WA4eNDLUvfUmOmfJJn9LW98KkWeU6RPQx1jEa7kdmLs3/EyBJCfW3iPKP
-         g0/fGtyPfhX2GgRcTKHr4K+bTDW5xhTWh8JscS6Z4zInol4KAzp0QXkO6BTZnj1qLJXV
-         Vv25ARlxl/WtP7kq5thRxAQtdxSaizTMv3svZ2aHGQMAv1lYoJdtiCSwA1Sx8FqZ+ypI
-         9DFRecW/fzy5y3YGboINk4saWXv4h4wh0oM19LTzZCPStzuIuS+DE9FdSWNfEq1wvwUz
-         pWuvVBXEXkaqR6FbbSl9taG1JPmnEDaFWSle3pwZn1rFPXkBUfB8b92pm1BkCpOwAT2p
-         JgFQ==
-X-Gm-Message-State: APuU4Z+Zwf3Kl18Q56SmVtKkHUZPgfOEgKzlYjdYrfG/iLyu2QRiRX3C
-	XMYFgpYg8LJFCQF4OuT99BXiLZMEaFsH4ZehWvYYAOSM61BuB9T5uR74G57cJYqj0is=
-X-Gm-Gg: AZFdTZfIgywFVaAl+OxD3wxPIPve+V2ddMRezswq8Eh2qUKePwKL89ENFK0FcYARaI9
-	UpZDg60Uknxs7mXDPRe0kxrGnOuQ6P66olJkuxWygAcOE1miM2i7CrnwdZp5BocCxmygVrQw1Of
-	uwCPVvzYRZTa33vgG1RHMKMZWbM+V587eyV06ulkITfJ706hXngBfrTWtSS0TnB4s2SdZzTeyZN
-	wQ6dD3ndyjuenhpDAarivfkFcIOfDDVzrYPNmHVHvn8A2GQklYHnPOBf+uMX9BZhJxlPh63BS72
-	DdCy1Nb+fSeEn9HeFC/I7DrbD9Gn2Hh+kyRVfpKVgv8SeD9XgxDL3D82ny15FJfdi+YbFO9cS4z
-	Xqq+QSf0ZKh9QVDHvpFMR3Nw3G3UNOHUtiyj9E3c6n759S9cMqECxmxAZwK+6K+oqDUsd79LKCg
-	AzSBAfl8yffzgxMly/7IiFnVJSftqgHfbgmYmPFrTPut0ozR5xgjn3C74KQYBhk9hDEqz0gulcK
-	zCEb0KsS5dVjchlSZocv7Zqq+DnToU5hbEs53qfGre/okDvs1kSz7bD6ir8rkcRCIhfOehfKqys
-	FMgBKOsizdgo1NNPiUlyxGuiGbVRd2bD6lebqymXUFQMUOk85sgdNtyaDLh/J7+n1eCjWu/ZpFM
-	og+yv1RK4u9z3A6dBbg==
-X-Received: by 2002:a05:600c:4e54:b0:4bc:c059:a34b with SMTP id 5b1f17b1804b1-4bcc059a49bmr23274095e9.7.1797157259354;
-        Sun, 13 Dec 2026 02:20:59 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from ?IPv6:2001:8b0:aba:5f3c:665d:bed7:7cf1:3abe? ([2001:8b0:aba:5f3c:665d:bed7:7cf1:3abe])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc29f65e3bsm174858305e9.0.2026.12.13.02.20.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:20:57 -0800 (PST)
-Message-ID: <540cb31bf4734c1a6d8fdd930a1a9fc3b4e39a5c.camel@linuxfoundation.org>
-Subject: Re: [bitbake-devel] [PATCH] runqueue: Skip setscene tasks whose
- shared stamp is already valid
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: "William A. Kennington III" <william@wkennington.com>
-Cc: bitbake-devel@lists.openembedded.org
-Date: Sun, 13 Dec 2026 10:20:56 +0000
-In-Reply-To: <179712430191.4183453.4229441191077665567.shared-tmpdir-multiconfig-setscene-v1-reply@wkennington.com>
-References: <20261206-b4-shared-tmpdir-multiconfig-setscene-v1-1-00a24ea3885a@wkennington.com>
-	 <34f6020d97d5e3fa9c59cb483247f0f09a517991.camel@linuxfoundation.org>
-	 <179712430191.4183453.4229441191077665567.shared-tmpdir-multiconfig-setscene-v1-reply@wkennington.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-10build1 
+ dkim=pass header.i=adrian.freihofer@siemens.com header.s=fm2 header.b=MkKYZjVs;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.226, mailfrom: fm-1329275-20261213211119fe9cc897d80002072f-e_1nzk@rts-flowmailer.siemens.com)
+Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id 20261213211119fe9cc897d80002072f
+        for <bitbake-devel@lists.openembedded.org>;
+        Sun, 13 Dec 2026 22:11:20 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
+ d=siemens.com; i=adrian.freihofer@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
+ bh=B5PYRYMH6z9ajNL7UvvbfInkZghSmsK84VKG3TARQVg=;
+ b=MkKYZjVszDn5VM9n0JfS2ZYpIw+pwWg5StCjhw0NAV2XtHnw0xIMDRjriQxbHt2lkqFnio
+ 6/UqJXkphIn8b3aBwoM0xENiqe3zqimAdMQfr47kO4QV3m/3cGkZeD1ysYog5tpvKtwsVR3J
+ MV7H6eB4/uEMYbEVyvvnRFQ38WxJlJeI7TBDqFl4ufVI5osirlvuuX6o7IRD8AT1B5g1AL2l
+ awdAxmxezdw1lY6Y6m6YTcQp3YQ0P6EVcyNMcyzFjlkSbXszKcAf5bi1wZrVZQBlqovh4HgC
+ fL3+RCDsAUa3tQJ+9HXglbaPYycNz4v5Kzhsg30Izy/1xEM851SdzgiA==;
+From: Adrian Freihofer <adrian.freihofer@siemens.com>
+To: bitbake-devel@lists.openembedded.org
+Cc: Adrian Freihofer <adrian.freihofer@siemens.com>
+Subject: [PATCH 1/1] cache: drop the stale entry of a recipe variant which became uncacheable
+Date: Sun, 13 Dec 2026 22:10:45 +0100
+Message-ID: <20261213211104.1103369-2-adrian.freihofer@siemens.com>
+In-Reply-To: <20261213211104.1103369-1-adrian.freihofer@siemens.com>
+References: <20261213211104.1103369-1-adrian.freihofer@siemens.com>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-1329275:519-21489:flowmailer
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Sun, 13 Dec 2026 10:21:08 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20567
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Sun, 13 Dec 2026 21:11:25 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20568
+Content-Type: text/plain; charset="utf-8"
 
-On Sat, 2026-12-12 at 17:11 -0800, William A. Kennington III wrote:
-> On Wed, 2026-12-09 at 16:24 +0000, Richard Purdie wrote:
-> > This sounds like a misconfiguration. If you share a TMPDIR, the
-> > stamps
-> > should either be totally separate or match taskhashes. In this case
-> > the
-> > taskhashes sound like they're not matching and the build runs into
-> > issues.
->=20
-> The taskhashes do match and the machines have the same tune settings.
-> Only the stamps differ through
->=20
-> =C2=A0 do_packagedata[stamp-extra-info] =3D "${MACHINE_ARCH}"
->=20
-> in package.bbclass. From one TMPDIR with three x86-64-v3 machines:
->=20
-> =C2=A0 opkg-utils/0.7.0.do_package_write_ipk_setscene.7d68dd8d...
-> =C2=A0 opkg-utils/0.7.0.do_packagedata.5a5ebce6....x86_64_vm_server
-> =C2=A0 opkg-utils/0.7.0.do_packagedata_setscene.5a5ebce6....x86_64_laptop
-> =C2=A0 opkg-utils/0.7.0.do_packagedata_setscene.5a5ebce6....x86_64_server
->=20
-> So this is the "match taskhashes" case, and I think the stamps are as
-> intended. The problem is how the shared stamp is checked. When the
-> first machine ran do_package_write_ipk as a real task, the second
-> machine checks the normal stamp, which walks the dependencies in the
-> same recipe. Its own do_packagedata stamp does not exist yet, so the
-> shared do_package_write_ipk stamp is treated as invalid and
-> do_package_write_ipk_setscene runs for a hash which is already
-> installed. That removes and reinstalls the shared manifest while the
-> first machine's do_rootfs may be reading it.
->=20
-> It reproduces without OE-Core. With the test recipes, two
-> multiconfigs
-> sharing TMPDIR and master without the patch:
->=20
-> =C2=A0 a1.do_package_write_ipk.83de8b61...
-> =C2=A0 a1.do_package_write_ipk_setscene.83de8b61...
-> =C2=A0 a1.do_packagedata.4be57717....machine_a
-> =C2=A0 a1.do_packagedata_setscene.4be57717....machine_b
->=20
-> One hash, with both the real task (machine-a) and the setscene task
-> (machine-b) having run for it in the same build.
->=20
-> > The test injecting BB_CURRENT_MC into the stamps sound totally
-> > wrong
-> > too, we never do that anywhere in OE-Core?
->=20
-> Yeah, it really wasn't a faithful reproducer of the exact same case I
-> was hitting. In v2 the test adds two multiconfigs which share TMPDIR
-> and
-> differ only in MACHINE_ARCH, and uses that in stamp-extra-info for
-> do_packagedata as OE-Core does. It still fails without the change.
->=20
-> I've sent a v2 with that test and a commit message which states the
-> above. The runqueue change itself is the same. If you would rather
-> not track this in runqueue, the alternative I can see is making the
-> sstate install in OE-Core a no-op when the manifest for that hash is
-> already installed. I'm happy to look at that instead if you prefer
-> it.
+Re-parsed entries setting BB_DONT_CACHE were not added to the cache, but
+their previous entries were kept, written back and loaded on the next run,
+while the worker re-parses the recipe with the new data. remove() only
+dropped the base entry, and is not called at all when the base recipe is
+uncacheable itself. With externalsrc only setting BB_DONT_CACHE in the
+variant using EXTERNALSRC, "devtool modify mtools-native" then failed with
+"basehash value changed" errors for every task. Drop the old entry where
+the uncacheable one is added instead.
 
-Thanks for the better explanation, that does help.
+Tested with the new bb.tests.cooker.CacheTest, which fails without the
+fix, and the devtool reproducer above.
 
-I think the bug is on the OE side, it shouldn't be removing manifests
-which are valid and in use as part of the build.
+AI-Generated: Uses GitHub Copilot
+Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
+---
+ lib/bb/cache.py        |  5 +++
+ lib/bb/tests/cooker.py | 94 ++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 99 insertions(+)
 
-As such, I suspect this should be fixed there rather than putting what
-is effectively a work around into bitbake...
-
-Cheers,
-
-Richard
+diff --git a/lib/bb/cache.py b/lib/bb/cache.py
+index 67c3f14cc..0a6f0e09a 100644
+--- a/lib/bb/cache.py
++++ b/lib/bb/cache.py
+@@ -730,6 +730,11 @@ class Cache(object):
+             if parsed:
+                 self.cacheclean = False
+             self.depends_cache[filename] = info_array
++        elif parsed and filename in self.depends_cache:
++            # Became uncacheable (e.g. BB_DONT_CACHE), drop the stale entry
++            self.logger.debug("Removing %s from cache", filename)
++            self.cacheclean = False
++            del self.depends_cache[filename]
+ 
+ class MulticonfigCache(Mapping):
+     def __init__(self, databuilder, data_hash, caches_array):
+diff --git a/lib/bb/tests/cooker.py b/lib/bb/tests/cooker.py
+index 290dfc483..5355e6af9 100644
+--- a/lib/bb/tests/cooker.py
++++ b/lib/bb/tests/cooker.py
+@@ -352,6 +352,100 @@ addtask marker
+                                  "bitbake -b did not apply the recipe's bbappend")
+ 
+ 
++class CacheTest(_BitbakeSubprocessTestCase):
++    """Tests for the recipe cache across bitbake invocations."""
++
++    def _write(self, path, content):
++        os.makedirs(os.path.dirname(path), exist_ok=True)
++        with open(path, "w") as f:
++            f.write(content)
++
++    def test_variants_changing_cacheability(self):
++        """A variant which sets BB_DONT_CACHE after a change must not be loaded from the cache.
++
++        The old cache entry of the variant has to be dropped when it is re-parsed,
++        otherwise its stale data is used on the next run. While any variant is
++        uncacheable, the whole recipe file is re-parsed on every run, and it is
++        cached again once all variants become cacheable again. This happens e.g.
++        if externalsrc is enabled and disabled for the target and native recipe.
++        """
++        with self._build_dir(prefix="cachetest") as builddir:
++            self._write(os.path.join(builddir, "conf", "bitbake.conf"), """\
++BBFILES = "${TOPDIR}/recipes/*.bb ${TOPDIR}/recipes/*.bbappend"
++CACHE = "${TOPDIR}/cache"
++PN = "${@bb.parse.vars_from_file(d.getVar('FILE', False), d)[0]}"
++OVERRIDES = "pn-${PN}"
++""")
++            # At least one task is required for bitbake to parse
++            self._write(os.path.join(builddir, "classes", "base.bbclass"), """\
++do_build() {
++    :
++}
++addtask build
++
++# Like externalsrc.bbclass in OE-Core
++python () {
++    externalsrc = d.getVar("EXTERNALSRC")
++    if externalsrc:
++        d.setVar("BB_DONT_CACHE", "1")
++}
++""")
++            self._write(os.path.join(builddir, "classes", "native.bbclass"), "")
++            self._write(os.path.join(builddir, "recipes", "cachetest.bb"), """\
++PV = "1.0"
++BBCLASSEXTEND = "native"
++""")
++            bbappend = os.path.join(builddir, "recipes", "cachetest.bbappend")
++            env = dict(os.environ, BBPATH=builddir)
++
++            def show_versions(reparsed, version):
++                output = self._run_subprocess(["bitbake", "-s"], env, builddir)
++                if reparsed:
++                    self.assertIn("(0 cached, 1 parsed)", output)
++                else:
++                    self.assertNotIn("Parsing recipes", output)
++                for pn in ("cachetest", "cachetest-native"):
++                    self.assertRegex(output, r"(?m)^%s\s+:%s-" % (pn, re.escape(version)))
++
++            show_versions(reparsed=True, version="1.0")
++            show_versions(reparsed=False, version="1.0")
++
++            self._write(bbappend, """\
++PV = "2.0"
++EXTERNALSRC:pn-cachetest-native = "${TOPDIR}/src"
++""")
++            show_versions(reparsed=True, version="2.0")
++            # The uncacheable native variant forces a re-parse of the recipe file
++            show_versions(reparsed=True, version="2.0")
++
++            os.remove(bbappend)
++            show_versions(reparsed=True, version="1.0")
++            show_versions(reparsed=False, version="1.0")
++
++            # The native variant becomes uncacheable while the target recipe is
++            # uncacheable too, then the target recipe becomes cacheable again
++            self._write(bbappend, """\
++PV = "3.0"
++EXTERNALSRC:pn-cachetest = "${TOPDIR}/src"
++""")
++            show_versions(reparsed=True, version="3.0")
++            self._write(bbappend, """\
++PV = "4.0"
++EXTERNALSRC = "${TOPDIR}/src"
++""")
++            show_versions(reparsed=True, version="4.0")
++            self._write(bbappend, """\
++PV = "5.0"
++EXTERNALSRC:pn-cachetest-native = "${TOPDIR}/src"
++""")
++            show_versions(reparsed=True, version="5.0")
++            show_versions(reparsed=True, version="5.0")
++
++            os.remove(bbappend)
++            show_versions(reparsed=True, version="1.0")
++            show_versions(reparsed=False, version="1.0")
++
++
+ class EventLogTest(_BitbakeSubprocessTestCase):
+     """Tests for the event log ("bitbake -w" and BB_DEFAULT_EVENTLOG)."""
+ 
+-- 
+2.56.1
 
