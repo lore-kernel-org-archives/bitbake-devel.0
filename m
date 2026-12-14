@@ -1,87 +1,259 @@
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.68980.1797226006270204223
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.77490.1797261640262615380
  for <bitbake-devel@lists.openembedded.org>;
- Sun, 13 Dec 2026 21:26:46 -0800
+ Mon, 14 Dec 2026 07:20:40 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@wkennington.com header.s=google header.b=uraI6mkl;
- spf=pass (domain: wkennington.com, ip: 74.125.82.178, mailfrom: william@wkennington.com)
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-389abda70cbso3834489eec.0
-        for <bitbake-devel@lists.openembedded.org>; Sun, 13 Dec 2026 21:26:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797226006; x=1797830806; darn=lists.openembedded.org;
-        h=content-type:message-id:date:content-transfer-encoding:mime-version
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TJznpnedeplMsO5+rnfBP19vS+qIC2K6diMSwOjkM64=;
-        b=uraI6mklVLxQtuew23azduBZV9hstcxvzLinpLAwpI8syrS24fuyP+NLhowGdADqir
-         f02yyaS2ygtwbXdP2z60GvWV10APNB9zX0smaOQjJPZIZUcDBxpKntdH5eqx97sAIvDf
-         SVzrZjKIBiNRMbtXEDxZZpcLLsyEPeWHCmP9ZdhJpc6Ef2TurfLqW1uc/ZRPZaUEsxld
-         zR4JhVop+2NZ8bo+0vLAj45gUHTpvxIsWWtBXeGYlvdMQwR1fyKZ3p2WcDcUkYXu3zKu
-         XxGvumMimdg3gCz14TjBSAx7xXvH0BWRxmFm/MrbosIOi4FjYo91S5RsWnzf+kolMXow
-         33oA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797226006; x=1797830806;
-        h=content-type:message-id:date:content-transfer-encoding:mime-version
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TJznpnedeplMsO5+rnfBP19vS+qIC2K6diMSwOjkM64=;
-        b=npnny6bNZTRVTdro8seDp9mSSJomzi+vFDVi19+ZlU3zVQMewoZ9ovS52tsH5sTXkr
-         ygNZZGhUevkXGqOjltO0b1EkId9ReuVkFsuTStpKyHJtAqqWXVClbSsJVI9GWf97+bVJ
-         T/cJXr7cSt9bNyW4Pm+BUh3EvwhqYdO6M03+EM1AgU8FEaNGVMAUjfCVMTVTvx3cjXq+
-         OxFMFFwVsE5bu1umwVi1tzV1up0Xz5krtMLvym6UBD2qXYRBNexqOcRN125KAltzimGQ
-         qs2Rda+m7coXzu9nQSYE1ytnju0TM3E8jRaCUZDTZJH7QOgf+x+ZhUDsG6eSmxevqiN6
-         dI5Q==
-X-Gm-Message-State: APuU4Z+YynMl83zwM0V8Q6CTKhVEEs1zcSh9LtunS8RcQI/RD9K/OGbU
-	45XKqd8H6XA4WMgRyJC37nkaKSg8FcmuKlsydCeKMotcJ6BCRYIhD4wV4V0CleKj2v7CO+cRMes
-	fvVu/Sys=
-X-Gm-Gg: AZFdTZdX+DYTM6j0/eGWpSh8gtkyE9swQXpjLBj7ZtNiX3Cx8kaBMB6/J/b8sBhU6dY
-	hO+s0sxPmzyJqNu71YXjNiYHX0HK3uFxRuMwktOCnn6A94mnWKyn4MslFZxJwFHCKUIIXKP4ToU
-	2iQ8QAJqmcNt2AvnGr5qcel9/65e/lvX//NnIMsIrRZxTxm6zF4EUFwdsM0lzsTqYX4Egtfba9+
-	5tUqa4ttW+Omh993eGJEi+lRE6ZAH9C4vbDUzGpgvRWSyZimEr5gDHXvptaOZ0zsJ1U2Sg7FB2Z
-	1ad5E3Le1Hp/2ko5TtSCozzMWODFXqa/uaLKzvCrOskEGupIbk+6J8S9TUQn2TsjiNJwx+Nc2+l
-	jP74IlPAVWtcraZDsy14FqjLLUaYjWBmzQ/9yGNKO/54K+ZVIM8uwfPR6LqzMKIF3Y7vMRdYIYm
-	G+7I8A0SaTNIrHvtYfUxXvlI8YI6lb6hSsQ5S610jVFgLFS0pYMbP5Pl1RzfCkScMYMC4XrVvZX
-	pLbWscZ7G+jm7CoC3N+Q+5ZnXi5kwWWYC2O82WWNEGeejE8GaF7+m4wtMRmkauDkf93E8D7z9N+
-	QuKEDjppT3JJeocL1X2XtR39mtCwWamMhP7GfYPHZTlXt7DMCp2rQCM0lAlYS3FMpLJl0LBoOS4
-	CuQeGNerWRQ==
-X-Received: by 2002:a05:7300:fd08:b0:387:cb1:2214 with SMTP id 5a478bee46e88-389f63d5f1bmr7718133eec.22.1797226005709;
-        Sun, 13 Dec 2026 21:26:45 -0800 (PST)
-Return-Path: <william@wkennington.com>
-Received: from wak.svl.corp.google.com ([2a00:79e0:2ed2:c:59a7:2a59:715a:3b52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76abdf4sm39912759eec.14.2026.12.13.21.26.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 21:26:45 -0800 (PST)
-From: "William Kennington" <william@wkennington.com>
-To: Richard Purdie <richard.purdie@linuxfoundation.org>
-Cc: bitbake-devel@lists.openembedded.org
-Subject: Re: [bitbake-devel] [PATCH] runqueue: Skip setscene tasks whose shared stamp is already valid
-In-Reply-To: <540cb31bf4734c1a6d8fdd930a1a9fc3b4e39a5c.camel@linuxfoundation.org>
-References: <20261206-b4-shared-tmpdir-multiconfig-setscene-v1-1-00a24ea3885a@wkennington.com>
- <34f6020d97d5e3fa9c59cb483247f0f09a517991.camel@linuxfoundation.org>
- <179712430191.4183453.4229441191077665567.shared-tmpdir-multiconfig-setscene-v1-reply@wkennington.com>
- <540cb31bf4734c1a6d8fdd930a1a9fc3b4e39a5c.camel@linuxfoundation.org>
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=q2AGb75M;
+ spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: antonin.godard@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id C7D064E419B3;
+	Mon, 14 Dec 2026 15:20:37 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9EE0060223;
+	Mon, 14 Dec 2026 15:20:37 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E0D48103C1BA2;
+	Mon, 14 Dec 2026 16:20:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797261637; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=ugGW7pHm376Iy22i0Y9B+8zhY4yrOdnCKi7v5Y3M8hY=;
+	b=q2AGb75Ma8UOqvW/ElmK0BSS5HMMcoyOISS5udMRWTPEORLd34411/1ShqqzECRs01Twi+
+	aYrA9HqvOgc2Yro/J4f8XFWI3RrvFcalkPuFWHrHR4fx2n7OaORipxsnKe8MTpVSyZWiI4
+	zb5UIJkJCeu3AqM5m25s57C2bdIRfl+9lv4+eebLd8PN3SXwENcPYgt/g9XYSsbRMW7fVA
+	+WTWcAsbF5inFjpaT7Aw2hQsRJjmfoJCt4GxCMayC2AKo0EnRbVxknn/fuBvPuNyjYoIj3
+	rwMmfYXXTludTUtDREsRO4S2BOpxJw9X/DXaQHIhtyHxQ+ZwAfrbeghIOGs8cA==
+From: Antonin Godard <antonin.godard@bootlin.com>
+Date: Mon, 14 Dec 2026 16:20:24 +0100
+Subject: [PATCH] doc: link Fetchers section from SRC_URI
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 21:26:43 -0800
-Message-ID: <179722600360.2834412.15827535791557700660.shared-tmpdir-multiconfig-setscene-v1-reply2@wkennington.com>
-X-Mailer: b4 0.14.3
-Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-dedup-fetchers-docs-v1-1-255415bb8f6a@bootlin.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMMQ6DMAxG4asgz7WUZEhVroIYIP5TzAAohqoS4
+ u5N2/Eb3jvJUBRGbXNSwUtN16XC3xpK07A8wSrVFFyIPrgHC+TYOGNPE4qxrMl49DFIvMvgslA
+ tt4Ks79+16/+2Y5yR9u+KrusDj8OcoHcAAAA=
+X-Change-ID: 20261209-dedup-fetchers-docs-b162d67da0fd
+To: bitbake-devel@lists.openembedded.org
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ docs@lists.yoctoproject.org, Antonin Godard <antonin.godard@bootlin.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8986;
+ i=antonin.godard@bootlin.com; h=from:subject:message-id;
+ bh=gJyft18L+NfASRrqixxw7CAA5miKzjeu+Sm582G2U9o=;
+ b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrIAk8dEjstc5MPy0xLD6+kdE4kG7+W73FzwaRD
+ mUKC3ALc3SJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCayAJPAAKCRDRgEFAKaOo
+ NrhCEACV/h6S+T5ExUiknl6Q4HzthstI+dJulx9NuwzB3v2M+63Y3atsis4e6Q6IQs2mUoWyzf/
+ cB4LJ+yMeOrIFJ4wPh34gtdJv9ZqsINWSjWnF5sihXnAGQ/x2W8kzv04TrtHPmUvCuJK+SH997Y
+ /ES2WIDJ3NT24xuwvh4Tp5xL+pgOkjobzbCM5Yb4qJBcRIiJltxfV2ZnYcTZDEqmIkQTTuBDKqi
+ wldJW5q/Hso93JPqRwd+OARUjg1tFtvMMdqJTMBPW4teM0Lch+nYgRNq0IlohAhv1wRrBcGm1xl
+ mxAtQAGcPj9AKBDj4/rABqjzeauXtoRe0pecirmddydVE9OqwHCdsWqDaDyciYWjZWFJhnkw3Es
+ vd3/3+ndh0mHXyeNvwcaDNNeWAtOjXIN2NI3rQRZhj90oeIKyNuz3cWJ1ynsbwdi+RBsfc4pC48
+ YvEdL5vzHENUsBvpPK77tGMALE61kb79EvarUEWhooQFmGtDSUX4UcZYPYPiQnAkF0zWSd0j9Gm
+ CwwTrzuz7liR7KPBTuJgbjIc4cztQtyinK/DZ4kidYO+Q6lFOjnXwUJCdnUJ2AYMF59x0UyqX0d
+ v2FQcmKLYxxM0Mbp38WCZ+mjpcD5Dz3pSAiPH9KFvqJk6qqYR6CA00XCRvg42Ip5XlIe/P8TOSn
+ sGzH7coKAvrNaSg==
+X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
+ fpr=8648725188DD401BB9A0D3FFD180414029A3A836
+X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 14 Dec 2026 06:10:58 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20570
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 14 Dec 2026 15:20:41 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20571
 
-On Sun, 2026-12-13 at 10:20 +0000, Richard Purdie wrote:
-> Thanks for the better explanation, that does help.
->
-> I think the bug is on the OE side, it shouldn't be removing manifests
-> which are valid and in use as part of the build.
->
-> As such, I suspect this should be fixed there rather than putting what
-> is effectively a work around into bitbake...
+In order to avoid duplicating documentation, let's redirect to the
+Fetchers section from the SRC_URI definition. Each fetcher should hold
+its own documentation when they define a new parameter or use an
+existing one. Some parameters are common to many fetchers, so put them
+at the beginning of the fetchers section.
 
-Makes sense. I'll drop this patch and send the suggested fix to oe-core.
+Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
+---
+ .../bitbake-user-manual-fetching.rst               | 54 ++++++++++++-
+ .../bitbake-user-manual-ref-variables.rst          | 93 +++-------------------
+ 2 files changed, 60 insertions(+), 87 deletions(-)
 
-Best,
-William
+diff --git a/doc/bitbake-user-manual/bitbake-user-manual-fetching.rst b/doc/bitbake-user-manual/bitbake-user-manual-fetching.rst
+index 9f00545d1..5e4d7ac14 100644
+--- a/doc/bitbake-user-manual/bitbake-user-manual-fetching.rst
++++ b/doc/bitbake-user-manual/bitbake-user-manual-fetching.rst
+@@ -238,8 +238,42 @@ Fetchers
+ ========
+ 
+ As mentioned earlier, the URL prefix determines which fetcher submodule
+-BitBake uses. Each submodule can support different URL parameters, which
+-are described in the following sections.
++BitBake uses. The syntax of an :term:`SRC_URI` entry should match the following
++URI definition:
++
++.. code-block:: text
++
++   <scheme>://<path>;<parameters>
++
++For example:
++
++.. code-block:: text
++
++   https://example.com/example-0.1.tar.zst
++
++Each fetcher can support different URL parameters, which are described in the
++following sections. However, these parameters are common to most fetchers:
++
++-  ``name``: Specifies a name to be used for association with
++   :term:`SRC_URI` checksums or :term:`SRCREV` when you have more than one
++   file or source control repository specified in :term:`SRC_URI`. This
++   parameter may otherwise be unused for some fetchers.
++
++   For example::
++
++      SRC_URI = "git://example.com/foo.git;branch=main;name=first \
++                 git://example.com/bar.git;branch=main;name=second \
++                 http://example.com/file.tar.gz;name=third"
++
++      SRCREV_first = "f1d2d2f924e986ac86fdf7b36c94bcdf32beec15"
++      SRCREV_second = "e242ed3bffccdf271b7fbaf34ed72d089537b42f"
++      SRC_URI[third.sha256sum] = "13550350a8681c84c861aac2e5b440161c2b33a3e4f302ac680ca5b686de48de"
++
++-  ``subdir``: Places the file (or extracts its contents) into the
++   specified subdirectory. This option is useful for unusual tarballs
++   or other archives that do not have their files already in a
++   subdirectory within the archive. This path can be further modified
++   by fetcher specific parameters.
+ 
+ .. _local-file-fetcher:
+ 
+@@ -250,7 +284,21 @@ This submodule handles URLs that begin with ``file://``. The filename
+ you specify within the URL can be either an absolute or relative path to
+ a file. If the filename is relative, the contents of the
+ :term:`FILESPATH` variable is used in the same way
+-``PATH`` is used to find executables. If the file cannot be found, it is
++``PATH`` is used to find executables. Thus, the build system searches, in order,
++from the following directories, which are assumed to be subdirectories of the
++directory in which the recipe file (``.bb``) or append file (``.bbappend``)
++resides:
++
++-  ``${BPN}``: the base recipe name without any special suffix
++   or version numbers.
++
++-  ``${BP}`` - ``${BPN}-${PV}``: the base recipe name and
++   version but without any special package name suffix.
++
++-  ``files``: files within a directory, which is named ``files``
++   and is also alongside the recipe or append file.
++
++If the file cannot be found, it is
+ assumed that it is available in :term:`DL_DIR` by the
+ time the ``download()`` method is called.
+ 
+diff --git a/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst b/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
+index d05c901f4..92e1c2504 100644
+--- a/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
++++ b/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
+@@ -1721,96 +1721,21 @@ overview of their function and contents.
+       a custom file, the recipe or append file needs an :term:`SRC_URI`
+       variable that specifies all those sources.
+ 
+-      The following list explains the available URI protocols. URI
+-      protocols are highly dependent on particular BitBake Fetcher
+-      submodules. Depending on the fetcher BitBake uses, various URL
+-      parameters are employed. For specifics on the supported Fetchers, see
+-      the :ref:`bitbake-user-manual/bitbake-user-manual-fetching:fetchers`
+-      section.
+-
+-      -  ``az://``: Fetches files from an Azure Storage account using HTTPS.
+-
+-      -  ``ccrc://``: Fetches files from a ClearCase repository.
+-
+-      -  ``file://``: Fetches files, which are usually files shipped
+-         with the Metadata, from the local machine.
+-         The path is relative to the :term:`FILESPATH`
+-         variable. Thus, the build system searches, in order, from the
+-         following directories, which are assumed to be a subdirectories of
+-         the directory in which the recipe file (``.bb``) or append file
+-         (``.bbappend``) resides:
+-
+-         -  ``${BPN}``: the base recipe name without any special suffix
+-            or version numbers.
+-
+-         -  ``${BP}`` - ``${BPN}-${PV}``: the base recipe name and
+-            version but without any special package name suffix.
+-
+-         -  ``files``: files within a directory, which is named ``files``
+-            and is also alongside the recipe or append file.
+-
+-      -  ``ftp://``: Fetches files from the Internet using FTP.
+-
+-      -  ``git://``: Fetches files from a Git revision control
+-         repository.
+-
+-      -  ``gitsm://``: Fetches submodules from a Git revision control
+-         repository.
+-
+-      -  ``hg://``: Fetches files from a Mercurial (``hg``) revision
+-         control repository.
+-
+-      -  ``http://``: Fetches files from the Internet using HTTP.
+-
+-      -  ``https://``: Fetches files from the Internet using HTTPS.
+-
+-      -  ``npm://``: Fetches JavaScript modules from a registry.
+-
+-         .. warning::
+-
+-            The NPM fetcher is currently disabled due to security concerns. See
+-            `355cd226e0720a9ed7683bb01c8c0a58eee03664 <https://git.openembedded.org/bitbake/commit/?id=355cd226e0720a9ed7683bb01c8c0a58eee03664>`__
+-            for more information.
+-
+-      -  ``p4://``: Fetches files from a Perforce (``p4``) revision
+-         control repository.
+-
+-      -  ``repo://``: Fetches files from a repo (Git) repository.
+-
+-      -  ``ssh://``: Fetches files from a secure shell.
+-
+-      -  ``svn://``: Fetches files from a Subversion (``svn``) revision
+-         control repository.
+-
+-      Here are some additional options worth mentioning:
+-
+-      -  ``downloadfilename``: Specifies the filename used when storing
+-         the downloaded file.
++      The syntax of an :term:`SRC_URI` entry should match the following URI
++      definition:
+ 
+-      -  ``name``: Specifies a name to be used for association with
+-         :term:`SRC_URI` checksums or :term:`SRCREV` when you have more than one
+-         file or source control repository specified in :term:`SRC_URI`.
+-         For example::
++      .. code-block:: text
+ 
+-            SRC_URI = "git://example.com/foo.git;branch=main;name=first \
+-                       git://example.com/bar.git;branch=main;name=second \
+-                       http://example.com/file.tar.gz;name=third"
++         <scheme>://<path>;<parameters>
+ 
+-            SRCREV_first = "f1d2d2f924e986ac86fdf7b36c94bcdf32beec15"
+-            SRCREV_second = "e242ed3bffccdf271b7fbaf34ed72d089537b42f"
+-            SRC_URI[third.sha256sum] = "13550350a8681c84c861aac2e5b440161c2b33a3e4f302ac680ca5b686de48de"
++      For example:
+ 
+-      -  ``subdir``: Places the file (or extracts its contents) into the
+-         specified subdirectory. This option is useful for unusual tarballs
+-         or other archives that do not have their files already in a
+-         subdirectory within the archive. This path can be further modified
+-         by fetcher specific parameters.
++      .. code-block:: text
+ 
+-      -  ``subpath``: Limits the checkout to a specific subpath of the
+-         tree when using the Git fetcher is used.
++         https://example.com/example-0.1.tar.zst
+ 
+-      -  ``unpack``: Controls whether or not to unpack the file if it is
+-         an archive. The default action is to unpack the file.
++      For the full list of supported schemes and parameters, see the
++      :ref:`bitbake-user-manual/bitbake-user-manual-fetching:fetchers` section.
+ 
+    :term:`SRCDATE`
+       The date of the source code used to build the package. This variable
+
+---
+base-commit: d9773f7a91b09d5ebe04549d300d0937bc626aff
+change-id: 20261209-dedup-fetchers-docs-b162d67da0fd
 
