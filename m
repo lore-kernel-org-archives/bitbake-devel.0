@@ -1,202 +1,208 @@
-Received: from AM0PR02CU008.outbound.protection.outlook.com (AM0PR02CU008.outbound.protection.outlook.com [52.101.72.0])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.2921.1797360968946816416
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.4420.1797365096336597204
  for <bitbake-devel@lists.openembedded.org>;
- Tue, 15 Dec 2026 10:56:10 -0800
+ Tue, 15 Dec 2026 12:04:57 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@axis.com header.s=selector1 header.b=SXEHl1pF;
- spf=pass (domain: axis.com, ip: 52.101.72.0, mailfrom: peter.kjellerstedt@axis.com)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=e3mHN9eOvPEKZF4A5cWrhx3nW5q+GjIN3UXI6zvRDdfLlOhPzHxt7frJJSpA2oKN0qnZT0dqiiGrPsAWB4OBekWSAubk7Ha0lX9n+lkDOR2TVEZQzBPBAAXiGxjz4Qcv4Lg1HfFs/e1hRW7ZJrZ8rvNTQ0RjQ6vq/Cq0so2CRxHq5THF5A6MS9zE2pA+Uaks9er6vNsxkT5EJn170aCkOriVC1N8SbMTQHQ/v+2zh5afORx+IuOLPIzbBzjLcF7FK7/fGgqWOGEXJZCAFmU+JCzqV3L4tjfISjERQXJTFauV2hM/HTFKOidzGbC8API5t7DwnaYbKEanRiPrazfAuQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BifvofnamtBMu9kajBOpUGBWMloHaIHY2GtKQ7zIehw=;
- b=blMyqAsZQoUkbkLzMJs5POeMh3aUiSb121STjFiACUw9p7VwUKa1hLIgc0ijQQS2B/qoz31nbbD/DbGTgeFlWSxcMGyD+9JZLmFzX5Cnl3bYVW0s5VXB80vqfBxvVqpa+hBGbwaBHBJOkH2fioevID2c/U01TbfnLYGjoZEY6Qsf0Ro+FkXualy8TjAWMjLKHxz+r5aCfXZhtDiz3agtJjJP7mx2OgWgzL9UJbo1v7siWyVWlX2RIFR9CBs1Whn4Ms/JNtZQ6afZCr9N483+MtIxQtP+ZarwDhk29qvLr/KuoXdPAoTog+1B7x8JT8OppOhyCkVIJWXO7bO/N4yi4w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=axis.com; dmarc=pass action=none header.from=axis.com;
- dkim=pass header.d=axis.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BifvofnamtBMu9kajBOpUGBWMloHaIHY2GtKQ7zIehw=;
- b=SXEHl1pFqRy4Sv7y+yyx3ifYCL3tvk/vSlNO9jk/6Q7kuInM183/xzY4xUvxS4hM79pGk8fFPmbrVOBkoUNmzyMepGpYD86KEwYFrhLrM4VnfHVf9Wsmy1lkWU+wflYeYCTkp3WijRis1zoARBgAFcXAM5Yn0HiEq4QKgxmwohs=
-Received: from DB5PR02MB10213.eurprd02.prod.outlook.com (2603:10a6:10:4a8::17)
- by PR3PR02MB5977.eurprd02.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 18:56:04 +0000
-Received: from DB5PR02MB10213.eurprd02.prod.outlook.com
- ([fe80::e5b6:b9a8:2a5d:e0cd]) by DB5PR02MB10213.eurprd02.prod.outlook.com
- ([fe80::e5b6:b9a8:2a5d:e0cd%6]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 18:56:04 +0000
-From: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
-To: "richard.purdie@linuxfoundation.org" <richard.purdie@linuxfoundation.org>,
-	bitbake-devel <bitbake-devel@lists.openembedded.org>, openembedded-core
-	<openembedded-core@lists.openembedded.org>, openembedded-architecture
-	<openembedded-architecture@lists.openembedded.org>
-Subject: RE: [Openembedded-architecture] [bitbake-devel] Boolean values
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=X/DzomCq;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.221.51, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so986898f8f.0
+        for <bitbake-devel@lists.openembedded.org>; Tue, 15 Dec 2026 12:04:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1797365095; x=1797969895; darn=lists.openembedded.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:to:from:subject:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Fg+qxVPh6B48ZuIHjaJnRp7R6cJ9k+wxobemLQqHaIk=;
+        b=X/DzomCqcY3tV/iYaQiaSO6JSKn/ainNRwfFdoR8hUm4LtBbI2MQgHyjihMfcnjAt4
+         /8fjgiqwsPAwYnOH9WWqW7dcscOaSA3vq5ho5/EXVUdkRRftd1sBrnsTTraF1VpNIGFe
+         XgTXZNuONPXuwMOkZt4rXIvCzjEJ7beBl9xos=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797365095; x=1797969895;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Fg+qxVPh6B48ZuIHjaJnRp7R6cJ9k+wxobemLQqHaIk=;
+        b=un8zZgtnu+A5zvO1uyfXTJRUBZ+PrRnttkEnBMbezSKl+Vu0IDfSkeOd0G0dNbEcWs
+         qrxL0TX/pWw8hc95/VYacZolVrsBKlM+oe6FE1tS7U9+7ltx5KyyPFzMvPpMr42I38Us
+         M/z7T4cYwq5scNYKMxzFxmRMT2GTNIpWT3gh+ajIyN2YDdzmEc5Rk0TjtGzlThFch6kX
+         WIwkos4KX06as2ro9UKfZNt9ebf39jrq2XHV9oeauxoMC/QcBRnZWwWixulKX2vS7gpS
+         hzeGIvgDlUWDqcZoVA3/Z77kdgXyHV0yve0dxBSKfCeCj8F4Hepjj7Qng/oF1Iakt+1i
+         1/1w==
+X-Forwarded-Encrypted: i=1; AL+hErGCmVm8P656ClMZGhMfGvP6lqRfVkAGr5SEVsvxtNPIaUWpYjrkJJr1sLbbqmKPIt3AujB6vr58axv2BE7V@lists.openembedded.org
+X-Gm-Message-State: AB4q+uF4CtteS9JW97/GxS6UdfcSllEmYPBrxpxLAIlUK3WUcd28R0sf
+	dJ9mFwv7i8/RuW9GGh6nuSzSIzaEQQQIBd/kcalmEP/H8a7zAwGT5HTaKuAXQnonnek=
+X-Gm-Gg: AZFdTZcunzs9zeZFy72EBU1gsoMZhrvNCL4hqUkqThat9m0y2mK7sntrCcxexCpaWSe
+	nPc0EmCQIKWZEJpxY62z+1WtWUOdJHtWXZ9CBQS6Y3hnukxfbPePTf2iHDa53gkcGZrLIVJQGCo
+	Vld0UCUnVDoqm1XrmKaYEB6csP60Tsn3n+EjUSmRQMMU74Eouyop2Z7Mg7l1HU92OubFbXt2Gve
+	Qnm9QbEl2b4GVj/BJpf1WSCocPvMiMqHXAbL7OIJKmeEkZCO1yhh4sH7OI1WFyzS3BRqJSUnja/
+	96gU4HALs6s2C19Ay21GgL2RAbIIkhi61ddS4ntvHN8nszxtxY6CKdIP5y2YD3Qdlkxe/s3qumR
+	9VEKp/68/8+4nouPwl8bghBgnF8MqvHCMx40LIerw2ODhb5zdwRbeCZaJFUMduiYXpuMr88BXi1
+	noEwKs8uhCispptJ22qhiLqSZoXkhsxmlPXCbKZ8CfmxRx/dbF0vZE/VyXBcP4raVTi6egq2MFG
+	YGQzzSu/tgdSsMAE1Tm+4LIB4mK+lCvBk4PA8AE+Ruj1t7Cks9TiOi4vMJz5z/mycI4s+l9J5w+
+	GiaRZyGfXAhzlZ13KpIeEc2xxD3gavFJ0qdMSHJjHm3M/uDf+0JVeLs9Zqc1JJEYGcdF18EYEfI
+	fHdOVKSQhEksAFI0Atg==
+X-Received: by 2002:a5d:5947:0:b0:4a6:bc53:2478 with SMTP id ffacd0b85a97d-4ea5b993b57mr499840f8f.13.1797365094561;
+        Tue, 15 Dec 2026 12:04:54 -0800 (PST)
+Return-Path: <richard.purdie@linuxfoundation.org>
+Received: from ?IPv6:2001:8b0:aba:5f3c:7b7f:e569:642c:d475? ([2001:8b0:aba:5f3c:7b7f:e569:642c:d475])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327a1dsm626532f8f.34.2026.12.15.12.04.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 12:04:53 -0800 (PST)
+Message-ID: <102d03f8d40978c901b37eb91a2ac2b9220165d7.camel@linuxfoundation.org>
+Subject: Re: [Openembedded-architecture] [bitbake-devel] Boolean values
  changes merged
-Thread-Topic: [Openembedded-architecture] [bitbake-devel] Boolean values
- changes merged
-Thread-Index: AQHdjI43Iu/jEwVLZ02Uatw44eZMkLdecGWQ
-Date: Tue, 15 Dec 2026 18:56:03 +0000
-Message-ID: <DB5PR02MB102135728D67DD4E4E1D7A1D8EF5F2@DB5PR02MB10213.eurprd02.prod.outlook.com>
+From: Richard Purdie <richard.purdie@linuxfoundation.org>
+To: Peter Kjellerstedt <peter.kjellerstedt@axis.com>, bitbake-devel
+	 <bitbake-devel@lists.openembedded.org>, openembedded-core
+	 <openembedded-core@lists.openembedded.org>, openembedded-architecture
+	 <openembedded-architecture@lists.openembedded.org>
+Date: Tue, 15 Dec 2026 20:04:51 +0000
+In-Reply-To: <DB5PR02MB102135728D67DD4E4E1D7A1D8EF5F2@DB5PR02MB10213.eurprd02.prod.outlook.com>
 References: <18F1420D6258DCE6.537320@lists.openembedded.org>
- <7fb2ec22cb5839f0ec82f8ba811537924f9890f3.camel@linuxfoundation.org>
-In-Reply-To: <7fb2ec22cb5839f0ec82f8ba811537924f9890f3.camel@linuxfoundation.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=axis.com;
-x-ms-traffictypediagnostic: DB5PR02MB10213:EE_|PR3PR02MB5977:EE_
-x-ms-publictraffictype: Email
-client-request-id: dd0f4885-62fb-4832-b0c3-60c2ab74f1fd
-request-id: affee435-aafb-4a6b-2103-08df5add119d
-x-ms-office365-filtering-correlation-id: affee435-aafb-4a6b-2103-08df5add119d
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|23010399003|376014|366016|22082099003|38070700021|18002099003|10067099003|261026140227099003|261026121527099003|261022075727099003|261022105027099003|261021121427099003|261028144727099003|261022115727099003|261102123227099003|261102130727099003|261009223027099003|10063799003|6133799003|4143699003|11063799006|56012099006;
-x-microsoft-antispam-message-info: +x8/fkt7XgmYcRHvoII5MK5/QDWrTF/tbJfBO2ROMxeml1XFcT5dWaHa5+NNWox6iwzkpIog3pbCrqMZMazjmzrAS3Ee1KFjks70elvjTnqLI+/zDItYU7Zbn+PUOS00l/Ci6bKA/epPza8Q+FzljszrN54bGxe2lKdRzRoCKLR/bzuHXnhhdrLbIGHkrAJqcEP1k0NI0pkS/VpOYUdlHH/GN+3v3DJS01uORO+3AoQwwAReY4zXhXbHREH7mzytb5DoJnY/BYBNOsPzBSc0zsw1US6ZJRnE3q4vFTeyEmGO3Ko5znLC1wNntCbCB0mv7eTFFYrNP6KMB7V1js8O1Y2dDjvOXbFI6Ccm3Qd2gNDcknMOyhIk0xAodt4XKpmrUU7hkX/EanwQv8e3LjHGW70Qog/+pZlQV6qqPJ4EpswNm5RgRiDIGsi/b9qo+UkQVcvQTCl6X35KkD6W8HpI5n7PjEQdHtxIH8fNccXqM9BhOSE4wKx9c0pFGa1uGQkzCSzx+V+gYkSCT1ZcAOKwmEAnNWlP8lGw9cYMbuAFS/2UtHlxtYDHVUAjQVkT+6BT7C0zVPeflvN3VaI5hbBavTs/9KQb1X3LaHBAHnlAAZIRmi9usvleiNaKkWBqc1uHyerbl2FmqPTYkuxbt/u3fA6TX/QiBRNrOmRGyVzkmyfCYlfYFVO0Z5KQVaLUU14+hkq6qHWNHYZUF7gmGC4nNd5FsfZ0zkjyDsYrGJZYZ2w=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(22082099003)(38070700021)(18002099003)(10067099003)(261026140227099003)(261026121527099003)(261022075727099003)(261022105027099003)(261021121427099003)(261028144727099003)(261022115727099003)(261102123227099003)(261102130727099003)(261009223027099003)(10063799003)(6133799003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?UndjQ1I1dWo2UEFjWG51MWIrZHBGcDVmcDM2WWRNSDhoNkZTU3dUU0lEbVhx?=
- =?utf-8?B?TWJVUEtsV3lNaktMZ1lERFhKN1ZMa0lqcElnUWpEQjJ5RlBJREVBRldMcE1T?=
- =?utf-8?B?YUdoWVhaM1F6L1k1KzROdkNUKzMvdExseWFvUFM0Q3lFMXAzMEFEQVIvaUhw?=
- =?utf-8?B?NVRGeVc3WER0WmtVYnJkYXNRcGtsTDhXL0xHV09PQXBCOTJ6OVVlZjRFazYv?=
- =?utf-8?B?a3FuMUlESWRnWUM5L2loVitvdkc2VjE3bVFYRmtlVFRCbGJua0VjL1Vab1Vv?=
- =?utf-8?B?OWdaOCtiTjcwQWZWS21sa1FQYTBWSUwzM29IbXBDYURSbmFSbzdac3NZKzR6?=
- =?utf-8?B?aW9udjN4TEFQcmp4K2gxOWZTb1luTHVjdzFQdzRKSmo2bm5WS096dDhFVUFM?=
- =?utf-8?B?aFNWcGhqOVV5aFFaYTkyOUwxVHNpeXR0T1MvZlAwN2RRS1Q4Q2RkN1JVem13?=
- =?utf-8?B?UWlncDh2RjRvVWlUN2xBdDhrZDFOdFlpeGJwYmlnbGgrSGduQW9Vdis0d0Fj?=
- =?utf-8?B?YjVHWkZWZ3Y4NWxTUzdxRzdzcWhwL081ZmJLWExFYTJ5d3FFRWxVSVhKWTFE?=
- =?utf-8?B?ZGQ4d0E1UXkvbWVkTG1CN2xta2lxSVRoR2VEQ0svSmI4UmFZU3NyMmtVQmNF?=
- =?utf-8?B?YmNHc0pWMWViNFNQSVdyWWdGWFpzWnNtaFI5akFJcjBNUmdxVTlJL0ZjNnZL?=
- =?utf-8?B?U1VIUllEYjNPQlFVOXdiUGduL0I3UHFwUk42Q2M4QTI0WEpnaGRNYUxZbnVN?=
- =?utf-8?B?OVV0UDRFTjNvNmUwUUZ2WVJCMmZSRE1zbmRRL2RYK0E1UnJWaWd0ZGFEeVFO?=
- =?utf-8?B?TG1FeERqdktSS1Foei9iZW50RmFFcFdNaGVvUlBVcnZBNjRnOGZxeHU0YnYx?=
- =?utf-8?B?Z2lBcW5iRXpEcmpOL1RiczA0Q1ZESkVjZFllbFNtNk4rME5aV2YxQlZiOHp2?=
- =?utf-8?B?MlAzUHZITWtzSGNmOEZuVWVLcDZnSlBpRmkwcHJlY2loeVhkWTBPMHFxcjJX?=
- =?utf-8?B?UjQreU84VndON3FpWVNxMjMwZHpxWEI1VlVydHgySUNXQjBBczNwNWFjTkQ4?=
- =?utf-8?B?N0RCQ3ljaEh2WUxOazZqK2kzZXV4MjdjTUVVakdCaEM5djJDdlJmTVJaZWRa?=
- =?utf-8?B?TTRGYThGVk5xazAwTXI5RFJXMjNQM01VOGdtbTNleXVPZmxIYmE1RW53NVk1?=
- =?utf-8?B?MGxlZDlTbjUwNnIvQ1B2ODlzV3Q2RldabGwzbVErZWZYZHBUNHFCMTNUMUxP?=
- =?utf-8?B?c0FYbVNMd3J0b0VlZkFZZlNCQS9Qc2p2K1RaZms3dXFSMnN0eTZ6aEM1NWlK?=
- =?utf-8?B?aGsvQzNybHFVK2poSjVVUzY0UXIzLzZISHBRa0tRd01Sc2ZkcXlLYXdXVjhP?=
- =?utf-8?B?UzV6b1kxSmFubHZ5YnlvN2hEZFVYVklGdE5YQkZiYXM5bnQzOW53UzZqNVdl?=
- =?utf-8?B?WDluTUZ4cTdRTGZQcm9xSmJJcFdsVnlnZmV0YkJrNUlGR1gyOGNxdHV0enFR?=
- =?utf-8?B?U1FkQVlrRWJXeUpmRC9vNFdVeTBWODQzL2VFTDlTWWVoOVZzWDJab0NuM2Zo?=
- =?utf-8?B?K2VlQTBoRjJVUmRYZW5oS1poNmpHTElveEFlV1NudE55eXFybmJ4Y2t6MmZO?=
- =?utf-8?B?aWI5MXpyczExUGptMG1iK0ppYkVCdGhENHJDK3pPL2lhZmNFVmlaK2svR05i?=
- =?utf-8?B?c2NwcnVVQVRmT3JuMFdUMWJmWHRKVksvVnYyMno0cmJMSENnT3NhYjlWS09F?=
- =?utf-8?B?Q3Rsc3U0L2hOYjZzMzhZSHBwTUNCRHpOWXNOUjN0MlBMZXdZY2syTnljYTlY?=
- =?utf-8?B?eFF5eEdWK1dtejFJRmY3QlkzOGJaVThkTHlDRy84N1Y0aFh1cTBlUVhPUHhK?=
- =?utf-8?B?K0NSbm1iay9KaHdLNmNoRVJLRUN3K3hWaDI4TFE5c2RWWGo3eWM2em9qRUVE?=
- =?utf-8?B?ck51MFY0S2R3UkJ2V3pmMWROckpzdUZQV29wVkF2d0NOOThYdkQxeU1pYnVv?=
- =?utf-8?B?cXYzUklEVkwwMlJRMUZObjZBYWdUVWo4RG16RUJPWlBHTjhXNFNsUTVxS2NH?=
- =?utf-8?B?UFZCNmlVOS9JQ2VTUDR4QXdmRGRqU2VHN29IRVRQZ2hNajFndktBRnNBcThE?=
- =?utf-8?B?ME83RGplMHJBODlFWkFLazJUUHBCQXZSZnJJcjVtZmV1MXFocm1ET0FHKzRG?=
- =?utf-8?B?L0oyVTlGdUdONDg2clFjMFNYa3hLVldWUHVBcWs5ZmZRK3lqRTlIeDBnL0Fa?=
- =?utf-8?Q?tNVFniOibHUk1syK0mGR1opKN9pC/wi2tNjwKM6XXE=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	 <7fb2ec22cb5839f0ec82f8ba811537924f9890f3.camel@linuxfoundation.org>
+	 <DB5PR02MB102135728D67DD4E4E1D7A1D8EF5F2@DB5PR02MB10213.eurprd02.prod.outlook.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-10build1 
 MIME-Version: 1.0
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DB5PR02MB10213.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: affee435-aafb-4a6b-2103-08df5add119d
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 18:56:03.9559
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: eaAdPlUVbvoIrdu1iolWVO1ZgPPuSBX/Lu5V8YzrkZvGIigNWDE8KZQrYRxuX89N
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PR3PR02MB5977
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Tue, 15 Dec 2026 18:56:12 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20587
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Tue, 15 Dec 2026 20:05:03 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20588
 
-PiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiBGcm9tOiBSaWNoYXJkIFB1cmRpZSB2aWEg
-b3BlbmVtYmVkZGVkLWFyY2hpdGVjdHVyZSA8cmljaGFyZC5wdXJkaWU9bGludXhmb3VuZGF0aW9u
-Lm9yZ0BsaXN0cy5vcGVuZW1iZWRkZWQub3JnPg0KPiBTZW50OiBkZW4gMTUgZGVjZW1iZXIgMjAy
-NiAxMzoxNw0KPiBUbzogYml0YmFrZS1kZXZlbCA8Yml0YmFrZS1kZXZlbEBsaXN0cy5vcGVuZW1i
-ZWRkZWQub3JnPjsgb3BlbmVtYmVkZGVkLWNvcmUgPG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9w
-ZW5lbWJlZGRlZC5vcmc+OyBvcGVuZW1iZWRkZWQtYXJjaGl0ZWN0dXJlIDxvcGVuZW1iZWRkZWQt
-YXJjaGl0ZWN0dXJlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+DQo+IFN1YmplY3Q6IFJlOiBbT3Bl
-bmVtYmVkZGVkLWFyY2hpdGVjdHVyZV0gW2JpdGJha2UtZGV2ZWxdIEJvb2xlYW4gdmFsdWVzIGNo
-YW5nZXMgbWVyZ2VkDQo+IA0KPiBPbiBNb24sIDIwMjYtMTItMTQgYXQgMjM6MTkgKzAwMDAsIFJp
-Y2hhcmQgUHVyZGllIHZpYSBiaXRiYWtlLWRldmVsIHdyb3RlOg0KPiA+IEkganVzdCB3YW50ZWQg
-dG8gbGV0IHBlb3BsZSBrbm93LCBJIG1lcmdlZCB0aGUgYm9vbGVhbiB0eXBlIHN1cHBvcnQNCj4g
-PiBpbnRvIGJpdGJha2UgYW5kIHVwZGF0ZWQgT0UtQ29yZSB0byB1c2UgYm9vbGVhbiB2YWx1ZXMg
-aW4gbWFueSBwbGFjZXMuDQo+ID4NCj4gPiBJdCBoYXMgYmVlbiB1bmRlciBkaXNjdXNzaW9uIGZv
-ciBhIHdoaWxlLCB0aGluZ3MgZmVsdCByZWFkeS4gSSB3YW50ZWQNCj4gPiB0byBkbyBpdCBub3cs
-IGJlZm9yZSB3ZSBnZXQgYW55IGNsb3NlciB0byB0aGUgaG9saWRheXMsIHJhdGhlciB0aGFuDQo+
-ID4gd2FpdCBhbmQgdGhlbiBoYXZlIHRvIGRlZmVyIHVudGlsIEphbnVhcnkuDQo+ID4NCj4gPiBJ
-IGFsc28gd2FudGVkIHRvIGtlZXAgaXQgY2xvc2UgdG8gdGhlIGxheWVyIGNoYW5nZXMsIHdlIG1h
-eSBhcyB3ZWxsDQo+ID4gbWlncmF0ZSB0aGVzZSB0aGluZ3MgdG9nZXRoZXIuDQo+ID4NCj4gPiBU
-aGUgYmlnZ2VzdCBpbXBhY3QgaXMgb24gdGFzayBmbGFncyBsaWtlIG5vc3RhbXAgYW5kIG5vZXhl
-Yy4gSG9wZWZ1bGx5DQo+ID4gdGhpbmdzIHNob3VsZG4ndCBiZSB0b28gaGFyZCB0byBjb252ZXJ0
-IGFuZCBjb3JlIGhhZCB0aGUgc2lnbmlmaWNhbnQNCj4gPiBzaGFyZSBvZiByZWZlcmVuY2VzLiBJ
-IGRpZCBzZW5kIG1pZ3JhdGlvbiBwYXRjaGVzIGZvciBtZXRhLW9wZW5lbWJlZGRlZA0KPiA+IGFu
-ZCBtZXRhLXZpcnR1YWxpemF0aW9uIHNpbmNlIEkgaGFkIHRoZW0gZnJvbSB0ZXN0aW5nLg0KPiAN
-Cj4gSSBoYXZlIGEgZmV3IGV4dHJhIGNoYW5nZXMgSSB0aGluayB3ZSBuZWVkIHRvIG1ha2UsIHBy
-b2JhYmx5DQo+IEVYQ0xVREVfRlJPTV9XT1JMRCB3aWxsIGhhdmUgdGhlIG1vc3QgaW1wYWN0IGJ1
-dCBJIHRoaW5rIHdlIHNob3VsZCBhbHNvDQo+IGdldCBpdCBkb25lIG5vdy4gSSdsbCBzZW5kIHRo
-ZXNlIHNob3J0bHkuDQo+IA0KPiBJIHdhcyB3YXMgYXNrZWQgZm9yIGFuZCBhZ3JlZSBhIGxpc3Qg
-b2YgdGhlIGNoYW5nZWQgdmFyaWFibGVzIHdvdWxkIGJlDQo+IHVzZWZ1bC4gQXMgdGhpbmdzIHN0
-YW5kLCBJIGhhdmUgY2hhbmdlZCBvciBwbGFuIHRvIGNoYW5nZToNCj4gDQo+IEJpdEJha2UNCj4g
-DQo+IEJCX0dFTkVSQVRFX01JUlJPUl9UQVJCQUxMUywgQkJfR0VORVJBVEVfU0hBTExPV19UQVJC
-QUxMUw0KPiBCQl9MT0dfSE9TVF9TVEFUX09OX0ZBSUxVUkUsIEJCX0xPR19IT1NUX1NUQVRfT05f
-SU5URVJWQUwNCj4gRVhDTFVERV9GUk9NX1dPUkxEDQo+IA0KPiBCaXRCYWtlIEZsYWdzDQo+IA0K
-PiBbbm9leGVjXSwgW25vc3RhbXBdLCBbZmFrZXJvb3RdLCBbbWFudWFsZmFrZXJvb3RdLCBbbmV0
-d29ya10sDQo+IFtzZWxmc3RhbXBdLCBbcXVpZXRlcnJvcnNdDQo+IFtmdW5jXSwgW3B5dGhvbl0s
-IFt0YXNrXSwgW2V4cG9ydF0sIFt1bmV4cG9ydF0NCj4gDQo+IE9FLUNvcmU6IGJ1aWxkIGJlaGF2
-aW91cg0KPiANCj4gQ0NBQ0hFX0RJU0FCTEUsIENMRUFOQlJPS0VOLCBERUJVR19CVUlMRA0KPiBJ
-TkhJQklUX0RFRkFVTFRfREVQUywgSU5ISUJJVF9QQUNLQUdFX0RFQlVHX1NQTElULA0KPiBJTkhJ
-QklUX1NZU1JPT1RfU1RSSVANCj4gU1NUQVRFX1NLSVBfQ1JFQVRJT04sIFNTVEFURV9WRVJJRllf
-U0lHDQo+IExJQ0VOU0VfQ1JFQVRFX1BBQ0tBR0UsIE5QTV9JTlNUQUxMX0RFViwgU0JPTV9DVkVf
-Q0hFQ0tfU0hPV19XQVJOSU5HUw0KPiBVUFNUUkVBTV9DSEVDS19DT01NSVRTLCBVUFNUUkVBTV9W
-RVJTSU9OX1VOS05PV04NCj4gDQo+IE9FLUNvcmU6IGZlYXR1cmVzDQo+IA0KPiBHSV9EQVRBX0VO
-QUJMRUQsIEdJRE9DR0VOX0VOQUJMRUQsIEdUS0RPQ19FTkFCTEVELCBFWEVXUkFQUEVSX0VOQUJM
-RUQsDQo+IEVOQUJMRV9XSURFQywgS0NPTkZJR19DT05GSUdfRU5BQkxFX01FTlVDT05GSUcsDQo+
-IE9WRVJMQVlGU19FVENfQ1JFQVRFX01PVU5UX0RJUlMsIE9WRVJMQVlGU19FVENfRVhQT1NFX0xP
-V0VSLA0KPiBPVkVSTEFZRlNfRVRDX1VTRV9PUklHX0lOSVRfTkFNRQ0KPiANCj4gT0UtQ29yZTog
-a2VybmVsLCBVLUJvb3QgYW5kIEZJVA0KPiANCj4gS0VSTkVMX0RFQlVHLCBLRVJORUxfRFRCVkVO
-RE9SRUQsIElOSVRSQU1GU19JTUFHRV9CVU5ETEUNCj4gVUJPT1RfU0lHTl9FTkFCTEUsIFVCT09U
-X0lOSVRJQUxfRU5WX0JJTkFSWSwNCj4gVUJPT1RfSU5JVElBTF9FTlZfQklOQVJZX1JFRFVORCwg
-RklUX0tFUk5FTF9TSUdOX0VOQUJMRSwNCj4gRklUX1NJR05fSU5ESVZJRFVBTA0KPiANCj4gT0Ut
-Q29yZTogdGVzdGluZw0KPiANCj4gVEVTVElNQUdFX0FVVE8sIFFFTVVfVVNFX0tWTSwgUFRFU1Rf
-RVhQRUNUX0ZBSUxVUkUNCj4gDQo+IA0KPiBhbmQgc2luY2Ugd2UgbGl2ZSBpbiB0aGlzIGJyYXZl
-IG5ldyBBSSB3b3JsZCwgQ2xhdWRlIHN1Z2dlc3RzIHRoZQ0KPiBmb2xsb3dpbmcgdG8gZmluZCBw
-b3RlbnRpYWwgcmVmZXJlbmNlcyB0aGF0IG5lZWQgZml4aW5nIQ0KPiANCj4gVkFSUz0nQkJfR0VO
-RVJBVEVfTUlSUk9SX1RBUkJBTExTfEJCX0dFTkVSQVRFX1NIQUxMT1dfVEFSQkFMTFN8QkJfTE9H
-X0hPU1RfU1RBVF9PTl9GQUlMVVJFfEJCX0xPR19IT1NUX1NUQVRfT05fSU5URVJWQUx8Q0NBQ0hF
-X0RJU0FCTEV8Q0xFQU5CUk9LRU58REVCVUdfQlVJTER8RU5BQkxFX1dJREVDfEVYQ0xVREVfRlJP
-TV9XT1JMRHxFWEVXUkFQUEVSX0VOQUJMRUR8RklUX0tFUk5FTF9TSUdOX0VOQUJMRXxGSVRfU0lH
-Tl9JTkRJVklEVUFMfEdJRE9DR0VOX0VOQUJMRUR8R0lfREFUQV9FTkFCTEVEfEdUS0RPQ19FTkFC
-TEVEfElOSElCSVRfREVGQVVMVF9ERVBTfElOSElCSVRfUEFDS0FHRV9ERUJVR19TUExJVHxJTkhJ
-QklUX1NZU1JPT1RfU1RSSVB8SU5JVFJBTUZTX0lNQUdFX0JVTkRMRXxLQ09ORklHX0NPTkZJR19F
-TkFCTEVfTUVOVUNPTkZJR3xLRVJORUxfREVCVUd8S0VSTkVMX0RUQlZFTkRPUkVEfExJQ0VOU0Vf
-Q1JFQVRFX1BBQ0tBR0V8TlBNX0lOU1RBTExfREVWfE9WRVJMQVlGU19FVENfQ1JFQVRFX01PVU5U
-X0RJUlN8T1ZFUkxBWUZTX0VUQ19FWFBPU0VfTE9XRVJ8T1ZFUkxBWUZTX0VUQ19VU0VfT1JJR19J
-TklUX05BTUV8UFRFU1RfRVhQRUNUX0ZBSUxVUkV8UUVNVV9VU0VfS1ZNfFNCT01fQ1ZFX0NIRUNL
-X1NIT1dfV0FSTklOR1N8U1NUQVRFX1NLSVBfQ1JFQVRJT058U1NUQVRFX1ZFUklGWV9TSUd8VEVT
-VElNQUdFX0FVVE98VUJPT1RfSU5JVElBTF9FTlZfQklOQVJZfFVCT09UX0lOSVRJQUxfRU5WX0JJ
-TkFSWV9SRURVTkR8VUJPT1RfU0lHTl9FTkFCTEV8VVBTVFJFQU1fQ0hFQ0tfQ09NTUlUU3xVUFNU
-UkVBTV9WRVJTSU9OX1VOS05PV04nDQo+IEZMQUdTPSdub2V4ZWN8bm9zdGFtcHxmYWtlcm9vdHxt
-YW51YWxmYWtlcm9vdHxuZXR3b3JrfHNlbGZzdGFtcHxxdWlldGVycm9yc3xmdW5jfHB5dGhvbnx0
-YXNrfGV4cG9ydHx1bmV4cG9ydHxub2RlcHJyZWNzJw0KPiBJTkM9Ii0taW5jbHVkZT0qLmJiIC0t
-aW5jbHVkZT0qLmJiYXBwZW5kIC0taW5jbHVkZT0qLmJiY2xhc3MgLS1pbmNsdWRlPSouaW5jIC0t
-aW5jbHVkZT0qLmNvbmYgLS1pbmNsdWRlPSoucHkgLS1pbmNsdWRlPSouc2giDQo+IHsNCj4gICBn
-cmVwIC1ybndFICIkVkFSUyIgJElOQyAuDQo+ICAgZ3JlcCAtcm5FICJcWygkRkxBR1MpXF18VmFy
-RmxhZ1woW14pXSpbJ1wiXSgkRkxBR1MpWydcIl18QVJDSElWRVJfTU9ERVxbKGRpZmZ8ZHVtcGRh
-dGF8cmVjaXBlKVxdIiAkSU5DIC4gfCBncmVwIC12ICdQQUNLQUdFQ09ORklHXFsnDQo+IH0gfCBp
-ZiBbIC1uICIkQUxMIiBdOyB0aGVuIGNhdDsgZWxzZSBncmVwIC12RSAiWzo9XVxzKihUcnVlfEZh
-bHNlKVxzKiR8Z2V0Qm9vbHwsIChUcnVlfEZhbHNlKVwpfF5cUys6XHMqIyI7IGZpDQo+IA0KPiAN
-Cj4gQ2hlZXJzLA0KPiANCj4gUmljaGFyZA0KDQpJdCB3b3VsZCBiZSBhcHByZWNpYXRlZCBpZiB0
-aGUgYWJvdmUgc2NyaXB0IHdhcyBhdmFpbGFibGUgaW4gdGhlIA0Kb3BlbmVtYmVkZGVkLWNvcmUg
-cmVwb3NpdG9yeSwgZS5nLiwgYXMgDQpgc2NyaXB0cy9jb250cmliL2lkZW50aWZ5LWJvb2xlYW4t
-dmFyaWFibGVzLnNoYCBhbmQga2VwdCB1cC10by1kYXRlIA0Kd2l0aCB0aGUgdmFyaWFibGVzIGFz
-IHRoZXkgYXJlIG1pZ3JhdGVkLiBCZWNhdXNlIGl0IGlzIGhhcmQgdG8ga2VlcCANCnVwIHdpdGgg
-d2hhdCB2YXJpYWJsZXMgaGF2ZSBiZWVuIHVwZGF0ZWQuLi4gRS5nLiwgSSByYW4gdGhlIGFib3Zl
-IA0KYW5kIHN0YXJ0ZWQgdG8gdXBkYXRlIHNvbWUgb2YgdGhlIHZhcmlhYmxlcyBpbiBvdXIgbGF5
-ZXJzLCBvbmx5IHRvIA0KcmVhbGl6ZSB0aGF0IHRoZXkgaGFkIGluIGZhY3Qgbm90IGJlZW4gdXBk
-YXRlZCB5ZXQgb24gbWFzdGVyLCBvbmx5IA0Kb24gbWFzdGVyLW5leHQuDQoNCi8vUGV0ZXINCg0K
+On Tue, 2026-12-15 at 18:56 +0000, Peter Kjellerstedt wrote:
+> > -----Original Message-----
+> > From: Richard Purdie via openembedded-architecture
+> > <richard.purdie=3Dlinuxfoundation.org@lists.openembedded.org>
+> > Sent: den 15 december 2026 13:17
+> > To: bitbake-devel <bitbake-devel@lists.openembedded.org>;
+> > openembedded-core <openembedded-core@lists.openembedded.org>;
+> > openembedded-architecture
+> > <openembedded-architecture@lists.openembedded.org>
+> > Subject: Re: [Openembedded-architecture] [bitbake-devel] Boolean
+> > values changes merged
+> >=20
+> > On Mon, 2026-12-14 at 23:19 +0000, Richard Purdie via bitbake-devel
+> > wrote:
+> > > I just wanted to let people know, I merged the boolean type
+> > > support
+> > > into bitbake and updated OE-Core to use boolean values in many
+> > > places.
+> > >=20
+> > > It has been under discussion for a while, things felt ready. I
+> > > wanted
+> > > to do it now, before we get any closer to the holidays, rather
+> > > than
+> > > wait and then have to defer until January.
+> > >=20
+> > > I also wanted to keep it close to the layer changes, we may as
+> > > well
+> > > migrate these things together.
+> > >=20
+> > > The biggest impact is on task flags like nostamp and noexec.
+> > > Hopefully
+> > > things shouldn't be too hard to convert and core had the
+> > > significant
+> > > share of references. I did send migration patches for meta-
+> > > openembedded
+> > > and meta-virtualization since I had them from testing.
+> >=20
+> > I have a few extra changes I think we need to make, probably
+> > EXCLUDE_FROM_WORLD will have the most impact but I think we should
+> > also
+> > get it done now. I'll send these shortly.
+> >=20
+> > I was was asked for and agree a list of the changed variables would
+> > be
+> > useful. As things stand, I have changed or plan to change:
+> >=20
+> > BitBake
+> >=20
+> > BB_GENERATE_MIRROR_TARBALLS, BB_GENERATE_SHALLOW_TARBALLS
+> > BB_LOG_HOST_STAT_ON_FAILURE, BB_LOG_HOST_STAT_ON_INTERVAL
+> > EXCLUDE_FROM_WORLD
+> >=20
+> > BitBake Flags
+> >=20
+> > [noexec], [nostamp], [fakeroot], [manualfakeroot], [network],
+> > [selfstamp], [quieterrors]
+> > [func], [python], [task], [export], [unexport]
+> >=20
+> > OE-Core: build behaviour
+> >=20
+> > CCACHE_DISABLE, CLEANBROKEN, DEBUG_BUILD
+> > INHIBIT_DEFAULT_DEPS, INHIBIT_PACKAGE_DEBUG_SPLIT,
+> > INHIBIT_SYSROOT_STRIP
+> > SSTATE_SKIP_CREATION, SSTATE_VERIFY_SIG
+> > LICENSE_CREATE_PACKAGE, NPM_INSTALL_DEV,
+> > SBOM_CVE_CHECK_SHOW_WARNINGS
+> > UPSTREAM_CHECK_COMMITS, UPSTREAM_VERSION_UNKNOWN
+> >=20
+> > OE-Core: features
+> >=20
+> > GI_DATA_ENABLED, GIDOCGEN_ENABLED, GTKDOC_ENABLED,
+> > EXEWRAPPER_ENABLED,
+> > ENABLE_WIDEC, KCONFIG_CONFIG_ENABLE_MENUCONFIG,
+> > OVERLAYFS_ETC_CREATE_MOUNT_DIRS, OVERLAYFS_ETC_EXPOSE_LOWER,
+> > OVERLAYFS_ETC_USE_ORIG_INIT_NAME
+> >=20
+> > OE-Core: kernel, U-Boot and FIT
+> >=20
+> > KERNEL_DEBUG, KERNEL_DTBVENDORED, INITRAMFS_IMAGE_BUNDLE
+> > UBOOT_SIGN_ENABLE, UBOOT_INITIAL_ENV_BINARY,
+> > UBOOT_INITIAL_ENV_BINARY_REDUND, FIT_KERNEL_SIGN_ENABLE,
+> > FIT_SIGN_INDIVIDUAL
+> >=20
+> > OE-Core: testing
+> >=20
+> > TESTIMAGE_AUTO, QEMU_USE_KVM, PTEST_EXPECT_FAILURE
+> >=20
+> >=20
+> > and since we live in this brave new AI world, Claude suggests the
+> > following to find potential references that need fixing!
+> >=20
+> > VARS=3D'BB_GENERATE_MIRROR_TARBALLS|BB_GENERATE_SHALLOW_TARBALLS|BB_L
+> > OG_HOST_STAT_ON_FAILURE|BB_LOG_HOST_STAT_ON_INTERVAL|CCACHE_DISABLE
+> > |CLEANBROKEN|DEBUG_BUILD|ENABLE_WIDEC|EXCLUDE_FROM_WORLD|EXEWRAPPER
+> > _ENABLED|FIT_KERNEL_SIGN_ENABLE|FIT_SIGN_INDIVIDUAL|GIDOCGEN_ENABLE
+> > D|GI_DATA_ENABLED|GTKDOC_ENABLED|INHIBIT_DEFAULT_DEPS|INHIBIT_PACKA
+> > GE_DEBUG_SPLIT|INHIBIT_SYSROOT_STRIP|INITRAMFS_IMAGE_BUNDLE|KCONFIG
+> > _CONFIG_ENABLE_MENUCONFIG|KERNEL_DEBUG|KERNEL_DTBVENDORED|LICENSE_C
+> > REATE_PACKAGE|NPM_INSTALL_DEV|OVERLAYFS_ETC_CREATE_MOUNT_DIRS|OVERL
+> > AYFS_ETC_EXPOSE_LOWER|OVERLAYFS_ETC_USE_ORIG_INIT_NAME|PTEST_EXPECT
+> > _FAILURE|QEMU_USE_KVM|SBOM_CVE_CHECK_SHOW_WARNINGS|SSTATE_SKIP_CREA
+> > TION|SSTATE_VERIFY_SIG|TESTIMAGE_AUTO|UBOOT_INITIAL_ENV_BINARY|UBOO
+> > T_INITIAL_ENV_BINARY_REDUND|UBOOT_SIGN_ENABLE|UPSTREAM_CHECK_COMMIT
+> > S|UPSTREAM_VERSION_UNKNOWN'
+> > FLAGS=3D'noexec|nostamp|fakeroot|manualfakeroot|network|selfstamp|qui
+> > eterrors|func|python|task|export|unexport|nodeprrecs'
+> > INC=3D"--include=3D*.bb --include=3D*.bbappend --include=3D*.bbclass --
+> > include=3D*.inc --include=3D*.conf --include=3D*.py --include=3D*.sh"
+> > {
+> > =C2=A0 grep -rnwE "$VARS" $INC .
+> > =C2=A0 grep -rnE
+> > "\[($FLAGS)\]|VarFlag\([^)]*['\"]($FLAGS)['\"]|ARCHIVER_MODE\[(diff
+> > |dumpdata|recipe)\]" $INC . | grep -v 'PACKAGECONFIG\['
+> > } | if [ -n "$ALL" ]; then cat; else grep -vE
+> > "[:=3D]\s*(True|False)\s*$|getBool|, (True|False)\)|^\S+:\s*#"; fi
+> >=20
+> >=20
+> > Cheers,
+> >=20
+> > Richard
+>=20
+> It would be appreciated if the above script was available in the=20
+> openembedded-core repository, e.g., as=20
+> `scripts/contrib/identify-boolean-variables.sh` and kept up-to-date=20
+> with the variables as they are migrated. Because it is hard to keep=20
+> up with what variables have been updated... E.g., I ran the above=20
+> and started to update some of the variables in our layers, only to=20
+> realize that they had in fact not been updated yet on master, only=20
+> on master-next.
+
+The intent was to merge those sooner but I ran into a failure, meetings
+and real life. They will go in ASAP, sorry.
+
+Cheers,
+
+Richard
