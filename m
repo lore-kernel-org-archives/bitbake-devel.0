@@ -1,146 +1,122 @@
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.101237.1797345597250010003
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.101257.1797345606874580810
  for <bitbake-devel@lists.openembedded.org>;
- Tue, 15 Dec 2026 06:39:58 -0800
+ Tue, 15 Dec 2026 06:40:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=ScpeMQ3T;
- spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: antonin.godard@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 1E7F94E419CB
-	for <bitbake-devel@lists.openembedded.org>; Tue, 15 Dec 2026 14:39:55 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E81C360080
-	for <bitbake-devel@lists.openembedded.org>; Tue, 15 Dec 2026 14:39:54 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7EAD1103C1298;
-	Tue, 15 Dec 2026 15:39:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797345590; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=UplVNQQ0c0D1NGQ87wmN6/M2lE7QNXoY+fokiHvFwjA=;
-	b=ScpeMQ3T0lXCTCprgZBT4wVMYOq4jmeETUXmLD5fLFGhRPf2bTtP87UmE6ME08F6Udlbix
-	Ui7s+f0rgaq/UuG1eI4hXDuBB3ITY6Sh6QHywympoRk0/BILFuMmvQPeSwXZs2NZwXA0qo
-	lb/jVipwyc5wRf0duZ3ApRVfwL1qPP1UXDbCzsIL0vu434eP8pAlyxjOzxdjg8XcJl98q5
-	JIYVhfbpMW/UhLQ5fJkZHKmNO1+umy6kMOK6HZh7ycziR9KcwIIZ6ltjiKZXno17n/ijvP
-	QykgsrA+BJTf9OY8WfRG4N0c6qkg0CEm5hPZpiDCNtJbwt+dVROpEpPw0YZiqg==
-From: Antonin Godard <antonin.godard@bootlin.com>
-Date: Tue, 15 Dec 2026 15:39:41 +0100
-Subject: [PATCH] lib: data_smart: differentiate booleans when emitting
- variable info
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=aUHJCXMH;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.48, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so7590055e9.2
+        for <bitbake-devel@lists.openembedded.org>; Tue, 15 Dec 2026 06:40:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1797345605; x=1797950405; darn=lists.openembedded.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:to:from:subject:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LnzIobYRx06kVlMoYVuuHWkJvT3elP2sf3fHO4EFN6Q=;
+        b=aUHJCXMH1dNWsGhnziYmLAT3zc5KvChhaxlJzuxICfYw8Qf57060lx2i3UaRFaskPd
+         EbtKs4saaMfn5WPkwmAWo/+ybKcDk84jv7OogN5BO1LGlxMuMJ5Hw5/bxn1b6R+WR7BM
+         6J6cwnqXUIRcj7QgRM1KAzSaUK1Kn53RoSM2M=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797345605; x=1797950405;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LnzIobYRx06kVlMoYVuuHWkJvT3elP2sf3fHO4EFN6Q=;
+        b=wcAw+KWOhQ+y+2jjbdXE5t0ZmjfFhBINWXM5wdYj2vTflqqCXpuCHWKiEja3UaUDE+
+         a08y/prCBSOSrCER65QvTWuQrX8rGxkqpBJzxxQsPfBNmfg0gtKMTJYuwAXd/L8T6p2u
+         38QNDME9p22RxK3eFcTBw27w9PFP/d+YuU0wPT6mjdzmNlWlnSXt7i55s86/3bgB5sZr
+         mEZi1vxHi9n2/bvvQAWbX/7JVJrT4usANQ551XgAtAHQsGhGU9Za0x8hmEiu5RjtgJVe
+         njP0Vs6oIqTwFpKp/dr37+CTPBP1te7PtwSfRqj0ERLfV/hUMapCsA/TREYi9D6JfCVA
+         2IXg==
+X-Forwarded-Encrypted: i=1; AL+hErFhOKmMRdlIrhucyqoOHGHrHPptvl0l84SOO14topDqcqRwCGfVIjyC8ubSxMGqvOiQkRjUnZcFM2CFD/ky@lists.openembedded.org
+X-Gm-Message-State: AB4q+uHNmyF060MH7nkM40UWo2nb01t9Vs6X7kGXbXuuW8tgSJjBOoWV
+	T6+nX08dSmsaDXrSUKYnMqQlRRfUGHKNoZg0BZdWZ8ZANtIam4JO0dAKMWu/FOcoOuU=
+X-Gm-Gg: AZFdTZdulUzQPIGH6Ecg+0IiB2wtyWblA8c1r408nfrk69UiUesaUI7yU8/RLR4vJ1f
+	kQPap923GwtxGrszEZmuu3IVqGYliM2Osx5zrpuwyB/7q8mwwjw+Qt5mWKO13o1Si8PKnpm+H6C
+	f0wD5pdEVBFVDYrZ9CecXt9CQoqJfCr2OzwuzdoSr3nBvjcRlj1TszOQnKJg3iuMi/48W3EbBWN
+	NFvi05IdCZWsjDH7+FyCmaXzSc+XThDGdJKbnRTxmN6CG5Ol79eyrLV9MR9o5rs35SvIKeJUYdO
+	UX6Ko61IUA1HIPIVZGyzKbYXzDDMe4rvIATPPNkA5XsZaKZH0PtLHkFCFxGZHzNprgk9KvdK/jh
+	9rCmDQXhyp8348WBTOBdvIWV1EkRDAqKavOqWp+p1ZzfE3ArVMLh8eKb1A/uK0kM+3A2Q3jOuah
+	dt1wpmbnxHddZtThtVuAhy6XTVfWY1FMlly4Sq8Uko7rfJYYWl0MmIbxIBF+sziYgm0wTd7XWNB
+	gcxXLSYPWzgXbhwbsIKu7YmkJNOSYNx0QBKNnKmWucJPRn+VUCpM35K8K1juAbQ20/OgbeT6ZfR
+	W0jIM5Vc+wSOuNM+hRZgncJ/nEAUlJ+P3wh04XWoSLqiyGC22vBh/q+j8NVnuF9nrKcnZi4y94i
+	cc+kxjDc+PoayFaE=
+X-Received: by 2002:a05:600c:6748:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bd84497fbdmr105396305e9.28.1797345605237;
+        Tue, 15 Dec 2026 06:40:05 -0800 (PST)
+Return-Path: <richard.purdie@linuxfoundation.org>
+Received: from ?IPv6:2001:8b0:aba:5f3c:bee:5c92:494d:deb6? ([2001:8b0:aba:5f3c:bee:5c92:494d:deb6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0e290sm226936335e9.0.2026.12.15.06.40.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 06:40:04 -0800 (PST)
+Message-ID: <65a0ee3637db214538b69104e1b3036d85ea0ba8.camel@linuxfoundation.org>
+Subject: Re: [bitbake-devel] [PATCH] cache: Use getBool() for
+ EXCLUDE_FROM_WORLD
+From: Richard Purdie <richard.purdie@linuxfoundation.org>
+To: Antonin Godard <antonin.godard@bootlin.com>, 
+	bitbake-devel@lists.openembedded.org
+Date: Tue, 15 Dec 2026 14:40:03 +0000
+In-Reply-To: <DNLDF5N048NC.2RY5US42N5ZM0@bootlin.com>
+References: <20261215122258.252982-1-richard.purdie@linuxfoundation.org>
+	 <DNLDF5N048NC.2RY5US42N5ZM0@bootlin.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-10build1 
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-emit-boolean-v1-1-fbd7ef233e21@bootlin.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0NT3dTczBLdpPz8nNTEPF3TVCNjy8RkAwOLRHMloJaCotS0zAqwcdG
- xEH5xaVJWanIJyAyl2loA7BN8+XAAAAA=
-X-Change-ID: 20261215-emit-boolean-5e239ac008a7
-To: bitbake-devel@lists.openembedded.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Antonin Godard <antonin.godard@bootlin.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3360;
- i=antonin.godard@bootlin.com; h=from:subject:message-id;
- bh=8MfH2AckM+Kbh8u9wgfU7qJ2R1ZbkkOb8xjEkNAw5m8=;
- b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrIVEt71VjHUQbDDGFIC5pZnd9H2ZSJje4stH11
- kqWkf60lVGJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCayFRLQAKCRDRgEFAKaOo
- NuE4D/4jdr33wO8HwP1RxUwZnmZKg6p8b7Y+w3zOif/3ghFV7f7vuwOcpCu1Vp50RSVo3kQwxIv
- slrJhGEylaalDit49nHn5U5GryFE/1xcw48IA4xJe5TZf0YDzbKi5+MJ6038D/CJaHPLXQWjf00
- /CjbrD1Un1uPElWXLFNnIC7t72EaE/7qYL5ZbcCuYVoqRvoH88/R0g1RjtgboZbvg2aWoZxLTZG
- NIHW70giB26GuyEL9dr7kyII4zW05z3FsDeYR97ookPAqbBTBHNMYYPlI4QvxUaK2SiPo9e4Dkv
- KTK+J4nrV4D7fCliNANE0v2fARIcbqMdW3djVyJubcRxDDweqR16RUbabnzEaPkObgwIYc3pwum
- zD4rX0+ILwS6EP0UO9rP58hbDbgC1L0D8HTQQr6/vfvHE+ccndruFWQ4JwmI72NOYdUZQR5PV/1
- wYD8paZ+TVf1ukk4sL3/LrMIkSZDoSY1FTKiJ2JMPLInXT2fDDcgmqiZkIjJm5/3lzSKTFnYdCT
- qw+3N8NBEHPucmH4T/8wTmE3VospWBseODHWVIh3njpQsym3E1BVooiCtiCGtbojGwFi4VDq2+2
- D11+//IQeKKwqRBGEGBL4vCOiknCWyTHznDMYLgMKbKn42Py+AuVYF5gKJJFm90d3FwvZGYAdoq
- t1Q8+y/kKsCX//w==
-X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
- fpr=8648725188DD401BB9A0D3FFD180414029A3A836
-X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Tue, 15 Dec 2026 14:40:00 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20583
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Tue, 15 Dec 2026 14:40:10 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20584
 
-When emitting information about a variable, differentiate the case where
-the value is a string and where it is a boolean. This makes the history
-of assignments more accurate to what is set in the original file.
+On Tue, 2026-12-15 at 15:20 +0100, Antonin Godard wrote:
+> On Tue Dec 15, 2026 at 1:22 PM CET, Richard Purdie via bitbake-devel wrot=
+e:
+> > Convert EXCLUDE_FROM_WORLD to be a boolean value.
+> >=20
+> > Bump the cache version since the cache format changes.
+> >=20
+> > AI-Generated: Uses Claude Opus 5.5
+> > Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+> > ---
+> > =C2=A0.../bitbake-user-manual-ref-variables.rst=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 | 3 ++-
+> > =C2=A0lib/bb/cache.py=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 6 +++-=
+--
+> > =C2=A02 files changed, 5 insertions(+), 4 deletions(-)
+> >=20
+> > diff --git a/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.=
+rst b/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
+> > index e2cf5cd57a2..cdb2d74ee80 100644
+> > --- a/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
+> > +++ b/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
+> > @@ -1184,7 +1184,8 @@ overview of their function and contents.
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ``bblayers.conf`` configuration fi=
+le.
+> > =C2=A0
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 To exclude a recipe from a world b=
+uild using this variable, set the
+> > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 variable to "1" in the recipe. Set it t=
+o "0" to add it back to world build.
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 variable to True in the recipe. Set it =
+to False to add it back to world
+>=20
+> For this patch and subsequent docs patches related to these changes, can =
+you
+> make sure to surround True/False with `` (i.e. ``True``). This is subtle =
+but
+> follows our standards + I think is clearer when reading.
 
-For example:
+I've updated the patch and will try and remember in future.
 
- $ bitbake-getvar -r example FOO
- #
- # $FOO [3 operations]
- #   set .../recipes-example/example/example_0.42.bb:16
- #     False
- #   set .../recipes-example/example/example_0.42.bb:17
- #     "foo"
- #   set .../recipes-example/example/example_0.42.bb:18
- #     True
- # pre-expansion type:
- #   bool
- # pre-expansion value:
- #   True
- FOO="True"
+> I'm also working on refreshing other parts of the docs to mention boolean=
+s.
 
-This shows that FOO was assigned to a boolean first (False, no quotes),
-then a string ("foo", with quotes), then a boolean again (True, no
-quotes).
+Thanks. I was reasoning it was better to make the updates I have, even
+if they needed further improvement in due course.
 
-The pre-expansion value also shows what the type of the variable is
-before expansion, but "pre-expansion type:" makes it extra clear. The
-pre-expansion value is still shown just before the actual value, to
-avoid breaking habits.
+Cheers,
 
-The final value is still enquoted: as the emit_var() docstring says,
-this is supposed to be sourced by a shell. Therefore we cannot remove
-the quotes as it would otherwise break scripts depending on this output.
-
-Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
----
- lib/bb/data_smart.py | 21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
-
-diff --git a/lib/bb/data_smart.py b/lib/bb/data_smart.py
-index a44bbc003..9463312b7 100644
---- a/lib/bb/data_smart.py
-+++ b/lib/bb/data_smart.py
-@@ -332,6 +332,9 @@ class VariableHistory(object):
-                     history.append(loginfo)
- 
-         commentVal = re.sub('\n', '\n#', str(oval))
-+        if isinstance(oval, str):
-+            commentVal = '"%s"' % (commentVal)
-+
-         if history:
-             if len(history) == 1:
-                 o.write("#\n# $%s\n" % var)
-@@ -351,14 +354,20 @@ class VariableHistory(object):
-                     flag = '[%s] ' % (event['flag'])
-                 else:
-                     flag = ''
--                o.write("#   %s %s:%s%s\n#     %s\"%s\"\n" % \
--                    (event['op'], event['file'], event['line'], display_func, flag, re.sub('\n', '\n#     ', str(event['detail']))))
--            if len(history) > 1:
--                o.write("# pre-expansion value:\n")
--                o.write('#   "%s"\n' % (commentVal))
-+                val = str(event['detail'])
-+                if isinstance(event['detail'], str):
-+                    val = '"%s"' % (val)
-+                o.write("#   %s %s:%s%s\n#     %s%s\n" % \
-+                    (event['op'], event['file'], event['line'], display_func, flag, re.sub('\n', '\n#     ', val)))
-         else:
-             o.write("#\n# $%s\n#   [no history recorded]\n#\n" % var)
--            o.write('#   "%s"\n' % (commentVal))
-+            o.write('#   %s\n' % (commentVal))
-+
-+        if oval is not None:
-+            o.write('# pre-expansion type:\n#   %s\n' % (type(oval).__name__))
-+            if len(history) > 1:
-+                o.write("# pre-expansion value:\n")
-+                o.write('#   %s\n' % (commentVal))
- 
-     def get_variable_files(self, var):
-         """Get the files where operations are made on a variable"""
-
----
-base-commit: 6631d5b75820c1988361fb7ffe4bdb953d262aad
-change-id: 20261215-emit-boolean-5e239ac008a7
-
+Richard
