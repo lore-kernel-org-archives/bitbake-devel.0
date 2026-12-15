@@ -1,412 +1,202 @@
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1149.1797356434987124133
+Received: from AM0PR02CU008.outbound.protection.outlook.com (AM0PR02CU008.outbound.protection.outlook.com [52.101.72.0])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.2921.1797360968946816416
  for <bitbake-devel@lists.openembedded.org>;
- Tue, 15 Dec 2026 09:40:35 -0800
+ Tue, 15 Dec 2026 10:56:10 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=kMYB+nVg;
- spf=pass (domain: gmail.com, ip: 209.85.128.177, mailfrom: jpewhacker@gmail.com)
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b4d07494b0so18870287b3.0
-        for <bitbake-devel@lists.openembedded.org>; Tue, 15 Dec 2026 09:40:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797356434; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lZK5Jk4sG3lMuR6Lx1Dx4C6VXeoG0bTkG0W+UBYOqfApaGaMXZMIKqU6O9gDvbJwhO
-         OTZP86hyzPb95CeRyNO0RfxTOUs+D7POVLoPiCggzTv9zntb3IWFtMRrQfgyknuRPR+6
-         4GhYc8c1mvvLLyNV6qmcIxXCU+QmDAHLzlLSeDI9y7nm4AmbPyjlXWFYGzY2XkQb9geh
-         LF8rUmYqkzINLr/Iwpe4eb18Csdbox4jZDD1CRzxfh9846L/NGDPGn6VI6CEK04LEatN
-         lBpJ3JaCWDrDPM/QI42zOLYQtnoRxTsKaRdbKxw1mhlQh07q6d0vNLdiunzuobYZq2PQ
-         EE2A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=QzKHMrpCeXboKnROzEwlAkpQVkWQkncT/idBNu0Jiio=;
-        fh=As00PLWaUyCk5krL0UnV8yxYpdtOO/qfXWsnBhTGwTg=;
-        b=NZWbFYPMEHm1HNLGbqVh4VIbCAbUMUcdJqF5CsbtJ0WDuiPPzwzx9nBVSfpKjS75kI
-         1g1pdcxnLC7JZ4LnZAaH1DILcwaQnPDva74OORjwx1IqsDajEcP52pcIZFaXtm/FImrD
-         ZQw1b2v1+RZMqaV/ZBggTJ1UZ094otcsO0ngz1j0l19WpdeXGZf3sXvr/cV/uLqB8buF
-         GXiT4z1TJcimLyTGSfiUU3jU8NWHDLCqSMWVMvqC4HZBH5WBDes7IsHPoLaHZYiodne2
-         OtwYoyNZ6p6JywY8vGiphzZoopPTak8CxZQGmpr+Fak1qQPSY91WeWWgY03sCQSf2BV+
-         EsnA==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797356434; x=1797961234; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QzKHMrpCeXboKnROzEwlAkpQVkWQkncT/idBNu0Jiio=;
-        b=kMYB+nVgDB0MDyhFT8Se8MWHs0Yt2qBFLPQrHX/6xAg1XNOgQvVLLM1qwJD1Npe1ln
-         b5GAn6D8oYXZA5MS6XKD2YSGKRWVWwPgpKgHDWnn+WI/vNwCyYOc/KAJ3LpAVI8u8Ym6
-         au58BuqDuQsc7XgsXZZDQe4v6ymYFeJhtklp2L4pX0bqFykmtJw3BZkoceP6pl5og4Sh
-         a5iI2qz8z+CamvMc77bpb00EMsoNhCMncPydMPuVJmvch+3Ww8DnaVG+6LCdNrC5IAc6
-         jT7GLwCQD7Zts0+Pll3EGGfPBDh6X/4w2TyzB2o5m8NIjM8MSc3M6N0sSjCUpKEuiS6x
-         Df6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797356434; x=1797961234;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=QzKHMrpCeXboKnROzEwlAkpQVkWQkncT/idBNu0Jiio=;
-        b=z5ju6Bosj7jY2qcL/ZJZJUUpmi6tN3aPs4YiMrYbGcxb6/exgIm4HkQyJqf74pyW6D
-         T57Nmq5SxaP/VQgZht3l2NMcvYWe+w+mbwu/3/RWfnh4Bu2qvPa5dRb/Zt1BV/B6XdE4
-         3T37g5kb8c4f1EjvzKaEDR87HlgLPwcS9UHWpVLeyiztdsj3GFDpPz4ZM4vfDKa+Ipzi
-         lVmOzsCuqP83pW39cUABdbF8wwkUNOKU/r9vN/RPsEVC/hmTddSq0TTJ/OeI1769kqZN
-         M8NQZezw+tkaBXUGTkxwDkvkVKaWShVirXaKuolaL7NTrVkj1EC9rYi6bWmBT91fQeG8
-         eftQ==
-X-Forwarded-Encrypted: i=1; AL+hErH6geKHdsjbn3FbqTcjYbp1VakM3DZQG0LQKp/GkL+tVgbvkAy8H5TNPhr94C60SPK5RCmYeXnHfLGrFJMW@lists.openembedded.org
-X-Gm-Message-State: AB4q+uE/IMZAJ1xROqYUfDE8rB0sYO0VhwrmD8nsAC2kUGzfMlLRqTUy
-	9kfVjS/rrr7xzcaOBqnyeONnl8Ma01n+O9S4ADDgU2SYjjJCOLllA19qvg3iT22MTMzMwf+5LBe
-	7XoGDa1nJY10lO0K7p6BnNcAj5v3PFmc=
-X-Gm-Gg: AZFdTZdyXvXcdsAgkb52sflOw/K4ATVQsjmTkiTIMLofr/k1jX4SXQS32KWFZkdZBpe
-	WMBiYSu6ZXdGehMz6YgWVKdh9YBZ9UuUH7tDu+Gm2Vu5IR/4QF9ezsSiHTEoNx85N74yBFLAhvC
-	SkNyatnI7tLVGuG+Cjs80BBKKyZ7NM6FoDu84eNFmRP3qo/t6svSFiBDK6Uzf9uC7h4zvtx1RlW
-	yI6BTVmaLG2m5/u6diEKQdlLDhx9bNpvf1uzeGhO7qkluosNwxfIDnvLnsgA401IUf2th2Z+l8W
-	hpgswD+KUVmAD4PC7srfS6Wjso8U9GTrPw61ie7z4Ea7Pj+o1rvfzdN761+hs6ysBaKZGyK08it
-	/NEepTkBmyQtvmANu5B/hLfVyhPhSGSZJgbBnweDCA3hZ9jq0Glx8RFM846oafIEEd+07j3Kq
-X-Received: by 2002:a05:690c:a650:b0:8b3:150b:43e1 with SMTP id
- 00721157ae682-8b7a5583ea7mr10176847b3.21.1797356434157; Tue, 15 Dec 2026
- 09:40:34 -0800 (PST)
+ dkim=pass header.i=@axis.com header.s=selector1 header.b=SXEHl1pF;
+ spf=pass (domain: axis.com, ip: 52.101.72.0, mailfrom: peter.kjellerstedt@axis.com)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=e3mHN9eOvPEKZF4A5cWrhx3nW5q+GjIN3UXI6zvRDdfLlOhPzHxt7frJJSpA2oKN0qnZT0dqiiGrPsAWB4OBekWSAubk7Ha0lX9n+lkDOR2TVEZQzBPBAAXiGxjz4Qcv4Lg1HfFs/e1hRW7ZJrZ8rvNTQ0RjQ6vq/Cq0so2CRxHq5THF5A6MS9zE2pA+Uaks9er6vNsxkT5EJn170aCkOriVC1N8SbMTQHQ/v+2zh5afORx+IuOLPIzbBzjLcF7FK7/fGgqWOGEXJZCAFmU+JCzqV3L4tjfISjERQXJTFauV2hM/HTFKOidzGbC8API5t7DwnaYbKEanRiPrazfAuQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=BifvofnamtBMu9kajBOpUGBWMloHaIHY2GtKQ7zIehw=;
+ b=blMyqAsZQoUkbkLzMJs5POeMh3aUiSb121STjFiACUw9p7VwUKa1hLIgc0ijQQS2B/qoz31nbbD/DbGTgeFlWSxcMGyD+9JZLmFzX5Cnl3bYVW0s5VXB80vqfBxvVqpa+hBGbwaBHBJOkH2fioevID2c/U01TbfnLYGjoZEY6Qsf0Ro+FkXualy8TjAWMjLKHxz+r5aCfXZhtDiz3agtJjJP7mx2OgWgzL9UJbo1v7siWyVWlX2RIFR9CBs1Whn4Ms/JNtZQ6afZCr9N483+MtIxQtP+ZarwDhk29qvLr/KuoXdPAoTog+1B7x8JT8OppOhyCkVIJWXO7bO/N4yi4w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=axis.com; dmarc=pass action=none header.from=axis.com;
+ dkim=pass header.d=axis.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=BifvofnamtBMu9kajBOpUGBWMloHaIHY2GtKQ7zIehw=;
+ b=SXEHl1pFqRy4Sv7y+yyx3ifYCL3tvk/vSlNO9jk/6Q7kuInM183/xzY4xUvxS4hM79pGk8fFPmbrVOBkoUNmzyMepGpYD86KEwYFrhLrM4VnfHVf9Wsmy1lkWU+wflYeYCTkp3WijRis1zoARBgAFcXAM5Yn0HiEq4QKgxmwohs=
+Received: from DB5PR02MB10213.eurprd02.prod.outlook.com (2603:10a6:10:4a8::17)
+ by PR3PR02MB5977.eurprd02.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 18:56:04 +0000
+Received: from DB5PR02MB10213.eurprd02.prod.outlook.com
+ ([fe80::e5b6:b9a8:2a5d:e0cd]) by DB5PR02MB10213.eurprd02.prod.outlook.com
+ ([fe80::e5b6:b9a8:2a5d:e0cd%6]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 18:56:04 +0000
+From: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
+To: "richard.purdie@linuxfoundation.org" <richard.purdie@linuxfoundation.org>,
+	bitbake-devel <bitbake-devel@lists.openembedded.org>, openembedded-core
+	<openembedded-core@lists.openembedded.org>, openembedded-architecture
+	<openembedded-architecture@lists.openembedded.org>
+Subject: RE: [Openembedded-architecture] [bitbake-devel] Boolean values
+ changes merged
+Thread-Topic: [Openembedded-architecture] [bitbake-devel] Boolean values
+ changes merged
+Thread-Index: AQHdjI43Iu/jEwVLZ02Uatw44eZMkLdecGWQ
+Date: Tue, 15 Dec 2026 18:56:03 +0000
+Message-ID: <DB5PR02MB102135728D67DD4E4E1D7A1D8EF5F2@DB5PR02MB10213.eurprd02.prod.outlook.com>
+References: <18F1420D6258DCE6.537320@lists.openembedded.org>
+ <7fb2ec22cb5839f0ec82f8ba811537924f9890f3.camel@linuxfoundation.org>
+In-Reply-To: <7fb2ec22cb5839f0ec82f8ba811537924f9890f3.camel@linuxfoundation.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=axis.com;
+x-ms-traffictypediagnostic: DB5PR02MB10213:EE_|PR3PR02MB5977:EE_
+x-ms-publictraffictype: Email
+client-request-id: dd0f4885-62fb-4832-b0c3-60c2ab74f1fd
+request-id: affee435-aafb-4a6b-2103-08df5add119d
+x-ms-office365-filtering-correlation-id: affee435-aafb-4a6b-2103-08df5add119d
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|23010399003|376014|366016|22082099003|38070700021|18002099003|10067099003|261026140227099003|261026121527099003|261022075727099003|261022105027099003|261021121427099003|261028144727099003|261022115727099003|261102123227099003|261102130727099003|261009223027099003|10063799003|6133799003|4143699003|11063799006|56012099006;
+x-microsoft-antispam-message-info: +x8/fkt7XgmYcRHvoII5MK5/QDWrTF/tbJfBO2ROMxeml1XFcT5dWaHa5+NNWox6iwzkpIog3pbCrqMZMazjmzrAS3Ee1KFjks70elvjTnqLI+/zDItYU7Zbn+PUOS00l/Ci6bKA/epPza8Q+FzljszrN54bGxe2lKdRzRoCKLR/bzuHXnhhdrLbIGHkrAJqcEP1k0NI0pkS/VpOYUdlHH/GN+3v3DJS01uORO+3AoQwwAReY4zXhXbHREH7mzytb5DoJnY/BYBNOsPzBSc0zsw1US6ZJRnE3q4vFTeyEmGO3Ko5znLC1wNntCbCB0mv7eTFFYrNP6KMB7V1js8O1Y2dDjvOXbFI6Ccm3Qd2gNDcknMOyhIk0xAodt4XKpmrUU7hkX/EanwQv8e3LjHGW70Qog/+pZlQV6qqPJ4EpswNm5RgRiDIGsi/b9qo+UkQVcvQTCl6X35KkD6W8HpI5n7PjEQdHtxIH8fNccXqM9BhOSE4wKx9c0pFGa1uGQkzCSzx+V+gYkSCT1ZcAOKwmEAnNWlP8lGw9cYMbuAFS/2UtHlxtYDHVUAjQVkT+6BT7C0zVPeflvN3VaI5hbBavTs/9KQb1X3LaHBAHnlAAZIRmi9usvleiNaKkWBqc1uHyerbl2FmqPTYkuxbt/u3fA6TX/QiBRNrOmRGyVzkmyfCYlfYFVO0Z5KQVaLUU14+hkq6qHWNHYZUF7gmGC4nNd5FsfZ0zkjyDsYrGJZYZ2w=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(22082099003)(38070700021)(18002099003)(10067099003)(261026140227099003)(261026121527099003)(261022075727099003)(261022105027099003)(261021121427099003)(261028144727099003)(261022115727099003)(261102123227099003)(261102130727099003)(261009223027099003)(10063799003)(6133799003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?UndjQ1I1dWo2UEFjWG51MWIrZHBGcDVmcDM2WWRNSDhoNkZTU3dUU0lEbVhx?=
+ =?utf-8?B?TWJVUEtsV3lNaktMZ1lERFhKN1ZMa0lqcElnUWpEQjJ5RlBJREVBRldMcE1T?=
+ =?utf-8?B?YUdoWVhaM1F6L1k1KzROdkNUKzMvdExseWFvUFM0Q3lFMXAzMEFEQVIvaUhw?=
+ =?utf-8?B?NVRGeVc3WER0WmtVYnJkYXNRcGtsTDhXL0xHV09PQXBCOTJ6OVVlZjRFazYv?=
+ =?utf-8?B?a3FuMUlESWRnWUM5L2loVitvdkc2VjE3bVFYRmtlVFRCbGJua0VjL1Vab1Vv?=
+ =?utf-8?B?OWdaOCtiTjcwQWZWS21sa1FQYTBWSUwzM29IbXBDYURSbmFSbzdac3NZKzR6?=
+ =?utf-8?B?aW9udjN4TEFQcmp4K2gxOWZTb1luTHVjdzFQdzRKSmo2bm5WS096dDhFVUFM?=
+ =?utf-8?B?aFNWcGhqOVV5aFFaYTkyOUwxVHNpeXR0T1MvZlAwN2RRS1Q4Q2RkN1JVem13?=
+ =?utf-8?B?UWlncDh2RjRvVWlUN2xBdDhrZDFOdFlpeGJwYmlnbGgrSGduQW9Vdis0d0Fj?=
+ =?utf-8?B?YjVHWkZWZ3Y4NWxTUzdxRzdzcWhwL081ZmJLWExFYTJ5d3FFRWxVSVhKWTFE?=
+ =?utf-8?B?ZGQ4d0E1UXkvbWVkTG1CN2xta2lxSVRoR2VEQ0svSmI4UmFZU3NyMmtVQmNF?=
+ =?utf-8?B?YmNHc0pWMWViNFNQSVdyWWdGWFpzWnNtaFI5akFJcjBNUmdxVTlJL0ZjNnZL?=
+ =?utf-8?B?U1VIUllEYjNPQlFVOXdiUGduL0I3UHFwUk42Q2M4QTI0WEpnaGRNYUxZbnVN?=
+ =?utf-8?B?OVV0UDRFTjNvNmUwUUZ2WVJCMmZSRE1zbmRRL2RYK0E1UnJWaWd0ZGFEeVFO?=
+ =?utf-8?B?TG1FeERqdktSS1Foei9iZW50RmFFcFdNaGVvUlBVcnZBNjRnOGZxeHU0YnYx?=
+ =?utf-8?B?Z2lBcW5iRXpEcmpOL1RiczA0Q1ZESkVjZFllbFNtNk4rME5aV2YxQlZiOHp2?=
+ =?utf-8?B?MlAzUHZITWtzSGNmOEZuVWVLcDZnSlBpRmkwcHJlY2loeVhkWTBPMHFxcjJX?=
+ =?utf-8?B?UjQreU84VndON3FpWVNxMjMwZHpxWEI1VlVydHgySUNXQjBBczNwNWFjTkQ4?=
+ =?utf-8?B?N0RCQ3ljaEh2WUxOazZqK2kzZXV4MjdjTUVVakdCaEM5djJDdlJmTVJaZWRa?=
+ =?utf-8?B?TTRGYThGVk5xazAwTXI5RFJXMjNQM01VOGdtbTNleXVPZmxIYmE1RW53NVk1?=
+ =?utf-8?B?MGxlZDlTbjUwNnIvQ1B2ODlzV3Q2RldabGwzbVErZWZYZHBUNHFCMTNUMUxP?=
+ =?utf-8?B?c0FYbVNMd3J0b0VlZkFZZlNCQS9Qc2p2K1RaZms3dXFSMnN0eTZ6aEM1NWlK?=
+ =?utf-8?B?aGsvQzNybHFVK2poSjVVUzY0UXIzLzZISHBRa0tRd01Sc2ZkcXlLYXdXVjhP?=
+ =?utf-8?B?UzV6b1kxSmFubHZ5YnlvN2hEZFVYVklGdE5YQkZiYXM5bnQzOW53UzZqNVdl?=
+ =?utf-8?B?WDluTUZ4cTdRTGZQcm9xSmJJcFdsVnlnZmV0YkJrNUlGR1gyOGNxdHV0enFR?=
+ =?utf-8?B?U1FkQVlrRWJXeUpmRC9vNFdVeTBWODQzL2VFTDlTWWVoOVZzWDJab0NuM2Zo?=
+ =?utf-8?B?K2VlQTBoRjJVUmRYZW5oS1poNmpHTElveEFlV1NudE55eXFybmJ4Y2t6MmZO?=
+ =?utf-8?B?aWI5MXpyczExUGptMG1iK0ppYkVCdGhENHJDK3pPL2lhZmNFVmlaK2svR05i?=
+ =?utf-8?B?c2NwcnVVQVRmT3JuMFdUMWJmWHRKVksvVnYyMno0cmJMSENnT3NhYjlWS09F?=
+ =?utf-8?B?Q3Rsc3U0L2hOYjZzMzhZSHBwTUNCRHpOWXNOUjN0MlBMZXdZY2syTnljYTlY?=
+ =?utf-8?B?eFF5eEdWK1dtejFJRmY3QlkzOGJaVThkTHlDRy84N1Y0aFh1cTBlUVhPUHhK?=
+ =?utf-8?B?K0NSbm1iay9KaHdLNmNoRVJLRUN3K3hWaDI4TFE5c2RWWGo3eWM2em9qRUVE?=
+ =?utf-8?B?ck51MFY0S2R3UkJ2V3pmMWROckpzdUZQV29wVkF2d0NOOThYdkQxeU1pYnVv?=
+ =?utf-8?B?cXYzUklEVkwwMlJRMUZObjZBYWdUVWo4RG16RUJPWlBHTjhXNFNsUTVxS2NH?=
+ =?utf-8?B?UFZCNmlVOS9JQ2VTUDR4QXdmRGRqU2VHN29IRVRQZ2hNajFndktBRnNBcThE?=
+ =?utf-8?B?ME83RGplMHJBODlFWkFLazJUUHBCQXZSZnJJcjVtZmV1MXFocm1ET0FHKzRG?=
+ =?utf-8?B?L0oyVTlGdUdONDg2clFjMFNYa3hLVldWUHVBcWs5ZmZRK3lqRTlIeDBnL0Fa?=
+ =?utf-8?Q?tNVFniOibHUk1syK0mGR1opKN9pC/wi2tNjwKM6XXE=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-References: <20261211202218.2426106-1-pkj@axis.com> <CANNYZj8+DjBEyNMMwzhRGoj=pYxZKCqumsGPQJwNzRk_gO2CAQ@mail.gmail.com>
- <DB5PR02MB10213884B87E1098B96F8C0AFEF5F2@DB5PR02MB10213.eurprd02.prod.outlook.com>
- <CANNYZj_k9oREc2rEt9Lp2jM2S47pKH+3nqNw8noi9EkWwWfUaw@mail.gmail.com>
-In-Reply-To: <CANNYZj_k9oREc2rEt9Lp2jM2S47pKH+3nqNw8noi9EkWwWfUaw@mail.gmail.com>
-From: Joshua Watt <jpewhacker@gmail.com>
-Date: Tue, 15 Dec 2026 10:40:22 -0700
-X-Gm-Features: Aa3M54oFUuPeXbDih5UAjVrP5sSltm4h1uKqWiQL1jzJO9k94t7LR_3zSa8NCFE
-Message-ID: <CAJdd5GY7ZSLkhw23wC=rf__V7LzGLCpX12BHAU4iPB6_WL+S=Q@mail.gmail.com>
-Subject: Re: [bitbake-devel] [PATCH] hashserv: server: Avoid dereferencing
- None in get_unihash()
-To: Alexander Kanavin <alex.kanavin@gmail.com>
-Cc: Peter Kjellerstedt <peter.kjellerstedt@axis.com>, 
-	"bitbake-devel@lists.openembedded.org" <bitbake-devel@lists.openembedded.org>
-Content-Type: multipart/alternative; boundary="000000000000caf64d0662afa7e9"
+X-OriginatorOrg: axis.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DB5PR02MB10213.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: affee435-aafb-4a6b-2103-08df5add119d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 18:56:03.9559
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 78703d3c-b907-432f-b066-88f7af9ca3af
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: eaAdPlUVbvoIrdu1iolWVO1ZgPPuSBX/Lu5V8YzrkZvGIigNWDE8KZQrYRxuX89N
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PR3PR02MB5977
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Tue, 15 Dec 2026 17:40:42 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20586
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Tue, 15 Dec 2026 18:56:12 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20587
 
---000000000000caf64d0662afa7e9
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-This looks correct, thanks.
-
-And yes, a test to exercise the particular path would be appreciated.
-
-On Tue, Dec 15, 2026 at 10:38=E2=80=AFAM Alexander Kanavin <alex.kanavin@gm=
-ail.com>
-wrote:
-
-> Right, I think this is fine then.
->
-> Joshua, do you have any comment? Are we missing a test for this situation=
-?
->
-> Alex
->
-> On Tue, 15 Dec 2026 at 13:57, Peter Kjellerstedt <
-> peter.kjellerstedt@axis.com> wrote:
->
->> I do not believe it should complain and quit when this happens, quite th=
-e
->> opposite. A corresponding test happens a couple of lines above (line 408=
-),
->> except there the test for if d is Null is inside the update_unified()
->> function, so the get_unihash() function is already expected to return
->> Null when a hash cannot be found.
->>
->>
->>
->> I have not seen it myself. It was a colleague who reported it. From his
->> report (translated from Swedish by Copilot):
->>
->>
->>
->> If the upstream server doesn=E2=80=99t recognize the task hash, it retur=
-ns  None ,
->> and the server crashes with  TypeError: 'NoneType' object is not
->> subscriptable. The caller (update_unified(d)) already handles  None.
->>
->>
->>
->> Consequence: The exception is caught in  asyncrpc/serv.py  (
->> _client_handler), which closes the entire client connection. BitBake
->> then warns with =E2=80=9CError contacting Hash Equivalence Server,=E2=80=
-=9D and the whole
->> batch
->>
->> falls back to  unihash =3D taskhash. The build completes, but hash
->> equivalence is lost for those tasks. The miss is also not saved locally,=
- so
->> the same hash can crash the server again next time.
->>
->>
->>
->> It is seen with BB_HASHSERVE =3D "auto" and BB_HASHSERVE_UPSTREAM set (w=
-e
->> use wss://=E2=80=A6).
->>
->>
->>
->> I have seen it once in our cooker-daemon log so far, so it does not seem
->> to be common.
->>
->>
->>
->> To me, it just seemed obvious that this path should handle a Null return
->> from get_taskhash() the same way the other paths that call it do.
->>
->>
->>
->> //Peter
->>
->>
->>
->> *From:* Alexander Kanavin <alex.kanavin@gmail.com>
->> *Sent:* den 14 december 2026 19:18
->> *To:* Peter Kjellerstedt <peter.kjellerstedt@axis.com>
->> *Cc:* bitbake-devel@lists.openembedded.org
->> *Subject:* Re: [bitbake-devel] [PATCH] hashserv: server: Avoid
->> dereferencing None in get_unihash()
->>
->>
->>
->> On Fri, 11 Dec 2026 at 21:22, Peter Kjellerstedt via bitbake-devel
->> <peter.kjellerstedt=3Daxis.com@lists.openembedded.org> wrote:
->>
->> self.upstream_client.get_taskhash() can return None, which trigges a
->> `TypeError: 'NoneType' object is not subscriptable` error when trying to
->> access d["method"].
->> --- a/lib/hashserv/server.py
->> +++ b/lib/hashserv/server.py
->> @@ -413,7 +413,8 @@ class ServerClient(bb.asyncrpc.AsyncServerConnection=
-):
->>                  d =3D {k: row[k] for k in row.keys()}
->>              elif self.upstream_client is not None:
->>                  d =3D await self.upstream_client.get_taskhash(method,
->> taskhash)
->> -                await self.insert_unihash(d["method"], d["taskhash"],
->> d["unihash"])
->> +                if d is not None:
->> +                    await self.insert_unihash(d["method"],
->> d["taskhash"], d["unihash"])
->>
->>
->>
->> It wasn't clear to anyone in the patch review if this change is going to
->> hide a real issue inside get_taskhash(). Why and when is it returning No=
-ne?
->> Should the server complain loudly and quit when it happens (but with a
->> better error than the one you are getting)?
->>
->>
->>
->> Alex
->>
->
-
---000000000000caf64d0662afa7e9
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">This looks correct, thanks.<div><br></div><div>And yes, a =
-test to exercise the particular path would be appreciated.</div></div><br><=
-div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"g=
-mail_attr">On Tue, Dec 15, 2026 at 10:38=E2=80=AFAM Alexander Kanavin &lt;<=
-a href=3D"mailto:alex.kanavin@gmail.com">alex.kanavin@gmail.com</a>&gt; wro=
-te:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px =
-0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"=
-ltr"><div>Right, I think this is fine then.=C2=A0</div><div><br></div><div>=
-Joshua, do you have any comment? Are we missing a test for this situation?<=
-/div><div><br></div><div>Alex</div></div><br><div class=3D"gmail_quote"><di=
-v dir=3D"ltr" class=3D"gmail_attr">On Tue, 15 Dec 2026 at 13:57, Peter Kjel=
-lerstedt &lt;<a href=3D"mailto:peter.kjellerstedt@axis.com" target=3D"_blan=
-k">peter.kjellerstedt@axis.com</a>&gt; wrote:<br></div><blockquote class=3D=
-"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(2=
-04,204,204);padding-left:1ex"><div>
-
-
-
-
-
-<div lang=3D"SV">
-<div>
-<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11pt;font-fa=
-mily:Calibri,sans-serif;color:rgb(148,54,52)">I do not believe it should co=
-mplain and quit when this happens, quite the opposite. A corresponding test=
- happens a couple
- of lines above (line 408), except there the test for </span><span lang=3D"=
-EN-US" style=3D"font-size:11pt;font-family:Consolas;color:rgb(148,54,52)">i=
-f d is Null</span><span lang=3D"EN-US" style=3D"font-size:11pt;font-family:=
-Calibri,sans-serif;color:rgb(148,54,52)">
- is inside the </span><span lang=3D"EN-US" style=3D"font-size:11pt;font-fam=
-ily:Consolas;color:rgb(148,54,52)">update_unified()</span><span lang=3D"EN-=
-US" style=3D"font-size:11pt;font-family:Calibri,sans-serif;color:rgb(148,54=
-,52)">
- function, so the get_unihash() function is already expected to return </sp=
-an><span lang=3D"EN-US" style=3D"font-size:11pt;font-family:Consolas;color:=
-rgb(148,54,52)">Null</span><span lang=3D"EN-US" style=3D"font-size:11pt;fon=
-t-family:Calibri,sans-serif;color:rgb(148,54,52)">
- when a hash cannot be found.<u></u><u></u></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11pt;font-fa=
-mily:Calibri,sans-serif;color:rgb(148,54,52)"><u></u>=C2=A0<u></u></span></=
-p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11pt;font-fa=
-mily:Calibri,sans-serif;color:rgb(148,54,52)">I have not seen it myself. It=
- was a colleague who reported it. From his report (translated from Swedish =
-by Copilot):<u></u><u></u></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11pt;font-fa=
-mily:Calibri,sans-serif;color:rgb(148,54,52)"><u></u>=C2=A0<u></u></span></=
-p>
-<p class=3D"MsoNormal" style=3D"margin-left:65.2pt"><span lang=3D"EN-US" st=
-yle=3D"font-size:11pt;font-family:Calibri,sans-serif;color:rgb(148,54,52)">=
-If the upstream server doesn=E2=80=99t recognize the task hash, it returns =
-=C2=A0</span><span lang=3D"EN-US" style=3D"font-size:11pt;font-family:Conso=
-las;color:rgb(148,54,52)">None</span><span lang=3D"EN-US" style=3D"font-siz=
-e:11pt;font-family:Calibri,sans-serif;color:rgb(148,54,52)">=C2=A0,
- and the server crashes with =C2=A0</span><span lang=3D"EN-US" style=3D"fon=
-t-size:11pt;font-family:Consolas;color:rgb(148,54,52)">TypeError: &#39;None=
-Type&#39; object is not subscriptable</span><span lang=3D"EN-US" style=3D"f=
-ont-size:11pt;font-family:Calibri,sans-serif;color:rgb(148,54,52)">.
- The caller (</span><span lang=3D"EN-US" style=3D"font-size:11pt;font-famil=
-y:Consolas;color:rgb(148,54,52)">update_unified(d)</span><span lang=3D"EN-U=
-S" style=3D"font-size:11pt;font-family:Calibri,sans-serif;color:rgb(148,54,=
-52)">)
- already handles =C2=A0</span><span lang=3D"EN-US" style=3D"font-size:11pt;=
-font-family:Consolas;color:rgb(148,54,52)">None</span><span lang=3D"EN-US" =
-style=3D"font-size:11pt;font-family:Calibri,sans-serif;color:rgb(148,54,52)=
-">.<u></u><u></u></span></p>
-<p class=3D"MsoNormal" style=3D"margin-left:65.2pt"><span lang=3D"EN-US" st=
-yle=3D"font-size:11pt;font-family:Calibri,sans-serif;color:rgb(148,54,52)">=
-<u></u>=C2=A0<u></u></span></p>
-<p class=3D"MsoNormal" style=3D"margin-left:65.2pt"><span lang=3D"EN-US" st=
-yle=3D"font-size:11pt;font-family:Calibri,sans-serif;color:rgb(148,54,52)">=
-Consequence: The exception is caught in =C2=A0</span><span lang=3D"EN-US" s=
-tyle=3D"font-size:11pt;font-family:Consolas;color:rgb(148,54,52)">asyncrpc/=
-serv.py</span><span lang=3D"EN-US" style=3D"font-size:11pt;font-family:Cali=
-bri,sans-serif;color:rgb(148,54,52)">=C2=A0
- (</span><span lang=3D"EN-US" style=3D"font-size:11pt;font-family:Consolas;=
-color:rgb(148,54,52)">_client_handler</span><span lang=3D"EN-US" style=3D"f=
-ont-size:11pt;font-family:Calibri,sans-serif;color:rgb(148,54,52)">),
- which closes the entire client connection. BitBake then warns with =E2=80=
-=9CError contacting Hash Equivalence Server,=E2=80=9D and the whole batch<u=
-></u><u></u></span></p>
-<p class=3D"MsoNormal" style=3D"margin-left:65.2pt"><span lang=3D"EN-US" st=
-yle=3D"font-size:11pt;font-family:Calibri,sans-serif;color:rgb(148,54,52)">=
-falls back to =C2=A0</span><span lang=3D"EN-US" style=3D"font-size:11pt;fon=
-t-family:Consolas;color:rgb(148,54,52)">unihash
- =3D taskhash</span><span lang=3D"EN-US" style=3D"font-size:11pt;font-famil=
-y:Calibri,sans-serif;color:rgb(148,54,52)">. The build completes, but hash =
-equivalence is lost for those tasks. The miss is also not saved locally, so=
- the same hash
- can crash the server again next time. <u></u><u></u></span></p>
-<p class=3D"MsoNormal" style=3D"margin-left:65.2pt"><span lang=3D"EN-US" st=
-yle=3D"font-size:11pt;font-family:Calibri,sans-serif;color:rgb(148,54,52)">=
-<u></u>=C2=A0<u></u></span></p>
-<p class=3D"MsoNormal" style=3D"margin-left:65.2pt"><span lang=3D"EN-US" st=
-yle=3D"font-size:11pt;font-family:Calibri,sans-serif;color:rgb(148,54,52)">=
-It is seen with
-</span><span lang=3D"EN-US" style=3D"font-size:11pt;font-family:Consolas;co=
-lor:rgb(148,54,52)">BB_HASHSERVE =3D &quot;auto&quot;</span><span lang=3D"E=
-N-US" style=3D"font-size:11pt;font-family:Calibri,sans-serif;color:rgb(148,=
-54,52)">
- and </span><span lang=3D"EN-US" style=3D"font-size:11pt;font-family:Consol=
-as;color:rgb(148,54,52)">BB_HASHSERVE_UPSTREAM</span><span lang=3D"EN-US" s=
-tyle=3D"font-size:11pt;font-family:Calibri,sans-serif;color:rgb(148,54,52)"=
->
- set (we use wss://=E2=80=A6).<u></u><u></u></span></p>
-<p class=3D"MsoNormal" style=3D"margin-left:65.2pt"><span lang=3D"EN-US" st=
-yle=3D"font-size:11pt;font-family:Calibri,sans-serif;color:rgb(148,54,52)">=
-<u></u>=C2=A0<u></u></span></p>
-<p class=3D"MsoNormal" style=3D"margin-left:65.2pt"><span lang=3D"EN-US" st=
-yle=3D"font-size:11pt;font-family:Calibri,sans-serif;color:rgb(148,54,52)">=
-I have seen it once in our cooker-daemon log so far, so it does not seem to=
- be common.<u></u><u></u></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11pt;font-fa=
-mily:Calibri,sans-serif;color:rgb(148,54,52)"><u></u>=C2=A0<u></u></span></=
-p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11pt;font-fa=
-mily:Calibri,sans-serif;color:rgb(148,54,52)">To me, it just seemed obvious=
- that this path should handle a Null return from
-</span><span lang=3D"EN-US" style=3D"font-size:11pt;font-family:Consolas;co=
-lor:rgb(148,54,52)">get_taskhash()</span><span lang=3D"EN-US" style=3D"font=
--size:11pt;font-family:Calibri,sans-serif;color:rgb(148,54,52)"> the
- same way the other paths that call it do.<u></u><u></u></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11pt;font-fa=
-mily:Calibri,sans-serif;color:rgb(148,54,52)"><u></u>=C2=A0<u></u></span></=
-p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11pt;font-fa=
-mily:Calibri,sans-serif;color:rgb(148,54,52)">//Peter<u></u><u></u></span><=
-/p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11pt;font-fa=
-mily:Calibri,sans-serif;color:rgb(148,54,52)"><u></u>=C2=A0<u></u></span></=
-p>
-<div style=3D"border-width:medium medium medium 1.5pt;border-style:none non=
-e none solid;border-color:currentcolor currentcolor currentcolor blue;paddi=
-ng:0cm 0cm 0cm 4pt">
-<div>
-<div style=3D"border-width:1pt medium medium;border-style:solid none none;b=
-order-color:rgb(225,225,225) currentcolor currentcolor;padding:3pt 0cm 0cm"=
->
-<p class=3D"MsoNormal"><b><span lang=3D"EN-US" style=3D"font-size:11pt;font=
--family:Calibri,sans-serif">From:</span></b><span lang=3D"EN-US" style=3D"f=
-ont-size:11pt;font-family:Calibri,sans-serif"> Alexander Kanavin &lt;<a hre=
-f=3D"mailto:alex.kanavin@gmail.com" target=3D"_blank">alex.kanavin@gmail.co=
-m</a>&gt;
-<br>
-<b>Sent:</b> den 14 december 2026 19:18<br>
-<b>To:</b> Peter Kjellerstedt &lt;<a href=3D"mailto:peter.kjellerstedt@axis=
-.com" target=3D"_blank">peter.kjellerstedt@axis.com</a>&gt;<br>
-<b>Cc:</b> <a href=3D"mailto:bitbake-devel@lists.openembedded.org" target=
-=3D"_blank">bitbake-devel@lists.openembedded.org</a><br>
-<b>Subject:</b> Re: [bitbake-devel] [PATCH] hashserv: server: Avoid derefer=
-encing None in get_unihash()<u></u><u></u></span></p>
-</div>
-</div>
-<p class=3D"MsoNormal"><u></u>=C2=A0<u></u></p>
-<p class=3D"MsoNormal">On Fri, 11 Dec 2026 at 21:22, Peter Kjellerstedt via=
- bitbake-devel &lt;peter.kjellerstedt=3D<a href=3D"mailto:axis.com@lists.op=
-enembedded.org" target=3D"_blank">axis.com@lists.openembedded.org</a>&gt; w=
-rote:<u></u><u></u></p>
-<blockquote style=3D"border-width:medium medium medium 1pt;border-style:non=
-e none none solid;border-color:currentcolor currentcolor currentcolor rgb(2=
-04,204,204);padding:0cm 0cm 0cm 6pt;margin-left:4.8pt;margin-right:0cm">
-<p class=3D"MsoNormal">self.upstream_client.get_taskhash() can return None,=
- which trigges a<br>
-`TypeError: &#39;NoneType&#39; object is not subscriptable` error when tryi=
-ng to<br>
-access d[&quot;method&quot;].<br>
---- a/lib/hashserv/server.py<br>
-+++ b/lib/hashserv/server.py<br>
-@@ -413,7 +413,8 @@ class ServerClient(bb.asyncrpc.AsyncServerConnection):<=
-br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0d =3D {k: row=
-[k] for k in row.keys()}<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0elif self.upstream_client i=
-s not None:<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0d =3D await s=
-elf.upstream_client.get_taskhash(method, taskhash)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 await self.insert_=
-unihash(d[&quot;method&quot;], d[&quot;taskhash&quot;], d[&quot;unihash&quo=
-t;])<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if d is not None:<=
-br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 awai=
-t self.insert_unihash(d[&quot;method&quot;], d[&quot;taskhash&quot;], d[&qu=
-ot;unihash&quot;])<u></u><u></u></p>
-</blockquote>
-<p class=3D"MsoNormal"><u></u>=C2=A0<u></u></p>
-<p class=3D"MsoNormal">It wasn&#39;t clear to anyone in the patch review if=
- this change is going to hide a real issue inside get_taskhash(). Why and w=
-hen is it returning None? Should the server complain loudly and quit when i=
-t happens (but with a better error than
- the one you are getting)?<u></u><u></u></p>
-<p class=3D"MsoNormal"><u></u>=C2=A0<u></u></p>
-<p class=3D"MsoNormal">Alex=C2=A0<u></u><u></u></p>
-</div>
-</div>
-</div>
-
-</div></blockquote></div>
-</blockquote></div>
-
---000000000000caf64d0662afa7e9--
+PiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiBGcm9tOiBSaWNoYXJkIFB1cmRpZSB2aWEg
+b3BlbmVtYmVkZGVkLWFyY2hpdGVjdHVyZSA8cmljaGFyZC5wdXJkaWU9bGludXhmb3VuZGF0aW9u
+Lm9yZ0BsaXN0cy5vcGVuZW1iZWRkZWQub3JnPg0KPiBTZW50OiBkZW4gMTUgZGVjZW1iZXIgMjAy
+NiAxMzoxNw0KPiBUbzogYml0YmFrZS1kZXZlbCA8Yml0YmFrZS1kZXZlbEBsaXN0cy5vcGVuZW1i
+ZWRkZWQub3JnPjsgb3BlbmVtYmVkZGVkLWNvcmUgPG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9w
+ZW5lbWJlZGRlZC5vcmc+OyBvcGVuZW1iZWRkZWQtYXJjaGl0ZWN0dXJlIDxvcGVuZW1iZWRkZWQt
+YXJjaGl0ZWN0dXJlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+DQo+IFN1YmplY3Q6IFJlOiBbT3Bl
+bmVtYmVkZGVkLWFyY2hpdGVjdHVyZV0gW2JpdGJha2UtZGV2ZWxdIEJvb2xlYW4gdmFsdWVzIGNo
+YW5nZXMgbWVyZ2VkDQo+IA0KPiBPbiBNb24sIDIwMjYtMTItMTQgYXQgMjM6MTkgKzAwMDAsIFJp
+Y2hhcmQgUHVyZGllIHZpYSBiaXRiYWtlLWRldmVsIHdyb3RlOg0KPiA+IEkganVzdCB3YW50ZWQg
+dG8gbGV0IHBlb3BsZSBrbm93LCBJIG1lcmdlZCB0aGUgYm9vbGVhbiB0eXBlIHN1cHBvcnQNCj4g
+PiBpbnRvIGJpdGJha2UgYW5kIHVwZGF0ZWQgT0UtQ29yZSB0byB1c2UgYm9vbGVhbiB2YWx1ZXMg
+aW4gbWFueSBwbGFjZXMuDQo+ID4NCj4gPiBJdCBoYXMgYmVlbiB1bmRlciBkaXNjdXNzaW9uIGZv
+ciBhIHdoaWxlLCB0aGluZ3MgZmVsdCByZWFkeS4gSSB3YW50ZWQNCj4gPiB0byBkbyBpdCBub3cs
+IGJlZm9yZSB3ZSBnZXQgYW55IGNsb3NlciB0byB0aGUgaG9saWRheXMsIHJhdGhlciB0aGFuDQo+
+ID4gd2FpdCBhbmQgdGhlbiBoYXZlIHRvIGRlZmVyIHVudGlsIEphbnVhcnkuDQo+ID4NCj4gPiBJ
+IGFsc28gd2FudGVkIHRvIGtlZXAgaXQgY2xvc2UgdG8gdGhlIGxheWVyIGNoYW5nZXMsIHdlIG1h
+eSBhcyB3ZWxsDQo+ID4gbWlncmF0ZSB0aGVzZSB0aGluZ3MgdG9nZXRoZXIuDQo+ID4NCj4gPiBU
+aGUgYmlnZ2VzdCBpbXBhY3QgaXMgb24gdGFzayBmbGFncyBsaWtlIG5vc3RhbXAgYW5kIG5vZXhl
+Yy4gSG9wZWZ1bGx5DQo+ID4gdGhpbmdzIHNob3VsZG4ndCBiZSB0b28gaGFyZCB0byBjb252ZXJ0
+IGFuZCBjb3JlIGhhZCB0aGUgc2lnbmlmaWNhbnQNCj4gPiBzaGFyZSBvZiByZWZlcmVuY2VzLiBJ
+IGRpZCBzZW5kIG1pZ3JhdGlvbiBwYXRjaGVzIGZvciBtZXRhLW9wZW5lbWJlZGRlZA0KPiA+IGFu
+ZCBtZXRhLXZpcnR1YWxpemF0aW9uIHNpbmNlIEkgaGFkIHRoZW0gZnJvbSB0ZXN0aW5nLg0KPiAN
+Cj4gSSBoYXZlIGEgZmV3IGV4dHJhIGNoYW5nZXMgSSB0aGluayB3ZSBuZWVkIHRvIG1ha2UsIHBy
+b2JhYmx5DQo+IEVYQ0xVREVfRlJPTV9XT1JMRCB3aWxsIGhhdmUgdGhlIG1vc3QgaW1wYWN0IGJ1
+dCBJIHRoaW5rIHdlIHNob3VsZCBhbHNvDQo+IGdldCBpdCBkb25lIG5vdy4gSSdsbCBzZW5kIHRo
+ZXNlIHNob3J0bHkuDQo+IA0KPiBJIHdhcyB3YXMgYXNrZWQgZm9yIGFuZCBhZ3JlZSBhIGxpc3Qg
+b2YgdGhlIGNoYW5nZWQgdmFyaWFibGVzIHdvdWxkIGJlDQo+IHVzZWZ1bC4gQXMgdGhpbmdzIHN0
+YW5kLCBJIGhhdmUgY2hhbmdlZCBvciBwbGFuIHRvIGNoYW5nZToNCj4gDQo+IEJpdEJha2UNCj4g
+DQo+IEJCX0dFTkVSQVRFX01JUlJPUl9UQVJCQUxMUywgQkJfR0VORVJBVEVfU0hBTExPV19UQVJC
+QUxMUw0KPiBCQl9MT0dfSE9TVF9TVEFUX09OX0ZBSUxVUkUsIEJCX0xPR19IT1NUX1NUQVRfT05f
+SU5URVJWQUwNCj4gRVhDTFVERV9GUk9NX1dPUkxEDQo+IA0KPiBCaXRCYWtlIEZsYWdzDQo+IA0K
+PiBbbm9leGVjXSwgW25vc3RhbXBdLCBbZmFrZXJvb3RdLCBbbWFudWFsZmFrZXJvb3RdLCBbbmV0
+d29ya10sDQo+IFtzZWxmc3RhbXBdLCBbcXVpZXRlcnJvcnNdDQo+IFtmdW5jXSwgW3B5dGhvbl0s
+IFt0YXNrXSwgW2V4cG9ydF0sIFt1bmV4cG9ydF0NCj4gDQo+IE9FLUNvcmU6IGJ1aWxkIGJlaGF2
+aW91cg0KPiANCj4gQ0NBQ0hFX0RJU0FCTEUsIENMRUFOQlJPS0VOLCBERUJVR19CVUlMRA0KPiBJ
+TkhJQklUX0RFRkFVTFRfREVQUywgSU5ISUJJVF9QQUNLQUdFX0RFQlVHX1NQTElULA0KPiBJTkhJ
+QklUX1NZU1JPT1RfU1RSSVANCj4gU1NUQVRFX1NLSVBfQ1JFQVRJT04sIFNTVEFURV9WRVJJRllf
+U0lHDQo+IExJQ0VOU0VfQ1JFQVRFX1BBQ0tBR0UsIE5QTV9JTlNUQUxMX0RFViwgU0JPTV9DVkVf
+Q0hFQ0tfU0hPV19XQVJOSU5HUw0KPiBVUFNUUkVBTV9DSEVDS19DT01NSVRTLCBVUFNUUkVBTV9W
+RVJTSU9OX1VOS05PV04NCj4gDQo+IE9FLUNvcmU6IGZlYXR1cmVzDQo+IA0KPiBHSV9EQVRBX0VO
+QUJMRUQsIEdJRE9DR0VOX0VOQUJMRUQsIEdUS0RPQ19FTkFCTEVELCBFWEVXUkFQUEVSX0VOQUJM
+RUQsDQo+IEVOQUJMRV9XSURFQywgS0NPTkZJR19DT05GSUdfRU5BQkxFX01FTlVDT05GSUcsDQo+
+IE9WRVJMQVlGU19FVENfQ1JFQVRFX01PVU5UX0RJUlMsIE9WRVJMQVlGU19FVENfRVhQT1NFX0xP
+V0VSLA0KPiBPVkVSTEFZRlNfRVRDX1VTRV9PUklHX0lOSVRfTkFNRQ0KPiANCj4gT0UtQ29yZTog
+a2VybmVsLCBVLUJvb3QgYW5kIEZJVA0KPiANCj4gS0VSTkVMX0RFQlVHLCBLRVJORUxfRFRCVkVO
+RE9SRUQsIElOSVRSQU1GU19JTUFHRV9CVU5ETEUNCj4gVUJPT1RfU0lHTl9FTkFCTEUsIFVCT09U
+X0lOSVRJQUxfRU5WX0JJTkFSWSwNCj4gVUJPT1RfSU5JVElBTF9FTlZfQklOQVJZX1JFRFVORCwg
+RklUX0tFUk5FTF9TSUdOX0VOQUJMRSwNCj4gRklUX1NJR05fSU5ESVZJRFVBTA0KPiANCj4gT0Ut
+Q29yZTogdGVzdGluZw0KPiANCj4gVEVTVElNQUdFX0FVVE8sIFFFTVVfVVNFX0tWTSwgUFRFU1Rf
+RVhQRUNUX0ZBSUxVUkUNCj4gDQo+IA0KPiBhbmQgc2luY2Ugd2UgbGl2ZSBpbiB0aGlzIGJyYXZl
+IG5ldyBBSSB3b3JsZCwgQ2xhdWRlIHN1Z2dlc3RzIHRoZQ0KPiBmb2xsb3dpbmcgdG8gZmluZCBw
+b3RlbnRpYWwgcmVmZXJlbmNlcyB0aGF0IG5lZWQgZml4aW5nIQ0KPiANCj4gVkFSUz0nQkJfR0VO
+RVJBVEVfTUlSUk9SX1RBUkJBTExTfEJCX0dFTkVSQVRFX1NIQUxMT1dfVEFSQkFMTFN8QkJfTE9H
+X0hPU1RfU1RBVF9PTl9GQUlMVVJFfEJCX0xPR19IT1NUX1NUQVRfT05fSU5URVJWQUx8Q0NBQ0hF
+X0RJU0FCTEV8Q0xFQU5CUk9LRU58REVCVUdfQlVJTER8RU5BQkxFX1dJREVDfEVYQ0xVREVfRlJP
+TV9XT1JMRHxFWEVXUkFQUEVSX0VOQUJMRUR8RklUX0tFUk5FTF9TSUdOX0VOQUJMRXxGSVRfU0lH
+Tl9JTkRJVklEVUFMfEdJRE9DR0VOX0VOQUJMRUR8R0lfREFUQV9FTkFCTEVEfEdUS0RPQ19FTkFC
+TEVEfElOSElCSVRfREVGQVVMVF9ERVBTfElOSElCSVRfUEFDS0FHRV9ERUJVR19TUExJVHxJTkhJ
+QklUX1NZU1JPT1RfU1RSSVB8SU5JVFJBTUZTX0lNQUdFX0JVTkRMRXxLQ09ORklHX0NPTkZJR19F
+TkFCTEVfTUVOVUNPTkZJR3xLRVJORUxfREVCVUd8S0VSTkVMX0RUQlZFTkRPUkVEfExJQ0VOU0Vf
+Q1JFQVRFX1BBQ0tBR0V8TlBNX0lOU1RBTExfREVWfE9WRVJMQVlGU19FVENfQ1JFQVRFX01PVU5U
+X0RJUlN8T1ZFUkxBWUZTX0VUQ19FWFBPU0VfTE9XRVJ8T1ZFUkxBWUZTX0VUQ19VU0VfT1JJR19J
+TklUX05BTUV8UFRFU1RfRVhQRUNUX0ZBSUxVUkV8UUVNVV9VU0VfS1ZNfFNCT01fQ1ZFX0NIRUNL
+X1NIT1dfV0FSTklOR1N8U1NUQVRFX1NLSVBfQ1JFQVRJT058U1NUQVRFX1ZFUklGWV9TSUd8VEVT
+VElNQUdFX0FVVE98VUJPT1RfSU5JVElBTF9FTlZfQklOQVJZfFVCT09UX0lOSVRJQUxfRU5WX0JJ
+TkFSWV9SRURVTkR8VUJPT1RfU0lHTl9FTkFCTEV8VVBTVFJFQU1fQ0hFQ0tfQ09NTUlUU3xVUFNU
+UkVBTV9WRVJTSU9OX1VOS05PV04nDQo+IEZMQUdTPSdub2V4ZWN8bm9zdGFtcHxmYWtlcm9vdHxt
+YW51YWxmYWtlcm9vdHxuZXR3b3JrfHNlbGZzdGFtcHxxdWlldGVycm9yc3xmdW5jfHB5dGhvbnx0
+YXNrfGV4cG9ydHx1bmV4cG9ydHxub2RlcHJyZWNzJw0KPiBJTkM9Ii0taW5jbHVkZT0qLmJiIC0t
+aW5jbHVkZT0qLmJiYXBwZW5kIC0taW5jbHVkZT0qLmJiY2xhc3MgLS1pbmNsdWRlPSouaW5jIC0t
+aW5jbHVkZT0qLmNvbmYgLS1pbmNsdWRlPSoucHkgLS1pbmNsdWRlPSouc2giDQo+IHsNCj4gICBn
+cmVwIC1ybndFICIkVkFSUyIgJElOQyAuDQo+ICAgZ3JlcCAtcm5FICJcWygkRkxBR1MpXF18VmFy
+RmxhZ1woW14pXSpbJ1wiXSgkRkxBR1MpWydcIl18QVJDSElWRVJfTU9ERVxbKGRpZmZ8ZHVtcGRh
+dGF8cmVjaXBlKVxdIiAkSU5DIC4gfCBncmVwIC12ICdQQUNLQUdFQ09ORklHXFsnDQo+IH0gfCBp
+ZiBbIC1uICIkQUxMIiBdOyB0aGVuIGNhdDsgZWxzZSBncmVwIC12RSAiWzo9XVxzKihUcnVlfEZh
+bHNlKVxzKiR8Z2V0Qm9vbHwsIChUcnVlfEZhbHNlKVwpfF5cUys6XHMqIyI7IGZpDQo+IA0KPiAN
+Cj4gQ2hlZXJzLA0KPiANCj4gUmljaGFyZA0KDQpJdCB3b3VsZCBiZSBhcHByZWNpYXRlZCBpZiB0
+aGUgYWJvdmUgc2NyaXB0IHdhcyBhdmFpbGFibGUgaW4gdGhlIA0Kb3BlbmVtYmVkZGVkLWNvcmUg
+cmVwb3NpdG9yeSwgZS5nLiwgYXMgDQpgc2NyaXB0cy9jb250cmliL2lkZW50aWZ5LWJvb2xlYW4t
+dmFyaWFibGVzLnNoYCBhbmQga2VwdCB1cC10by1kYXRlIA0Kd2l0aCB0aGUgdmFyaWFibGVzIGFz
+IHRoZXkgYXJlIG1pZ3JhdGVkLiBCZWNhdXNlIGl0IGlzIGhhcmQgdG8ga2VlcCANCnVwIHdpdGgg
+d2hhdCB2YXJpYWJsZXMgaGF2ZSBiZWVuIHVwZGF0ZWQuLi4gRS5nLiwgSSByYW4gdGhlIGFib3Zl
+IA0KYW5kIHN0YXJ0ZWQgdG8gdXBkYXRlIHNvbWUgb2YgdGhlIHZhcmlhYmxlcyBpbiBvdXIgbGF5
+ZXJzLCBvbmx5IHRvIA0KcmVhbGl6ZSB0aGF0IHRoZXkgaGFkIGluIGZhY3Qgbm90IGJlZW4gdXBk
+YXRlZCB5ZXQgb24gbWFzdGVyLCBvbmx5IA0Kb24gbWFzdGVyLW5leHQuDQoNCi8vUGV0ZXINCg0K
