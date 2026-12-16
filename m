@@ -1,88 +1,160 @@
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8827.1797422306611664476
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.9224.1797423398817978613
  for <bitbake-devel@lists.openembedded.org>;
- Wed, 16 Dec 2026 03:58:27 -0800
+ Wed, 16 Dec 2026 04:16:39 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=do0Opxge;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.41, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so18804935e9.1
-        for <bitbake-devel@lists.openembedded.org>; Wed, 16 Dec 2026 03:58:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797422305; x=1798027105; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=kguO3Yykk0DJdhZlGxs9rwmseuJoL9UMgIgbVhvJkMg=;
-        b=do0OpxgeKPmYmD3Fo4rJGzarMYGBNfOzRtctDTbcMDT9PX8KsF8ESYeUiMQel7KAqi
-         obGG6ip2cuqT9Ht4DW+5PO7mDNW+KVESlf5jgCUWIYc2D3n0F2kLLHZhL/D+78bCdpWY
-         6Uf2G+v/BeB8cGMTM8gt9X7mOD91bh6q/pIFE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797422305; x=1798027105;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=kguO3Yykk0DJdhZlGxs9rwmseuJoL9UMgIgbVhvJkMg=;
-        b=qCDpKRAZgdMAIWGzugwp8C3UiIw7DV6+GY6SLbFNg4E00LxrHWYmFk/ePyngTmrOwI
-         Mytgl6NQBYulZsjm3wASqxN3mNMVAPQo6zR+QYsakZEQU6no+NCwpnRQT5dNNvfknYlB
-         +mGP58DPGsZV7LxWyeJn21qFUsYgG5TGiXCg6AJ+KQe5LsV47ybWkQ4FZ2/2cgTh717Y
-         da5Fqb/PpZDEZ9IFs/nLSTJWb1fXgxwCQSYHhIMEhSb5890mGuSFmHhRmsYaLvdauKSc
-         97SCvtjex2YJzr2MpQ4FoszWhHqOsAXvNqhZ1DwUonjIOQqYl0A6pqhBLPNDXJhLrcPt
-         7y/A==
-X-Gm-Message-State: AB4q+uGw2JQqao2I1iHA42UKMvecjgKgoKylQfmG3SdyYFCinRvYNVUa
-	/wCra8zEziCp/jKYWTM/7zW62dOCvW7c2Hoi3Zz/a8+dWzDbvHNY4GOF8f4CxPgXsTAvtyqfCTi
-	vxKAOVys=
-X-Gm-Gg: AZFdTZdChpNJVkouPa38cr/gzqmnsp0bR/L3t04M2FUJCc74T9gsOCuNdF1gGYtAlE3
-	MED4+hxYzE/7kptF9oQfUVBwfepBjl7RlNmKU9LO19oIU+74bP5F9S/jI1nMxou/ZH+E9B6IpNe
-	/1NvynTi1uSC9Gs2Di1sBnRfp8yW2Lzxc9Ezz+fS+gnycKjnloy264cNP2JkMF8agoLM5Jjm9ln
-	X4HGunNAtnklY1KxVqfe8viRu7iLuVRgoS1I7224Nz0Aq9vFyd2DsXTEycsd7GgzyRWRY/N0dg2
-	sFRjEM8zHyhHyMFkhGzEojJv5flZwG9uFfbuqAzXWbxAYupf3TcN6RlQU8Nsfe/opjl1+KlAWoo
-	IGTkpHaVRR7K+bSGWY2hHNYK+zKaTuiINC2D4HuP9ZF368gkzdGGYbhfGu0zPfDAr/ErWIai3s6
-	p46bcCHZD/gE1VxiYTTa1WENv7Y7j/w/AWqHVXZrUIF+aTLnwP76SZHTd8aXMEUEhOYxKrCmQkW
-	TX9QkKhcCen/7p0a3LWrFAEtmZ2mIU0oGC2p6i7bQc9BGhmpimsdLnzJpBuY5k97Px1lia2x/EE
-	OiXd0R9tXsdp8Rd/MD58df4+TfbqdtGhsid63hGDMnU2ZYZZr5+xMuOLHAdwMMI9CZAofQF5zYQ
-	MLgY=
-X-Received: by 2002:a05:600c:348f:b0:4bd:8110:259f with SMTP id 5b1f17b1804b1-4bd936ccf4cmr37495465e9.31.1797422305122;
-        Wed, 16 Dec 2026 03:58:25 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:5e11:811e:ed6a:deef])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327e6asm5225055f8f.35.2026.12.16.03.58.24
-        for <bitbake-devel@lists.openembedded.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:58:24 -0800 (PST)
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: bitbake-devel@lists.openembedded.org
-Subject: [PATCH 2/3] tests/siggen: Use a boolean for SSTATE_HASHEQUIV_REPORT_TASKDATA
-Date: Wed, 16 Dec 2026 11:58:21 +0000
-Message-ID: <20261216115822.1130911-2-richard.purdie@linuxfoundation.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261216115822.1130911-1-richard.purdie@linuxfoundation.org>
-References: <20261216115822.1130911-1-richard.purdie@linuxfoundation.org>
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=wvHT7T+3;
+ spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: mathieu.dubois-briand@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 5A11AC0728F
+	for <bitbake-devel@lists.openembedded.org>; Wed, 16 Dec 2026 12:16:53 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 4232360887
+	for <bitbake-devel@lists.openembedded.org>; Wed, 16 Dec 2026 12:16:36 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CE2E7103C125E;
+	Wed, 16 Dec 2026 13:16:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797423391; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=uwnlxMu0RsU3Sreq5bZ663kVB4M2guUherqVGBkJJ3I=;
+	b=wvHT7T+3XmO3NYwbFrf5mXX5AkcjBTS0SAX4JgQXv4W6tEg18NKgjhIk3U+uBxY9VVxRj0
+	aEd/xTnOWqCYvyBfWz0o72XIrR3TtMxHbXwckeG00kyTU3zo90hPSug2zhSdbbCLYZBcfE
+	rfXi08SMpDblk2fVWEbTCFR7Azcw4O5EEcfYd6WwgrIMqOqKGVRajEqF3N4pBlHMWEJLIb
+	wGaek5Mi+t5UGpzeCntGRtzBQQ9tzTUbwgEamZEQMfQB+JiQaGpmJBmBTmTAjTcWVqe7Xb
+	KQK4cP1Ws8PTUQgXuYm/nWAVQwFQJbcm/5q30eMxC0m8p3ORepUe4ULWzCE/hg==
+From: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Date: Wed, 16 Dec 2026 13:16:22 +0100
+Subject: [PATCH] cookerdata: Only show suggested fragments warning during
+ builds
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 16 Dec 2026 11:58:37 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20594
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-mathieu-b16549-v1-1-c1471a6c21ce@bootlin.com>
+X-B4-Tracking: v=1; b=H4sIABWBImsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Mz3dzEkozM1FLdJEMzUxNLXQuTRPM08zRDQxMjMyWgpoKi1LTMCrC
+ B0bG1tQAu5AL9YAAAAA==
+X-Change-ID: 20261216-mathieu-b16549-84a7f7f11426
+To: bitbake-devel@lists.openembedded.org
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797423390; l=4712;
+ i=mathieu.dubois-briand@bootlin.com; s=20241219; h=from:subject:message-id;
+ bh=bT8X3gS/pWr9ssixaoFw03xvhIRVSQICgsN6/CRXszk=;
+ b=h/BlhqtXi/RCH/g9D68y25lPcZqgv8+JQnuLbRwhxdpq2r0eOTCSydHDGfo47pUSucrrVels/
+ 0viCSQbTl6YDVwSEPz2zc2CE9YznbujFC0LTTq8IOj8V+tto87ULZB3
+X-Developer-Key: i=mathieu.dubois-briand@bootlin.com; a=ed25519;
+ pk=1PVTmzPXfKvDwcPUzG0aqdGoKZJA3b9s+3DqRlm0Lww=
+X-Last-TLS-Session-Version: TLSv1.3
+List-Id: <bitbake-devel.lists.openembedded.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 16 Dec 2026 12:16:47 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20596
 
-SSTATE_HASHEQUIV_REPORT_TASKDATA is now read with bb.utils.to_boolean(),
-so set it to False rather than "0".
+Do not show suggested fragment warnings during setup phases,
+particularly during the add-layer/remove-layer commands.
 
-AI-Generated: Uses Claude Opus 5.5
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+[YOCTO #16549]
+
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
 ---
- lib/bb/tests/siggen.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/bb/cooker.py       |  6 ++++++
+ lib/bb/cookerdata.py   |  2 --
+ lib/bb/tests/layers.py | 13 ++++++++++---
+ 3 files changed, 16 insertions(+), 5 deletions(-)
 
-diff --git a/lib/bb/tests/siggen.py b/lib/bb/tests/siggen.py
-index 0d9f5a36b18..7f65985a1b9 100644
---- a/lib/bb/tests/siggen.py
-+++ b/lib/bb/tests/siggen.py
-@@ -66,7 +66,7 @@ class SiggenTest(unittest.TestCase):
-         d = bb.data.init()
-         d.setVar("BB_TASKHASH", "a" * 64)
-         d.setVar("BB_UNIHASH", "${@d.setVar('EXPANDED_UNIHASH', '1') or 'bad'}")
--        d.setVar("SSTATE_HASHEQUIV_REPORT_TASKDATA", "0")
-+        d.setVar("SSTATE_HASHEQUIV_REPORT_TASKDATA", False)
-         d.setVar("T", "/tmp")
-         d.setVar("BB_FILENAME", "test.bb")
+diff --git a/lib/bb/cooker.py b/lib/bb/cooker.py
+index 1be94bc4871c..2eb1c87e597a 100644
+--- a/lib/bb/cooker.py
++++ b/lib/bb/cooker.py
+@@ -1277,6 +1277,9 @@ You can also remove the BB_HASHSERVE_UPSTREAM setting, but this may result in si
+         self.buildSetVars()
+         self.reset_mtime_caches()
  
++        for mc in self.multiconfigs:
++            bb.cookerdata.check_fragment_recommendations(self.databuilder.mcdata[mc])
++
+         bb_caches = bb.cache.MulticonfigCache(self.databuilder, self.databuilder.data_hash, self.caches_array)
+ 
+         layername = self.collections[mc].get_layername(fn)
+@@ -1447,6 +1450,9 @@ You can also remove the BB_HASHSERVE_UPSTREAM setting, but this may result in si
+         self.reset_mtime_caches()
+         self.buildSetVars()
+ 
++        for mc in self.multiconfigs:
++            bb.cookerdata.check_fragment_recommendations(self.databuilder.mcdata[mc])
++
+         # If we are told to do the None task then query the default task
+         if task is None:
+             task = self.configuration.cmd
+diff --git a/lib/bb/cookerdata.py b/lib/bb/cookerdata.py
+index 0078d0c03513..a4312d9cf35b 100644
+--- a/lib/bb/cookerdata.py
++++ b/lib/bb/cookerdata.py
+@@ -708,8 +708,6 @@ class CookerDataBuilder(object):
+ 
+         data.setVar('BBINCLUDED',bb.parse.get_file_depends(data))
+ 
+-        check_fragment_recommendations(data)
+-
+         return data, layerdata
+ 
+     @staticmethod
+diff --git a/lib/bb/tests/layers.py b/lib/bb/tests/layers.py
+index 98dcdcab2ffa..985c1d7db578 100644
+--- a/lib/bb/tests/layers.py
++++ b/lib/bb/tests/layers.py
+@@ -410,15 +410,18 @@ addfragments conf/fragments FRAGMENTS FRAGS_METADATA_VARS FRAGS_BUILTIN
+         self.simple_layer("other", 'LAYER_FRAGMENT_RECOMMENDS_ANY = "core/a"\n')
+         self.bblayers_extra = 'DISTRO = "mydistro"\n'
+         with self.assertNoLogs("BitBake", level="WARNING"):
+-            self.parse()
++            d, _ = self.parse()
++            bb.cookerdata.check_fragment_recommendations(d)
+ 
+     def test_recommendation_needs_fragment_from_that_layer(self):
+         # core/a is enabled, but the recommendation is for other/a
+         self.simple_layer("other", 'LAYER_FRAGMENT_RECOMMENDS_ANY = "other/a"\n')
+         self.write("other/conf/fragments/a.conf", 'FRAG_OTHER_A = "set"\n')
+         self.bblayers_extra = 'DISTRO = "mydistro"\n'
++        with self.assertNoLogs("BitBake", level="WARNING"):
++            d, _ = self.parse()
+         with self.assertLogs("BitBake", level="WARNING") as logs:
+-            self.parse()
++            bb.cookerdata.check_fragment_recommendations(d)
+         self.assertTrue(any("recommends one of the fragments" in l for l in logs.output), logs.output)
+ 
+     def test_recommendation_satisfied_by_require(self):
+@@ -430,13 +433,16 @@ addfragments conf/fragments FRAGMENTS FRAGS_METADATA_VARS FRAGS_BUILTIN
+         self.bblayers_extra = 'DISTRO = "mydistro"\n'
+         with self.assertNoLogs("BitBake", level="WARNING"):
+             d, _ = self.parse()
++            bb.cookerdata.check_fragment_recommendations(d)
+         self.assertEqual(d.getVar("FRAG_B"), "set")
+ 
+     def test_recommendation_warned_once(self):
+         self.simple_layer("other", 'LAYER_FRAGMENT_RECOMMENDS_ANY = "core/b"\n')
+         self.bblayers_extra = 'DISTRO = "mydistro"\n'
++        with self.assertNoLogs("BitBake", level="WARNING"):
++            d, _ = self.parse()
+         with self.assertLogs("BitBake", level="WARNING") as logs:
+-            self.parse()
++            bb.cookerdata.check_fragment_recommendations(d)
+         warnings = [l for l in logs.output if "recommends one of the fragments" in l]
+         self.assertEqual(len(warnings), 1, logs.output)
+ 
+@@ -446,6 +452,7 @@ addfragments conf/fragments FRAGMENTS FRAGS_METADATA_VARS FRAGS_BUILTIN
+         self.bblayers_extra = 'DISTRO = "mydistro"\n'
+         with self.assertNoLogs("BitBake", level="WARNING"):
+             d, _ = self.parse()
++            bb.cookerdata.check_fragment_recommendations(d)
+         self.assertIsNone(d.getVar("FRAG_A"))
+ 
+ 
+
+---
+base-commit: 4115d8448437395688ea4dc26495425468bea83e
+change-id: 20261216-mathieu-b16549-84a7f7f11426
+
+Best regards,
+-- 
+Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+
