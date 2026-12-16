@@ -1,160 +1,224 @@
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9224.1797423398817978613
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.10102.1797426968301284333
  for <bitbake-devel@lists.openembedded.org>;
- Wed, 16 Dec 2026 04:16:39 -0800
+ Wed, 16 Dec 2026 05:16:08 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=wvHT7T+3;
- spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: mathieu.dubois-briand@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 5A11AC0728F
-	for <bitbake-devel@lists.openembedded.org>; Wed, 16 Dec 2026 12:16:53 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 4232360887
-	for <bitbake-devel@lists.openembedded.org>; Wed, 16 Dec 2026 12:16:36 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CE2E7103C125E;
-	Wed, 16 Dec 2026 13:16:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797423391; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=uwnlxMu0RsU3Sreq5bZ663kVB4M2guUherqVGBkJJ3I=;
-	b=wvHT7T+3XmO3NYwbFrf5mXX5AkcjBTS0SAX4JgQXv4W6tEg18NKgjhIk3U+uBxY9VVxRj0
-	aEd/xTnOWqCYvyBfWz0o72XIrR3TtMxHbXwckeG00kyTU3zo90hPSug2zhSdbbCLYZBcfE
-	rfXi08SMpDblk2fVWEbTCFR7Azcw4O5EEcfYd6WwgrIMqOqKGVRajEqF3N4pBlHMWEJLIb
-	wGaek5Mi+t5UGpzeCntGRtzBQQ9tzTUbwgEamZEQMfQB+JiQaGpmJBmBTmTAjTcWVqe7Xb
-	KQK4cP1Ws8PTUQgXuYm/nWAVQwFQJbcm/5q30eMxC0m8p3ORepUe4ULWzCE/hg==
-From: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-Date: Wed, 16 Dec 2026 13:16:22 +0100
-Subject: [PATCH] cookerdata: Only show suggested fragments warning during
- builds
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-mathieu-b16549-v1-1-c1471a6c21ce@bootlin.com>
-X-B4-Tracking: v=1; b=H4sIABWBImsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Mz3dzEkozM1FLdJEMzUxNLXQuTRPM08zRDQxMjMyWgpoKi1LTMCrC
- B0bG1tQAu5AL9YAAAAA==
-X-Change-ID: 20261216-mathieu-b16549-84a7f7f11426
-To: bitbake-devel@lists.openembedded.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797423390; l=4712;
- i=mathieu.dubois-briand@bootlin.com; s=20241219; h=from:subject:message-id;
- bh=bT8X3gS/pWr9ssixaoFw03xvhIRVSQICgsN6/CRXszk=;
- b=h/BlhqtXi/RCH/g9D68y25lPcZqgv8+JQnuLbRwhxdpq2r0eOTCSydHDGfo47pUSucrrVels/
- 0viCSQbTl6YDVwSEPz2zc2CE9YznbujFC0LTTq8IOj8V+tto87ULZB3
-X-Developer-Key: i=mathieu.dubois-briand@bootlin.com; a=ed25519;
- pk=1PVTmzPXfKvDwcPUzG0aqdGoKZJA3b9s+3DqRlm0Lww=
-X-Last-TLS-Session-Version: TLSv1.3
+ dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=WfZztWmS;
+ dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=1LWuLPiV;
+ spf=pass (domain: pbarker.dev, ip: 202.12.124.159, mailfrom: paul@pbarker.dev)
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 8C9687A0197
+	for <bitbake-devel@lists.openembedded.org>; Wed, 16 Dec 2026 08:16:07 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-06.internal (MEProxy); Wed, 16 Dec 2026 08:16:07 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1797426967;
+	 x=1797513367; bh=BTgttrwSpqw/QWpmZiS6OebXu2fFbGhOsIlMRJ8t5wM=; b=
+	WfZztWmSTh/5k4VHzNhJ58IAnxANlmfEd+MzLatiyt/Ai4bC39iLMjsAfe72blrU
+	yNwHf5dyHeK402GnAt/bX/cOQmyUys4jmD1Y3EJdwXCgmxTFjuNebprpTBdXZUOy
+	JtbmkuGUFy8dTSFnXrCMIN1sRelJ43ZOiIaI3qwTs+0/0+1qVOXivyW1iyfJNnL6
+	OOUTaeq4V64fUIjbyGyqV6KvGTW7rEUay0IHWPFeYx4ApRLQap5FbeY0SYyUml2p
+	KOA+qsvcIaNMU6BuH4/6cx9zo+al/DH7SoBzI66/rdzGk6yQbrB3RNUi4BEMf6Kv
+	PTSx7AiN/ZzAPvA5cjA7Yg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797426967; x=
+	1797513367; bh=BTgttrwSpqw/QWpmZiS6OebXu2fFbGhOsIlMRJ8t5wM=; b=1
+	LWuLPiVbIFO+IzXF3jkhOeyCGL42m/y2aD+uJGl4n1Uq3aQSbGUBtYOuopjDfFl/
+	z+xvH21RzFsfhqj880vQXbXJHT0LAmGHwrN6PCxcc7VMIhaEVeCer8jqCcx3Wt1I
+	K7hzir+5EOECY30goq2bFk7klyZiTJTjPlpBToLzX8H+iNZArcSGEdRSjEmsphKX
+	/pjs0mKHakvQLUVp5tKeRT+xQIDyk5vqk4PXw9IFQiY7B46Ulfbny0n9aOM/fdS6
+	p60NfQkfNl7fWyFDz5EKlfHsI63w117L3SyVC+UDPHUH1kvCYQ25tT7xpg0B9MDj
+	xce1QhKj5dTQ07KgzZYug==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pbarker.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797426967; d=pbarker.dev;
+	mf=PHBhdWxAcGJhcmtlci5kZXY+;
+	rt=PGJpdGJha2UtZGV2ZWxAbGlzdHMub3BlbmVtYmVkZGVkLm9yZz4=;
+	s=fm2:rsa-sha256:GP1sSSmeKo+oPlNytlYNNAD9g0gM7LUCFvscsEMlj65Ls9/
+	s1WibNh+JPp4iw5B0Al/w2C0AVrUUjA1HweT+XDCgdvHkG4IWRU9DRH4kzly9LQX
+	0znxWJpCz566z1jLdO6nRtmyGqfQcVvsQa56sSsz6Xob9XSUmgQgH0eGOplALShh
+	FRO2WNBFswzpQVhcUMZ6uQkIvTY1u/93KiSDoj5CagrgNK4SHkaPhg8LG2CWPgGw
+	8ncPffMsFK7yU0e5rq8iuJ6HGm60tUhkm2t20VzO0EqJmsJwOZikHB6ysKP8LRiy
+	/pBq7q7wvhXBT2RWVLopw/CVMnbtmO+pu1LAQ7w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:TPA5tOzHcB7P2WznD/7Hzp5y0u60NAfS0evY3ZSvxfE=:mhAQ4dpf5kjp+QVmWQkEV/1AYE0zufR33h700A9DOHc=;
+X-ME-Sender: <xms:F48ia_ScPo3B7-5czkfEjcAOQOc4VpIaKgBf5ArcG8j9nIhlwAPfBQ>
+    <xme:F48ia4MDbl8aNotKbTIBnkIq-Upso8D0A5eS0o3UsmJmu9BGVu1yXum_svXRg8C87
+    NjF05LqZPwcoU7RvjMYZnCAnDFdMdgMlvGcPEUwdSQtqCs282Q3tNA>
+X-ME-Received: <xmr:F48iayM5QYQfuX0u0lI007WODNyj9vKUAYlTrDX4byjFC5m6qbEWVddDa1VcSE6UACfQEJenKOfFXlBgK0FrYRPoM_8j>
+X-ME-Proxy-Cause: dmFkZTFnhNTqTjNKd88Wr8apougBZimBM0J6R6dEiFppyTyzJx6fnx8iSSVedfEJr1mTWV
+    zLOgZbMtxuoevknioybjpOAywyKg01mtHYWccDIxSHnjPcPpM9frU+LUDMengDdH/cZsM/
+    e6Dc3SnGJW2sep89TmOy+uZLl8fLPn+LjAnYp2FsXa5n2HmufaBv9AkRtITOusmannYvC3
+    +g6u5mF9OUg4qVobjLBREXLJj3j7omMxNflrZnqOEnWQ/AJY+BK+2O+slO8hVE2i0tQbVV
+    kS2Dg/44ENZWRaGJIujbUlLEMRyK2/LZ9VQ8n5MFmNul72xVn8V0lGzNTLGlptTF00DinS
+    Y99VlrmOS8atOKGWHM7CjBcwIP5yf74tkzot3iyh6ljdvwWAfQsbteyVxCZ2WLj6zvhzLC
+    Rk96EOCBfoLe3sCRxP643Gl+rwTkOiY7dPtAmObpIbMUsVbSHwD9Xd/lftdbnQ7g1/P1ui
+    lErNZoSfFz7SkTko3dmdFDGeKDtSdaDLMG44IPPvLAMn5vOVT529kRnyEj4R+oK0Dvs3b+
+    JDYiAYEHD1uUo0NcUsGoS8LuvNAXJXNPesLZlvscwT749Qs/QApmgjVoe6nkivdcyk8PdF
+    //J1YldttolJ4uQcWmzMURt1ZSb8WrvvPCoJwF1AtliqwVA22pLnxtIpDnFQ
+X-ME-Proxy: <xmx:F48ia4tJKdgAQrouVlim68Dc6LWeTL0hUvsLe6Nd2O68xiFjymzIeg>
+    <xmx:F48ia8WtLOKeKC1PyyN1LzypSITwl7RU8Ws-TljZHHh3Pyiqzp29rg>
+    <xmx:F48iawt8UoNsFP98kjb8fRrJA9KooZZakiUEZT8jNDCDuOcNQ1ZxLQ>
+    <xmx:F48ia4W8h1dJWYpbYNTaWAD7-8wYBLlr67Gv1HFv7sRCom8IP8ssZw>
+    <xmx:F48ia_jYMq78nkV6RieqH5iN0nODkkp7_f8KhV6asFrNEI1lIGpHzHMB>
+Feedback-ID: i51494658:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 08:16:06 -0500 (EST)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 13:16:05 +0000
+Message-Id: <DNM6OKLN82ZR.1IEYAWQOPRGTT@pbarker.dev>
+Cc: "Olivier Schonken" <oschonken@snap.com>
+Subject: Re: [PATCH] fetch2/gcp: treat all transient GCS errors as a fetch
+ failure
+From: "Paul Barker" <paul@pbarker.dev>
+To: <ecordonnier@snap.com>, <bitbake-devel@lists.openembedded.org>
+X-Mailer: aerc 0.22.0
+References: <20261211190920.1974869-1-ecordonnier@snap.com>
+In-Reply-To: <20261211190920.1974869-1-ecordonnier@snap.com>
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 16 Dec 2026 12:16:47 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20596
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 16 Dec 2026 13:16:09 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20597
 
-Do not show suggested fragment warnings during setup phases,
-particularly during the add-layer/remove-layer commands.
+On Fri Dec 11, 2026 at 7:09 PM GMT, ecordonnier wrote:
+> From: Olivier Schonken <oschonken@snap.com>
+>
+> Only GatewayTimeout was caught.  A dropped connection (requests
+> ConnectionError, "Remote end closed connection without response") during
+> an sstate mirror check reached sstate.bbclass's generic exception handler=
+,
+> which logs bb.error(), so a build whose tasks all succeeded still failed.
+>
+> Catch the errors that mean the service could not answer (connection
+> errors, timeouts, 5xx, 429) in checkstatus() and download(), warn, and
+> raise FetchError: a mirror check counts as a cache miss, and a download
+> falls back to the next mirror, as for GatewayTimeout before.
+>
+> AI-Generated: Uses Claude Code (Claude Opus 5.5)
+> Signed-off-by: Olivier Schonken <oschonken@snap.com>
+> Signed-off-by: Etienne Cordonnier <ecordonnier@snap.com>
 
-[YOCTO #16549]
+Nitpick: The subject line should use `fetch/gcp`, not `fetch2/gcp`.
 
-Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
----
- lib/bb/cooker.py       |  6 ++++++
- lib/bb/cookerdata.py   |  2 --
- lib/bb/tests/layers.py | 13 ++++++++++---
- 3 files changed, 16 insertions(+), 5 deletions(-)
+> ---
+>  lib/bb/fetch/gcp.py | 40 +++++++++++++++++++++++++++-------------
+>  1 file changed, 27 insertions(+), 13 deletions(-)
+>
+> diff --git a/lib/bb/fetch/gcp.py b/lib/bb/fetch/gcp.py
+> index dd85b9fd2..edda28fbd 100644
+> --- a/lib/bb/fetch/gcp.py
+> +++ b/lib/bb/fetch/gcp.py
+> @@ -24,6 +24,24 @@ from bb.fetch import FetchMethod
+>  from bb.fetch import FetchError
+>  from bb.fetch import logger
+> =20
+> +
+> +def _transient_gcp_errors():
+> +    """
+> +    Errors that mean the GCS service could not answer (dropped connectio=
+n,
+> +    timeout, 5xx, throttling), not that the object is missing. The GCS c=
+lient
+> +    retries some of them itself; whatever is left is reported as a Fetch=
+Error,
+> +    so a mirror check counts as a cache miss and a download falls back t=
+o the
+> +    next mirror instead of failing the build.
+> +    """
+> +    import requests.exceptions
+> +    from google.api_core import exceptions as gexc
+> +    return (gexc.GatewayTimeout, gexc.ServiceUnavailable, gexc.InternalS=
+erverError,
+> +            gexc.BadGateway, gexc.TooManyRequests,
+> +            requests.exceptions.ConnectionError, requests.exceptions.Tim=
+eout,
+> +            requests.exceptions.ChunkedEncodingError,
+> +            ConnectionError, TimeoutError)
 
-diff --git a/lib/bb/cooker.py b/lib/bb/cooker.py
-index 1be94bc4871c..2eb1c87e597a 100644
---- a/lib/bb/cooker.py
-+++ b/lib/bb/cooker.py
-@@ -1277,6 +1277,9 @@ You can also remove the BB_HASHSERVE_UPSTREAM setting, but this may result in si
-         self.buildSetVars()
-         self.reset_mtime_caches()
- 
-+        for mc in self.multiconfigs:
-+            bb.cookerdata.check_fragment_recommendations(self.databuilder.mcdata[mc])
-+
-         bb_caches = bb.cache.MulticonfigCache(self.databuilder, self.databuilder.data_hash, self.caches_array)
- 
-         layername = self.collections[mc].get_layername(fn)
-@@ -1447,6 +1450,9 @@ You can also remove the BB_HASHSERVE_UPSTREAM setting, but this may result in si
-         self.reset_mtime_caches()
-         self.buildSetVars()
- 
-+        for mc in self.multiconfigs:
-+            bb.cookerdata.check_fragment_recommendations(self.databuilder.mcdata[mc])
-+
-         # If we are told to do the None task then query the default task
-         if task is None:
-             task = self.configuration.cmd
-diff --git a/lib/bb/cookerdata.py b/lib/bb/cookerdata.py
-index 0078d0c03513..a4312d9cf35b 100644
---- a/lib/bb/cookerdata.py
-+++ b/lib/bb/cookerdata.py
-@@ -708,8 +708,6 @@ class CookerDataBuilder(object):
- 
-         data.setVar('BBINCLUDED',bb.parse.get_file_depends(data))
- 
--        check_fragment_recommendations(data)
--
-         return data, layerdata
- 
-     @staticmethod
-diff --git a/lib/bb/tests/layers.py b/lib/bb/tests/layers.py
-index 98dcdcab2ffa..985c1d7db578 100644
---- a/lib/bb/tests/layers.py
-+++ b/lib/bb/tests/layers.py
-@@ -410,15 +410,18 @@ addfragments conf/fragments FRAGMENTS FRAGS_METADATA_VARS FRAGS_BUILTIN
-         self.simple_layer("other", 'LAYER_FRAGMENT_RECOMMENDS_ANY = "core/a"\n')
-         self.bblayers_extra = 'DISTRO = "mydistro"\n'
-         with self.assertNoLogs("BitBake", level="WARNING"):
--            self.parse()
-+            d, _ = self.parse()
-+            bb.cookerdata.check_fragment_recommendations(d)
- 
-     def test_recommendation_needs_fragment_from_that_layer(self):
-         # core/a is enabled, but the recommendation is for other/a
-         self.simple_layer("other", 'LAYER_FRAGMENT_RECOMMENDS_ANY = "other/a"\n')
-         self.write("other/conf/fragments/a.conf", 'FRAG_OTHER_A = "set"\n')
-         self.bblayers_extra = 'DISTRO = "mydistro"\n'
-+        with self.assertNoLogs("BitBake", level="WARNING"):
-+            d, _ = self.parse()
-         with self.assertLogs("BitBake", level="WARNING") as logs:
--            self.parse()
-+            bb.cookerdata.check_fragment_recommendations(d)
-         self.assertTrue(any("recommends one of the fragments" in l for l in logs.output), logs.output)
- 
-     def test_recommendation_satisfied_by_require(self):
-@@ -430,13 +433,16 @@ addfragments conf/fragments FRAGMENTS FRAGS_METADATA_VARS FRAGS_BUILTIN
-         self.bblayers_extra = 'DISTRO = "mydistro"\n'
-         with self.assertNoLogs("BitBake", level="WARNING"):
-             d, _ = self.parse()
-+            bb.cookerdata.check_fragment_recommendations(d)
-         self.assertEqual(d.getVar("FRAG_B"), "set")
- 
-     def test_recommendation_warned_once(self):
-         self.simple_layer("other", 'LAYER_FRAGMENT_RECOMMENDS_ANY = "core/b"\n')
-         self.bblayers_extra = 'DISTRO = "mydistro"\n'
-+        with self.assertNoLogs("BitBake", level="WARNING"):
-+            d, _ = self.parse()
-         with self.assertLogs("BitBake", level="WARNING") as logs:
--            self.parse()
-+            bb.cookerdata.check_fragment_recommendations(d)
-         warnings = [l for l in logs.output if "recommends one of the fragments" in l]
-         self.assertEqual(len(warnings), 1, logs.output)
- 
-@@ -446,6 +452,7 @@ addfragments conf/fragments FRAGMENTS FRAGS_METADATA_VARS FRAGS_BUILTIN
-         self.bblayers_extra = 'DISTRO = "mydistro"\n'
-         with self.assertNoLogs("BitBake", level="WARNING"):
-             d, _ = self.parse()
-+            bb.cookerdata.check_fragment_recommendations(d)
-         self.assertIsNone(d.getVar("FRAG_A"))
- 
- 
+Does this list match the error types we catch in other fetchers such as
+s3?
 
----
-base-commit: 4115d8448437395688ea4dc26495425468bea83e
-change-id: 20261216-mathieu-b16549-84a7f7f11426
+> +
+> +
+>  class GCP(FetchMethod):
+>      """
+>      Class to fetch urls via GCP's Python API.
+> @@ -57,7 +75,7 @@ class GCP(FetchMethod):
+>          Fetch urls using the GCP API.
+>          Assumes localpath was called first.
+>          """
+> -        from google.api_core.exceptions import GatewayTimeout, NotFound
+> +        from google.api_core.exceptions import NotFound
+>          logger.debug2(f"Trying to download gs://{ud.host}{ud.path} to {u=
+d.localpath}")
+>          if self.gcp_client is None:
+>              self.get_gcp_client()
+> @@ -71,13 +89,12 @@ class GCP(FetchMethod):
+>              blob.download_to_filename(ud.localpath)
+>          except NotFound:
+>              raise FetchError("The GCP API threw a NotFound exception")
+> -        except GatewayTimeout as e:
+> -            # The GCS client already retries GatewayTimeout internally.
+> +        except _transient_gcp_errors() as e:
+
+The except statement only executes if an exception is raised. This means
+that _transient_gcp_errors() is only called if an exception is raised,
+which may lead to some confusing error messages if any of the imports
+fail. We should move the function call out of this statement.
+
+>              # Raise FetchError so mirror fallback can proceed.
+>              logger.warning(
+> -                f"GCP API GatewayTimeout while downloading gs://{ud.host=
+}{ud.path}: {e}"
+> +                f"GCP API {type(e).__name__} while downloading gs://{ud.=
+host}{ud.path}: {e}"
+>              )
+> -            raise FetchError(f"Transient GCP API GatewayTimeout for gs:/=
+/{ud.host}{ud.path}")
+> +            raise FetchError(f"Transient GCP API {type(e).__name__} for =
+gs://{ud.host}{ud.path}")
+> =20
+>          # Additional sanity checks copied from the wget class (although =
+there
+>          # are no known issues which mean these are required, treat the G=
+CP API
+> @@ -95,8 +112,6 @@ class GCP(FetchMethod):
+>          """
+>          Check the status of a URL.
+>          """
+> -        from google.api_core.exceptions import GatewayTimeout
+> -
+>          logger.debug2(f"Checking status of gs://{ud.host}{ud.path}")
+>          if self.gcp_client is None:
+>              self.get_gcp_client()
+> @@ -107,14 +122,13 @@ class GCP(FetchMethod):
+>          path =3D ud.path.lstrip("/")
+>          try:
+>              exists =3D self.gcp_client.bucket(ud.host).blob(path).exists=
+()
+> -        except GatewayTimeout as e:
+> -            # The GCS client already retries GatewayTimeout internally.
+> -            # Surface a normal checkstatus failure and warn so the timeo=
+ut
+> -            # is visible to operators.
+> +        except _transient_gcp_errors() as e:
+
+Same comment here as above.
 
 Best regards,
--- 
-Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+
+--=20
+Paul Barker
 
