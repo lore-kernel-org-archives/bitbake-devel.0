@@ -1,88 +1,185 @@
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.10704.1797429045209364308
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.12076.1797432686932141123
  for <bitbake-devel@lists.openembedded.org>;
- Wed, 16 Dec 2026 05:50:45 -0800
+ Wed, 16 Dec 2026 06:51:27 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=FdgqwLtF;
- spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: antonin.godard@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 81ED3C07290
-	for <bitbake-devel@lists.openembedded.org>; Wed, 16 Dec 2026 13:50:59 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6415960887;
-	Wed, 16 Dec 2026 13:50:42 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 41D78103C1D44;
-	Wed, 16 Dec 2026 14:50:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797429038; h=from:subject:date:message-id:to:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=CmPPjPUsbSB/t9i+whdrc4DF+aKpEFifRJOjNo82mJk=;
-	b=FdgqwLtF30G7SISlcT2cs4aoLwitTcJFM66jL+4z9xFH0fDPCIdPtYoOfI/QxsMfFfl3MF
-	TkBZPKP2ULgDiIrW6QtDKc9ip2ywu1dGzFiiglM7UK3lZl8VjLHM8Ki/bwympTwp1wWoIb
-	utgfG4jfyXRFn+wXvO2St+L9PH0/Bc6ydoAXno8jnOiNyuAZOapmccWxCTRPhlHF25u0/t
-	cUyVRv+1j4aBtbF4tkqvumMrwYm5zvGa5sF2+/TjBwXrMYW9qGkCKUiMAgTupv/lw+KcuI
-	pezkS/HohlXH9aDsO4UIh2pKywnA4iCwptk32AWZDre5/+R1iMEx+HszysAafg==
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 14:50:36 +0100
-Message-Id: <DNM7F001NUF6.2Y6TY4GFPDJ26@bootlin.com>
-Subject: Re: [bitbake-devel] [PATCH 3/3] fetch: Use booleans for
- BB_NO_NETWORK
-From: "Antonin Godard" <antonin.godard@bootlin.com>
-To: <richard.purdie@linuxfoundation.org>,
- <bitbake-devel@lists.openembedded.org>
-References: <20261216115822.1130911-1-richard.purdie@linuxfoundation.org>
- <20261216115822.1130911-3-richard.purdie@linuxfoundation.org>
-In-Reply-To: <20261216115822.1130911-3-richard.purdie@linuxfoundation.org>
-X-Last-TLS-Session-Version: TLSv1.3
+ dkim=pass header.i=@snap.com header.s=google header.b=BbpePkH/;
+ spf=pass (domain: snapchat.com, ip: 209.85.128.46, mailfrom: ecordonnier@snapchat.com)
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso17082075e9.0
+        for <bitbake-devel@lists.openembedded.org>; Wed, 16 Dec 2026 06:51:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=snap.com; s=google; t=1797432685; x=1798037485; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wsuSdKdVVTz9e7hB/K6oOuaULnPElX4KZe8hFJGvc9o=;
+        b=BbpePkH/oj6wBx4+UOIcM4d0PRCYyUgt3iloVZb8kD8fGTODHHoqQYXXs+vyGdsqDE
+         2lp8/e6AmCXM9lvrj2M+vEAyTpJHqapS+JZOWUVyoZ2kPfpBKYmqv+dAV7w35EDt2COR
+         AR9jtZ7ULVaVMLWWrejLBb7pPC67sKQRv9oXw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797432685; x=1798037485;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wsuSdKdVVTz9e7hB/K6oOuaULnPElX4KZe8hFJGvc9o=;
+        b=P94gnMWmBc1oZMvwbf5piTle5n8AtrblmPdXB3wR4rJM4SWPlD7BUoztvw/uzYxHLy
+         jenl52hm9jKrswJbMAtAub6MLP4JzLgAMoaKDk6yXkInT407RU3ukFEJVVzvKgTrdsqT
+         8A4GupcaJfWNU5S/apmj9RpBvbcwWuGY0sxKGFEhf55myKbwUnewQoMh92ty22QVicNe
+         FUuU9LPEekQ9ZPrwtYOXXMh2GyFWsEPYYZIkl44UY0jwMRuWEBqZEFnZaqqAWTR6uOcS
+         gvskoUqQOCPAuvca+eE418aJ8HCNphw4zsNt52eulZXlhplz7CzdnZ+7m886/PpfuhCV
+         ybiQ==
+X-Gm-Message-State: AB4q+uHqTt1Y5A7p3Ijr/60Kf3bSusxAVQ0uphEX5sk3EIWS07i7Y7XS
+	pUTxa4GGeYWwtCI/Zy9qJtelmGVMgoCUo74PP3y/sGFGwaTCkfZqFsK6O39qlm9XV1EMDn9bQX4
+	Zs3nO3Hw=
+X-Gm-Gg: AZFdTZcrbhwvp+9F+mNubPV6qAmXQ2V2SRxGsgWjQ9638HkrzsoG9iezr8tY8z9D61d
+	N/U9NT1PCLvNt1ukzLtzagazpKwGb07ztM5M3zUaS83vRg/Tzq+wUeY15A+vfi0sYxvXqC9W0fO
+	7UED3crbWQbouTsMVT7gbpkCNX2zq+NIb022avn1rBuIDYHhwCLXkuJSdL1XyKBYWxqDhMRikxY
+	7Ta/f7b67bPguAL7uhfyGtdaqAXXEMeV9oYT4V8Irj1VuFgPTr7OS7rBJOdXy9/r1ySZgU20rno
+	/jOibMeK/uGTIOSBjaR4S+IVOECr7MX/XdFIQVEuil5oVCHKBPzmFF5sDNscBaMfk9aS4MOL3as
+	eMj1TGH3bZy0Q1xNK5C/87VDUhWZgYRbIHFZPB/Wp6COyCmBQ6iw6i3Nh52QQErzn1s3bSc7mBy
+	uwH1MF2+ecEkGQJIIeI2z0aJVHAv1GYfaO1+eFUZ6+/N2gz3TWMu9tbiWYmKZqGfMkX8TNmk00s
+	e+vkscooz8pVMe2avUE37Wg/0bnhNMblRFfdFxU88DieXXn4F0wJiHfzRasCsXLAN5XrY+M4tjk
+	ncWf0rOm8T6xuPSkY6/vXp7nMeIXXFi9IoL8rLp6K6Xld3w1ulOMoRC4vJZQtmpDq4Qk+cihb3Y
+	BzJkS/aOUeJsgfGVQ/tckDoD/QDOTwM/g5+vRYQxxjA0VqXtTQi96Ar1unkzfOyxAlu63K9DZ/o
+	O4xi4=
+X-Received: by 2002:a05:600c:1988:b0:4bd:8f32:ac1a with SMTP id 5b1f17b1804b1-4bd92d18f38mr53603605e9.13.1797432685203;
+        Wed, 16 Dec 2026 06:51:25 -0800 (PST)
+Return-Path: <ecordonnier@snapchat.com>
+Received: from LBM9V6C4 (80-108-196-96.cable.dynamic.surfer.at. [80.108.196.96])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd934803f3sm40097185e9.0.2026.12.16.06.51.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 06:51:24 -0800 (PST)
+From: ecordonnier@snap.com
+To: bitbake-devel@lists.openembedded.org
+Cc: Olivier Schonken <oschonken@snap.com>,
+	Etienne Cordonnier <ecordonnier@snap.com>
+Subject: [PATCH v2] fetch/gcp: treat all transient GCS errors as a fetch failure
+Date: Wed, 16 Dec 2026 15:50:52 +0100
+Message-ID: <20261216145052.787873-1-ecordonnier@snap.com>
+X-Mailer: git-send-email 2.53.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 16 Dec 2026 13:50:50 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20598
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 16 Dec 2026 14:51:31 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20599
+Content-Type: text/plain; charset="utf-8"
 
-On Wed Dec 16, 2026 at 12:58 PM CET, Richard Purdie via bitbake-devel wrote=
-:
-> BB_NO_NETWORK is read with bb.utils.to_boolean(), so set it to True
-> rather than "1" in the fetcher and to True or False in the tests, and
-> document True/False as its values.
->
-> AI-Generated: Uses Claude Opus 5.5
-> Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-> ---
->  .../bitbake-user-manual-ref-variables.rst     |  8 +++---
->  lib/bb/fetch/__init__.py                      |  4 +--
->  lib/bb/fetch/git.py                           |  2 +-
->  lib/bb/tests/fetch.py                         | 26 +++++++++----------
->  4 files changed, 20 insertions(+), 20 deletions(-)
->
-> diff --git a/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rs=
-t b/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
-> index 5ff49bd63f7..6d97e0319f4 100644
-> --- a/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
-> +++ b/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
-> @@ -67,7 +67,7 @@ overview of their function and contents.
-> =20
->        -  This host list is only used if
->           :term:`BB_NO_NETWORK` is either not set or
-> -         set to "0".
-> +         set to False.
+From: Olivier Schonken <oschonken@snap.com>
 
-s/False/``False``/
+Only GatewayTimeout was caught.  A dropped connection (requests
+ConnectionError, "Remote end closed connection without response") during
+an sstate mirror check reached sstate.bbclass's generic exception handler,
+which logs bb.error(), so a build whose tasks all succeeded still failed.
 
-> =20
->        -  Limited support for the "``*``" wildcard character for matching
->           against the beginning of host names exists. For example, the
-> @@ -573,9 +573,9 @@ overview of their function and contents.
->        additional information.
-> =20
->     :term:`BB_NO_NETWORK`
-> -      Disables network access in the BitBake fetcher modules. With this
-> -      access disabled, any command that attempts to access the network
-> -      becomes an error.
-> +      Disables network access in the BitBake fetcher modules when set to
-> +      True. With this access disabled, any command that attempts to acce=
-ss
+Catch the errors that mean the service could not answer in checkstatus()
+and download(), warn, and raise FetchError: a mirror check counts as a
+cache miss, and a download falls back to the next mirror, as for
+GatewayTimeout before.  Use the google-api-core / requests base classes
+covering the 5xx/429 and transport errors the Storage client retries
+itself, plus RetryError (raised once its own retries are exhausted),
+rather than listing each subclass.
 
-s/True/``True``/
+AI-Generated: Uses Claude Code (Claude Opus 5.5)
+Signed-off-by: Olivier Schonken <oschonken@snap.com>
+Signed-off-by: Etienne Cordonnier <ecordonnier@snap.com>
+---
+ lib/bb/fetch/gcp.py | 45 ++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 32 insertions(+), 13 deletions(-)
 
-Antonin
+diff --git a/lib/bb/fetch/gcp.py b/lib/bb/fetch/gcp.py
+index dd85b9fd2..3e76b2033 100644
+--- a/lib/bb/fetch/gcp.py
++++ b/lib/bb/fetch/gcp.py
+@@ -24,6 +24,27 @@ from bb.fetch import FetchMethod
+ from bb.fetch import FetchError
+ from bb.fetch import logger
+ 
++
++def _transient_gcp_errors():
++    """
++    Errors that mean the GCS service could not answer (dropped connection,
++    timeout, 5xx, throttling), not that the object is missing. The GCS client
++    retries some of them itself and raises RetryError once it gives up;
++    whatever is left is reported as a FetchError, so a mirror check counts as
++    a cache miss and a download falls back to the next mirror instead of
++    failing the build.
++
++    These base classes cover the 5xx/429 responses and requests transport
++    errors that the Storage client retries itself, plus RetryError, rather
++    than listing each subclass.
++    """
++    import requests.exceptions
++    from google.api_core import exceptions as gexc
++    return (gexc.ServerError, gexc.TooManyRequests, gexc.RetryError,
++            requests.exceptions.RequestException,
++            ConnectionError, TimeoutError)
++
++
+ class GCP(FetchMethod):
+     """
+     Class to fetch urls via GCP's Python API.
+@@ -57,7 +78,7 @@ class GCP(FetchMethod):
+         Fetch urls using the GCP API.
+         Assumes localpath was called first.
+         """
+-        from google.api_core.exceptions import GatewayTimeout, NotFound
++        from google.api_core.exceptions import NotFound
+         logger.debug2(f"Trying to download gs://{ud.host}{ud.path} to {ud.localpath}")
+         if self.gcp_client is None:
+             self.get_gcp_client()
+@@ -67,17 +88,17 @@ class GCP(FetchMethod):
+         # Path sometimes has leading slash, so strip it
+         path = ud.path.lstrip("/")
+         blob = self.gcp_client.bucket(ud.host).blob(path)
++        transient_errors = _transient_gcp_errors()
+         try:
+             blob.download_to_filename(ud.localpath)
+         except NotFound:
+             raise FetchError("The GCP API threw a NotFound exception")
+-        except GatewayTimeout as e:
+-            # The GCS client already retries GatewayTimeout internally.
++        except transient_errors as e:
+             # Raise FetchError so mirror fallback can proceed.
+             logger.warning(
+-                f"GCP API GatewayTimeout while downloading gs://{ud.host}{ud.path}: {e}"
++                f"GCP API {type(e).__name__} while downloading gs://{ud.host}{ud.path}: {e}"
+             )
+-            raise FetchError(f"Transient GCP API GatewayTimeout for gs://{ud.host}{ud.path}")
++            raise FetchError(f"Transient GCP API {type(e).__name__} for gs://{ud.host}{ud.path}")
+ 
+         # Additional sanity checks copied from the wget class (although there
+         # are no known issues which mean these are required, treat the GCP API
+@@ -95,8 +116,6 @@ class GCP(FetchMethod):
+         """
+         Check the status of a URL.
+         """
+-        from google.api_core.exceptions import GatewayTimeout
+-
+         logger.debug2(f"Checking status of gs://{ud.host}{ud.path}")
+         if self.gcp_client is None:
+             self.get_gcp_client()
+@@ -105,16 +124,16 @@ class GCP(FetchMethod):
+ 
+         # Path sometimes has leading slash, so strip it
+         path = ud.path.lstrip("/")
++        transient_errors = _transient_gcp_errors()
+         try:
+             exists = self.gcp_client.bucket(ud.host).blob(path).exists()
+-        except GatewayTimeout as e:
+-            # The GCS client already retries GatewayTimeout internally.
+-            # Surface a normal checkstatus failure and warn so the timeout
+-            # is visible to operators.
++        except transient_errors as e:
++            # Surface a normal checkstatus failure and warn so the error is
++            # visible to operators.
+             logger.warning(
+-                f"GCP API GatewayTimeout while checking gs://{ud.host}{ud.path}; treating as unavailable: {e}"
++                f"GCP API {type(e).__name__} while checking gs://{ud.host}{ud.path}; treating as unavailable: {e}"
+             )
+-            raise FetchError(f"Transient GCP API GatewayTimeout for gs://{ud.host}{ud.path}")
++            raise FetchError(f"Transient GCP API {type(e).__name__} for gs://{ud.host}{ud.path}")
+ 
+         if exists == False:
+             raise FetchError(f"The GCP API reported that gs://{ud.host}{ud.path} does not exist")
+-- 
+2.53.0
+
