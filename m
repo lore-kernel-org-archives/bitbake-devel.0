@@ -1,35 +1,37 @@
 Received: from drive300.trustyservers.com (drive300.trustyservers.com [64.118.86.28])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.174.1797534358044248046
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.176.1797534360271744680
  for <bitbake-devel@lists.openembedded.org>;
- Thu, 17 Dec 2026 11:05:58 -0800
+ Thu, 17 Dec 2026 11:06:00 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@beroset.com header.s=default header.b=Ti8VJ5dI;
+ dkim=pass header.i=@beroset.com header.s=default header.b=dULl1ZaO;
  spf=softfail (domain: ieee.org, ip: 64.118.86.28, mailfrom: beroset@ieee.org)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=beroset.com
-	; s=default; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject
-	:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=gKm9lag34XAqQa4UvMe3AuSbZJQYPB15fkJ3QdTK73w=; b=Ti8VJ5dIQy82iWUQuwC2YB1Pgo
-	m7wndrs782Nb+yraDTXL8KwIQTKJOQlKb5nh1O35dInCGZ3zvT7aUsq2p401e6+5JW/ogfW+sS8ZH
-	WBZMvzviA3olTfU0DZgUFM66YldDlLscxRqEm3fwb220xUQCMlXRT643dAkzPm1kIW42Sc0BGO8OC
-	P+JNAXi9lLHq7uSEZT9boaYwy673R26eQBQsmWgGI510Ghlyyb/rhe73yIRrIiTuwk1Adz0/P1P9E
-	PvubSMA78JW6sK9pj2ho77B8SgLpbnZA6R/qOXPziH1NVsFYJymIDF8Zc9YlTlytTeLwojceeLkPv
-	Cik/A9AQ==;
+	; s=default; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=zKFZD2X35z5KmwCDwb/k0KYRenQC4QC45GynHGBBc00=; b=dULl1ZaO5Xv/Dr9QIOk++8w877
+	Uc478aCmjte0/HBMsoxSG8JuyS1De9cGXBYT1YmFuueXKQgBFMrv9ex0Ist9jU2TNsLfLsIhOsLzL
+	UAq8VXi6849Jgtg4yYr+WUcN7HVhVtblRva3wlUBzAUaMgwMFInTVea9Fj8oZft1uUTEM51welwS9
+	i1Q+NhDLsigRhl+jSKFQqryZF6SYc/401Rnbu460/0TyR/D/l1jzJbLnZ3gMj49FXK+SmLIXpEDYY
+	BWo3MppWLOyNLBZ/KFGz9DhWh81GcTy4/vxoBVNM9veQQTEexTiDUg/BsAF8VUMtQmqumsLmajdNM
+	6iuMJ4lw==;
 Received: from 104-185-76-86.lightspeed.rlghnc.sbcglobal.net ([104.185.76.86]:60988 helo=flash.attlocal.net)
 	by drive300.trustyservers.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <beroset@ieee.org>)
-	id 1xeGne-0000000Ebo0-1XVN;
-	Thu, 17 Dec 2026 14:05:56 -0500
+	id 1xeGng-0000000Ebo0-3fOT;
+	Thu, 17 Dec 2026 14:05:59 -0500
 From: beroset@ieee.org
 To: bitbake-devel@lists.openembedded.org
 Cc: Ed Beroset <beroset@ieee.org>
-Subject: [PATCH 1/2] toaster: start clock when build runs, not when queued
-Date: Thu, 17 Dec 2026 14:04:57 -0500
-Message-ID: <20261217190458.2090786-1-beroset@ieee.org>
+Subject: [PATCH 2/2] toaster: show how long a build waited in the queue
+Date: Thu, 17 Dec 2026 14:04:58 -0500
+Message-ID: <20261217190458.2090786-2-beroset@ieee.org>
 X-Mailer: git-send-email 2.49.0
+In-Reply-To: <20261217190458.2090786-1-beroset@ieee.org>
+References: <20261217190458.2090786-1-beroset@ieee.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -44,94 +46,126 @@ X-Source-Args:
 X-Source-Dir: 
 List-Id: <bitbake-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Thu, 17 Dec 2026 19:06:08 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20605
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20606
 Content-Type: text/plain; charset="utf-8"
 
 From: Ed Beroset <beroset@ieee.org>
 
-Each build started from Toaster gets a Build object when queued.  When
-the build runs, get_or_create_build_object() reuses that object but
-only sets the start time for new objects (command line builds), so the
-build's start time stays the time it was queued.  The duration Toaster
-shows therefore includes all the time spent waiting in the queue; with
-many builds queued at once, a build that restores everything from sstate
-and runs a few tasks in minutes is shown as taking hours.
+Toaster build can wait in the queue for a long time before running
+as when many builds are queued at once.  The build dashboard only
+shows the build time, from start to finish, so there is no way to
+see that wait.
 
-Set started_on on the reused object too, to the event time where there
-is one, otherwise to now, as for new objects.
+The time a build was queued is already recorded in its BuildRequest
+(created).  Show the time from that to the start of the build next to
+the build time on the build dashboard:
 
-Add a test for a queued build to test_build_time.py.
+  Build time: 00:03:00 (after 09:00:00 in the queue)
+
+Nothing is shown for builds that weren't queued, such as command line
+builds, or that didn't wait.
 
 Signed-off-by: Ed Beroset <beroset@ieee.org>
 ---
- lib/bb/ui/buildinfohelper.py                  |  6 +++--
- .../tests/buildinfohelper/test_build_time.py  | 26 ++++++++++++++++++-
- 2 files changed, 29 insertions(+), 3 deletions(-)
+ lib/toaster/tests/views/test_queue_time.py    | 55 +++++++++++++++++++
+ .../toastergui/templates/builddashboard.html  |  5 ++
+ .../toastergui/templatetags/projecttags.py    |  8 +++
+ 3 files changed, 68 insertions(+)
+ create mode 100644 lib/toaster/tests/views/test_queue_time.py
 
-diff --git a/lib/bb/ui/buildinfohelper.py b/lib/bb/ui/buildinfohelper.py
-index 1e4c856e6..0b754587d 100644
---- a/lib/bb/ui/buildinfohelper.py
-+++ b/lib/bb/ui/buildinfohelper.py
-@@ -148,7 +148,7 @@ class ORMWrapper(object):
-         """
-         project_name: for command line builds, the project to put the build
-         into (created if needed); None or empty for the default project
--        started_on: start time of a new Build object; defaults to now
-+        started_on: start time of the build; defaults to now
-         """
-         project_name = project_name.strip() if project_name else None
-         prj = None
-@@ -171,9 +171,11 @@ class ORMWrapper(object):
-             logger.debug("buildinfohelper: project is not specified, defaulting to %s" % prj)
- 
-         if buildrequest is not None:
--            # reuse existing Build object
-+            # reuse existing Build object, created when the build was queued;
-+            # the build itself starts now
-             build = buildrequest.build
-             build.project = prj
-+            build.started_on = started_on or timezone.now()
-             build.save()
-         else:
-             # create new Build object
-diff --git a/lib/toaster/tests/buildinfohelper/test_build_time.py b/lib/toaster/tests/buildinfohelper/test_build_time.py
-index 363eeeee3..14f4c431d 100644
---- a/lib/toaster/tests/buildinfohelper/test_build_time.py
-+++ b/lib/toaster/tests/buildinfohelper/test_build_time.py
-@@ -17,7 +17,8 @@ from django.test import TransactionTestCase
- 
- from bb.ui.buildinfohelper import BuildInfoHelper
- from bb.ui.eventreplay import EventPlayer
--from orm.models import Build
+diff --git a/lib/toaster/tests/views/test_queue_time.py b/lib/toaster/tests/views/test_queue_time.py
+new file mode 100644
+index 000000000..814ce4c5e
+--- /dev/null
++++ b/lib/toaster/tests/views/test_queue_time.py
+@@ -0,0 +1,55 @@
++#! /usr/bin/env python3
++#
++# BitBake Toaster Implementation
++#
++# SPDX-License-Identifier: GPL-2.0-only
++#
++
++"""The time a build waited in the queue, on the build dashboard."""
++
++from datetime import timedelta
++
++from django.test import SimpleTestCase
++
 +from bldcontrol.models import BuildEnvironment, BuildRequest
-+from orm.models import Build, Project
- 
- START = 1700000000.5
- END = 1700001500.25
-@@ -60,3 +61,26 @@ class BuildTimeTests(TransactionTestCase):
-         self.helper.update_event_time(bb.event.BuildStarted('build', []))
-         self.helper.store_started_build()
-         self.assertGreaterEqual(Build.objects.get().started_on, before)
++from toastergui.templatetags.projecttags import secondsbetween
++from tests.views.test_nobuild import ProjectPagesBase
 +
-+    def test_queued_build_starts_when_it_runs(self):
-+        """A build started from Toaster gets its Build object when it is
-+        queued; its start time is when it runs, not when it was queued"""
-+        project = Project.objects.create(name='queued')
-+        queued = Build.objects.create(project=project,
-+                                      started_on=utc(START - 9 * 3600),
-+                                      completed_on=utc(START - 9 * 3600))
++
++class SecondsBetweenTests(SimpleTestCase):
++
++    def test_seconds_between(self):
++        start = self._time()
++        self.assertEqual(secondsbetween(start, start + timedelta(hours=9)),
++                         9 * 3600)
++
++    def test_never_negative(self):
++        start = self._time()
++        self.assertEqual(secondsbetween(start, start - timedelta(minutes=1)), 0)
++
++    def test_missing_time(self):
++        self.assertEqual(secondsbetween(None, self._time()), 0)
++        self.assertEqual(secondsbetween(self._time(), None), 0)
++
++    @staticmethod
++    def _time():
++        from django.utils import timezone
++        return timezone.now()
++
++
++class QueueTimeTests(ProjectPagesBase):
++
++    def test_queued_build_shows_wait(self):
 +        env = BuildEnvironment.objects.create(betype=0)
-+        request = BuildRequest.objects.create(project=project, build=queued,
-+                                              environment=env,
-+                                              state=BuildRequest.REQ_INPROGRESS)
-+        self.helper.brbe = '%d:%d' % (request.pk, env.pk)
++        request = BuildRequest.objects.create(
++            project=self.project, build=self.build, environment=env,
++            state=BuildRequest.REQ_COMPLETED)
++        BuildRequest.objects.filter(pk=request.pk).update(
++            created=self.build.started_on - timedelta(hours=9))
++        response = self.client.get(self.build_url)
++        self.assertContains(response, '(after 09:00:00 in the queue)')
 +
-+        record = logging.LogRecord('BitBake', logging.INFO, '', 0, 'msg',
-+                                   None, None)
-+        record.created = START
-+        self.helper.update_event_time(record)
-+        self.helper.store_started_build()
++    def test_command_line_build_shows_no_wait(self):
++        response = self.client.get(self.build_url)
++        self.assertContains(response, 'Build time:')
++        self.assertNotContains(response, 'in the queue')
+diff --git a/lib/toaster/toastergui/templates/builddashboard.html b/lib/toaster/toastergui/templates/builddashboard.html
+index 02a29816a..4543873e5 100644
+--- a/lib/toaster/toastergui/templates/builddashboard.html
++++ b/lib/toaster/toastergui/templates/builddashboard.html
+@@ -45,6 +45,11 @@
+             {{ build.timespent_seconds|sectohms }}
+           {% endif %}
+         </span>
++        {% with request=build.get_buildrequest %}{% if request %}
++          {% with wait=request.created|secondsbetween:build.started_on %}{% if wait %}
++            <span class="text-muted">(after {{ wait|sectohms }} in the queue)</span>
++          {% endif %}{% endwith %}
++        {% endif %}{% endwith %}
+       </span>
+ 
+ 		{%endif%}
+diff --git a/lib/toaster/toastergui/templatetags/projecttags.py b/lib/toaster/toastergui/templatetags/projecttags.py
+index aee9bbcd1..04545b70f 100644
+--- a/lib/toaster/toastergui/templatetags/projecttags.py
++++ b/lib/toaster/toastergui/templatetags/projecttags.py
+@@ -30,6 +30,14 @@ def sectohms(time):
+     hours = int(tdsec / 3600)
+     return "%02d:%02d:%02d" % (hours, int((tdsec - (hours * 3600))/ 60), int(tdsec) % 60)
+ 
++@register.filter(name = 'secondsbetween')
++def secondsbetween(start, end):
++    """Seconds from datetime start to datetime end; 0 if either is missing"""
++    try:
++        return max((end - start).total_seconds(), 0)
++    except TypeError:
++        return 0
 +
-+        build = Build.objects.get()
-+        self.assertEqual(build.pk, queued.pk)
-+        self.assertEqual(build.started_on, utc(START))
+ 
+ @register.filter(name = 'get_tasks')
+ def get_tasks(queryset):
