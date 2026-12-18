@@ -1,309 +1,176 @@
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9584.1797597634797802951
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.9753.1797597782813059687
  for <bitbake-devel@lists.openembedded.org>;
- Fri, 18 Dec 2026 04:40:35 -0800
+ Fri, 18 Dec 2026 04:43:03 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=i8OBhFNV;
- dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=fLxq4uHS;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.180.131, mailfrom: jose.quaresma@oss.qualcomm.com)
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBfmaS3460788
-	for <bitbake-devel@lists.openembedded.org>; Fri, 18 Dec 2026 12:40:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=3ErD1tV65HbN71sbTeEJnJFh
-	7kGd9sVFV/F3n75tmzE=; b=i8OBhFNVq9LIjFEUL67R0MvO4xAuAR8BCe2vuvuL
-	ZHAmnZHia7Q7mkJ9IkU2EGV2JH/l0dGAMK6UWGVoRpjam0kbVcFDblHbOGVS5R/R
-	c3GFlulXvCUbvG8F/Y5act1OoESWxNY0DB1mFghG1xtakEjNs0QP29sdDsjJXnm5
-	S3FQJPZw3Epg+4H/qafCmduj+nmOjuZe8qVlp/Lk55X7yrEqPaF0/sOhlTpq/DiK
-	UIRm7kVzQo72ieRqP/N0xVD9COSbdweLPuJjsMwiqvdaTbvClBGyffYuK8okf9Ax
-	bdTq3sN57omjOyYvN8N9SwumDoIyzQTp6oOFavqIavArow==
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfb9ggt-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <bitbake-devel@lists.openembedded.org>; Fri, 18 Dec 2026 12:40:33 +0000 (GMT)
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9212d968d19so34661546d6.3
-        for <bitbake-devel@lists.openembedded.org>; Fri, 18 Dec 2026 04:40:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797597633; cv=none;
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=stDsEyi3;
+ spf=pass (domain: gmail.com, ip: 209.85.128.50, mailfrom: cristi.dutescu@gmail.com)
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so15698155e9.2
+        for <bitbake-devel@lists.openembedded.org>; Fri, 18 Dec 2026 04:43:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797597781; cv=none;
         d=google.com; s=arc-20260327;
-        b=lV/wu1csBqKNbcxdAXGC6xJYxrEMR+us18xCMnoBIWCrJtGh1kCwJIDEpw6hjBX5KM
-         vHZA01NW9mJR6Hmb50L6HQjo/PPfvKnhVc/F4I20D+ia3LqotvRlUrdweoW/5/EO5Stz
-         KnCQHlOyAo865Meoafm3zWk2KQ1tIRBdS9OBIv+nyEcspAcUwCUV5VWvt5yDuLc8pZzr
-         yz3P1MyCKFEiJpW4i9fp0OPwyvY0J9uxCs8O+pN+R4Mlj/Wwa3jiqA1sp2AvkOS2hFxg
-         IwpmbHKdlG2+UH/Q6NesSs2W3e3u9hQt49vMGs4xwr880ucHl1F9/JjDNFML1un77BuD
-         /CIQ==
+        b=kcXyAbvizo6KuZUewyApYUWgqxJ+VtTgln7Ctek7AtsR1ExDLV4Si1AsrSXqYiFaRN
+         ZXLaHhHf1oM73J8Lalx0/bRABjURJUIapQJwWQeyaoK5cd0XCd5YZNqfWvaNR/mZQAzt
+         rpvCCyAohz+yP4by2DSdy4h2FIxGCYgJrV5ufL/wJ4J5bVUz4yZQn5j2BzdlMblrTLPa
+         77ewv89VBjBMSbNkPYCS601joaoqaI67u5EgpZP9Ph75C58YTB6JTqWig0rnmbMmno2Q
+         1f9oYaIVR9lAC+Yc+Pne1phEJ2v7vqVTQ1wXsO8rcqf57708ir7pbU2o+QKZKaccJCBQ
+         gRlw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=3ErD1tV65HbN71sbTeEJnJFh7kGd9sVFV/F3n75tmzE=;
-        fh=ZIkRVGGhlE/TqhSp3K7zdEE5ORtDecgAx26h1CO1qrs=;
-        b=lREcKQpR+JF+E6BmbKVqVuKX/RYfxOgt+24DxSbxr1yF7VsmK5dg67d5lQDcbgTaZp
-         p5N/kAzX6LcS2/Jk8cSYcp5uKjtr7+0LpRvOmVJvNJUdPuaF0iBL0xtWAqbvG3c05Khq
-         jCyAeMMoNQkm7+VJauNS7xfHAzODNUxUwMISou4+mUnyYiB3hVhbPiYmGTjGBDj1ZX9A
-         lwoOUyIjE6rQStwwoA57o3kZILGeQQdzsiYTsDz1VxvZkIihPH+/6XLCQUpyQ+MXk8jP
-         NSo4gjhWJDqX+3l54GN4qhp7gZTGSFzNbHAHq/mmKssIbZuWLQQ8DFaz1VSZBEs3xY8J
-         Y/vQ==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=21rbkZoWj3BleIwEwdzAL/XJeh6JE9y5O25KhSDyX70=;
+        fh=ta5ijDFSZuDy+MywsPOOwQRk4I0AWHUILJseZLfXEx8=;
+        b=cpKcabq7C8Mhu+caPn2WgrF1lBV+r8u+f6hUKSyHV3B80Lsxuq61/ipzAK5GXCoK3k
+         ZTEOVE4NfKOOKw5aSTQGyOT7sfMfjsYbfucUgJyuWMKYsMRAuHnf6ixmGcMjK0oEf5JJ
+         TZrP1ZBdbWFRDjibQ4BUeruILRFjyshurMU11KqyK2odXJ6e66yu7GYWdvR3+IjueVm+
+         jEOgX7f/ZrAxAQSkmZNDaRxPFPblOS5iHGaBV7PtIAOaZHwIGWSpqoRlD4K79Qkad0Ez
+         19fBZfmzdMMKdV/lc+y1AnRNJM4fI1B0qUfNkVlxzEcGhjAygBZRsMaSOAG67et2dn+U
+         ePJw==;
         darn=lists.openembedded.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797597633; x=1798202433; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3ErD1tV65HbN71sbTeEJnJFh7kGd9sVFV/F3n75tmzE=;
-        b=fLxq4uHSeA+WNEMA38EVYurPLq9aNTUM1HH79LBv9/q3cCMclGgpxgbUY0RCZDCBWy
-         wco24X5Oba1ULJwUEeOeD5m6V7VD5+iZxXP9LQEvzAtJ0HBm0Cdx7Key46Nu5YQgD9O+
-         tVETb/wS0BeMeaUUQEfDsX4k69KIX0qo7fk2nljBUEx4QejGqPTvknr5es8bKE1OKB4y
-         UxCyfBpTiKimBF35zWHstdDnXXaTkZJZJMwUsSWqF4eb+9N8xqUNHfszLsJ4c5/GKpzJ
-         2fuP5pQHfVM84+QgGX0Nd9g7Pxrk0gekewtjeMAz/1ll3KP8ake48+dVNwX+Zebt/0ye
-         r+LA==
+        d=gmail.com; s=20260707; t=1797597781; x=1798202581; darn=lists.openembedded.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=21rbkZoWj3BleIwEwdzAL/XJeh6JE9y5O25KhSDyX70=;
+        b=stDsEyi3LSDv5PQT1myLVQWmusb1feUJ/ziE4Jvd3NSa15mCRnjUvzcAx1zTI3DEKZ
+         hv0jEGf2IT766Ag4oXawHJZQ7Nj6jKIc8BhXXZCsapkt/TO95NFGK9Uakjbz+jaFMwbM
+         HoApuMjN6L0gHi3NGVxrwg8UoYmPz9R56w8KzE3uH2dNcoALHHsNOH/GNHkmhf+KdZlf
+         G4TajUjUiKoxSx1Ebe4kGPN+KHhwA7Wiaz+SD8HrvVqKf4T/ORJ4okIcXpJHd3hhSk5q
+         5xjYIzzXGAmbckZMM7WHU/Dm5Fu7dGP0xfRmBsQgROjtDl+YnVx4w7a8hw5m4CPQlLfm
+         me7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797597633; x=1798202433;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3ErD1tV65HbN71sbTeEJnJFh7kGd9sVFV/F3n75tmzE=;
-        b=AQjOPR4bpV6i1rjDyo/JppBtoocFVjoJcQP6G8DTDmPaXsAkrqlDfqORYDuAa+IGWk
-         CW1xn8V1Q1ghNDDVMeecSGNoNmrEZKtmkUiYMNZfi5saxr6Rpj0OVAhg+CLrmenPUv5a
-         3x6HNb2oZ+R1ImwPDoBl+kgzrD8x/jQY8WVbmHEVsIL49XP6Ym3WeSsxUa7NhJGpCblW
-         a5rWeBcDselObBFyZWpux+yuCcJe8gJuT3CZ8kq7STI2GkVSJ+eA9AhvlvEnUdhQTHXO
-         VmEnhs0wpKipBKJaH261eFsaswsfekM/om1XIFgLAN/+oxVqety9eU11DEoubwi74n/i
-         kvNA==
-X-Gm-Message-State: AB4q+uH2NWBNc310KQGQ/bhq0FP0apKAXqjZOgXaEpEyCYfDLHCSJJfg
-	tpKDj93I7ifj5oGiO5EfgYGCv9oyCW3YKVrXNk9HcnxScTorgHQKjSGtNColhO0IHqo+fXQX+hX
-	be+3BwFWXk8l8KHyGbWXmdGmplh1vPBBPn/FCu0aXrLJTIrj/Q9f/m9T7dUNnqqxxVa7gL9h/9i
-	+DAwTw4SrgbDWIiSrJ0JgT5EL3bi0oDRkuZsbhjxVYCkZzfMcqcqFv
-X-Gm-Gg: AZFdTZcbwU4cBbvs+suE10rPrj1ViQT6Gp/kev1DlfFWD4L1zp2D2V0tyhColys1hHS
-	xzfetbmFOPMebq6sRxVX0ZNK42jF6NQtaY+Tq6HpMVkDy2ZI/LOlu8kk0PGKKknlkPfplj3ms+Q
-	F7sCyFNZfh2lmbHAQCNagtxN/D0FhmhuG2Y6YhxAKCsXUrOTP2nV1IMF8KNEnY5lW+iSA+
-X-Received: by 2002:a05:6214:4612:b0:924:1330:c350 with SMTP id 6a1803df08f44-92453366fabmr100478686d6.31.1797597633011;
-        Fri, 18 Dec 2026 04:40:33 -0800 (PST)
-X-Received: by 2002:a05:6214:4612:b0:924:1330:c350 with SMTP id
- 6a1803df08f44-92453366fabmr100478316d6.31.1797597632599; Fri, 18 Dec 2026
- 04:40:32 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797597781; x=1798202581;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=21rbkZoWj3BleIwEwdzAL/XJeh6JE9y5O25KhSDyX70=;
+        b=Kj39+AvY+yAtq0B3bXJpX+nOUzU+OV+6dY/YJVaqnHDy4hO9Oo1QXBaqfROBrP9dfI
+         zJUll69z6n9wcXiiBHOxFGkzWpbOR1ydXHYpnmUM7kNIDKQRRVs208TNyRA2wTg1ZpfN
+         g55hE93FUCmdLPXpzpEQYasJ0m+wolnBminJdt67vAlfvIocZNTrV0ye7LqoKQqR7v01
+         +6LPzXH/GVpTr6TE4ALnhHNZBWh9MmmCnU9D5XvOH2BYZiMvN4uc1Ns5j4LoRCHngBhS
+         P4+P9Bs5KN+iCS4nH1x6qHX+mdAvf2BanrmjwwQ71ZwcxUew7rEqMiOToq7WkWpg+VAv
+         FFkA==
+X-Gm-Message-State: AB4q+uGeO1y+eBcFsoic+xnlaDkxGLaS0XipZsbvuBLTva8pPviX5pI7
+	tTbL0DLAMEMYzstJGzoKyp8yAD5qA58Arek361jvOY5JckRJ+iXRUd76I1RDXbQf8SKffKvcrL5
+	y64wmM0jCf4S+NltRY/1yQ8BEgnAwmETdcy/e
+X-Gm-Gg: AZFdTZcag0YjD45qm/JFaNy/kFqQXt9l31DoZuRlSNFWPs0VhInsApTeTMKwCRd4MK1
+	598QcfeW4XR0ELTpiFIhN/Yz+pgxoKR1A1tvm9hgTfLyNpzbC7n40PexexvrBtJNd9d00BTv02Y
+	+JDjBT9OOSulKU7E1wQIJs4l+OtTb0v92I8liLXSHEC9n8MqRM7w6t16m8BaqsAIR1T4fcNqtyx
+	fbBc6wLHFBAvfSYf4MKrnBZKF9XY2CHrnVFKMt1Rgyl9dmfPZqsCZ38G0jZQWd8GuRAdO6lc1DY
+	CAU6Gdw61JrHDJV3QazOC2rOotWQsF81JekwxzRrfzd+32j+MC8Zic4aBpVxC35FDeVj94ATzLt
+	SCl7fON0g6W5bmMS4i/UjomOOzv3XPvHQO6tRZFrJwchh/TbSnROf3PQzIAXBVNNMMA+l4FlM3Z
+	8nQ+8=
+X-Received: by 2002:a05:600c:a00b:b0:4a2:d99:3171 with SMTP id
+ 5b1f17b1804b1-4bd9e0cc284mr100730335e9.23.1797597781102; Fri, 18 Dec 2026
+ 04:43:01 -0800 (PST)
 MIME-Version: 1.0
 References: <20261218120234.115279-1-cristi.dutescu@gmail.com>
- <CADWMC-acSN=Cw9GcZeqY8yC7F_XLekbeMssdWQRQ2VhHpoh1cg@mail.gmail.com> <CAAQvVqKY1nffmbox73Vzpzb6d5W0raOUkTUp4io=Hqz2vaMLGw@mail.gmail.com>
-In-Reply-To: <CAAQvVqKY1nffmbox73Vzpzb6d5W0raOUkTUp4io=Hqz2vaMLGw@mail.gmail.com>
-From: Jose Quaresma <jose.quaresma@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 12:40:21 +0000
-X-Gm-Features: Aa3M54qXZsOT7GQhWeZapT6fbbrTJrRXxwpobLOGgOJNpm6vOEFO5fPOURjuj7g
-Message-ID: <CADWMC-Y-zyQg1hNo7KUMDjS2p4AGk+CWTsPhFgZKDMjas9SYhA@mail.gmail.com>
+ <CADWMC-acSN=Cw9GcZeqY8yC7F_XLekbeMssdWQRQ2VhHpoh1cg@mail.gmail.com>
+ <CAAQvVqKY1nffmbox73Vzpzb6d5W0raOUkTUp4io=Hqz2vaMLGw@mail.gmail.com> <CADWMC-Y-zyQg1hNo7KUMDjS2p4AGk+CWTsPhFgZKDMjas9SYhA@mail.gmail.com>
+In-Reply-To: <CADWMC-Y-zyQg1hNo7KUMDjS2p4AGk+CWTsPhFgZKDMjas9SYhA@mail.gmail.com>
+From: Cristi Dutescu <cristi.dutescu@gmail.com>
+Date: Fri, 18 Dec 2026 13:42:48 +0100
+X-Gm-Features: Aa3M54rCiCh6JOfVDpjrqUihhJeWAYm0ILkvvw-V5afd5fuetOZNPTVHgBc6_js
+Message-ID: <CAAQvVqK+bpvZBhUSwH8M_PNxMag4npwx+u1K9y-JW__6Quk8pw@mail.gmail.com>
 Subject: Re: [bitbake-devel] [PATCH 0/1] bitbake-hashserv: import bb.utils
  after setting up sys.path
-To: Cristi Dutescu <cristi.dutescu@gmail.com>
+To: Jose Quaresma <jose.quaresma@oss.qualcomm.com>
 Cc: bitbake-devel@lists.openembedded.org
-Content-Type: multipart/alternative; boundary="000000000000572aa80662e7d0be"
-X-Proofpoint-GUID: fBXDv8pWMf3rARckmBsnVRJLqgkApfsf
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MCBTYWx0ZWRfX11/T6h3dCTCN
- Exot4lLask7mtwl0k8lHL9p5e32xd9onHh5DfFncujOUv8j4eFJaZUeZYBEM6u36KghVAF9iWKz
- QZ8Cl1ZpeZKchoWabmbWpWVwQTLY1h8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MCBTYWx0ZWRfX7BZ3qhxQv1CN
- b8M1gMwagO/uZ/Oq8OsMhdN0Q1sxBvLW4/KU3TapF+PDWlYlUWw/veXeNo2OC9fKZzuvlYOMC6a
- 3IHeTT+pTE8VAjcOb3YrYTcDLejD9gi/gUElwK3uN1bY4tf5OyW2RDxr8MqKFXfECFewuU3+YAG
- JG9zMEnFbH2FN0iGWalvratFlaXgBvFNrmkvmkepWNOmmCOPn6L21xo+5AqB9ICmLmc+e9HIlx6
- 1xJNLoK5dhZ1hog2LVX+swqXfV5yymphW2LwPb2H7ZcYyIg4sfX892MdeT21u8ZSd3RKUyrXEkM
- rFTNOB8+rSdQgkaw2P81bbrp2PTw8ZpjmgJYWW9jgvQTeEiEHttNOE8uENPSM4b+6PKXiCcbG41
- nvXHnQJszmklqL7XAJNtPHcLKuCuWbg+tCuHTKhyQo89aaZgtmDNHp6JssCdMl0IijAzch4X3Sf
- yAIK54LZkxS59kQ9vGg==
-X-Authority-Analysis: v=2.4 cv=GuHXaU1C c=1 sm=1 tr=0 ts=6b2529c1 cx=c_pps
- a=oc9J++0uMp73DTRD5QyR2A==:117 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=Q4-j1AaZAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=_idLX6qoAqycLJ-CI2sA:9
- a=QEXdDO2ut3YA:10 a=qJRCSNdo7GEve2fEFAcA:9 a=ipuIFrcqQkbuhctW:21
- a=lqcHg5cX4UMA:10 a=iYH6xdkBrDN1Jqds4HTS:22 a=9H3Qd4_ONW2Ztcrla5EB:22
-X-Proofpoint-ORIG-GUID: fBXDv8pWMf3rARckmBsnVRJLqgkApfsf
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 phishscore=0 spamscore=0 bulkscore=0
- priorityscore=1501 clxscore=1015 lowpriorityscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180050
-List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Fri, 18 Dec 2026 12:40:44 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20618
-
---000000000000572aa80662e7d0be
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+List-Id: <bitbake-devel.lists.openembedded.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Fri, 18 Dec 2026 12:43:04 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20619
 
-Hi Cristi,
+Thank you!
+I have sent only 1 patch with the body.
 
-On Fri, Dec 18, 2026 at 12:27=E2=80=AFPM Cristi Dutescu <cristi.dutescu@gma=
-il.com>
-wrote:
+Cristian
 
-> Hi!
+On Fri, 18 Dec 2026 at 13:40, Jose Quaresma
+<jose.quaresma@oss.qualcomm.com> wrote:
 >
-> Sorry, this is my first time sending a patch on a mailing list.
+> Hi Cristi,
 >
-
-Hello, and a very warm welcome to this community.
-Everything is fine with what you sent.
-
-
-> Do you mean I should move the cover letter text in the commit body,
-> and send only 1 patch mail?
->
-
-Yes, that=E2=80=99s exactly right.
-We typically use a cover letter to describe a series of more complex patche=
-s
-when it is not possible to grasp the full context behind the individual
-commit messages.
-
-The cover letter is only recorded in the mailing list, so it will be lost
-when your patch is applied.
-Since you don=E2=80=99t have a commit message, there won=E2=80=99t be any r=
-ecord of it once
-it=E2=80=99s merged into Git.
-
-Cheers,
-
-Jose
-
-
-> Cristian
+> On Fri, Dec 18, 2026 at 12:27=E2=80=AFPM Cristi Dutescu <cristi.dutescu@g=
+mail.com> wrote:
+>>
+>> Hi!
+>>
+>> Sorry, this is my first time sending a patch on a mailing list.
 >
 >
-> On Fri, 18 Dec 2026 at 13:07, Jose Quaresma
-> <jose.quaresma@oss.qualcomm.com> wrote:
-> >
-> > Hi Cristian,
-> >
-> > On Fri, Dec 18, 2026 at 12:02=E2=80=AFPM Cristian Dutescu via bitbake-d=
-evel
-> <cristi.dutescu=3Dgmail.com@lists.openembedded.org> wrote:
-> >>
-> >> Commit a9571f6fb ("bin: add argcomplete support for most bitbake
-> >> programs") added "import bb.utils" before lib/ is inserted into
-> >> sys.path, so bitbake-hashserv fails with ModuleNotFoundError
-> >> I moved the import below the
-> >> path setup.
-> >
-> >
-> > Better to move the commit message to the patch itself that has nothing.
-> >
-> > Jose
-> >
-> >>
-> >>
-> >> Signed-off-by: Cristian Dutescu <cristi.dutescu@gmail.com>
-> >>
-> >> Cristian Dutescu (1):
-> >>   fix/hashserver: Import bb.utils after setting the path variable
-> >>
-> >>  bin/bitbake-hashserv | 3 +--
-> >>  1 file changed, 1 insertion(+), 2 deletions(-)
-> >>
-> >> --
-> >> 2.25.1
-> >>
-> >>
-> >> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
-> >> Links: You receive all messages sent to this group.
-> >> View/Reply Online (#20613):
-> https://lists.openembedded.org/g/bitbake-devel/message/20613
-> >> Mute This Topic: https://lists.openembedded.org/mt/122822976/10043485
-> >> Group Owner: bitbake-devel+owner@lists.openembedded.org
-> >> Unsubscribe: https://lists.openembedded.org/g/bitbake-devel/unsub [
-> jose.quaresma@oss.qualcomm.com]
-> >> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
-> >>
+> Hello, and a very warm welcome to this community.
+> Everything is fine with what you sent.
 >
-
---000000000000572aa80662e7d0be
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div>Hi=C2=A0Cristi,</div><br><div class=3D"gmail_quote gm=
-ail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Fri, Dec 18, =
-2026 at 12:27=E2=80=AFPM Cristi Dutescu &lt;<a href=3D"mailto:cristi.dutesc=
-u@gmail.com">cristi.dutescu@gmail.com</a>&gt; wrote:<br></div><blockquote c=
-lass=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px soli=
-d rgb(204,204,204);padding-left:1ex">Hi!<br>
-<br>
-Sorry, this is my first time sending a patch on a mailing list.<br></blockq=
-uote><div><br></div><div>Hello, and a very warm welcome to this community.<=
-/div><div>Everything is fine with what you sent.</div><div>=C2=A0</div><blo=
-ckquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left=
-:1px solid rgb(204,204,204);padding-left:1ex">
-Do you mean I should move the cover letter text in the commit body,<br>
-and send only 1 patch mail?<br></blockquote><div><br></div><div>Yes, that=
-=E2=80=99s exactly right.</div><div>We typically use a cover letter to desc=
-ribe a series of more complex patches</div><div>when it is not possible to =
-grasp the full context behind the individual commit messages.</div><div><br=
-></div><div>The cover letter is only recorded in the mailing list, so it wi=
-ll be lost when your patch is applied.</div><div><span style=3D"background-=
-color:transparent">Since you don=E2=80=99t have a commit message, there won=
-=E2=80=99t be any record of it once it=E2=80=99s merged into Git.</span></d=
-iv><div><br>Cheers,</div><div><br></div><div>Jose</div><div><br></div><bloc=
-kquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:=
-1px solid rgb(204,204,204);padding-left:1ex">
-<br>
-Cristian<br>
-<br>
-<br>
-On Fri, 18 Dec 2026 at 13:07, Jose Quaresma<br>
-&lt;<a href=3D"mailto:jose.quaresma@oss.qualcomm.com" target=3D"_blank">jos=
-e.quaresma@oss.qualcomm.com</a>&gt; wrote:<br>
-&gt;<br>
-&gt; Hi Cristian,<br>
-&gt;<br>
-&gt; On Fri, Dec 18, 2026 at 12:02=E2=80=AFPM Cristian Dutescu via bitbake-=
-devel &lt;cristi.dutescu=3D<a href=3D"mailto:gmail.com@lists.openembedded.o=
-rg" target=3D"_blank">gmail.com@lists.openembedded.org</a>&gt; wrote:<br>
-&gt;&gt;<br>
-&gt;&gt; Commit a9571f6fb (&quot;bin: add argcomplete support for most bitb=
-ake<br>
-&gt;&gt; programs&quot;) added &quot;import bb.utils&quot; before lib/ is i=
-nserted into<br>
-&gt;&gt; sys.path, so bitbake-hashserv fails with ModuleNotFoundError<br>
-&gt;&gt; I moved the import below the<br>
-&gt;&gt; path setup.<br>
-&gt;<br>
-&gt;<br>
-&gt; Better to move the commit message to the patch itself that has nothing=
-.<br>
-&gt;<br>
-&gt; Jose<br>
-&gt;<br>
-&gt;&gt;<br>
-&gt;&gt;<br>
-&gt;&gt; Signed-off-by: Cristian Dutescu &lt;<a href=3D"mailto:cristi.dutes=
-cu@gmail.com" target=3D"_blank">cristi.dutescu@gmail.com</a>&gt;<br>
-&gt;&gt;<br>
-&gt;&gt; Cristian Dutescu (1):<br>
-&gt;&gt;=C2=A0 =C2=A0fix/hashserver: Import bb.utils after setting the path=
- variable<br>
-&gt;&gt;<br>
-&gt;&gt;=C2=A0 bin/bitbake-hashserv | 3 +--<br>
-&gt;&gt;=C2=A0 1 file changed, 1 insertion(+), 2 deletions(-)<br>
-&gt;&gt;<br>
-&gt;&gt; --<br>
-&gt;&gt; 2.25.1<br>
-&gt;&gt;<br>
-&gt;&gt;<br>
-&gt;&gt; -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-&gt;&gt; Links: You receive all messages sent to this group.<br>
-&gt;&gt; View/Reply Online (#20613): <a href=3D"https://lists.openembedded.=
-org/g/bitbake-devel/message/20613" rel=3D"noreferrer" target=3D"_blank">htt=
-ps://lists.openembedded.org/g/bitbake-devel/message/20613</a><br>
-&gt;&gt; Mute This Topic: <a href=3D"https://lists.openembedded.org/mt/1228=
-22976/10043485" rel=3D"noreferrer" target=3D"_blank">https://lists.openembe=
-dded.org/mt/122822976/10043485</a><br>
-&gt;&gt; Group Owner: <a href=3D"mailto:bitbake-devel%2Bowner@lists.openemb=
-edded.org" target=3D"_blank">bitbake-devel+owner@lists.openembedded.org</a>=
-<br>
-&gt;&gt; Unsubscribe: <a href=3D"https://lists.openembedded.org/g/bitbake-d=
-evel/unsub" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded=
-.org/g/bitbake-devel/unsub</a> [<a href=3D"mailto:jose.quaresma@oss.qualcom=
-m.com" target=3D"_blank">jose.quaresma@oss.qualcomm.com</a>]<br>
-&gt;&gt; -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-&gt;&gt;<br>
-</blockquote></div></div>
-
---000000000000572aa80662e7d0be--
+>>
+>> Do you mean I should move the cover letter text in the commit body,
+>> and send only 1 patch mail?
+>
+>
+> Yes, that=E2=80=99s exactly right.
+> We typically use a cover letter to describe a series of more complex patc=
+hes
+> when it is not possible to grasp the full context behind the individual c=
+ommit messages.
+>
+> The cover letter is only recorded in the mailing list, so it will be lost=
+ when your patch is applied.
+> Since you don=E2=80=99t have a commit message, there won=E2=80=99t be any=
+ record of it once it=E2=80=99s merged into Git.
+>
+> Cheers,
+>
+> Jose
+>
+>>
+>> Cristian
+>>
+>>
+>> On Fri, 18 Dec 2026 at 13:07, Jose Quaresma
+>> <jose.quaresma@oss.qualcomm.com> wrote:
+>> >
+>> > Hi Cristian,
+>> >
+>> > On Fri, Dec 18, 2026 at 12:02=E2=80=AFPM Cristian Dutescu via bitbake-=
+devel <cristi.dutescu=3Dgmail.com@lists.openembedded.org> wrote:
+>> >>
+>> >> Commit a9571f6fb ("bin: add argcomplete support for most bitbake
+>> >> programs") added "import bb.utils" before lib/ is inserted into
+>> >> sys.path, so bitbake-hashserv fails with ModuleNotFoundError
+>> >> I moved the import below the
+>> >> path setup.
+>> >
+>> >
+>> > Better to move the commit message to the patch itself that has nothing=
+.
+>> >
+>> > Jose
+>> >
+>> >>
+>> >>
+>> >> Signed-off-by: Cristian Dutescu <cristi.dutescu@gmail.com>
+>> >>
+>> >> Cristian Dutescu (1):
+>> >>   fix/hashserver: Import bb.utils after setting the path variable
+>> >>
+>> >>  bin/bitbake-hashserv | 3 +--
+>> >>  1 file changed, 1 insertion(+), 2 deletions(-)
+>> >>
+>> >> --
+>> >> 2.25.1
+>> >>
+>> >>
+>> >> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+>> >> Links: You receive all messages sent to this group.
+>> >> View/Reply Online (#20613): https://lists.openembedded.org/g/bitbake-=
+devel/message/20613
+>> >> Mute This Topic: https://lists.openembedded.org/mt/122822976/10043485
+>> >> Group Owner: bitbake-devel+owner@lists.openembedded.org
+>> >> Unsubscribe: https://lists.openembedded.org/g/bitbake-devel/unsub [jo=
+se.quaresma@oss.qualcomm.com]
+>> >> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+>> >>
