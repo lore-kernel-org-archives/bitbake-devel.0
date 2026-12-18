@@ -1,120 +1,110 @@
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2149.1797557482776505328
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.6672.1797583570849071583
  for <bitbake-devel@lists.openembedded.org>;
- Thu, 17 Dec 2026 17:31:22 -0800
+ Fri, 18 Dec 2026 00:46:12 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=DTubuwh0;
- spf=pass (domain: gmail.com, ip: 209.85.215.176, mailfrom: yamane07ynct@gmail.com)
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so570601a12.1
-        for <bitbake-devel@lists.openembedded.org>; Thu, 17 Dec 2026 17:31:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797557482; x=1798162282; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jybvrJrYz41v+lGrYL87xt8ideCpBlMnxoKhC499dfE=;
-        b=DTubuwh0+d/9fxHSF3D5T/uUf7/DjB2zj+q+ZX33mOxl6bK2mvv7YkHULVSwBjC8CE
-         TsFJVyyy1ka9VrON1KDajwU9zXk/k/iuUHL+UZ2kB3PXEvM+W7u3IXRTPx1eRlSIQy93
-         YZpzbi93Afs/El8600aNZ7tZs17Ebomach5T7b37Ny69R6B2cMkveNsMUbN2ygo4l6JH
-         bcpj6qJoXsnpDKcnSUo68+kS0QAf2gCRcpG5UpynNQYBflv9rTZrbjHFfVVnOFmt34vs
-         ddA8aImUfut0oct7F5t+I7Q8oXq+VGPmw3cAd1+lJYxmBfZhowywR5W22fQdJawAIUXx
-         e7uA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797557482; x=1798162282;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jybvrJrYz41v+lGrYL87xt8ideCpBlMnxoKhC499dfE=;
-        b=LnHG4PAWsWueW38gMhi/lZ9jDwoN6wKTXH7yRpHdeTWg7gBz2R87J8qizXuaZx4Sgo
-         84SlYgmtx/2xbpOEHJVvI57t0ZialUTPqWNFc4rYWGMYswKpDW0C+KkfbEUdcBvHHnAW
-         BdV47mbwXZOi5NnGQzRLTg0uTj70X/IVrJgWltwVRMBcY7WOVZL7epJxDHHvTfyVc+kl
-         mKjtLi2RlEEwMLwH7WYU48+49CPIx9HQmdQP8llTXNS2nc7Qa5vAJuLDex+DghqcmHyQ
-         3f1IMHDHX7bnz5tLzC3uBGz4o9nJBOkZbZ6f8Q/rD/ocwz5KZwxIdqfSOg2nM3qwjHuM
-         wjQQ==
-X-Gm-Message-State: AB4q+uHnNVe78oKiV3SzmSksBxdkF0MD9jXTKRLF79q/1AiV/vYDh/ql
-	k5IIV68nnd5WLNxdDNGoGHGsL7sCZzNAAd/l6AxmIIGKOP8LV5Orw5cN5o45QZYk
-X-Gm-Gg: AZFdTZecn9d9JOSv3isv6swaLNIILPIEkFcGg+pClj73gE9JaFLx68hmBaPLWOINWVJ
-	CcM4TKxQO5gDJGwuczWGXKlLdQnNYC/zbjCBKZwBKz2cOncgWc7h8GK+WVUK8EooCD335O3bGp9
-	YxRMaGHCxfPDbdp7VKkegq+U9VcAFMIDVzt/9VRFYvwF5UrWowGLSHqKJRvjY+FVFzYM/FSrOGz
-	bbv6BGNH79TyB1y1j28GIPvG7IpV9jGJaxrN2tPAxYTtWSoIUJqyb6mMUFoQl+IBR9Y692AKreF
-	PahfDbdcbR81c5sWNgCkucxdNOFTBlXpYQXaU2Z7PwvrcEm1jXp/pBGZDTwpc7mPGKhqeI7n5rP
-	bM3TO9dQtaMXto6U25Nk7hXoK1opjID3rRNEIRxnlxADz9jeUiVEK1aGwA24049LN+Eg2v4mdub
-	Pku4QJvBGtza2L1Hwp5SgMc5QP+5I20lg+gtTCi4qTRl8Sbv0DKyrj+tIQ7nNoE6z6PWjHxjwAR
-	fY04k66H+XS29nIVRuPqKBru9Y4JZwpEkqqH3XFoJrp5aeyQk07jc0GQIdk57Togpb1sEeSK/n6
-	lfXLVY6n8jvBxULbImuHGMqKylKF7/5O1qNqJMSmQJd5yB0G64hLN5iIWiDXPNdTbA/LyiU8
-X-Received: by 2002:a05:6a20:10d5:b0:3e2:1218:3ea8 with SMTP id adf61e73a8af0-429e7ca9867mr3737134637.14.1797557481979;
-        Thu, 17 Dec 2026 17:31:21 -0800 (PST)
-Return-Path: <yamane07ynct@gmail.com>
-Received: from ico (softbank060117076056.bbtec.net. [60.117.76.56])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae6372esm7273986a12.7.2026.12.17.17.31.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 17:31:21 -0800 (PST)
-From: Daisuke Yamane <yamane07ynct@gmail.com>
-To: bitbake-devel@lists.openembedded.org
-Cc: Daisuke Yamane <yamane07ynct@gmail.com>
-Subject: [PATCH] data_smart: Tell False from an empty string in get_hash()
-Date: Fri, 18 Dec 2026 10:31:07 +0900
-Message-ID: <20261218013106.1559295-2-yamane07ynct@gmail.com>
-X-Mailer: git-send-email 2.53.0
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=u+soob9X;
+ spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: antonin.godard@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 526C1C072B8
+	for <bitbake-devel@lists.openembedded.org>; Fri, 18 Dec 2026 08:46:26 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6AD166054E;
+	Fri, 18 Dec 2026 08:46:08 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 820D2103C1CE5;
+	Fri, 18 Dec 2026 09:46:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797583568; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=jTSIcrQmBjaHdhlHmYDVPEFC6zEbtLzOE57SNohmP9E=;
+	b=u+soob9XWfLc4ocQ4qP0mYVXLCHIq3JQVOKUz7Wa+tl9l6m+iMGK0j6IBchEv9Tby7I6Ns
+	zGPpIdqAxBFhEGSmbJeZ42h21ebM8LBf8yhoEcCBs05MO4nUOnfcwS1OSp/3NrHfOL1OhW
+	vLbxK33DXb+004sScGSI+s4Ltm54EmA2HETg28FacYwJLFIRnqyjMqEKiX0vR2lmK8aCRh
+	p7p9LJkoeZGlxxc/c6NvBBWIEtSaQ9P1y3lc+dR8qkDZFwKR1CEH681+HYAhU89tQbRdS8
+	1prZyhf1blcdbFfRw2vb3DOVlh9XEqUqWLJiupKTR2N8gbpJuJ1eEahmgj5aTA==
+From: Antonin Godard <antonin.godard@bootlin.com>
+Date: Fri, 18 Dec 2026 09:45:52 +0100
+Subject: [PATCH 1/3] doc/bitbake-user-manual-metadata: show bitbake-getvar
+ to get variable values
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Fri, 18 Dec 2026 01:31:26 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20607
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-booleans-changes-v1-1-31fd83290bf8@bootlin.com>
+References: <20261218-booleans-changes-v1-0-31fd83290bf8@bootlin.com>
+In-Reply-To: <20261218-booleans-changes-v1-0-31fd83290bf8@bootlin.com>
+To: bitbake-devel@lists.openembedded.org
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ docs@lists.yoctoproject.org, Antonin Godard <antonin.godard@bootlin.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1668;
+ i=antonin.godard@bootlin.com; h=from:subject:message-id;
+ bh=7LE8CjyWJVlmq3ukCfVBBCJIrUtEWQ/cZnQ3MnKUlyk=;
+ b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrJPLBY5pZGM3By6u+HzEx6JgJ1mnY7u/gJTlQj
+ VGzrKf/A1yJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCayTywQAKCRDRgEFAKaOo
+ Nte2D/4xAE+aTmAUgG7qNC8yAovcBViWG/hpUGD6IyVJTy1dMfygOfsCOe8SRu359sKNt2diqQe
+ kxxmTTW6Rm9/KNnMGzrjvhJnAVDXrPBsBqIrvhsAJFH6fQSZCYtaKwR++4MagQbeWlg20xFbrrW
+ neFECQOeQmQG40iNwEqMU/Rh1X4o3L4Umun+AAl2z1ZqHbWQfNVKhznuTKBaw5H24Tm4jKu3F1+
+ Q9mJk3gwIggmlOmBZbjOXQqKdjZEqfeYsD5RNzPL5YUtI8osG/AbEo0tipDg2pQ/Nr1DQTaGlxT
+ wRrO1qXRSo/swgwACJh/SN9XHQw0hfKd6Aq9vvtMrczHaZVUOL7sew93cBwiXNvGT27oGpGJX1t
+ Mt3iRMyAz7UQbLWWk1sxmTqHT4tPhPZShAFQH+Y+YaJZ5n05tUdTshLI8eZIvnwmmUwVQXDdhaC
+ sAxDKruEJ+NtVeUJfiEYLMVqtPi7+SOM2NY8sHwjDDiRv+DE9/qp4K+17DrwLSL4J0RY5+iKAF3
+ U79X0m32QPHDTXkI72slEfHcx0DblLuq7j0BSjgx64HcSJajYHh1OUddNPMAmPVmSIuYNKUZAJt
+ wpnvkbm3iyoDrdXMQsd3ojb12OdGmC/7nRJc0H0uls7xwUkcnNvyc9HH0zsBlujZKjVDxIZA3vy
+ oYo/UsDIaLih5qg==
+X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
+ fpr=8648725188DD401BB9A0D3FFD180414029A3A836
+X-Last-TLS-Session-Version: TLSv1.3
+List-Id: <bitbake-devel.lists.openembedded.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Fri, 18 Dec 2026 08:46:12 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20609
 
-get_hash() read values with "d.getVar(key, False) or ''", which maps a
-boolean False to "". A configuration with FOO = False then has the same
-hash as one with FOO = "", so the parse cache made for one is used for
-the other, and tasks fail with "the basehash value changed" when the
-worker parses the recipe again. Only turn unset values into "".
+This section does not show that bitbake-getvar exists, yet it is quite
+useful when fetching variables values from the environment. Add examples
+to get a value from the global scope and replace the local recipe scope
+example by bitbake-getvar (keep the bitbake -e below for completeness).
 
-Tested with the new unit test, bitbake-selftest (same results with and
-without the change) and a build directory switching a variable used by
-a task between "" and False.
-
-[YOCTO #16560]
-
-AI-Generated: Uses Claude Code (Claude Opus 5.5)
-Signed-off-by: Daisuke Yamane <yamane07ynct@gmail.com>
+Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
 ---
- lib/bb/data_smart.py | 4 +++-
- lib/bb/tests/data.py | 8 ++++++++
- 2 files changed, 11 insertions(+), 1 deletion(-)
+ .../bitbake-user-manual-metadata.rst                  | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/lib/bb/data_smart.py b/lib/bb/data_smart.py
-index a44bbc003..204efbeee 100644
---- a/lib/bb/data_smart.py
-+++ b/lib/bb/data_smart.py
-@@ -1183,7 +1183,9 @@ class DataSmart(MutableMapping):
-             if key in config_ignore_vars:
-                 continue
+diff --git a/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst b/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst
+index 6af02bd72..8dee14793 100644
+--- a/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst
++++ b/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst
+@@ -91,14 +91,29 @@ level changes:
+       Variables that are exported to the environment are preceded by the
+       string "export" in the command's output.
  
--            value = d.getVar(key, False) or ""
-+            value = d.getVar(key, False)
-+            if value is None:
-+                value = ""
-             if type(value) is type(self):
-                 data.update({key:value.get_hash()})
-             else:
-diff --git a/lib/bb/tests/data.py b/lib/bb/tests/data.py
-index 2b1c5d78d..4702c0931 100644
---- a/lib/bb/tests/data.py
-+++ b/lib/bb/tests/data.py
-@@ -177,6 +177,14 @@ class TestBoolStrings(unittest.TestCase):
-         for _ in range(2):
-             self.assertIs(d.getVar("T"), True)
-             self.assertIs(d.getVarFlag("T", "f"), False)
-+class TestConfigHash(unittest.TestCase):
-+    def test_false_differs_from_empty(self):
-+        d = bb.data.init()
-+        d.setVar("A", "")
-+        empty = d.get_hash()
-+        d.setVar("A", False)
-+        self.assertNotEqual(d.get_hash(), empty)
++   Otherwise, use the ``bitbake-getvar`` command-line tool to get the value for
++   a specific variable:
 +
- class TestGetBool(unittest.TestCase):
-     def setUp(self):
-         self.d = bb.data.init()
++   .. code-block:: console
++
++      $ bitbake-getvar VARIABLENAME
++
+ -  To find changes to a given variable in a specific recipe, use the
+-   following::
++   following:
++
++   .. code-block:: console
+ 
+-      $ bitbake recipename -e | grep VARIABLENAME=\"
++      $ bitbake-getvar -r <recipename> VARIABLENAME
+ 
+    This command checks to see if the variable actually makes
+    it into a specific recipe.
+ 
++   Otherwise, this command can be used:
++
++   .. code-block:: console
++
++      $ bitbake -e <recipename> | grep 'VARIABLENAME="'
++
+ Line Joining
+ ------------
+ 
+
 -- 
-2.53.0
+2.56.0
 
