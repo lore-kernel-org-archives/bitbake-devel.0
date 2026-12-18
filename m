@@ -1,155 +1,95 @@
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8547.1797592215058497062
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.9272.1797595361259026555
  for <bitbake-devel@lists.openembedded.org>;
- Fri, 18 Dec 2026 03:10:15 -0800
+ Fri, 18 Dec 2026 04:02:41 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=DWOdYQMB;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.48, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1262786f8f.0
-        for <bitbake-devel@lists.openembedded.org>; Fri, 18 Dec 2026 03:10:14 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=WVujHWf9;
+ spf=pass (domain: gmail.com, ip: 209.85.218.47, mailfrom: cristi.dutescu@gmail.com)
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5678b92ac1so273729266b.0
+        for <bitbake-devel@lists.openembedded.org>; Fri, 18 Dec 2026 04:02:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797592213; x=1798197013; darn=lists.openembedded.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=hmQLmybyifmYLTPNRuuIBhBmOeZKbrJikxGL0qragF4=;
-        b=DWOdYQMB+rHZp/54buNPUMlSyKKebZ7MdPIh7QhN1WAoNQZFHD4H6CHXAxigeiaB3m
-         VXB7dNnAmDCSF34Vxfugj9ILoQqnnQKX/SbtjeBG/++A5PYR7Mj2kJxqHMtsaLTtfn9K
-         rXYvhGEJHVJcXP/M4d5mjhZ16XTd4yJUB4Qos=
+        d=gmail.com; s=20260707; t=1797595360; x=1798200160; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=k0wZVa0jxdaLoZ1YTPTEynzh4hpS5cfjLYSxARB/o0w=;
+        b=WVujHWf9HwtixY3KuY0LhdyVuvltNqtrr/9GIJICTmFlYbrXdPEAp2yPj/KP+dg1Wm
+         iDRYM1ZgBGus4bpbdVRzRJIJUiWrW0aGPreGTfCHsxd6psDDjZzHeh1nfdTeSVS8VRQZ
+         BF9/pSnyxlLsxPtBV3i50deXVMNEF+VAZSZS6YCV3tdVbyw4ElFOQn+0+/Pr0/Z8MBy/
+         Cdn6S2qNYI7pTlWpEMuhFkS3D7n+sMG0B2tdheVRs9avSZzN8ebjPtyFqB1zSOSBzddK
+         sFDHxKoyeIbvjx7MX4ZMg3muS8qIO7E/0BjX+acdIV0bTyM5kaBI3XWkf+Q3GU+2QaXl
+         5y9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797592213; x=1798197013;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hmQLmybyifmYLTPNRuuIBhBmOeZKbrJikxGL0qragF4=;
-        b=woqhVcV6FkD1uhqNSIt1bSu6WfMXHud1Z5d8t7UvXaFNJ1MKCoX6lZoK8xAZ3yvH5u
-         avjCBHM3EDFdXyHYQ6oRRkIHdVnws9mKfqRKT/XzJ3bgYPA4xnALKQljbwba/d5vPORO
-         gHaa4aQ1DWt/TXqRG895a8GHyfHCdYyDF0GxoFpCt6GIpr58q+5dKiI4J8k+QSWDdXT2
-         5dQ9xtpoIF4knCEHvUDglFLwEHyb0k9wgbNII7OGymQyv4ZInb+Tp0+JmK0pjiuxbyLW
-         P+AHyZUHHhVtTHwIYKs7YdvTXcaiJkks2xQUiTafH42WSweioGJk8z5sdhAiYMgvrqH3
-         pSSQ==
-X-Forwarded-Encrypted: i=1; AL+hErH5Qo4hUYDl99O+1Ks0BbADP1dT2jj/lq6DI2Mv9YkHRfzHS8oawPr1IF2Khfg5yv8CLPyN5ZPiZdIbEGSM@lists.openembedded.org
-X-Gm-Message-State: AB4q+uHXMadhC59D4AZVmYncEmBWAeEGggrt3LsCvaQ0K5xAXhv0ll+h
-	dXN7UABIzLZe5BFK/P/RDMbHgQEs9mfkUMHN42hNeoADATScrTwgCl1nLNz6Cj8xSud7Kd0ooLV
-	2e6J+IWU=
-X-Gm-Gg: AZFdTZfxIHzpONSWGcJoftnKPj5wqkZaUacLM6YeSN3br9ecZJuhXGXytEK+3i5rPOQ
-	JebXXDyeY6xGUnw43qB04yCNUirxdRVQwFX1zN5D6ftloLfUWEokF7OseaFWZl4820W2/qXPzPT
-	ZSA++T+U3dLeKPmObaba2e9G/6Yfl9+QqrOd5x4b4WqQVzPWSdm0Eyr7/xi73ceniWEL5YlaNqW
-	/zSCDVe728Amidqwhk2jXNlSfGv7CcPwi3oWkcZb5dI7GvVEqc7KyoWyMNuN3cjXsWszpTbz+ZX
-	11lfXvREOIggGaBElIaNry0QbdsOUQCuJgmf/yJuig3T3hPTOyYdSZtd7nYbbGavVEjdkGLmZuC
-	htSx6/BozPDszeiX8Yanohd7C5KlIwdZXptNK6hQ1FewVCiKZkfqohVqW4c2D0Q/sQtdHtZlxhM
-	/B2xusBkG1k7P9eFzzD9ixzX+6HR4/fIogNbPj2BXAT6KBixWc0DKw1iMPXLYQ+YLzhCcWJ+6ht
-	3L/AYx7uXTHmCP3RK1ccnZcmkYg9CCeHhzJEr40xq4haBLfW8sv9S5c8+CgT4WsPGD8gRptNOm8
-	lsjHQzCm0KdlnGlMF5FoxbOtCr+q6fMI+Qv2NW0IIbmg78owuqurS51+ogIOscRFRC9Uy/AEl8M
-	fCBOkfO3mKmFVTW6DXJNwVi0bo5oJpD4d1hlw0/v5oz2QoO4KmGgKmzfUDeY=
-X-Received: by 2002:adf:e18b:0:b0:48a:f0cd:8712 with SMTP id ffacd0b85a97d-4ec1da7f3ccmr8750294f8f.50.1797592213042;
-        Fri, 18 Dec 2026 03:10:13 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from ?IPv6:2001:8b0:aba:5f3c:860a:5c40:8c36:cb4? ([2001:8b0:aba:5f3c:860a:5c40:8c36:cb4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5d4cdsm18266285f8f.31.2026.12.18.03.10.12
+        d=1e100.net; s=20260707; t=1797595360; x=1798200160;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=k0wZVa0jxdaLoZ1YTPTEynzh4hpS5cfjLYSxARB/o0w=;
+        b=msIfh6rdYLLZCNCleGk3e4GvClqU8Fhyzt2aNm07k02Be3QRkJPQHOyoDf8F1uhr4m
+         6qe2ypU2QlMqflGo9NbGAFqmR5Nzymfuu+6Z13UVWa/SYgMEqCjd7T7URsUQfx9NLRg9
+         pqDGHxPGVV0c3AAtv7GY0p7RIaFE6OslTx7/sDYHNtYgu6AmjGeRUA3PDhJRAoesXmaN
+         74vRAKNq37mWUXTOwCAk/d0ZDQEBaAh5WkoDVWeZa5r/lEGAWVWuR/CogajQTDtw1ChE
+         Qq3J81L/ZugotlffkJ5fV3fFlMFGiOarEpNkJCHZfniE87LdGUde8fYpGQLyw9d2ndi5
+         lphg==
+X-Gm-Message-State: AB4q+uErBdEDM+yFFKZE2lXWiZyXfpoczvUdcF+WkTd2QnocfJ7v1HxT
+	ZrADZUonabpEqWp5doUSOz7ncA6hInxXtcwMkJUhnj3FSw0/GyJl0+UIverdjA==
+X-Gm-Gg: AZFdTZd39QqmDst+XuGzbOsc//N04CAz+azESV4ri32TQyNeaWCO+qAMOTUD2wItAZu
+	CKi2YuONK8LbbKSZj97jiJYamfaeN9JfusuRGgCXCsOYtA2+CGMnxo9yMjGrpVDLnpbmKy4xgy9
+	KT7rGX+sa2J9C0qTHa8Ljj+m7bU/NP2SwhMxcjdIAO3K+7SL8a+7KYrnc21EGB/Qc1u+N3ZN2K6
+	6T1gtQFB8BtxwkDwASDuW5+OQRzcw22l13zLPyFkNGoVs25d2vjSthHY/NtQTXsdI6MI89UGebT
+	fduyNubx9guDmSsXKGkLpoAtL/05rMhlEuuESZAR4Vg3KRSCgmBHn3wG4y1clcIVN2y8atAbc62
+	0afI8cHVf1oV1B1SxjNH9AV8D2INwpqiaCTLPz2p8D/nMkl2CAJG++1ybqWnySHCsCuUIYvzrIv
+	vuq2G/KJdfKGMPYCg/ez1vR6rjKNYvRcT+5vdgIW6pNuuGw0AD/k34PEbawBFro+4hZN5fT9QUi
+	3yURP7pqN54AOc3QgOiAOvBTpPv8efFyAwuH0ArZcWHjwa+gImKlMtcSYF4CxZBe3ykbsR5BZ4E
+	aEHos0P/OPj1ZkK/4uwqiC1CoK0d1Jp+4nfHGcim6KHH//PvBLg1yHPWlkn/r6QTZftQkBfjMCk
+	WWHbDLTxFz9963xL8bO6myfI9cZ6r
+X-Received: by 2002:a17:907:94c3:b0:c2d:c739:30e1 with SMTP id a640c23a62f3a-c598d9fc0c0mr16571966b.32.1797595359490;
+        Fri, 18 Dec 2026 04:02:39 -0800 (PST)
+Return-Path: <cristi.dutescu@gmail.com>
+Received: from LAPTOP-CRISTIAN.localdomain (86-87-155-140.fixed.kpn.net. [86.87.155.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e8fe4dsm263784566b.15.2026.12.18.04.02.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:10:12 -0800 (PST)
-Message-ID: <f0a07bdd0ab3c2e1d75b982d5b7a53bf5611dee3.camel@linuxfoundation.org>
-Subject: Re: [docs] [PATCH 2/3] doc/bitbake-user-manual-metadata: introduce
- booleans next to string variables
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: antonin.godard@bootlin.com, bitbake-devel@lists.openembedded.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
-	docs@lists.yoctoproject.org
-Date: Fri, 18 Dec 2026 11:10:11 +0000
-In-Reply-To: <20261218-booleans-changes-v1-2-31fd83290bf8@bootlin.com>
-References: <20261218-booleans-changes-v1-0-31fd83290bf8@bootlin.com>
-	 <20261218-booleans-changes-v1-2-31fd83290bf8@bootlin.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-10build1 
+        Fri, 18 Dec 2026 04:02:38 -0800 (PST)
+From: Cristian Dutescu <cristi.dutescu@gmail.com>
+To: bitbake-devel@lists.openembedded.org
+Cc: Cristian Dutescu <cristi.dutescu@gmail.com>
+Subject: [PATCH 1/1] fix/hashserver: Import bb.utils after setting the path variable
+Date: Fri, 18 Dec 2026 13:02:34 +0100
+Message-ID: <20261218120234.115279-2-cristi.dutescu@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261218120234.115279-1-cristi.dutescu@gmail.com>
+References: <20261218120234.115279-1-cristi.dutescu@gmail.com>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Fri, 18 Dec 2026 11:10:21 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20612
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Fri, 18 Dec 2026 12:02:43 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20614
+Content-Type: text/plain; charset="utf-8"
 
-On Fri, 2026-12-18 at 09:45 +0100, Antonin Godard via docs wrote:
-> Rework the section presenting variables to introduce booleans, document
-> their usage and limitations.
->=20
-> Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
-> ---
-> =C2=A0.../bitbake-user-manual-metadata.rst=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 69 +++++++++++++++=
-++++++-
-> =C2=A01 file changed, 66 insertions(+), 3 deletions(-)
->=20
-> diff --git a/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst b/d=
-oc/bitbake-user-manual/bitbake-user-manual-metadata.rst
-> index 8dee14793..f31cf2455 100644
-> --- a/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst
-> +++ b/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst
-> @@ -49,6 +49,14 @@ double quote character::
-> =C2=A0=C2=A0=C2=A0 Unlike in Bourne shells, single quotes work identicall=
-y to double
-> =C2=A0=C2=A0=C2=A0 quotes in all other ways. They do not suppress variabl=
-e expansions.
-> =C2=A0
-> +Booleans are also supported::
-> +
-> +=C2=A0=C2=A0 VARIABLE =3D True
-> +=C2=A0=C2=A0 VARIABLE =3D False
-> +
-> +Note the lack of quotes to declare these types of variables. ``True`` an=
-d
-> +``False`` are the only supported values for setting booleans.
-> +
-> =C2=A0Modifying Existing Variables
-> =C2=A0----------------------------
-> =C2=A0
-> @@ -68,7 +76,7 @@ cases where you might find you want to modify an existi=
-ng variable:
-> =C2=A0Changing a variable value can sometimes depend on how the value was
-> =C2=A0originally assigned and also on the desired intent of the change. I=
-n
-> =C2=A0particular, when you append a value to a variable that has a defaul=
-t
-> -value, the resulting value might not be what you expect. In this case,
-> +string value, the resulting value might not be what you expect. In this =
-case,
-> =C2=A0the value you provide might replace the value rather than append to=
- the
-> =C2=A0default value.
-> =C2=A0
-> @@ -121,7 +129,7 @@ Outside of :ref:`functions <bitbake-user-manual/bitba=
-ke-user-manual-metadata:fun
-> =C2=A0BitBake joins any line ending in
-> =C2=A0a backslash character ("\\") with the following line before parsing
-> =C2=A0statements. The most common use for the "\\" character is to split
-> -variable assignments over multiple lines, as in the following example::
-> +string variable assignments over multiple lines, as in the following exa=
-mple::
-> =C2=A0
-> =C2=A0=C2=A0=C2=A0 FOO =3D "bar \
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 baz \
-> @@ -187,6 +195,18 @@ assignment, ``BAR`` expands to the literal string "$=
-{FOO}" as long as
-> =C2=A0
-> =C2=A0=C2=A0=C2=A0 BAR =3D "${FOO}"
-> =C2=A0
-> +For booleans, expansion is **not** supported. For example, the following=
- does
-> +not parse::
-> +
-> +=C2=A0=C2=A0 A =3D True
-> +=C2=A0=C2=A0 B =3D ${A}
-> +
-> +The following parses, but the resulting value of ``B`` will be the strin=
-g
-> +``"True"``::
-> +
-> +=C2=A0=C2=A0 A =3D True
-> +=C2=A0=C2=A0 B =3D "${A}"
+---
+ bin/bitbake-hashserv | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-This may need a bit more explanation. If you do d.getVar("B"), you will
-get a boolean as "True" gets converted to True by getVar.
+diff --git a/bin/bitbake-hashserv b/bin/bitbake-hashserv
+index 17812244c..6761b192c 100755
+--- a/bin/bitbake-hashserv
++++ b/bin/bitbake-hashserv
+@@ -13,14 +13,13 @@ import argparse
+ import sqlite3
+ import warnings
+ 
+-import bb.utils
+-
+ __version__ = "2.21.0"
+ 
+ warnings.simplefilter("default")
+ 
+ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), "lib"))
+ 
++import bb.utils
+ import hashserv
+ from hashserv.server import DEFAULT_ANON_PERMS
+ 
+-- 
+2.25.1
 
-Cheers,
-
-Richard
