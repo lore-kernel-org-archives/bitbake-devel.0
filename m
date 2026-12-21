@@ -1,178 +1,262 @@
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.23467.1797720856627389398
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.45960.1797840837301654753
  for <bitbake-devel@lists.openembedded.org>;
- Sat, 19 Dec 2026 14:54:16 -0800
+ Mon, 21 Dec 2026 00:13:58 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=pT8U26LM;
- spf=pass (domain: gmail.com, ip: 209.85.128.169, mailfrom: ms98.cho@gmail.com)
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b8ef564b45so2847007b3.3
-        for <bitbake-devel@lists.openembedded.org>; Sat, 19 Dec 2026 14:54:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797720856; cv=none;
-        d=google.com; s=arc-20260327;
-        b=i/jNTguOMz2t5HmJjJS2qJi8iSilW0W5nfNXHt3P8a0OmIYTiGSe6tg47eNYCkIjLR
-         hD9Vvz5d+Wc9Y0B7Aa5YfnZkfEPAqazxpRJTSIRqBzodSdy46uAqYEg0FVM1OBLsTZTx
-         tTPXDOvChs514FLchRd7HRO9Js6fAmqeERrpKyXv1I0cGbXgCYfkUE99lunqN9jBQhes
-         beQeQOJhigqPIlLGx7Ya9a5uszn/EVJNZb+xOX7r2m7ZJ5oENX0GeZ+g3g0Q26P93FbP
-         mzwpm70rtQy6t8N8WqizpSj/qa9/4JUL5AbEl5DcSJdiQddOLNBiWj6XoYlaW165hcp2
-         iTTw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=GL96WME0nikzLKRNQHUVRNVi3Je4y/KKMal8kant5kU=;
-        fh=4cv8OkrADdXrYqq9g0hWQIrZEgXUgKDcZ+KmKKbZ1O0=;
-        b=CKj5BKMZMlaSUnxzkgJlzk5spORKS8eXQbMFKOphoTHwOV6uovLYB73x3HhYr5nsd3
-         r9PTaWK9CoPf4BuQ4AnpKGGv48v4kOMxsUTBBJQL80vqc2ZGlUnMHEW2c77w6jyl/AyJ
-         KruEp717XF8eauRZvd0YaXJCBjhuurc7X2v9HvoS+9WdoOY3MqWSuXyKdUUXdJyvsuK0
-         R5lk50m8cLEKgi+JXJLXqMzy8y5zBO37Q8D6ktfFGf4wehasSRCL6Tb/FTeAdaH319ZJ
-         Gy31J0HY3qpznPZaZD+cEcRCgCafL+y1fSnI2cFfaL1EQOdCEyByOGY/4jPULGRn0+1w
-         prxA==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797720856; x=1798325656; darn=lists.openembedded.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=GL96WME0nikzLKRNQHUVRNVi3Je4y/KKMal8kant5kU=;
-        b=pT8U26LMt5nRE18L0KjSVFH33HukTdu4l2GUc2925Kq0nl+gyvcK4mFGWP08zJSLvR
-         mH+tVui6OPZWOPjow4w5V+wsQwZ6mgpwC1GfRPtmF1p7w7NzYmhZgcELXipR4S1eUefN
-         4RM3LA0s36qLKfbbPdVv0H7UQe7BcNMlJ95XeAXahHIsnMn1+VOO08CF3ouIaE+Fe9HY
-         1I5fzt87Y1L3DbGjhOzRHx/+qr2milGgRdNDKg+pTXfvPLuBHWbJqVCTa6+p8ONz5nBW
-         I1NCrFGQC2BWcvPjffDzmXYt/3zDXoidTzqGriUacyI8ta2t3qfGJFOQT61q3IKR3tfR
-         wftw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797720856; x=1798325656;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GL96WME0nikzLKRNQHUVRNVi3Je4y/KKMal8kant5kU=;
-        b=V9hJAk6WYpk0Myn9tVKww0JRHMxBawiwqZQ09wymlqxAJWFOmgNk4ZXRkYwU6veu9n
-         gLuXU6Di8J4p0i+FJtbYq10RxBL0uEkXUBPnmD7CzGNhB4pCoZW3ZgPuzGV2+tJ95Zcz
-         lo8F48mNJjLl4nDPDtcLQ+rS08uYD0wgVWVMKhKfikX80VmKpRDZDCcc3Cs3p0r5D0Cu
-         Uu4Bljgrx70hl3YollFSvcwAL/2klB5qw7KPrgpX1a654iKCU6gYcHSZqbOXQgh7qVJl
-         7SgTDhBhj7VnGfUIFM8JgEnmgMo7iMVBWyl20vbOFfIW0wC7Qi21HIaIalRP84Ct1btp
-         eitA==
-X-Gm-Message-State: AB4q+uFZEEETcB/eeMxh1I6wPXPHrV0QGkOnDoA0oMrcnbrX2pY2HAhA
-	IsthnmmUZ9zzQbb5fB+nxclNBu7VzNY9Q/iVODbPbjrskF8ZQLmPqhThS5h1D7UpTfdmMioZOgq
-	hIFBsPfvGPhH8vNz+vi4MC3LCn1JfmmMhunte034=
-X-Gm-Gg: AZFdTZdZonYa/oKCoxCxK6aULnrUQVj4MfXivnfEnj1wEwGHz/yRFWuZb5Vn4tKT6Eh
-	aQLcFp3v9Ke0u1jcqvdHqWpkTLPujm2L+cgkc/bMXQTARV8cbWbKMJBAnC97IC0JKQMmYi1KRK8
-	81KMmlM1kDqjVaSJyDm4GieV69gVEK7JFmHykqUMTTywZh/eIljvpB6K6JWftH1E65UfQtCHwZ6
-	z7+iRh3FhFDKzYtYdnwg0GBrHus7x1BVzsZ0yd/BPM6RkH7o2g2gWnS50Tnv0h1tky9Yel7iuz/
-	ZZCnJgYCqTIhIqNS0JJL5fHpgfcDUwIFlW6qUCVB4SFCwAR1lCdTV3Mq+7LteJrf+XiCLwvazqn
-	d9W2JRGBWVEEqrAik4h4ecCbSZ+gdkG8ADC9G/ltucYLflkh40whMTRk9a9qbkvgnry0iKwQvyS
-	QEKIJ4VWcSnReidw==
-X-Received: by 2002:a05:690e:4181:b0:680:3e15:f1b3 with SMTP id
- 956f58d0204a3-681d9e7feafmr465466d50.31.1797720855630; Sat, 19 Dec 2026
- 14:54:15 -0800 (PST)
-MIME-Version: 1.0
-From: Minsung Cho <ms98.cho@gmail.com>
-Date: Sat, 19 Dec 2026 14:54:04 -0800
-X-Gm-Features: Aa3M54r1SlaB84r_H1P__tImoLSxcPJg6Ekyk0FLCaZMjV1OwWxesB-Wlk86_Ds
-Message-ID: <CAMGcssHkgCw-hfyLKaAue1MKL_JFWma2vRewa4-Xs=0_BKO16Q@mail.gmail.com>
-Subject: =?UTF-8?Q?How_do_you_troubleshoot_=E2=80=9CUnable_to_find_revision?=
-	=?UTF-8?Q?=E2=80=9D_in_BitBake=3F_=5BYOCTO_=2316558=5D?=
+ dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=RRUtHzh+;
+ spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: antonin.godard@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 163161A1B7F
+	for <bitbake-devel@lists.openembedded.org>; Mon, 21 Dec 2026 08:13:55 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D85F460360;
+	Mon, 21 Dec 2026 08:13:54 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D1282103C10D5;
+	Mon, 21 Dec 2026 09:13:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797840834; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=sNa0p19SiwSmUu9PXM4mKQTWd5xsHv1KuVvgbSbwKP0=;
+	b=RRUtHzh+TNIEJIp79f8I3TObxCVEtoYGbn76F+PMbkycc+76+nClCRRsWqhy8RWtpmO9du
+	6EVdn5HAS/W9H0umS0KfbpOBbVvDcKUAI4mz9KaulVT3+GAzIyyOMdcpbmxNZC1DZIJ1qV
+	DHcGuzOXZxFaycOMX6g/dPHwqn1rBrN2edDyZZvatU6x3HycAEyYBln/NkjzsHOufH7DHw
+	hgM8Vu5lL3K3Ith2y3kysjwtPH1tSy8e3dUhI1HLeYBETJB+phFQrkKOTxjepFI0eY9+Iu
+	bgs5pXUUIS/deukW01c8mdg7tX3rj3468aIv2KOgjSkbVCGLzlRxJNihOnIUXw==
+From: Antonin Godard <antonin.godard@bootlin.com>
 To: bitbake-devel@lists.openembedded.org
-Content-Type: multipart/alternative; boundary="0000000000000158f20663048127"
+Cc: docs@lists.yoctoproject.org,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Antonin Godard <antonin.godard@bootlin.com>
+Subject: [PATCH v2] doc/bitbake-user-manual-metadata: introduce booleans next to string variables
+Date: Mon, 21 Dec 2026 09:12:29 +0100
+Message-ID: <20261221081319.29326-1-antonin.godard@bootlin.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261218-booleans-changes-v1-2-31fd83290bf8@bootlin.com>
+References: <20261218-booleans-changes-v1-2-31fd83290bf8@bootlin.com>
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: quoted-printable
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Sat, 19 Dec 2026 22:54:24 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20632
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 21 Dec 2026 08:14:01 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20633
+Content-Type: text/plain; charset="utf-8"
 
---0000000000000158f20663048127
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Rework the section presenting variables to introduce booleans, document
+their usage and limitations.
 
-Hi all,
+Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
+---
+Changes in v2: add note in expansion section: the boolean string B can st=
+ill be
+parsed as boolean with d.getVar().
+---
+ .../bitbake-user-manual-metadata.rst          | 76 ++++++++++++++++++-
+ 1 file changed, 73 insertions(+), 3 deletions(-)
 
-How do you usually troubleshoot BitBake's =E2=80=9CUnable to find revision=
-=E2=80=9D
-message? I ran into it while fetching linux-xlnx. I checked the recipe's
-SRCREV and confirmed the commit was on the requested branch.
-
-At that point, I couldn't tell what to check next. BitBake didn't tell me
-Git had failed to check the branch. I saw the error about the local
-mirror's HEAD when I ran the Git command myself.
-
-I reproduced it on Linux with Git 2.53.0 and BitBake master at 0dd44b5d62e9
-<https://git.openembedded.org/bitbake/commit/?id=3D0dd44b5d62e9a820eb0a672c=
-85a65777b5dcca28>.
-I used a local Git repository as the source and set BB_NO_NETWORK =3D "1". =
-I
-pointed the download mirror's HEAD at an invalid ref. The Git fetcher
-reported the following error.
-
-Fetcher failure: Unable to find revision
-b9ef8bc08ad087f777558024fc0d2b00dcf498c6 in branch main even from upstream
-
-Restoring just HEAD made the same fetch pass.
-
-I got the same BitBake message in 3 cases. I ran git branch --contains
-<sha> --list <branch> in the mirror after each failed fetch.
-
-
-   - Commit on another branch only: Git exited 0 without printing a match.
-   - Missing commit: Git exited 129 with =E2=80=9Cno such commit=E2=80=9D.
-   - Invalid HEAD: Git exited 128 with =E2=80=9Cfailed to resolve HEAD as a=
- valid
-   ref=E2=80=9D.
-
-
-I found that _contains_ref()
-<https://github.com/openembedded/bitbake/blob/0dd44b5d62e9a820eb0a672c85a65=
-777b5dcca28/lib/bb/fetch/git.py#L826-L837>
-returns False for both an empty result and a FetchError.
-
-Have you run into this too? Once you've verified the commit upstream, what
-do you check next?
-
-
-   - Bug report <https://bugzilla.yoctoproject.org/show_bug.cgi?id=3D16558>
-   - Local reproducer
-   <https://bugzilla.yoctoproject.org/attachment.cgi?id=3D5272>
-
-Thanks,
-Minsung
-
---0000000000000158f20663048127
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><div>Hi all,</div><div><br></div><div>How=
- do you usually troubleshoot BitBake&#39;s =E2=80=9C<font face=3D"monospace=
-">Unable to find revision</font>=E2=80=9D message? I ran into it while fetc=
-hing <font face=3D"monospace">linux-xlnx</font>. I checked the recipe&#39;s=
- <font face=3D"monospace">SRCREV</font> and confirmed the commit was on the=
- requested branch.</div><div><br></div><div>At that point, I couldn&#39;t t=
-ell what to check next. BitBake didn&#39;t tell me Git had failed to check =
-the branch. I saw the error about the local mirror&#39;s <font face=3D"mono=
-space">HEAD</font> when I ran the Git command myself.</div><div><br></div><=
-div>I reproduced it on Linux with Git 2.53.0 and BitBake master at <a href=
-=3D"https://git.openembedded.org/bitbake/commit/?id=3D0dd44b5d62e9a820eb0a6=
-72c85a65777b5dcca28" target=3D"_blank"><font face=3D"monospace">0dd44b5d62e=
-9</font></a>. I used a local Git repository as the source and set <font fac=
-e=3D"monospace">BB_NO_NETWORK =3D &quot;1&quot;</font>. I pointed the downl=
-oad mirror&#39;s <font face=3D"monospace">HEAD</font> at an invalid ref. Th=
-e Git fetcher reported the following error.</div><div><br></div><div><font =
-face=3D"monospace">Fetcher failure: Unable to find revision b9ef8bc08ad087f=
-777558024fc0d2b00dcf498c6 in branch main even from upstream</font></div><di=
-v><br></div><div>Restoring just <font face=3D"monospace">HEAD</font> made t=
-he same fetch pass.</div><div><br></div><div>I got the same BitBake message=
- in 3 cases. I ran <font face=3D"monospace">git branch --contains &lt;sha&g=
-t; --list &lt;branch&gt;</font> in the mirror after each failed fetch.</div=
-><div><br></div><ul><li>Commit on another branch only: Git exited 0 without=
- printing a match.</li><li>Missing commit: Git exited 129 with =E2=80=9C<fo=
-nt face=3D"monospace">no such commit</font>=E2=80=9D.</li><li>Invalid <font=
- face=3D"monospace">HEAD</font>: Git exited 128 with =E2=80=9C<font face=3D=
-"monospace">failed to resolve HEAD as a valid ref</font>=E2=80=9D.</li></ul=
-><div><br></div><div>I found that <a href=3D"https://github.com/openembedde=
-d/bitbake/blob/0dd44b5d62e9a820eb0a672c85a65777b5dcca28/lib/bb/fetch/git.py=
-#L826-L837" target=3D"_blank"><font face=3D"monospace">_contains_ref()</fon=
-t></a> returns <font face=3D"monospace">False</font> for both an empty resu=
-lt and a <font face=3D"monospace">FetchError</font>.</div><div><br></div><d=
-iv>Have you run into this too? Once you&#39;ve verified the commit upstream=
-, what do you check next?</div><div><br></div><ul><li><a href=3D"https://bu=
-gzilla.yoctoproject.org/show_bug.cgi?id=3D16558" target=3D"_blank">Bug repo=
-rt</a></li><li><a href=3D"https://bugzilla.yoctoproject.org/attachment.cgi?=
-id=3D5272" target=3D"_blank">Local reproducer</a></li></ul><div>Thanks,<br>=
-Minsung</div></div>
-</div>
-
---0000000000000158f20663048127--
+diff --git a/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst b/d=
+oc/bitbake-user-manual/bitbake-user-manual-metadata.rst
+index 8dee14793..595bb7766 100644
+--- a/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst
++++ b/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst
+@@ -49,6 +49,14 @@ double quote character::
+    Unlike in Bourne shells, single quotes work identically to double
+    quotes in all other ways. They do not suppress variable expansions.
+=20
++Booleans are also supported::
++
++   VARIABLE =3D True
++   VARIABLE =3D False
++
++Note the lack of quotes to declare these types of variables. ``True`` an=
+d
++``False`` are the only supported values for setting booleans.
++
+ Modifying Existing Variables
+ ----------------------------
+=20
+@@ -68,7 +76,7 @@ cases where you might find you want to modify an existi=
+ng variable:
+ Changing a variable value can sometimes depend on how the value was
+ originally assigned and also on the desired intent of the change. In
+ particular, when you append a value to a variable that has a default
+-value, the resulting value might not be what you expect. In this case,
++string value, the resulting value might not be what you expect. In this =
+case,
+ the value you provide might replace the value rather than append to the
+ default value.
+=20
+@@ -121,7 +129,7 @@ Outside of :ref:`functions <bitbake-user-manual/bitba=
+ke-user-manual-metadata:fun
+ BitBake joins any line ending in
+ a backslash character ("\\") with the following line before parsing
+ statements. The most common use for the "\\" character is to split
+-variable assignments over multiple lines, as in the following example::
++string variable assignments over multiple lines, as in the following exa=
+mple::
+=20
+    FOO =3D "bar \
+           baz \
+@@ -187,6 +195,25 @@ assignment, ``BAR`` expands to the literal string "$=
+{FOO}" as long as
+=20
+    BAR =3D "${FOO}"
+=20
++For booleans, expansion is **not** supported. For example, the following=
+ does
++not parse::
++
++   A =3D True
++   B =3D ${A}
++
++The following parses, but the resulting value of ``B`` will be the strin=
+g
++``"True"``::
++
++   A =3D True
++   B =3D "${A}"
++
++.. note::
++
++   Note that ``B`` can still be parsed as a boolean with :ref:`d.getVar(=
+)
++   <bitbake-user-manual/bitbake-user-manual-metadata:Functions for Acces=
+sing
++   Datastore Variables>`, which returns a ``bool`` when a variable has t=
+he
++   string value ``"True"`` or ``"False"``.
++
+ Immediate variable expansion (:=3D)
+ ---------------------------------
+=20
+@@ -207,6 +234,8 @@ preserved as is during (immediate)expansion. This is =
+in contrast to GNU
+ Make, where undefined variables expand to nothing. The variable ``C``
+ contains "cvalappend" since ``${C}`` immediately expands to "cval".
+=20
++Like regular expansion (see above), expansion between booleans is not su=
+pported.
++
+ Setting a default value (?=3D)
+ ----------------------------
+=20
+@@ -216,10 +245,12 @@ is undefined when the statement is parsed, but to l=
+eave the value alone
+ if the variable has a value. Here is an example::
+=20
+    A ?=3D "aval"
++   B ?=3D False
+=20
+ If ``A`` is
+ set at the time this statement is parsed, the variable retains its
+ value. However, if ``A`` is not set, the variable is set to "aval".
++The same behavior applies to the boolean variable ``B``.
+=20
+ .. note::
+=20
+@@ -250,6 +281,8 @@ After parsing we will have::
+    C =3D "i"
+    W =3D "i"
+=20
++The same logic applies to boolean variables.
++
+ Appending and prepending non-override style will not substitute the weak
+ default value, which means that after parsing::
+=20
+@@ -290,6 +323,10 @@ examples::
+ The variable :term:`B` contains "bval additionaldata" and ``C`` contains=
+ "test
+ cval".
+=20
++.. warning::
++
++   This operator is not supported for boolean variables.
++
+ .. _appending-and-prepending-without-spaces:
+=20
+ Appending (.=3D) and Prepending (=3D.) Without Spaces
+@@ -309,6 +346,10 @@ examples::
+ The variable :term:`B` contains "bvaladditionaldata" and ``C`` contains
+ "testcval".
+=20
++.. warning::
++
++   This operator is not supported for boolean variables.
++
+ Appending and Prepending (Override Style Syntax)
+ ------------------------------------------------
+=20
+@@ -342,6 +383,10 @@ It is also possible to append and prepend to shell f=
+unctions and
+ BitBake-style Python functions. See the ":ref:`bitbake-user-manual/bitba=
+ke-user-manual-metadata:shell functions`" and ":ref:`bitbake-user-manual/=
+bitbake-user-manual-metadata:bitbake-style python functions`"
+ sections for examples.
+=20
++.. warning::
++
++   This operator is not supported for boolean variables.
++
+ .. _removing-override-style-syntax:
+=20
+ Removal (Override Style Syntax)
+@@ -393,6 +438,10 @@ expansion time.
+    but the result will be removed string, because ":remove" is handled
+    last.
+=20
++.. warning::
++
++   This operator is not supported for boolean variables.
++
+ Override Style Operation Advantages
+ -----------------------------------
+=20
+@@ -457,7 +506,12 @@ The variable ``FOO`` has two flags:
+ ``[a]`` and ``[b]``. The flags are immediately set to "abc" and "123",
+ respectively. The ``[a]`` flag becomes "abc 456".
+=20
+-No need exists to pre-define variable flags. You can simply start using
++Variable flags can also be booleans::
++
++   FOO[a] ?=3D True
++   FOO[b] =3D False
++
++Variable flags don't need to be pre-defined. You can simply start using
+ them. One extremely common application is to attach some brief
+ documentation to a BitBake variable as follows::
+=20
+@@ -563,6 +617,15 @@ environment are preceded by "export".
+ Among the variables commonly exported to the environment are ``CC`` and
+ ``CFLAGS``, which are picked up by many build systems.
+=20
++.. note::
++
++   Exporting boolean variable is possible::
++
++      export VAR =3D True
++
++   Tasks will however see this environment variable as a string (``"True=
+"`` or
++   ``"False"``).
++
+ Conditional Syntax (Overrides)
+ =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D
+=20
+@@ -585,6 +648,13 @@ variable.
+    In particular, colons are not permitted in override names as they are=
+ used to
+    separate overrides from each other and from the variable name.
+=20
++.. note::
++
++   Boolean variables can be conditionally set using the mechanism descri=
+bed
++   below, but *cannot* be conditionally appended, prepended or have thei=
+r
++   content removed as they don't support the ``:append``, ``:prepend`` a=
+nd
++   ``:remove`` operators.
++
+ -  *Selecting a Variable:* The :term:`OVERRIDES` variable is a
+    colon-character-separated list that contains items for which you want
+    to satisfy conditions. Thus, if you have a variable that is
