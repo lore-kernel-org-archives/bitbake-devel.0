@@ -1,113 +1,406 @@
-Received: from PA4PR04CU001.outbound.protection.outlook.com (PA4PR04CU001.outbound.protection.outlook.com [40.107.162.11])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.59169.1797885791703535700
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.60098.1797890109002457910
  for <bitbake-devel@lists.openembedded.org>;
- Mon, 21 Dec 2026 12:43:12 -0800
+ Mon, 21 Dec 2026 13:55:09 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@axis.com header.s=selector1 header.b=NqIpPJN9;
- spf=pass (domain: axis.com, ip: 40.107.162.11, mailfrom: peter.kjellerstedt@axis.com)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XH8oxC3JsE3WcBHPS8tO9iyVbzuh3AS2nGi32q41dedO5UFcTEPLgGgNlVKSDZJbHW8C44uG5J6LYhRhwmBP0Ta729zFYtYpvwp5maS3fAZb1qB7qvKLnFK25qlqLgvnA4pavoS34/r4b0Pp92dcGmf8chf4KEVKIq10hxKGmWUANHxVud3Whsr5dNHbEOk/7xZGq40fmjgHH35uJFpsyslx6yaddJaHtjh6hj1anijmkpjra6+EG1qGUfOIYubrJDMg3UHeOUlePIiICyqj6VIgqtJF+7AH4cce5oKrOZFl+MJFpnwPgORHH9Ga4hUDh8fw+Gjy1j/Nn6a6XmctFQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eRa5d7bg1tjVHFgxWtBqH3FH7hmH9oKyvWoAVdVMdZk=;
- b=ZuVMZbzZDvzMV/VrvkbeliGBRfZAwRBS2ppwt/sO5GBN2AT7nxdz2DUNnPxnk+QB000hhfHrD5ISPK6LyNHoqqUSPRy7Okkn9gPx1xc9hhyOTEXsPj7BrFnFj9M8IvYxTh1NhAOqvl6mmefs8cXSXceb9Hz+3TVoU3PHkfAL9qoWfEtUZXu6AHXBF61CWMu1e1QGVGDOHO7l75IuZWVFxHE7QQS/j9PWxpQ/8rX09eyKaY13dJd/CFO+Z4Ef28tZaA7WXREysNV2RY1SUlQ1fxDtcT+uqTxogFdxv8sbfKZGKCRW4hMHe09Wzq1CtJUNlPKSo2709w7jjmQs5d/mBA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 195.60.68.100) smtp.rcpttodomain=lists.openembedded.org
- smtp.mailfrom=axis.com; dmarc=pass (p=none sp=none pct=100) action=none
- header.from=axis.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eRa5d7bg1tjVHFgxWtBqH3FH7hmH9oKyvWoAVdVMdZk=;
- b=NqIpPJN9APte5XQZON9/AC8Lrx0fIWhTyaKC86Dwdw6ZhxXPjCkTsl5/OzkW/vVPdFzVyQeCYr+OekKGxgcoOIeBS2W3Y0T5bZhSu+JFMQzLSfMl/D1mHzwnHVd4kU33+/bnouGlRQy7C1F86t3nru8wcUNvOQi4OQ23RHUzjMI=
-Received: from AS4P251CA0012.EURP251.PROD.OUTLOOK.COM (2603:10a6:20b:5d2::13)
- by DB8PR02MB5948.eurprd02.prod.outlook.com (2603:10a6:10:11d::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 20:43:07 +0000
-Received: from AMS1EPF00000098.eurprd02.prod.outlook.com
- (2603:10a6:20b:5d2:cafe::4) by AS4P251CA0012.outlook.office365.com
- (2603:10a6:20b:5d2::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Mon, 21
- Dec 2026 20:43:07 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=axis.com;
-Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
- 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
- client-ip=195.60.68.100; helo=mail.axis.com; pr=C
-Received: from mail.axis.com (195.60.68.100) by
- AMS1EPF00000098.mail.protection.outlook.com (10.167.242.69) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 20:43:07 +0000
-Received: from se-mail10w.axis.com (10.20.40.10) by se-mail10w.axis.com
- (10.20.40.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Mon, 21 Dec
- 2026 21:43:07 +0100
-Received: from se-intmail02x.se.axis.com (10.4.0.28) by se-mail10w.axis.com
- (10.20.40.10) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Mon, 21 Dec 2026 21:43:07 +0100
-Received: from pc56063-2339.se.axis.com (pc56063-2339.se.axis.com [10.92.3.2])
-	by se-intmail02x.se.axis.com (Postfix) with ESMTP id 2A6042923
-	for <bitbake-devel@lists.openembedded.org>; Mon, 21 Dec 2026 21:43:07 +0100 (CET)
-Received: by pc56063-2339.se.axis.com (Postfix, from userid 14323)
-	id 2459512AF0D; Mon, 21 Dec 2026 21:43:07 +0100 (CET)
-From: Peter Kjellerstedt <pkj@axis.com>
-To: <bitbake-devel@lists.openembedded.org>
-Subject: [PATCH] bitbake-layers: Make the order of the subcommands stable in help output
-Date: Mon, 21 Dec 2026 21:43:04 +0100
-Message-ID: <20261221204304.3039537-1-pkj@axis.com>
-X-Mailer: git-send-email 2.43.0
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=T1FPyqq9;
+ spf=pass (domain: gmail.com, ip: 209.85.128.181, mailfrom: moczulski@gmail.com)
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b91030a189so1665227b3.3
+        for <bitbake-devel@lists.openembedded.org>; Mon, 21 Dec 2026 13:55:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797890108; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QA5VS9oF+PGgl7QlDj3ma4p9lhFKCAA30jxaLIUDV0nulHCqSP6aBlVKq8EE3HJlBw
+         5QqXDl0ZTrcofsKA2KbJXpchxhjDM4rnrScDUQ/JcujsbkiSceomxbXe2dT94BpP7kbq
+         NhSz2bVYAb+VEQ0GArTkkUHlxioJWUYtF+zCZsEkTaZrOSqe4iq67FAO242MSR6shbId
+         9Gw2mJC6NPDu91bJoDZzaTA7il778L33lCLPDVxIDw84K0Bt8fbvnotKX/yV34Vc1Ai8
+         Ue67VbXoNefQuLgDpk1mvCLwdKis6K1vEDsaaJG0ss3Zjq7DUPt1jdIlpZmWBfIY4lcT
+         U5oQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=xEOtKGtcyria4nsbdP1nFJJDDnG08zJ+KS0+KdDOx3E=;
+        fh=zsVL8Ag9GJwptVfYZE4tp5p6uEvr1KfVRwvO+wQf6Gs=;
+        b=ZFuogTEp/oE8JwfxdegCQ5NbSUrlW1XMiBJdrwwCKDGao4YGWxEcMboGlUE0pC1TBQ
+         b0fmCLl1Ju2onBcmt+1bwv6rNmz1zjuVMoBcDRhfYBJL//JPi909BHuzsH6UqRc43kdV
+         aMcz4kKSFB4h93xCzBDmHompUVcluzIV8c+YAqPe2aKol9oFYgBgB+B5PuSppss6XVb0
+         ryUJEWCeD4Q0aHr20yPuBjITCnExvVoFYS9xDzyxtpD+Wurk2sNCHkGtJhIG3quYDMcn
+         j28y7FPV5qsS3paSElQGivshCHi0nw5PYyvz5yEt9RJz/blpxFaFq88MAyQIbeQTylzS
+         a2ig==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797890108; x=1798494908; darn=lists.openembedded.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xEOtKGtcyria4nsbdP1nFJJDDnG08zJ+KS0+KdDOx3E=;
+        b=T1FPyqq99pMpjbw98u8KQ52tCTEsB7De7DzptgmiVvm7vVkXnSu9/xpk2dRKXC5NII
+         /n10lrsyd8/viA1jqm9LFDJhk4tK6yjGihqPF8bM4JVFueO3A1CGmfBwA6yX/XfGrNG0
+         4YwFX+TEURHNqV0X/0w2dEy88PiAJtobJiZD9QczDxqMoUpQ10py9gD2xwywHIwKZ1VJ
+         3pcUch6qxKeXI3zG7eLaRh6OPFchiw4Zb3VlK/44YjVK4ceokNuR4tRnUlTvVu8CRWGz
+         WNQ3Xbex7K3SP03E2ov8SxnrK9HICUab7EsUDWIs/HYVTyx/liPwjWvSAchr3Q1lSLPG
+         MH6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797890108; x=1798494908;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xEOtKGtcyria4nsbdP1nFJJDDnG08zJ+KS0+KdDOx3E=;
+        b=yRDracdH65Pc9AxhtVyaOOgzakk9PCPGh+jFyKSUZX7OpretmEe4rDpKli9LgKlCvq
+         P6SGHu535WX1nzrUvISLFthq52JaFNbZWWjpMlhtNKwwoNr3ZCaptvup4Hl4JbsMncmF
+         cV3srusg2DpQW14dPYjC6LPCCSVoKD5eVQ1D8zm7XRItQrZOiAjLe7cqJe2rV8whd2VU
+         SukR0ccU37/ZoVdJqpMuTVtyjJXgbAX1xGtKPbhcfcWdeiXGGXIj1zeMYlW5LRV6ptZe
+         KuVq0sMuUWbaaHf7szrJfsq72TJUeTfvGvFBHYosU/tC97EX+vdS9pcrro0rnJpf/2dN
+         x5hA==
+X-Gm-Message-State: AB4q+uFiZWoMAuJ1kUjAc+4xlQqdz7il5YFVYfEboFo3elYnUyG5cXf+
+	1T3woKuW5U1FZVS4mPHoMLpAodr0tLOVDrmQ6zXQZdCKLg/xgdsK70EYiWU0ZBh+F5jtyLchU8K
+	fmXXdKjIv8VkbXBfnsVNvnDfPbhdoZAnuhc9z
+X-Gm-Gg: AZFdTZdlx3ZCKyXd3v+UuiA/Gjtw7PEMm+IBMCo1eTs+lFT9xxfprlBMY0kdAMZNfU9
+	WFyg0pTc4g8DPgjNa22/abLUNzGT1v4Uxj9Lek3G0JaGsgxp8ilel7MOCbkvi6L7FOtGar7qgoo
+	AAE3EH1glmvn3u6RcfxDrvOJtE7o4/1c3c9d8lCKhSR3djG5+L/lxEbsQDR31fYRTIkGUtEZd3w
+	H/6Wt1+MCPeDdaf3yuNyh6AqD00L+QcTCZdwETPB3Dt2HaKv3IsZTuOiFAuquZiQB3lpS159aOY
+	RH267UCnjev/cDH9Kb7Zpy1Ggf9PnSPrF/EQHuRM8pG4pHnkvBul6a09P6WrWHaQajX2q92jIEB
+	n8KOYaea8HgMEe6fiarCUqTdRviyNlqQAdr6rGCzzPCrFEmaZJuqwRUWXwo081fC3S+NWVypHGL
+	llAcYKwH49a5hWp5JiI0fSqEcat5jea8/+BwpHdcXr6H0H0g==
+X-Received: by 2002:a05:690c:ec5:b0:8b8:fd84:4e45 with SMTP id
+ 00721157ae682-8b8fd8450f7mr17054337b3.59.1797890108074; Mon, 21 Dec 2026
+ 13:55:08 -0800 (PST)
 MIME-Version: 1.0
+References: <20261211104300.3927882-1-moczulski@gmail.com> <20261221142505.1150160-1-tiago.mlb.vasconcelos@gmail.com>
+In-Reply-To: <20261221142505.1150160-1-tiago.mlb.vasconcelos@gmail.com>
+From: Bartosz Moczulski <moczulski@gmail.com>
+Date: Mon, 21 Dec 2026 22:54:56 +0100
+X-Gm-Features: Aa3M54oYMuX5UasoqDmvRQloKuzjyLaRXCVxcSPoMl-lbWs5WymFfQWXS1Mx-2w
+Message-ID: <CAOFJLpOPQhchud9ix1OW4QEnX+n0WR3PoOENtANMjZtYwYaJCA@mail.gmail.com>
+Subject: Re: [PATCH v2] fetch/gitsm: Fix submodule premirror fetch with BB_FETCH_PREMIRRORONLY
+To: Tiago Vasconcelos <tiago.mlb.vasconcelos@gmail.com>
+Cc: bitbake-devel@lists.openembedded.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Return-Path: peter.kjellerstedt@axis.com
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMS1EPF00000098:EE_|DB8PR02MB5948:EE_
-X-MS-Office365-Filtering-Correlation-Id: 097ea190-18b4-49aa-e642-08df5fa304dd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|82310400026|23010399003|1800799024|376014|56012099006|11063799006|20046099003|6133799003|3023799007|18002099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261021121427099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: zXpxjCEbCO9xYSEFwAMsnLXoty2B4mW9phhNT6m86em/VTmh2t9/pvowPmwCyIyMa4KW96KpbWLNw2wiNTokrsyJs2L2Qg7Y5TrMUTrfcmZ0KSo7zxeAugxt0+VYau4dmUu/QEXBBE567yVDLu66i37XcbHKjokFJE58/+ofQExB28egwrkJ0b97uSy+Cjtx94bRUry0Oc8zB/hbD/ykWgs5f1S1+wu6yseVzSKDyk5SF/OQeBQMHsZSWNoa4oNLkTZsyQ2OdxAjZpy8EPD2+WIDSEBeehdtxjehJGloD/md7wiaomv4tyBbrNPmFNm/xO7EDQnTtqsV/gpRPN94LI35rPqf8pZ9PsEQh6MLrFyp6+bFLVyzHOU+1wWLFXAGtsoEgZAlrcpTQIiywGhKW75CuR68y7/PDt9/RT+jSvjwzpFU+iqeHFGs4+k4/iFsqIjItsyI/2CGqiaBUNsityIy7RRp3NAFb4+xrI6ah8+mIlBXa3QWP/e1+BPd0Hn2iJazG1/XhBF3M0pRkFUwLHX1nwr6kUATBrwvj6ZHzdRrRxZ8ri15voWhlSmQqg7VtnSr/dom+z/lJ9gP1+s40B3p95d66+Be0+CNZ8lyKCE2FUR2/zbHjdpcszZGcDBqdsrBJfz/5nzYfSqARK0cxdtiSn+XN2+HSHM2DvGBA0dJEZzGltIrhwmHnxJuwnWTDlluAi7+LPy7BqnG5DMF8g==
-X-Forefront-Antispam-Report: CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(20046099003)(6133799003)(3023799007)(18002099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021121427099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: V66gQIE8pGjDoiKrq1BuuTxbBGe55TWCtSKNs6kqEJ45zd6UBgAkjv3Wrk6LJeKWMBlScCLY57MMpOMysyGZKgVgeMJW2ZmBex3Z/putFq96/B+O7aA8S6MA6KednAk2FAWpDAnVUV6OGFpsEFQnQ5yNJII3uZSMSPsOBDAN91bzih/q+sEc+vaGbtdoSZkwR5H77lSYtJ8L3XZwfqcKakEfJmc2mUoG9X81rpJoqItR0OzAb3BR/tYd1v7BDmW1N2MGMKh0sKIQJ/ek3NhjCZGDbbd3lYMnuGeVqk3bWujHiZm0X8hmpQN1FhHkVsB6rw5+mAO5s6dEpIHRTkB49SdsJfjUQ6crrPvJAm/M4MSqIjlh4WZOA0DmeP9clsj6RiKNeqMikw7R5TaTGCw2EX8PJx+sRMze82LVED40cF006oRi+0pbaMpoOu8oSUjx
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 20:43:07.5463
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 097ea190-18b4-49aa-e642-08df5fa304dd
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
-X-MS-Exchange-CrossTenant-AuthSource: AMS1EPF00000098.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR02MB5948
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 21 Dec 2026 20:43:20 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20645
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 21 Dec 2026 21:55:11 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20646
 
-This relies on the argparse internal _choices_actions variable to do the
-sorting after the subparsers have been added. According to the AI, this
-variable has been stable over Python 3.
+Hi Tiago,
 
-AI-Generated: Solution suggested by Google Gemini
-Signed-off-by: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
----
- bin/bitbake-layers | 3 +++
- 1 file changed, 3 insertions(+)
+Thanks for merging the two, this addresses my MIRRORS concern. My tests
+pass with it on current master too, so please consider my patch
+superseded by this one.
 
-diff --git a/bin/bitbake-layers b/bin/bitbake-layers
-index 671cfe47e..b09efa863 100755
---- a/bin/bitbake-layers
-+++ b/bin/bitbake-layers
-@@ -102,6 +102,9 @@ def main():
-             logger.error("No commands registered - missing plugins?")
-             sys.exit(1)
-=20
-+        # Sort the subcommands
-+        subparsers._choices_actions.sort(key=3Dlambda action: action.dest)
-+
-         bb.utils.try_autocomplete(parser)
-         args =3D parser.parse_args(unparsed_args, namespace=3Dglobal_args)
-=20
+One small thing: my patch was AI-assisted and v2 reuses part of it, so
+per the AI-generated code rules in bitbake's AGENTS.md the commit
+message may require this line as well. I'll leave it to your judgement:
+
+AI-Generated: Uses Claude Code (Claude Opus 5.5)
+
+Tested-by: Bartosz Moczulski <moczulski@gmail.com>
+
+Cheers,
+Bartosz
+
+
+On Mon, Dec 21, 2026 at 3:25=E2=80=AFPM Tiago Vasconcelos
+<tiago.mlb.vasconcelos@gmail.com> wrote:
+>
+> With BB_FETCH_PREMIRRORONLY enabled, try_mirror_url() sets BB_NO_NETWORK =
+to
+> True in a copy of the datastore before calling the original fetcher for a
+> downloaded mirror tarball, so that no git commands can reach upstream.
+>
+> For gitsm that datastore is also used to fetch the submodules. The nested
+> Fetch object inherits BB_NO_NETWORK=3DTrue and therefore blocks its own
+> PREMIRRORS download, even though the parent repository was downloaded fro=
+m
+> the same premirror. The fetch fails with:
+>
+> ```text
+> gitsm: submodule download failed: NetworkAccess Network access disabled
+>   through BB_NO_NETWORK (or set indirectly due to use of
+>   BB_FETCH_PREMIRRORONLY) but access requested with command wget ...
+> ```
+>
+> Preserve the original network setting when processing a mirror tarball.
+> Use it for nested PREMIRRORS attempts only; leave upstream and MIRRORS
+> attempts network-disabled.  An explicitly enabled BB_NO_NETWORK continues
+> to block network access to premirrors.
+>
+> Test full, shallow and recursively nested submodules using local HTTP
+> premirrors.  Also cover an unavailable submodule, explicit BB_NO_NETWORK,
+> and a failed file:// upstream followed by an HTTP MIRRORS fallback.
+>
+> Signed-off-by: Tiago Vasconcelos <tiago.mlb.vasconcelos@gmail.com>
+> Co-authored-by: Bartosz Moczulski <moczulski@gmail.com>
+>
+> ---
+>
+> Hi Bartosz,
+>
+> Thank you for your feedback and for sharing your alternative fix. This
+> revision combines our approaches, addresses the MIRRORS fallback issue
+> you identified, and includes additional tests.
+>
+> Can you have a look and let me know if there is any further improvement n=
+eeded?
+>
+> Best regards,
+> Tiago Vasconcelos
+>
+> ---
+>
+> diff --git a/lib/bb/fetch/__init__.py b/lib/bb/fetch/__init__.py
+> index a4998ddb730b46aa301028951f9ac16157083c1d..f55df361670b7f16ef3d3e5ec=
+e6daf031d96dc79 100644
+> --- a/lib/bb/fetch/__init__.py
+> +++ b/lib/bb/fetch/__init__.py
+> @@ -1105,6 +1105,9 @@ def try_mirror_url(fetch, origud, ud, ld, check =3D=
+ False):
+>
+>          if bb.utils.to_boolean(ld.getVar("BB_FETCH_PREMIRRORONLY")):
+>              ld =3D ld.createCopy()
+> +            # Nested fetches may use the original setting for PREMIRRORS=
+,
+> +            # but must still block network access to upstream and MIRROR=
+S.
+> +            ld.setVar("__BB_PREMIRRORONLY_NO_NETWORK", bb.utils.to_boole=
+an(ld.getVar("BB_NO_NETWORK"), False))
+>              ld.setVar("BB_NO_NETWORK", True)
+>
+>          if origud.mirrortarballs and os.path.basename(ud.localpath) in o=
+rigud.mirrortarballs and os.path.basename(ud.localpath) !=3D os.path.basena=
+me(origud.localpath):
+> @@ -1935,6 +1938,11 @@ class Fetch(object):
+>
+>          network =3D self.d.getVar("BB_NO_NETWORK")
+>          premirroronly =3D bb.utils.to_boolean(self.d.getVar("BB_FETCH_PR=
+EMIRRORONLY"))
+> +        outer_network =3D self.d.getVar("__BB_PREMIRRORONLY_NO_NETWORK")
+> +        if premirroronly and outer_network is not None:
+> +            # Nested fetches need the original setting for PREMIRRORS;
+> +            # upstream and MIRRORS remain network-disabled below.
+> +            network =3D outer_network
+>
+>          checksum_missing_messages =3D []
+>          for u in urls:
+> diff --git a/lib/bb/tests/fetch.py b/lib/bb/tests/fetch.py
+> index 8e79c1892e4d024ec562789fb97b0db0e49509ce..a58806516d8b2fde0e8504f51=
+5bc8c87e9053ff1 100644
+> --- a/lib/bb/tests/fetch.py
+> +++ b/lib/bb/tests/fetch.py
+> @@ -2608,6 +2608,186 @@ class GitShallowTest(FetcherTest):
+>          self.fetch_shallow(uri)
+>          self.assertRevCount(1)
+>
+> +class GitSubmodulePremirrorTest(FetcherTest):
+> +    def setUp(self):
+> +        FetcherTest.setUp(self)
+> +        self.gitdir =3D os.path.join(self.tempdir, 'git')
+> +        self.srcdir =3D os.path.join(self.tempdir, 'gitsource')
+> +        bb.utils.mkdirhier(self.srcdir)
+> +        self.git_init(cwd=3Dself.srcdir)
+> +        self.d.setVar('WORKDIR', self.tempdir)
+> +        self.d.setVar('S', self.gitdir)
+> +        self.d.delVar('PREMIRRORS')
+> +        self.d.delVar('MIRRORS')
+> +        self.d.setVar('SRCREV', '${AUTOREV}')
+> +        self.d.setVar('AUTOREV', '${@bb.fetch.get_autorev(d)}')
+> +        self.d.setVar("__BBSRCREV_SEEN", "1")
+> +
+> +    def add_empty_file(self, path, cwd=3DNone):
+> +        if cwd is None:
+> +            cwd =3D self.srcdir
+> +        open(os.path.join(cwd, path), 'w').close()
+> +        self.git(['add', path], cwd=3Dcwd)
+> +        self.git(['commit', '-m', path, path], cwd=3Dcwd)
+> +
+> +    def fetch(self, uri):
+> +        d =3D self.d.createCopy()
+> +        d.setVar('SRC_URI', uri)
+> +        uri =3D d.expand(uri)
+> +        fetcher =3D bb.fetch.Fetch([uri], d)
+> +        fetcher.download()
+> +        return fetcher
+> +
+> +    def assertRevCount(self, expected_count, cwd=3DNone):
+> +        if cwd is None:
+> +            cwd =3D self.gitdir
+> +        actual_count =3D len(self.git(['rev-list', 'HEAD'], cwd=3Dcwd).s=
+plitlines())
+> +        self.assertEqual(expected_count, actual_count, msg=3D'Object cou=
+nt `%d` is not the expected `%d`' % (actual_count, expected_count))
+> +
+> +    def use_http_premirror(self, mirrordir):
+> +        # Serve the prepared downloads locally and allow this host in mi=
+rror-only mode.
+> +        server =3D HTTPService(mirrordir, host=3D'127.0.0.1')
+> +        server.start()
+> +        self.addCleanup(server.stop)
+> +        self.d.setVar('PREMIRRORS', 'gitsm://.*/.* http://127.0.0.1:%s/'=
+ % server.port)
+> +        self.d.setVar('BB_FETCH_PREMIRRORONLY', '1')
+> +        self.d.setVar('BB_NO_NETWORK', False)
+> +        self.d.setVar('BB_ALLOWED_NETWORKS', '127.0.0.1')
+> +
+> +    def create_submodule_repo(self, submodule_url=3DNone):
+> +        self.add_empty_file('a')
+> +        self.add_empty_file('b')
+> +
+> +        submodule_dir =3D os.path.join(self.tempdir, 'gitsubmodule')
+> +        bb.utils.mkdirhier(submodule_dir)
+> +        self.git_init(cwd=3Dsubmodule_dir)
+> +        # Make this look like it was cloned from a remote...
+> +        self.git(['config', '--add', 'remote.origin.url', submodule_dir]=
+, cwd=3Dsubmodule_dir)
+> +        self.git(['config', '--add', 'remote.origin.fetch', '+refs/heads=
+/*:refs/remotes/origin/*'], cwd=3Dsubmodule_dir)
+> +        self.add_empty_file('asub', cwd=3Dsubmodule_dir)
+> +        self.add_empty_file('bsub', cwd=3Dsubmodule_dir)
+> +
+> +        self.git(['submodule', 'init'], cwd=3Dself.srcdir)
+> +        self.git(['-c', 'protocol.file.allow=3Dalways', 'submodule', 'ad=
+d', 'file://%s' % submodule_dir], cwd=3Dself.srcdir)
+> +        self.git(['submodule', 'update'], cwd=3Dself.srcdir)
+> +        if submodule_url is not None:
+> +            self.git(['config', '-f', '.gitmodules', 'submodule.gitsubmo=
+dule.url', submodule_url], cwd=3Dself.srcdir)
+> +        self.git(['commit', '-m', 'submodule', '-a'], cwd=3Dself.srcdir)
+> +
+> +        uri =3D 'gitsm://%s;protocol=3Dfile;subdir=3D${S};branch=3Dmaste=
+r' % self.srcdir
+> +        return uri, submodule_dir
+> +
+> +    def prepare_submodule_premirror(self, uri, shallow=3DFalse):
+> +        self.d.setVar('BB_GIT_SHALLOW', '1' if shallow else '0')
+> +        self.d.setVar('BB_GENERATE_MIRROR_TARBALLS', not shallow)
+> +        self.d.setVar('BB_GENERATE_SHALLOW_TARBALLS', shallow)
+> +
+> +        # Fetch once to generate the mirror tarballs
+> +        self.fetch(uri)
+> +
+> +        # Stop generating tarballs during the mirror-only fetch.
+> +        self.d.setVar('BB_GENERATE_MIRROR_TARBALLS', False)
+> +        self.d.setVar('BB_GENERATE_SHALLOW_TARBALLS', False)
+> +        mirrordir =3D os.path.join(self.tempdir, 'mirror')
+> +        bb.utils.rename(self.dldir, mirrordir)
+> +        bb.utils.mkdirhier(self.dldir)
+> +        return mirrordir
+> +
+> +    def check_submodule_premirroronly(self, shallow):
+> +        uri, submodule_dir =3D self.create_submodule_repo()
+> +        mirrordir =3D self.prepare_submodule_premirror(uri, shallow=3Dsh=
+allow)
+> +
+> +        # Remove the original repositories so the fetch must use the pre=
+mirror.
+> +        bb.utils.remove(self.gitdir, recurse=3DTrue)
+> +        bb.utils.remove(self.srcdir, recurse=3DTrue)
+> +        bb.utils.remove(submodule_dir, recurse=3DTrue)
+> +
+> +        self.use_http_premirror(mirrordir)
+> +        self.fetch(uri).unpack(self.d.getVar('WORKDIR'))
+> +
+> +        # Shallow fetches retain only the tip commit; full fetches retai=
+n all commits.
+> +        expected_revisions =3D 1 if shallow else 3
+> +        self.assertRevCount(expected_revisions)
+> +        self.assertTrue(os.listdir(os.path.join(self.gitdir, 'gitsubmodu=
+le')))
+> +        expected_submodule_revisions =3D 1 if shallow else 2
+> +        self.assertRevCount(expected_submodule_revisions, cwd=3Dos.path.=
+join(self.gitdir, 'gitsubmodule'))
+> +
+> +    def test_submodule_premirroronly(self):
+> +        """Submodules must be fetched from a network PREMIRRORS with BB_=
+FETCH_PREMIRRORONLY"""
+> +        self.check_submodule_premirroronly(shallow=3DFalse)
+> +
+> +    def test_shallow_submodule_premirroronly(self):
+> +        """Shallow submodules must be fetched from a network PREMIRRORS =
+with BB_FETCH_PREMIRRORONLY"""
+> +        self.check_submodule_premirroronly(shallow=3DTrue)
+> +
+> +    def test_submodule_premirroronly_no_upstream(self):
+> +        """A submodule missing from PREMIRRORS must not be fetched from =
+upstream"""
+> +        uri, submodule_dir =3D self.create_submodule_repo(submodule_url=
+=3D'https://git.invalid/sub.git')
+> +
+> +        # Generate only the parent tarball, leaving the submodule missin=
+g from the mirror.
+> +        mirrordir =3D self.prepare_submodule_premirror('git://%s;protoco=
+l=3Dfile;branch=3Dmaster' % self.srcdir)
+> +        bb.utils.remove(self.srcdir, recurse=3DTrue)
+> +        bb.utils.remove(submodule_dir, recurse=3DTrue)
+> +
+> +        self.use_http_premirror(mirrordir)
+> +        # The missing submodule premirror must fail instead of falling b=
+ack to upstream.
+> +        with self.assertRaises(bb.fetch.NetworkAccess) as cm:
+> +            self.fetch(uri)
+> +        self.assertIn('git.invalid', cm.exception.url)
+> +
+> +    def test_nested_submodule_premirroronly_unset_network(self):
+> +        uri, submodule_dir =3D self.create_submodule_repo()
+> +        nested_dir =3D os.path.join(self.tempdir, 'nested')
+> +        bb.utils.mkdirhier(nested_dir)
+> +        self.git_init(cwd=3Dnested_dir)
+> +        self.add_empty_file('nested-file', cwd=3Dnested_dir)
+> +        self.git(['-c', 'protocol.file.allow=3Dalways', 'submodule', 'ad=
+d',
+> +                  'file://%s' % nested_dir, 'nested'], cwd=3Dsubmodule_d=
+ir)
+> +        self.git(['commit', '-am', 'nested submodule'], cwd=3Dsubmodule_=
+dir)
+> +        self.git(['-c', 'protocol.file.allow=3Dalways', 'pull'],
+> +                 cwd=3Dos.path.join(self.srcdir, 'gitsubmodule'))
+> +        self.git(['commit', '-am', 'update submodule'], cwd=3Dself.srcdi=
+r)
+> +
+> +        mirrordir =3D self.prepare_submodule_premirror(uri)
+> +        for directory in (self.srcdir, submodule_dir, nested_dir):
+> +            bb.utils.remove(directory, recurse=3DTrue)
+> +        self.use_http_premirror(mirrordir)
+> +        self.d.delVar('BB_NO_NETWORK')
+> +        self.fetch(uri).unpack(self.d.getVar('WORKDIR'))
+> +        self.assertTrue(os.path.isfile(os.path.join(self.gitdir, 'gitsub=
+module', 'nested', 'nested-file')))
+> +
+> +    def test_submodule_premirroronly_no_network(self):
+> +        uri, submodule_dir =3D self.create_submodule_repo()
+> +        mirrordir =3D self.prepare_submodule_premirror(uri)
+> +        bb.utils.remove(self.srcdir, recurse=3DTrue)
+> +        bb.utils.remove(submodule_dir, recurse=3DTrue)
+> +
+> +        self.use_http_premirror(mirrordir)
+> +        self.d.setVar('PREMIRRORS', 'gitsm://.*/.*/gitsource file://%s \=
+n%s' %
+> +                      (mirrordir, self.d.getVar('PREMIRRORS')))
+> +        self.d.setVar('BB_NO_NETWORK', True)
+> +        with self.assertRaises(bb.fetch.NetworkAccess) as cm:
+> +            self.fetch(uri)
+> +        self.assertIn('127.0.0.1', cm.exception.url)
+> +        self.assertIn('gitsubmodule', cm.exception.url)
+> +        self.assertTrue(os.path.isdir(os.path.join(self.dldir, 'git2', s=
+elf.srcdir.strip('/').replace('/', '.'))))
+> +
+> +    def test_submodule_premirroronly_no_network_mirrors_fallback(self):
+> +        uri, submodule_dir =3D self.create_submodule_repo()
+> +        mirrordir =3D self.prepare_submodule_premirror(uri)
+> +        bb.utils.remove(self.srcdir, recurse=3DTrue)
+> +        bb.utils.remove(submodule_dir, recurse=3DTrue)
+> +
+> +        self.use_http_premirror(mirrordir)
+> +        self.d.setVar('MIRRORS', self.d.getVar('PREMIRRORS'))
+> +        self.d.setVar('PREMIRRORS', 'gitsm://.*/.*/gitsource file://%s' =
+% mirrordir)
+> +        with self.assertRaises(bb.fetch.NetworkAccess) as cm:
+> +            self.fetch(uri)
+> +        self.assertIn('127.0.0.1', cm.exception.url)
+> +        self.assertIn('gitsubmodule', cm.exception.url)
+> +        self.assertTrue(os.path.isdir(os.path.join(self.dldir, 'git2', s=
+elf.srcdir.strip('/').replace('/', '.'))))
+> +
+> +
+>  class GitLfsTest(FetcherTest):
+>      def skipIfNoGitLFS():
+>          if not shutil.which('git-lfs'):
