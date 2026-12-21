@@ -5,16 +5,16 @@ X-Originating-Location: Porto, PT (78.137.195.170)
 X-Originating-Platform: Windows Chrome 159
 User-Agent: GROUPS.IO Web Poster
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 05:53:29 -0800
+Date: Mon, 21 Dec 2026 05:55:48 -0800
 References: <20261204132502.306778-1-tiago.mlb.vasconcelos@gmail.com> <20261211104300.3927882-1-moczulski@gmail.com>
 In-Reply-To: <20261211104300.3927882-1-moczulski@gmail.com>
-Message-ID: <618901.1797861209741350076@lists.openembedded.org>
-Content-Type: multipart/alternative; boundary="fPLqnsbTABxCmuVdVUuF"
+Message-ID: <618901.1797861348203441667@lists.openembedded.org>
+Content-Type: multipart/alternative; boundary="vvRSmHTvGMx9Es5NTnkt"
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 21 Dec 2026 13:53:35 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20635
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Mon, 21 Dec 2026 13:55:55 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20636
 
---fPLqnsbTABxCmuVdVUuF
+--vvRSmHTvGMx9Es5NTnkt
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -375,7 +375,7 @@ class GitLfsTest(FetcherTest):
 def skipIfNoGitLFS():
 if not shutil.which('git-lfs'):
 
---fPLqnsbTABxCmuVdVUuF
+--vvRSmHTvGMx9Es5NTnkt
 Content-Type: text/html; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -617,4 +617,4 @@ isdir(os.path.join(self.dldir, 'git2', self.srcdir.strip('/').replace('/', =
  &nbsp; &nbsp;def skipIfNoGitLFS():<br />&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;=
 if not shutil.which('git-lfs'):</div>
 
---fPLqnsbTABxCmuVdVUuF--
+--vvRSmHTvGMx9Es5NTnkt--
