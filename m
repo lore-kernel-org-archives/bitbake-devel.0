@@ -1,211 +1,164 @@
-Received: from OSPPR02CU001.outbound.protection.outlook.com (OSPPR02CU001.outbound.protection.outlook.com [40.107.159.13])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.4867.1798005149436473415
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.7118.1798018043568333568
  for <bitbake-devel@lists.openembedded.org>;
- Tue, 22 Dec 2026 21:52:30 -0800
+ Wed, 23 Dec 2026 01:27:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@axis.com header.s=selector1 header.b=eGvbmmtq;
- spf=pass (domain: axis.com, ip: 40.107.159.13, mailfrom: peter.kjellerstedt@axis.com)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iQIxT+hfMCKy8yyeVbNDYVsSH/3Frh7TKhaYob4q6jp5bkZrlGkZnvWQgozfn7M+BnzZpi2CPi/W5eLc5ZXc+6EL44t+/3O9ghrKh0O3/eE9Ti2TtGfcWx0VYROGjmg7bFjr1Eckt9T2w6TuOknxd3MIlo5PuzesY8TNX4owbEQcuMlZICycpe+dsBsXSJ6Jg6yaIotPCF4CYeZMT0R8FJOXfwldsjqLv2NscuNHhtDc0bbLOZHlSqnN/DtgkfwUhGMhBQHXoAfiTvKF+gILqzhtnE/HEfFzL5+LFM1xo/dsl8iDm01PXCmVsxVCeUtsgYLXFSM9KXfLp/dXQWWSOg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KG3XQ9rcS8aa8zInG4Xju+9UuH/yv0xue49R3lbC79k=;
- b=B4kSnwrVJVQPZHX7lTRayJeubvLZlZuwkW0oyaoGTX6rKph9zzerpwqpCuQhBePGhTowvpoI6Hsy5rawklVIYAO6sgdVkCwBIl+noQWgU9AS8qxaTaDGW+UfCHnLejotO7CyNnAjkOqOb7Acj2U+IN7FZ5JELRckFr8g3pb3GFlNCsmzKAq5pw+A58jpUNbYHnURfDPnR7BoEGXa8ZL0pk4KFAW2CR0zXkzsE9gdnG3CZBbk900/TRe1o+C+2ApMLmR7Hq2huDtSJMWC33fs49RfjLfeyTq7aZdJoIr1LftBZYt8S1KjLs9bRhLIByZylztQJ60fmQ1RIHylf2tJGw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 195.60.68.100) smtp.rcpttodomain=lists.openembedded.org
- smtp.mailfrom=axis.com; dmarc=pass (p=none sp=none pct=100) action=none
- header.from=axis.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KG3XQ9rcS8aa8zInG4Xju+9UuH/yv0xue49R3lbC79k=;
- b=eGvbmmtq+AmID4wmgicu17ZyDoI9cZ+0OXYL2jSdWtlQg2o8gYbj9T0Pv63yPENWc0wF03JlqaB/AEgNxz5nKrqvMN321l3eZ5YHjhvl4jB0eF8nD0FiJZbMN1qfciIi3NF/BgzdocFQW1DIGEV8KBJGRupzGCeOCr+U/7Djp3I=
-Received: from PA2PEPF000851CB.FRAP264.PROD.OUTLOOK.COM (2603:10a6:108:1::85a)
- by DU0PR02MB7851.eurprd02.prod.outlook.com (2603:10a6:10:343::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Wed, 23 Dec
- 2026 05:52:23 +0000
-Received: from MAD0EPF000008A8.eurprd04.prod.outlook.com (2603:10b6:140::1b4)
- by PA2PEPF000851CB.outlook.office365.com (2603:10a6:108:1::85a) with
- Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id
- 15.21.731.13 via Frontend Transport; Wed, 23 Dec 2026 05:52:22 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=axis.com;
-Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
- 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
- client-ip=195.60.68.100; helo=mail.axis.com; pr=C
-Received: from mail.axis.com (195.60.68.100) by
- MAD0EPF000008A8.mail.protection.outlook.com (10.167.241.180) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.12 via Frontend Transport; Wed, 23 Dec 2026 05:52:21 +0000
-Received: from SE-MAILARCH01W.axis.com (10.20.40.15) by se-mail10w.axis.com
- (10.20.40.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.1748.39; Wed, 23 Dec
- 2026 06:52:21 +0100
-Received: from se-mail10w.axis.com (10.20.40.10) by SE-MAILARCH01W.axis.com
- (10.20.40.15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.61; Wed, 23 Dec
- 2026 06:52:21 +0100
-Received: from se-intmail01x.se.axis.com (10.4.0.28) by se-mail10w.axis.com
- (10.20.40.10) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Wed, 23 Dec 2026 06:52:21 +0100
-Received: from pc56063-2339.se.axis.com (pc56063-2339.se.axis.com [10.92.3.2])
-	by se-intmail01x.se.axis.com (Postfix) with ESMTP id 413FC2116
-	for <bitbake-devel@lists.openembedded.org>; Wed, 23 Dec 2026 06:52:21 +0100 (CET)
-Received: by pc56063-2339.se.axis.com (Postfix, from userid 14323)
-	id 3905912B074; Wed, 23 Dec 2026 06:52:21 +0100 (CET)
-From: Peter Kjellerstedt <pkj@axis.com>
-To: <bitbake-devel@lists.openembedded.org>
-Subject: [PATCH] tinfoil: Respect the client logger level for server events
-Date: Wed, 23 Dec 2026 06:52:19 +0100
-Message-ID: <20261223055219.1598511-1-pkj@axis.com>
-X-Mailer: git-send-email 2.43.0
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Ola4bBVH;
+ spf=pass (domain: gmail.com, ip: 209.85.219.46, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-91f0274f88cso18769926d6.0
+        for <bitbake-devel@lists.openembedded.org>; Wed, 23 Dec 2026 01:27:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798018042; cv=none;
+        d=google.com; s=arc-20260327;
+        b=aYSZPZfn/BKMz5Onj7PIYgycCmKN/lyMnWnXMABBXOKndeXH8sR6OCUsqXwh43M16r
+         bI/xeSXwDpjFR4f+FZGm5uNRLZW/uFW7If+KIECcH66U5wY2Vkm0H5M2SpBraE94hlbm
+         QaoWRQHjbWnEwKieYSVEq5Znzw+2YVWQn7lAX+g4u5OJDw8Sy/DMI6uRrN5CUKaCRgVR
+         iOmVZvYDOFIavdqJ/pzGEhOa10uFRE9eZvJ97nBGAdThkKyBh4Buwrvuhi1AmNwR1QLb
+         hbv5Hz+CcmllIYp5eQhK2m++PDdXGtJsuR1VozU1IeqhuKSFVwOSfOeE7t94YEPWHF/I
+         GeCw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=EhdnAq43Lxd6PsOUQOCSuSwu62TzWg+ttWuqvKOB9SI=;
+        fh=8b3s+fGWU8HtBO6DJNZiNuur2WVtuptPtWZDkQA2cwk=;
+        b=deD9LqzQhJLaohoN+26YALsDJMrD2Qy5Qho8FD/tSoTyADeBdWsmx9DwvQ/YEnIbKN
+         jIQ+p63lsV/i44Gxai87NIdmpxkMRJYnJhT2GtwaM04nJxYYSpC0H0Z1K/+tpIcS0Ziq
+         Dpef/iI8qqQOmjz3ZPjmDajjik5/PmmxDWz+0WZzHb+lWYqbM5FbsdOT9CHg0PiZcJIU
+         xxXnqDIUmA90vJ9vlMb4JA9e/ZdtA7GdfQv6JOcQSX5+zMxCD/s9fgQotMkrc9r0sf29
+         boI2lKH55tJ+WuQWOqpWQ5koPOuKQLmStnyXwBEVGe3u03A4bMzqcyOtBWIcC6c68zpc
+         X2gw==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798018042; x=1798622842; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EhdnAq43Lxd6PsOUQOCSuSwu62TzWg+ttWuqvKOB9SI=;
+        b=Ola4bBVH5oBICr30TvC8RqR9Y3/4NIgAxB0et5fLmlUP6IQRuZMl3oVXbp1taP+0eV
+         GPEjHMXW6lAKi2X8DdVcJsgjLIMu3YXhwhNeOKDIR3VHBJLUMe6L4tlY4/rR1+KZDhEc
+         9WqAxsBDz4vMamOje1jLBjzKe7iBDsNC8yGVgrXlG+WQakjZ0wvC8x+9FiOWMZBUz1MR
+         HkYaf7sRd2RIpi60KMpvNGm8QuWbP3VElF8dR+1WooF9C9VQY3V4Wuv6CY5dySIgoygU
+         AYYe567if8L6zYELKkHbJjyUM2BhMR4b527vlvmgsSE1mpzoAVLzY3KeaOCt63QQiRT2
+         Xepw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798018042; x=1798622842;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EhdnAq43Lxd6PsOUQOCSuSwu62TzWg+ttWuqvKOB9SI=;
+        b=IO0w3HC7A1A9Wwjqz9q9DmrWp7E/HFao7WgvKrhtj8QkcQZ0YxAjAAkVc50w7rc5DO
+         5Pk4CgiFfUmwWNFTV3dIxB9GFoYE+g4+GNDJv9oZQWj636XM5SvuOEIoOX/Ui5y9t7Go
+         7bxjpi+vaha5Edl++Cb4KsN2F4u4zK3aVOX/bHWwpdYLeKjl+wgpbmkfQQTciCGU5MwL
+         2mD5w/bTI4/u7dyoWvoKHIjJm9xrljJNLiluSL1XWuovUvi8gvbIzoROIJJKogdwrxT9
+         +IrTVkTNMM2XYmC5JxEZhG3iWXXvJ0etb4g180dXPNSw9N4hmG0tFnyIZFusAahOgzim
+         3Xcw==
+X-Gm-Message-State: AB4q+uHzQUkTwi5eBkxPUrNcJc3OX0lPeg5+rKjPw3gtuvXCW/DaUHcM
+	slyh8u6d1GombEG4pyLa/otgmj7+bQEBiyNqhE6DLZzGHE90BGC5WU8NGRu/JcwXo1zKzclMBUd
+	DoX0hLVwO0oailvpYkNJW2hs6c/Ye8g0=
+X-Gm-Gg: AZFdTZdenS6ltpHO3pXbYOBB5kHO+brcCqovbomazTRCXsPLElUMp/TvuOjY+Dmg3EN
+	pM5qN/npT4EUwOK6VXrKAr4ZzMo7gZH/P26HayUBgVwu0ebsxpWgxcl22zC1p57LWQyj6XlQVbW
+	rDXNOzZ6a9AxFFPzNYi5P3NIhbB8+Qc+aS21hsGWZew37QOJdZZPtDMz39zvN3AY3my5Z3mEy31
+	VwOL0txsbUIWcbh6ZGEsZ5fpdA+ebZT122Cq4NUHbzSPdId4qXYh0FAm//1AEW3f5hrQ0Y460zb
+	BueC0fusR1GOmr32eeHC3qQe69im1j8KPJzsvjyrY8wyyLhxKqaAfXcUITeOsKw5i9p6PaTOTJ4
+	xsohXcSYpwlGcmsDpC+bDgqwwytxeYFRYtkCO4/bzk1wQaIHQcvEJdVZ95x9IcbJ1cv521VIDwI
+	0E2Ol4jh1V/8NVlb4=
+X-Received: by 2002:a05:6214:5711:b0:924:9647:48a0 with SMTP id
+ 6a1803df08f44-9249fabc02amr98993536d6.0.1798018042612; Wed, 23 Dec 2026
+ 01:27:22 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Return-Path: peter.kjellerstedt@axis.com
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MAD0EPF000008A8:EE_|DU0PR02MB7851:EE_
-X-MS-Office365-Filtering-Correlation-Id: ed04850b-7816-4106-b095-08df60b8e9a4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|82310400026|376014|1800799024|36860700016|56012099006|11063799006|6133799003|261009223027099003|3023799007|18002099003|261028144727099003|261102123227099003|261022105027099003|261021121427099003|261026140227099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: ptCLmH/aRGrM6YME/NYz8EtiV2wB6GiJoEtkLJGDpSVCQQJo4PLA8fp05Rd4qwWdh1GCI49NrtASynbb9JX5mxVKhYF94vqQpsKQpW8OIp8hXOp8/jIeCRf6ogUlwTZVsZ1nXi+kvi/XrIZk5+Z1hNUlubHHqYV1PgioyiaVdXwZmmNtIhRx83UHQoa78robZpot6kGXpe223zsatiisQJ8JzEBLz+I22UiJToveuO8XgCEAETPhoGAc8V9v/tId8bpRV0z3ErCDRjqSrUp8sGXLzP95AdL3wWE00HP6nn8HskDK8GiStFutMeqhRicO4WGA67Y8Lt/K9/iCQojlGPC/Q7ghiwSwOExBybrXWfBh+s26VA+UVOR+kdy/HxMDcqcPnMbfp6F+Vn4/tcSWm/3u72aTUNjwKdmZtSSl9kKiLU0MaCtNz90DxAgM5AnalxHaxeuOCe9jK5levmeSnLXDZShwXmCc3hFtIewxPZ2wufizHEGAzyoj0xOxEXVZH0s/SX4An1S6JBXq+fKVq2nmn02O4O7ZKilRkVT62dA+8mSPMrT250CtgROxjgPzUrGfsMKMd2koXS3ueFpnvMcmuNsYP46HxqOd2vlst7+jETpJpOkJRkFGUnoSUYtDXvQ8VJygrsF3bSam57+/Ph4lvriNEzsuAi8Sa7MZV70qd1fJPlGZByQXByz6lZ9rV95++YvGnWlv6udkJN6CYQ==
-X-Forefront-Antispam-Report: CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(376014)(1800799024)(36860700016)(56012099006)(11063799006)(6133799003)(261009223027099003)(3023799007)(18002099003)(261028144727099003)(261102123227099003)(261022105027099003)(261021121427099003)(261026140227099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 6dMbm1Uj+8GR2msCRq94zTj/Je2CnkRx9hHCMFJ/qs1c00Wh+h4bRiDryE1udL3IhLnBT+D6xSjuGvTPQtWtxeRY9vYoQB94L127hOi8BwD5M1OlqQ6BblSqFkXb6l8ZLNzS+Ya92mtFFVINXs7FiuXa8lLKcW9YH6D+geHy97Bt4EEWvIXPdZCA9P7pJhmOCZgpBeOtuDY68zEqNAlAueFjYA7fKthDLSTrGMWu6qYspeaMO/1GTiggt6tTFs7864UCsX4W3EH34ACC4KM+qMCCkm4Z75uRbAAj4G3enxMdiCihF61H6tey1PPUGlsDpe0w+e9y/V7eINjiK+jOwZXNxXYmQHZKc41k1PnuaxyJa6KM04tipifckRAq3dY3UIHNuHA4Y3sU7hoUhcIHZ2NZJpCcKQsH4cTItg91WT03NtPfi9S2zY8V6LPWAR/d
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 05:52:21.9147
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ed04850b-7816-4106-b095-08df60b8e9a4
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
-X-MS-Exchange-CrossTenant-AuthSource: MAD0EPF000008A8.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR02MB7851
+References: <20261221150058.445970-1-stondo@gmail.com>
+In-Reply-To: <20261221150058.445970-1-stondo@gmail.com>
+From: Alexander Kanavin <alex.kanavin@gmail.com>
+Date: Wed, 23 Dec 2026 10:27:09 +0100
+X-Gm-Features: Aa3M54o7IXBDivxUrKRIGmzPaT7dQC267cGSRTvbQtLXwhdD5ImF2A0xRbbFNTo
+Message-ID: <CANNYZj-QL0NjJmfV_pqOMGOhbOxDw7dz9ETAUEqZ44Z6KgBsgQ@mail.gmail.com>
+Subject: Re: [PATCH v2] fetch/npm: Build the tarball URL without the npm executable
+To: Stefano Tondo <stondo@gmail.com>
+Cc: bitbake-devel@lists.openembedded.org, 
+	Richard Purdie <richard.purdie@linuxfoundation.org>, 
+	Thomas Perrot <thomas.perrot@bootlin.com>, 
+	Stefan Herbrechtsmeier <stefan.herbrechtsmeier@weidmueller.com>, 
+	Peter Marko <peter.marko@siemens.com>, stefano.tondo.ext@siemens.com
+Content-Type: multipart/alternative; boundary="000000000000bad019066349b2ac"
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 23 Dec 2026 05:52:39 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20650
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 23 Dec 2026 09:27:29 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20651
 
-Filter server log records by the client logger level so, e.g.,
-`bitbake-layers --quiet ...` suppresses all warnings while retaining
-errors.
+--000000000000bad019066349b2ac
+Content-Type: text/plain; charset="UTF-8"
 
-AI-Generated: Copilot, GPT-6.1 Terra
-Signed-off-by: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
----
+On Mon, 21 Dec 2026 at 16:01, Stefano Tondo <stondo@gmail.com> wrote:
 
-I noticed this problem when I ran
-`bitbake-config-build --quiet list-fragments --enabled` and despite
-the use of the --quiet option it still output a warning (about a=20
-HOSTTOOLS_NONFATAL that I still have to fix), which messed up the
-output.
+> The npm fetcher ran "npm view" only to get the URL of the package
+> tarball. So it needed the npm executable and network access before
+> the download. In a build, base.bbclass in OE-Core makes do_fetch of a
+> recipe with an npm:// URL depend on nodejs-native for this reason.
+> The bitbake tests take npm from the host, and they skipped themselves
+> when the host had no npm.
+>
+> The npm registry gives each tarball a fixed URL:
+> <registry>/<package>/-/<basename>-<version>.tgz, where basename is the
+> package name without its scope. Build this URL from the SRC_URI
+> parameters instead. The checksum still comes from the recipe only.
+>
+> The tests no longer need npm. Add tests that build the URL and fetch
+> a package from a premirror without network access.
 
-The proposed solution and test case are all AI-generated, and I can
-only confirm that the warning no longer shows when the --quiet option
-is used.
 
- lib/bb/tests/cooker.py | 38 +++++++++++++++++++++++++++++++++++++-
- lib/bb/tinfoil.py      |  6 +++---
- 2 files changed, 40 insertions(+), 4 deletions(-)
+This does need a companion patchset for oe-core that drops nodejs-native
+from base class, and re-enables selftests for devtool/recipetool:
 
-diff --git a/lib/bb/tests/cooker.py b/lib/bb/tests/cooker.py
-index 290dfc483..9db514fd6 100644
---- a/lib/bb/tests/cooker.py
-+++ b/lib/bb/tests/cooker.py
-@@ -8,14 +8,50 @@
-=20
- import unittest
- import contextlib
-+import io
- import os
- import subprocess
- import sys
- import tempfile
- import time
--import bb, bb.cooker
-+import bb, bb.cooker, bb.tinfoil
- import re
- import logging
-+from unittest.mock import Mock
-+
-+
-+class TinfoilLoggingTests(unittest.TestCase):
-+    def test_server_log_records_respect_logger_level(self):
-+        output =3D io.StringIO()
-+        logger =3D logging.getLogger("BitBake.TinfoilLoggingTests")
-+        previous_level, previous_propagate =3D logger.level, logger.propag=
-ate
-+        handler =3D logging.StreamHandler(output)
-+        logger.addHandler(handler)
-+        logger.propagate =3D False
-+        self.addCleanup(logger.removeHandler, handler)
-+        self.addCleanup(logger.setLevel, previous_level)
-+        self.addCleanup(setattr, logger, "propagate", previous_propagate)
-+        tinfoil =3D bb.tinfoil.Tinfoil.__new__(bb.tinfoil.Tinfoil)
-+        tinfoil.logger =3D logger
-+        tinfoil.server_connection =3D Mock()
-+        tinfoil.server_connection.connection.runCommand.return_value =3D (=
-None, None)
-+
-+        def run_with_level(level):
-+            logger.setLevel(level)
-+            records =3D []
-+            for record_level, message in ((logging.WARNING, "warning"), (l=
-ogging.ERROR, "error")):
-+                record =3D logging.LogRecord("BitBake", record_level, "", =
-0, message, (), None)
-+                record.taskpid =3D 0
-+                records.append(record)
-+            tinfoil.wait_event =3D Mock(side_effect=3Drecords + [None])
-+            tinfoil.run_command("test")
-+            value =3D output.getvalue()
-+            output.seek(0)
-+            output.truncate()
-+            return value
-+
-+        self.assertEqual(run_with_level(logging.ERROR), "error\n")
-+        self.assertEqual(run_with_level(logging.INFO), "warning\nerror\n")
-=20
-=20
- class _BitbakeSubprocessTestCase(unittest.TestCase):
-diff --git a/lib/bb/tinfoil.py b/lib/bb/tinfoil.py
-index e37cf88ef..8b257cac7 100644
---- a/lib/bb/tinfoil.py
-+++ b/lib/bb/tinfoil.py
-@@ -116,7 +116,7 @@ def wait_for(f):
-                                 result =3D False
-                                 break
-                             if isinstance(event, logging.LogRecord):
--                                if event.taskpid =3D=3D 0 or event.levelno=
- > logging.INFO:
-+                                if (event.taskpid =3D=3D 0 or event.leveln=
-o > logging.INFO) and self.logger.isEnabledFor(event.levelno):
-                                     self.logger.handle(event)
-                                 continue
-                             if isinstance(event, bb.event.NoProvider):
-@@ -606,7 +606,7 @@ class Tinfoil:
-                 if not event:
-                     break
-                 if isinstance(event, logging.LogRecord):
--                    if event.taskpid =3D=3D 0 or event.levelno > logging.I=
-NFO:
-+                    if (event.taskpid =3D=3D 0 or event.levelno > logging.=
-INFO) and self.logger.isEnabledFor(event.levelno):
-                         self.logger.handle(event)
-         if result[1]:
-             raise TinfoilCommandFailed(result[1])
-@@ -963,7 +963,7 @@ class Tinfoil:
-                                 result =3D False
-                                 break
-                             if isinstance(event, logging.LogRecord):
--                                if event.taskpid =3D=3D 0 or event.levelno=
- > logging.INFO:
-+                                if (event.taskpid =3D=3D 0 or event.leveln=
-o > logging.INFO) and self.logger.isEnabledFor(event.levelno):
-                                     self.logger.handle(event)
-                                 continue
-                             if isinstance(event, bb.event.NoProvider):
+meta/classes-global/base.bbclass:            d.appendVarFlag('do_fetch',
+'depends', ' nodejs-native:do_populate_sysroot')
+meta/lib/oeqa/selftest/cases/recipetool.py:            self.skipTest("Test
+needs meta-oe for nodejs")
+meta/lib/oeqa/selftest/cases/devtool.py:            self.skipTest("Test
+needs meta-oe for nodejs")
+
+Instead of 'devtool build' in the latter test you can run just the 'fetch'
+part:
+        # Test devtool build
+        result = runCmd('devtool build %s' % pn)
+
+Alex
+
+--000000000000bad019066349b2ac
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><div dir=3D"ltr">On Mon, 21 Dec 2026 at 1=
+6:01, Stefano Tondo &lt;<a href=3D"mailto:stondo@gmail.com" target=3D"_blan=
+k">stondo@gmail.com</a>&gt; wrote:</div><div class=3D"gmail_quote"><blockqu=
+ote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px=
+ solid rgb(204,204,204);padding-left:1ex">The npm fetcher ran &quot;npm vie=
+w&quot; only to get the URL of the package<br>
+tarball. So it needed the npm executable and network access before<br>
+the download. In a build, base.bbclass in OE-Core makes do_fetch of a<br>
+recipe with an npm:// URL depend on nodejs-native for this reason.<br>
+The bitbake tests take npm from the host, and they skipped themselves<br>
+when the host had no npm.<br>
+<br>
+The npm registry gives each tarball a fixed URL:<br>
+&lt;registry&gt;/&lt;package&gt;/-/&lt;basename&gt;-&lt;version&gt;.tgz, wh=
+ere basename is the<br>
+package name without its scope. Build this URL from the SRC_URI<br>
+parameters instead. The checksum still comes from the recipe only.<br>
+<br>
+The tests no longer need npm. Add tests that build the URL and fetch<br>
+a package from a premirror without network access.</blockquote><div><br></d=
+iv><div>This does need a companion patchset for oe-core that drops nodejs-n=
+ative from base class, and re-enables selftests for devtool/recipetool:</di=
+v><div><br></div><div>meta/classes-global/base.bbclass: =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0d.appendVarFlag(&#39;do_fetch&#39;, &#39;depends&#3=
+9;, &#39; nodejs-native:do_populate_sysroot&#39;)<br>meta/lib/oeqa/selftest=
+/cases/recipetool.py: =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0self.skipTes=
+t(&quot;Test needs meta-oe for nodejs&quot;)<br>meta/lib/oeqa/selftest/case=
+s/devtool.py: =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0self.skipTest(&quot;=
+Test needs meta-oe for nodejs&quot;)</div><div><br></div><div>Instead of &#=
+39;devtool build&#39; in the latter test you can run just the &#39;fetch&#3=
+9; part:</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 # Test devtool build<br>=C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 result =3D runCmd(&#39;devtool build %s&#39; % pn)=
+<br><br></div><div>Alex</div></div></div>
+</div>
+
+--000000000000bad019066349b2ac--
