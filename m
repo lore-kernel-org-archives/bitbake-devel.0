@@ -1,67 +1,67 @@
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.14143.1798044126076478559
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.14147.1798044128055985551
  for <bitbake-devel@lists.openembedded.org>;
- Wed, 23 Dec 2026 08:42:06 -0800
+ Wed, 23 Dec 2026 08:42:08 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=kc9/o0Zw;
- spf=pass (domain: konsulko.com, ip: 209.85.221.45, mailfrom: filipe.pires@konsulko.com)
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4efce145bdbso1172936f8f.0
-        for <bitbake-devel@lists.openembedded.org>; Wed, 23 Dec 2026 08:42:05 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=hbusCspE;
+ spf=pass (domain: konsulko.com, ip: 209.85.128.51, mailfrom: filipe.pires@konsulko.com)
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so18963885e9.3
+        for <bitbake-devel@lists.openembedded.org>; Wed, 23 Dec 2026 08:42:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1798044124; x=1798648924; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1798044126; x=1798648926; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GEVbEdYz5nEgXfFSde1SSfvhtlxluj6HvIqrExc99dc=;
-        b=kc9/o0Zw/4N5d5vnTaqxrPaxGmT/Xs+B9NAAzqW73M90+ePiReqhuuPZDYEylHUkK5
-         4YONUnaeISI5hQPM2tbbu1jHwELAMwlUQw5XNxD1TkWcqRjffsG37QpfcigdMOZDt+Qe
-         CqRVD5M9imtD5RJurwBDlVM+GwMCyALn0Ezvs=
+        bh=iWZPxe0cejTLDfKTEF/iIMbCCDcQ2y9pbMWF6wAAncA=;
+        b=hbusCspE91pFpJxvH24yr0DNH02SZCT/TKyDgiHnOuZGhFMbR/ZyCZCioF73Z/CmDH
+         7Pb/7Cwx53siNHc+IP+Sz42tpN6GbgQwR6vJbRkB57HkHkLHp4DVWrKwt/NokpmgAv4N
+         MH+fLyEDZuMS76XgF6F11MvbiDPGLfblYMaIc=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798044124; x=1798648924;
+        d=1e100.net; s=20260707; t=1798044126; x=1798648926;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GEVbEdYz5nEgXfFSde1SSfvhtlxluj6HvIqrExc99dc=;
-        b=HSEm0GfVsErHLrFLrrhCqv1ts6NNczmucK+ARmCSHhQpM6vNHTTA9BzusX6QCr0X4a
-         uCeMuOqZA6ZUYYd4IYCYj/Fj22zb7Gx68TJFOs3BemfljgxlF+a5gOMOgB/F0XOUeuHB
-         AnfkdL2G02uxcNdzYjSeHkC6eyV+K1Cj6lM7UWymtarG058mk1K2S8l5GKqk6AADsHTM
-         vOxJ3JOI7LnZsiBI2fhD3h6jSlB1bmhrJc6pgN+nllyTwz3nA2dOoVM9avkFfADuRhtZ
-         MCY7iXB4cynxNyYU704ZccG34HJABa6Br/3SdC4hAUUhzv6TS+TNDJSv84x0laIw57ta
-         uS9g==
-X-Gm-Message-State: AB4q+uHBXeYURsM2zeewgj4/wpphr5qacrBC99wbthzrT0f0rK3gPx63
-	dzO/77iNeApXE8cTHeLihkxOAOmPM0nBdNY9dIgN08l23DTjR75/sr9hxDFiQ734T4f/bIfOWXn
-	uWFBoY6lZ1g==
-X-Gm-Gg: AZFdTZcu2XO3QBj5xbSFUjTatXO33Q7bJI9FbTHMaCTIvu9w/R0ETU0qD/d9Lsmqz+/
-	uyCBNYy2u5UxeF/R+yUE7SkC3DZo9odykzN45Z1A43Ddv9JaOQxmj2lckribi/B9YWPK+XUELDT
-	xVxWOsxsvYjp90qqfK60KIfVKVN+P/yON7XvelbhOUS1ZeqR01dHOlf9Vi5H9u1nXybelQ2bFBD
-	SeYHCSNNu0/thTW2e6qwljvhSkLSHTe/KpS7CmDuZU4mO+JR2R96sFh9sSP9UAiAoj7A3jh7O8G
-	2+z70xiCezT0Be44uAuyKkJxgMy63uXPhLErpNhjHHxJFAyYNwsEecrls4mBkTRWWUrSj3CKc3i
-	yStGgrv3BLQwt05GxRw9Sr/mvGx4HYfXS/S6ZDfQRlKiU2skyXYAvj7kAbux17h4zlNWi55RcnT
-	oTu0Sc1saCj81I89SBH0vBzyCoAHLb6JFQHVytGNgg36p50/KTejO4O3pqvsfNnA61kG9Gd2QnP
-	CIpB3bJRvgXEhJ/Ln1gdR4eX3C3YgN6l27IuieDWXLWQ/RbiE7CZyn2xBXp9PZOdKwyVSgUqIfs
-	eg7XzM4V4+47Fo7QOoxTFj45kab4ESpnymdUGzMzlaCcRJg0quRfVrSSEZplPAB/BPIOjMfyQYs
-	mf+PrsCV9lWVpAutSK2rhY11Q5v//ZjN2srXI6RmriHY=
-X-Received: by 2002:a05:6000:1868:b0:4e9:23ed:940a with SMTP id ffacd0b85a97d-4effb7a5b74mr12489529f8f.7.1798044124632;
-        Wed, 23 Dec 2026 08:42:04 -0800 (PST)
+        bh=iWZPxe0cejTLDfKTEF/iIMbCCDcQ2y9pbMWF6wAAncA=;
+        b=h3hkDILZtnVDD1swVoO6FutZQYws9RWR844tBlAXG8/ToGQzpGL4vFWPLQO5BMEfto
+         vWayCsSU/OynPFjOiCZ49qMoX3geUPGg7wDOXSO3dRwFSNMqmI9gJs32N34uZKJ1Vo3C
+         awMnR+ZjPimNzwyA4xsHMQ83sbxJM4slll7+Ka8Gp6TylMZ/uJRxwaoZ2Emuxa7iJgQ/
+         Rj5W6rh9N8SWcFCvDPGNdTn0/LQvrLOZm1wIg3nX/ozjuwm3rOhZU4yvlbn1Y8nn+x47
+         WPf/wyC769LnCAb6sDtCDZEx6G3XTfDP9xqvITWsl4enyHO556Zb8Hxvqr/wnw16TFEs
+         rJIQ==
+X-Gm-Message-State: AB4q+uHLF3YtfdfQ+LSfVOYpSQC2zfWzwQY654nxKLwWrhTEs2m8s4CK
+	Dp3p4AYI83GksHRyznNodlQrV38psunkmF+XZM2Mi7sW5UEIlRq5dIh1Ze6jYR3wOC5jh+Sn5MX
+	ACKkt7R41UA==
+X-Gm-Gg: AZFdTZex6hHPKocjGUkL5WLWLCi0cxqsKWQ4j3A/Ek+rsL9AmAn881h1SoizCA0ZePx
+	vmatS0A49SzXw5lO0d991H+gVs5uiOp2pSbClGmFacxPaYOAFc26QDo9yXFeJk5R4zZYAdFdIkz
+	5z9AmaMJ0Lvij4O5bAmwSLsYq0wAYkyTgF2OvrTS1l4gQ+KxQW0IpIQ5nGymBMyrtDPmMwJEEmU
+	8jk9scVboJYalBKnkJ3dl+4pcohzEug/hM8bOGVTDP5EfD+vcNNh3xtAL/9pR6zHss7IHBpadCh
+	01TQQGW5iwkr1h53m/X/G7IY1MP+9yEGfXU+2Nah0s5qwUJJd/fpRTCtrMlXolW18peK16YcwWJ
+	lljqGU5oRUHYEkHx43MhfffeQoWotMDoqoGfv88Q4X2S+qYIeQiIcISQBOuH2xvaP+FvopkTtT4
+	++/mG8brc1MkeeG9w8cTHRq5HevkggDXOqyYus328qib3QHSFyZOHCLHjv9WrsbTrEGvSbX+1gZ
+	xVeOl1p1KxIpneL+zDNaPP+OSLncmV387tZsU/A2x1LaVQOu2X6B5ZOmLvenPcmk2yuwmV5C4Zh
+	uLu5bfPzfknrcHPYABRvm9m1wbm6oY6yrRYxslub6GrzCXCH5R+lRHr3OImXNicbJPjWbxiD3wP
+	1msXXaQWzdWfTqQ3Pp4C9mA==
+X-Received: by 2002:a05:600c:83c4:b0:4bd:cf7e:566e with SMTP id 5b1f17b1804b1-4bdcf8c03e3mr104200445e9.15.1798044126643;
+        Wed, 23 Dec 2026 08:42:06 -0800 (PST)
 Return-Path: <filipe.pires@konsulko.com>
 Received: from thinkpad.lan ([2001:818:c3da:6c00:a4e3:eb54:80ab:d9ad])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm28042580f8f.12.2026.12.23.08.42.03
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46d19f1sm180189355e9.2.2026.12.23.08.42.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 08:42:04 -0800 (PST)
+        Wed, 23 Dec 2026 08:42:06 -0800 (PST)
 From: "fpires96" <filipe.pires@konsulko.com>
 To: bitbake-devel@lists.openembedded.org
 Cc: yoann.congal@smile.fr,
 	ricardo.salveti@oss.qualcomm.com,
 	Richard Purdie <richard.purdie@linuxfoundation.org>,
 	Filipe Pires <filipe.pires@konsulko.com>
-Subject: [2.18][PATCH] fetch: Don't reuse the url data cached for a freed datastore
-Date: Wed, 23 Dec 2026 16:42:03 +0000
-Message-ID: <20261223164203.496147-1-filipe.pires@konsulko.com>
+Subject: [2.8][PATCH] fetch: Don't reuse the url data cached for a freed datastore
+Date: Wed, 23 Dec 2026 16:42:04 +0000
+Message-ID: <20261223164204.496160-1-filipe.pires@konsulko.com>
 X-Mailer: git-send-email 2.49.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <bitbake-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 23 Dec 2026 20:53:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20656
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20657
 Content-Type: text/plain; charset="utf-8"
 
 From: Ricardo Salveti <ricardo.salveti@oss.qualcomm.com>
@@ -99,7 +99,7 @@ Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
  2 files changed, 30 insertions(+), 2 deletions(-)
 
 diff --git a/lib/bb/fetch2/__init__.py b/lib/bb/fetch2/__init__.py
-index d5f9c7d8e..11b1092fb 100644
+index e89f5be2a..13f7c3ad4 100644
 --- a/lib/bb/fetch2/__init__.py
 +++ b/lib/bb/fetch2/__init__.py
 @@ -24,6 +24,7 @@ import subprocess
@@ -107,10 +107,10 @@ index d5f9c7d8e..11b1092fb 100644
  import errno
  import shlex
 +import weakref
- import bb.utils
+ import bb.persist_data, bb.utils
  import bb.checksum
  import bb.process
-@@ -1825,7 +1826,11 @@ class Fetch(object):
+@@ -1775,7 +1776,11 @@ class Fetch(object):
          if cache and fn:
              key = mc + fn + str(id(d))
          if key in urldata_cache:
@@ -123,7 +123,7 @@ index d5f9c7d8e..11b1092fb 100644
  
          # the unpack_tracer object needs to be made available to possible nested
          # Fetch instances (when those are created by gitsm and npmsw fetchers)
-@@ -1857,7 +1862,7 @@ class Fetch(object):
+@@ -1807,7 +1812,7 @@ class Fetch(object):
                          pass
  
          if key:
@@ -133,10 +133,10 @@ index d5f9c7d8e..11b1092fb 100644
      def localpath(self, url):
          if url not in self.urls:
 diff --git a/lib/bb/tests/fetch.py b/lib/bb/tests/fetch.py
-index 792ad1489..9451f0f17 100644
+index a62fa16a7..7efb3f6bf 100644
 --- a/lib/bb/tests/fetch.py
 +++ b/lib/bb/tests/fetch.py
-@@ -456,6 +456,29 @@ class FetcherTest(unittest.TestCase):
+@@ -460,6 +460,29 @@ class FetcherTest(unittest.TestCase):
          except bb.process.ExecutionError:
              self.git(['config', 'user.name', 'Your Name'], cwd=cwd)
  
