@@ -1,129 +1,90 @@
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.7192.1798018336308652200
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.10289.1798032616987522548
  for <bitbake-devel@lists.openembedded.org>;
- Wed, 23 Dec 2026 01:32:16 -0800
+ Wed, 23 Dec 2026 05:30:17 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=wCgnIFqg;
- spf=pass (domain: gmail.com, ip: 209.85.219.42, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-9264d6f5122so10039096d6.1
-        for <bitbake-devel@lists.openembedded.org>; Wed, 23 Dec 2026 01:32:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798018335; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Xs8sR3h5w+idX6feM+XcGq4E4fN2OnG/RGYdgoqA2+KcmenYuYRZqcbHu3b6tDyKCI
-         l/zrMv/DNJqPZx8x5TCAKZ1xmmn6pLkqM67vxXg4S/0K7/vqn4VBC8lqrvJbMkA7Z31N
-         E8HPcf6862cnzQTD+xQ9aRHanarCi9bayLiysfP9QsCSUxoUZXcikVR3P0zhkHqeLRTd
-         ZhLpmNUcTWeCtMax4GlJ6+52d9uATrXgr1ZraPR0RmgP0i4xBUq1t7SggtOFOilDVv9X
-         EGeuZjWfQvAw5F/cDPVPW6CnNnNJup721CD7bW1Vm201DTs6E6tXTu8eaL/cN9mq4NVN
-         VliQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=su88JDU0gepE/R7SzH0QS8l1pgirghAIOcb5SgK+GSU=;
-        fh=8X40nIlZ6xtJX6qbm3bbB+YOj4plB/Rz7p4n8Qernog=;
-        b=mLLH37rHWIRDqgvQExWR7ayZw+zMkY6/WqPtKOsMdeSra7ydgcUZkEFPGye70aWff/
-         32WmmB7xeXEeeK862Dwb6Tin6NUaU5OiP5Tm3CGyz8mX2A+xun3oFlzlUpty2kxk/wvF
-         5cP67xv0HCkppRH56mIlqcJD/FupL7aMPQOBw1GnCgDYDN8hwqn/CyBaGfJPjEEm1UGY
-         XVipNQZhadnBJON8XKW19SSRL0GnDMQ2m7oYUxA5yu9KSLV+x7Bvf2ZtLkrTrJGeU5Xa
-         t9q66lns3nUku46EwyIbsolL8av0xu76YikN1D3Zg7HSFHv4JWIeaiER/ugCvVkXFzM3
-         uB/g==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=VmEUKOcU;
+ spf=pass (domain: gmail.com, ip: 209.85.128.47, mailfrom: stondo@gmail.com)
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso12729235e9.2
+        for <bitbake-devel@lists.openembedded.org>; Wed, 23 Dec 2026 05:30:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798018335; x=1798623135; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=su88JDU0gepE/R7SzH0QS8l1pgirghAIOcb5SgK+GSU=;
-        b=wCgnIFqgHXK5JFC1YYDjP8LBmZIPyZoUlxNPFYwMZMnwWRTjIiQsCfpgJc57WaA0Gi
-         Q8WVte4eb0kuKgPtoVYmTid9R1WZPNV+0bBxJTdI4KtsKJY5ALw5/sXXrc5kBAzVqwXP
-         KmbRJPRHciF5QBSY+ojQCTigP492Mxo8gtlhxNdK0oz2NdzFo/IZf2DMciKKwg8EpiO7
-         wGV0p2DCSGFFhgCQ6nLiMaHP5DiY4VGG6nOBhGWfGpQ+xxCsV3URikbEHXM/rYKiYW3V
-         q21DvgjE6WNjazKzsjzVdhx0kIyEarPb1rkGivvoUM9aXIxpv63P8L6kM5DaeZIl0r5K
-         npcA==
+        d=gmail.com; s=20260707; t=1798032615; x=1798637415; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VnMiISo015YcGc+XbemfymRDecOJnGzq1HwUi8ti39E=;
+        b=VmEUKOcUG/ujGs9fWkO9/UrXFxVTWxP1sRQyd+4a+5JQ0l2wEmHw4sciuNHsNOfom9
+         5ePBa8iSpD6ZqhWEJIBc+XDWjlj3MnGWVJ5bFCTvxoBVES0IE0pRltk7HjiPE/OLMDdf
+         KJXRxnMXuIkGX8I8AOtEAkvcSnVDV1rz89M+/I7B7ed9A3yvDBzMSWtnqDQ9nx4XMJsz
+         CmwXSBkFff49lDBffR/qUeWJ9C39zmSpmEVI99dqz6BhkeaHEDID3QaTChcLKnSXHCmE
+         Ys+t7ZLgA4s0cPB7Y0iWSblmL4OXYtJrTGg51eGqrHAmQDK5gRQCJmjSf7KFWIOBBYqh
+         1xeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798018335; x=1798623135;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=su88JDU0gepE/R7SzH0QS8l1pgirghAIOcb5SgK+GSU=;
-        b=RLOcIHpSFWY18Lt40PVnjq3fo5VCZARZpf2B5a2USAciRfqvQ2x/nG2DX8y7irZZT/
-         gP85CGIX2nylU6ld3ciU5nMJvziIZzrL1EDLt5FDgZoYKO4w/hIJKPrDXqXbirYIjWfE
-         3myboSNpV+pH25tpj71jwWEm3jB6juRNWGh694D5YN7Ml99477HkaX4nmkMaP9/9MhaC
-         WALMvC9jYPm8uMPffx71/T9QH+Syda8biVc54F/kQ3FHwvErNwH0AHsObRzRJCi2IEq4
-         GfVaGdfCVPs4gTu1eEXaRAIxZ2KSgGM42eITA+cFzEJ59B1JJMqEMNlDc+c/lrM5htW5
-         G4Qw==
-X-Gm-Message-State: AB4q+uHkkBN+h5mCQjP+6/Mo5SW40kGrpe72Q94ifVE3QBP8Q16ryPV2
-	zmoRoSFxhLDlENFJenby6dbYYeQy/xQvy/Y04mVHJU8Ncb9QunFznjNOcZGWW8oCFCQhNwC7B6F
-	VrucWpbaiWivYAE4dnGvfVjHaIyCcPWLrRhHv
-X-Gm-Gg: AZFdTZfpRZU7XzqpqtIpFnKOZbRalVNfETe8tsS5dm4CXiqn++HbGlKmXjdmd0LcMJ/
-	XCZpJ5V19CwpPOqTM7XOczTC8tJoYPCNaLZt5fuh/CXF55olCaQQRLT2A5sfsXMXrg88Qyo4xVq
-	vatxyE0KJPMkYonddiReKvq5Am5rOFB6bkZk/q4QfqyXACjawOs4I5A++tUDxUkNDXNptL813mQ
-	SlxJ3tu2cDoG1UjiUFY4MEVinr40EEi7ZVOqZGtAdv4fDto+VEmkks6xo+lgXsSjwLQEpiUjTTe
-	icePMqUd59fvajIO1lt/Ek0RiS75PgQ8vKljvWhC1HDvZHvawJ0XaNI6Ohl27hwIeIxSVWNWAod
-	sP36fgHZLalmBLpaqbVRjZDw1o4emB6uXS7cDJ7u1OnDc9XTUT/EiySMx1QWXjK5WQFdk0k54Fy
-	7hwQWSwja+HBmT/TA=
-X-Received: by 2002:a05:6214:5186:b0:924:8508:be81 with SMTP id
- 6a1803df08f44-9249fe3f808mr100278066d6.21.1798018335400; Wed, 23 Dec 2026
- 01:32:15 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798032615; x=1798637415;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VnMiISo015YcGc+XbemfymRDecOJnGzq1HwUi8ti39E=;
+        b=GZpUbRJtRhQ66B3a+o87csBblP8/blv/YqW6A4IlZOI25K+wYqPn+EFUtivoTeDUyX
+         BjzKZjU2nstMTXasoyQfquApAkCh2i5Li4vP6pG2WwEQF4ooXzOQhtRCJ1WQfsbcS3D9
+         5D0SkQ2Uh1VyQkoppAjp1/JWP+3OZ3IW+P1R5sG41ys1BvvkuJhJstjjYYIBLNJnN/td
+         qAqUuKAXLCJmF2exET3he+YzmwkTsH9hMPcvh+pCyv09vkho6Wy2LzdML36aYY1e578Z
+         DO56oH5VqRnfxKJVkN7KNIodIoJinITnWFyhWqoMi1nLV+Qor9aq2RZkp58NJLdmWSKR
+         VAMQ==
+X-Gm-Message-State: AB4q+uEvMbDS4Z5ofEuLe0SddvOkorAS0yf5eUIjInOIqD02sjOgTlAr
+	IlX3LhM+/7LAzu8gA0AuxDAK8oe3ZwbFF6VvsjsXAjlalu/+qd20hh8mpIUjww==
+X-Gm-Gg: AZFdTZcWV9iqJJJ/MUVA+2t65TZtTYrcH4Wwfm4Fxw9UL180ZNhN33WirsRe+cDk/CR
+	Qf6rujYbP1GHrePxhDtgzTSGegDMbbEErqA8OwcdFgn8yHQGtCLz1Lw7IXrf5/9Wob8kuPgFvCw
+	F376q6bmlpoFy2+wxllgYdxikGIhhBzQIc3O5B+aT8FcbfIrLeU8/cWwxficZ6D3eKQh/rQ2Q8B
+	HNgixobOg4Uk1sSiTHnAnYs1xABhGWADPveYO6wj1Qw3x3LfroKV63fJyXzfs9ADE4YwRAubYoa
+	dkXlKg5Do63SVUtnIBKXGDghP2Bh4k+HK5CdvljX8kY4UK1l1UfSVraXutip8Mivy5KnXH8cWnZ
+	XOQDXiafbzAjqRWhBBHmtLLSxG/uVYs81idJlg3JW5sSQ3BpyqgFV3R1uV39JzZ1nH45XVcDFAy
+	HrzimBA9RKEg5ttCGz3sD5Mfz7BRSw0sWvzvJRBpxIVpCGbBWR4iiM9ZPPqaDgn25iaJzyiVBKt
+	z9yB9Upzm4RPIchAlRdVDJ4Wu+RQZ0EZSp2gzdofqexi668wxTNAEvnFZgokZUHQVG6Jl74Q+wJ
+	d8B73j2DJu+SYMSBMMgGlSJzuWHBHoBP/ZVnDLm1g8rIyL+yNljd8y0=
+X-Received: by 2002:a05:600c:638e:b0:4bd:8006:aefb with SMTP id 5b1f17b1804b1-4bdcf8e49b7mr104815435e9.28.1798032615383;
+        Wed, 23 Dec 2026 05:30:15 -0800 (PST)
+Return-Path: <stondo@gmail.com>
+Received: from fedora ([165.225.94.221])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm362255105e9.3.2026.12.23.05.30.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 05:30:15 -0800 (PST)
+From: Stefano Tondo <stondo@gmail.com>
+To: bitbake-devel@lists.openembedded.org
+Cc: Alexander Kanavin <alex.kanavin@gmail.com>,
+	Richard Purdie <richard.purdie@linuxfoundation.org>,
+	Thomas Perrot <thomas.perrot@bootlin.com>,
+	Stefan Herbrechtsmeier <stefan.herbrechtsmeier@weidmueller.com>,
+	Peter Marko <peter.marko@siemens.com>,
+	stefano.tondo.ext@siemens.com
+Subject: Re: [bitbake-devel] [PATCH v2] fetch/npm: Build the tarball URL without the npm executable
+Date: Wed, 23 Dec 2026 14:30:14 +0100
+Message-ID: <20261223133014.1181015-1-stondo@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CANNYZj-QL0NjJmfV_pqOMGOhbOxDw7dz9ETAUEqZ44Z6KgBsgQ@mail.gmail.com>
+References: <CANNYZj-QL0NjJmfV_pqOMGOhbOxDw7dz9ETAUEqZ44Z6KgBsgQ@mail.gmail.com>
 MIME-Version: 1.0
-References: <20261221204304.3039537-1-pkj@axis.com>
-In-Reply-To: <20261221204304.3039537-1-pkj@axis.com>
-From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Wed, 23 Dec 2026 10:32:04 +0100
-X-Gm-Features: Aa3M54p59SH2r1f_w36QU3KpxfKAhCCpwR9m7aOzLhiS1Q63f7pNFaRKhF9jhOI
-Message-ID: <CANNYZj_VwdTnozOaYcf+SK=9AC+wkVJ0vzrJ+WtbJ+zq4QnNSA@mail.gmail.com>
-Subject: Re: [bitbake-devel] [PATCH] bitbake-layers: Make the order of the
- subcommands stable in help output
-To: peter.kjellerstedt@axis.com
-Cc: bitbake-devel@lists.openembedded.org
-Content-Type: multipart/alternative; boundary="0000000000002e6961066349c420"
+Content-Transfer-Encoding: 8bit
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 23 Dec 2026 09:32:29 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20652
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 23 Dec 2026 13:30:20 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20653
+Content-Type: text/plain; charset="utf-8"
 
---0000000000002e6961066349c420
-Content-Type: text/plain; charset="UTF-8"
+From: Stefano Tondo <stefano.tondo.ext@siemens.com>
 
-On Mon, 21 Dec 2026 at 21:43, Peter Kjellerstedt via bitbake-devel
-<peter.kjellerstedt=axis.com@lists.openembedded.org> wrote:
+Hi Alex,
 
-> This relies on the argparse internal _choices_actions variable to do the
-> sorting after the subparsers have been added. According to the AI, this
-> variable has been stable over Python 3.
->
-> AI-Generated: Solution suggested by Google Gemini
->
-+        # Sort the subcommands
-> +        subparsers._choices_actions.sort(key=lambda action: action.dest)
+Sent the companion OE-Core series:
+"[PATCH 0/2] base.bbclass: drop nodejs-native from npm:// do_fetch".
 
+1/2 drops nodejs-native:do_populate_sysroot from do_fetch[depends].
+2/2 adds the plain OE-Core tests: an npm:// case in
+fetch.Dependencies.test_dependencies and a new fetch.Fetch.test_npm_fetch
+that fetches and unpacks an npm:// recipe. Both pass without meta-oe.
 
-Sorry, no. AI has given you an internal, undocumented variable, and didn't
-warn you about it, but at least the underscore should have given you pause.
+test_recipetool_create_npm and test_devtool_add_npm keep their meta-oe
+guard because scripts/lib/recipetool/create_npm.py still calls
+_ensure_npm() to run "npm install" and "npm shrinkwrap".
 
-Alex
-
---0000000000002e6961066349c420
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr">On Mon, 21 Dec 2026 at 21:43, Peter Kjell=
-erstedt via bitbake-devel &lt;peter.kjellerstedt=3D<a href=3D"mailto:axis.c=
-om@lists.openembedded.org">axis.com@lists.openembedded.org</a>&gt; wrote:</=
-div><div class=3D"gmail_quote gmail_quote_container"><blockquote class=3D"g=
-mail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204=
-,204,204);padding-left:1ex">This relies on the argparse internal _choices_a=
-ctions variable to do the<br>
-sorting after the subparsers have been added. According to the AI, this<br>
-variable has been stable over Python 3.<br>
-<br>
-AI-Generated: Solution suggested by Google Gemini<br></blockquote><blockquo=
-te class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px =
-solid rgb(204,204,204);padding-left:1ex">+=C2=A0 =C2=A0 =C2=A0 =C2=A0 # Sor=
-t the subcommands<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 subparsers._choices_actions.sort(key=3Dlambda =
-action: action.dest)</blockquote><div><br></div><div>Sorry, no. AI has give=
-n you an internal, undocumented variable, and didn&#39;t warn you about it,=
- but at least the underscore should have given you pause.</div><div><br></d=
-iv><div>Alex</div></div></div>
-
---0000000000002e6961066349c420--
+Thanks,
+Stefano
