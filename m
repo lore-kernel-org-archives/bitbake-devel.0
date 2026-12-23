@@ -1,90 +1,122 @@
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.10289.1798032616987522548
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.15555.1798048213249683963
  for <bitbake-devel@lists.openembedded.org>;
- Wed, 23 Dec 2026 05:30:17 -0800
+ Wed, 23 Dec 2026 09:50:13 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=VmEUKOcU;
- spf=pass (domain: gmail.com, ip: 209.85.128.47, mailfrom: stondo@gmail.com)
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso12729235e9.2
-        for <bitbake-devel@lists.openembedded.org>; Wed, 23 Dec 2026 05:30:16 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=jdMd7srb;
+ spf=pass (domain: smile.fr, ip: 209.85.128.49, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so20502075e9.2
+        for <bitbake-devel@lists.openembedded.org>; Wed, 23 Dec 2026 09:50:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798032615; x=1798637415; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VnMiISo015YcGc+XbemfymRDecOJnGzq1HwUi8ti39E=;
-        b=VmEUKOcUG/ujGs9fWkO9/UrXFxVTWxP1sRQyd+4a+5JQ0l2wEmHw4sciuNHsNOfom9
-         5ePBa8iSpD6ZqhWEJIBc+XDWjlj3MnGWVJ5bFCTvxoBVES0IE0pRltk7HjiPE/OLMDdf
-         KJXRxnMXuIkGX8I8AOtEAkvcSnVDV1rz89M+/I7B7ed9A3yvDBzMSWtnqDQ9nx4XMJsz
-         CmwXSBkFff49lDBffR/qUeWJ9C39zmSpmEVI99dqz6BhkeaHEDID3QaTChcLKnSXHCmE
-         Ys+t7ZLgA4s0cPB7Y0iWSblmL4OXYtJrTGg51eGqrHAmQDK5gRQCJmjSf7KFWIOBBYqh
-         1xeQ==
+        d=smile.fr; s=google2; t=1798048212; x=1798653012; darn=lists.openembedded.org;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=F3uvSzNydR8/d8zbehMRC45K/fNWsSUAUREG6IrsTMw=;
+        b=jdMd7srbjULvLgwAamQs+DMXFY1saPYsM/5H+VaOvQF4MVVfj04aKOCTEEWzDkDNQz
+         9G0xRLKpv5iTyJUiTRm4HcnQeWJraodaBq8w78PaMSVzkSOFbm2hrJiq/NbvpRYKhYc4
+         RAZGncpZCDpl0pDXvlg5WsdHl2i+T3kDpcTJod4gYtmxqcO1Zhw8+YEKUX9r2wE8Pprs
+         fSBgAySiairAmnaSDuXpXEVD2SeD6oIPRMvyb/Q9y0q/eoh0fEB5YA2G4MGEKo0dVOUe
+         +5dD3f3PZ6AeBaKzjxsppugytaQsf1OYzL9FfVnPv5JHzwmonBy7hZ4vDlF49AJQ+A1Z
+         mFrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798032615; x=1798637415;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VnMiISo015YcGc+XbemfymRDecOJnGzq1HwUi8ti39E=;
-        b=GZpUbRJtRhQ66B3a+o87csBblP8/blv/YqW6A4IlZOI25K+wYqPn+EFUtivoTeDUyX
-         BjzKZjU2nstMTXasoyQfquApAkCh2i5Li4vP6pG2WwEQF4ooXzOQhtRCJ1WQfsbcS3D9
-         5D0SkQ2Uh1VyQkoppAjp1/JWP+3OZ3IW+P1R5sG41ys1BvvkuJhJstjjYYIBLNJnN/td
-         qAqUuKAXLCJmF2exET3he+YzmwkTsH9hMPcvh+pCyv09vkho6Wy2LzdML36aYY1e578Z
-         DO56oH5VqRnfxKJVkN7KNIodIoJinITnWFyhWqoMi1nLV+Qor9aq2RZkp58NJLdmWSKR
-         VAMQ==
-X-Gm-Message-State: AB4q+uEvMbDS4Z5ofEuLe0SddvOkorAS0yf5eUIjInOIqD02sjOgTlAr
-	IlX3LhM+/7LAzu8gA0AuxDAK8oe3ZwbFF6VvsjsXAjlalu/+qd20hh8mpIUjww==
-X-Gm-Gg: AZFdTZcWV9iqJJJ/MUVA+2t65TZtTYrcH4Wwfm4Fxw9UL180ZNhN33WirsRe+cDk/CR
-	Qf6rujYbP1GHrePxhDtgzTSGegDMbbEErqA8OwcdFgn8yHQGtCLz1Lw7IXrf5/9Wob8kuPgFvCw
-	F376q6bmlpoFy2+wxllgYdxikGIhhBzQIc3O5B+aT8FcbfIrLeU8/cWwxficZ6D3eKQh/rQ2Q8B
-	HNgixobOg4Uk1sSiTHnAnYs1xABhGWADPveYO6wj1Qw3x3LfroKV63fJyXzfs9ADE4YwRAubYoa
-	dkXlKg5Do63SVUtnIBKXGDghP2Bh4k+HK5CdvljX8kY4UK1l1UfSVraXutip8Mivy5KnXH8cWnZ
-	XOQDXiafbzAjqRWhBBHmtLLSxG/uVYs81idJlg3JW5sSQ3BpyqgFV3R1uV39JzZ1nH45XVcDFAy
-	HrzimBA9RKEg5ttCGz3sD5Mfz7BRSw0sWvzvJRBpxIVpCGbBWR4iiM9ZPPqaDgn25iaJzyiVBKt
-	z9yB9Upzm4RPIchAlRdVDJ4Wu+RQZ0EZSp2gzdofqexi668wxTNAEvnFZgokZUHQVG6Jl74Q+wJ
-	d8B73j2DJu+SYMSBMMgGlSJzuWHBHoBP/ZVnDLm1g8rIyL+yNljd8y0=
-X-Received: by 2002:a05:600c:638e:b0:4bd:8006:aefb with SMTP id 5b1f17b1804b1-4bdcf8e49b7mr104815435e9.28.1798032615383;
-        Wed, 23 Dec 2026 05:30:15 -0800 (PST)
-Return-Path: <stondo@gmail.com>
-Received: from fedora ([165.225.94.221])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm362255105e9.3.2026.12.23.05.30.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:30:15 -0800 (PST)
-From: Stefano Tondo <stondo@gmail.com>
-To: bitbake-devel@lists.openembedded.org
-Cc: Alexander Kanavin <alex.kanavin@gmail.com>,
-	Richard Purdie <richard.purdie@linuxfoundation.org>,
-	Thomas Perrot <thomas.perrot@bootlin.com>,
-	Stefan Herbrechtsmeier <stefan.herbrechtsmeier@weidmueller.com>,
-	Peter Marko <peter.marko@siemens.com>,
-	stefano.tondo.ext@siemens.com
-Subject: Re: [bitbake-devel] [PATCH v2] fetch/npm: Build the tarball URL without the npm executable
-Date: Wed, 23 Dec 2026 14:30:14 +0100
-Message-ID: <20261223133014.1181015-1-stondo@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CANNYZj-QL0NjJmfV_pqOMGOhbOxDw7dz9ETAUEqZ44Z6KgBsgQ@mail.gmail.com>
-References: <CANNYZj-QL0NjJmfV_pqOMGOhbOxDw7dz9ETAUEqZ44Z6KgBsgQ@mail.gmail.com>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1798048212; x=1798653012;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=F3uvSzNydR8/d8zbehMRC45K/fNWsSUAUREG6IrsTMw=;
+        b=OAMtNMJD/kURpeEfxVJdp1S+UQ5sdjxp+pZH7Dkq/FS7EpyVqaNJ1ZN3GzGLw5hZkg
+         Of9EkRLSVU6rrIPSUC+ZOyOmCJQYBqunqc+ZuqB+R8vLNFjRkkwNYejxVHtpEeJq8wrh
+         p6wP781gaFrRvn0Qf9TDTWeS8oZOaCT7NVopV5I3mIT0RKHXyl2xIsRR9ASSFnW/aWjw
+         u1Mt9/43h9cGtIBtEjAzhNrwfZKPM6Jln2dWFLKoSkfA8MWBylZSCZgKsfqD2vZk+0F0
+         x+aKzpQiO47xRYSII9Q0+N0t5Qgq4MQo4X5AOmMm35WTNab2/+YqDFf3eKFtpg/OgMgp
+         uWbw==
+X-Forwarded-Encrypted: i=1; AL+hErGZv5fuqCdr7hckhhHf2ZYNHjDTjBu2BcjNJC1YuuqaZ32H1OJPYP15k3Y4Y0HpV8pUZQT7v+4YsKVo3iKq@lists.openembedded.org
+X-Gm-Message-State: AB4q+uHMaHJYCpaS1QZAF/+UZiBvekYWK3paa1GkV2I9eB05zU/0q5Ok
+	8ozmsO48y+WSaGT3GREKiza+NYHCZhK8yWu4myKwJoIG08iZEnbew7uI/0wxQNLBucg=
+X-Gm-Gg: AZFdTZdLP2NpFmOh1No9MryyiZdfwVlIGNrtdqlOD9w/FetrtcyifGmPCu9bSjr5inF
+	qSIwn7LYnQASZkwsq68vhwNKcnteb2u7rFqX+g9WDXSVXx9fCVsod2P7yGstw8/Jpi9xJetRM3T
+	dYpqc/mTCK5oclKfyZeheWkVibv9ksSgIGF5NvzpCDIoWbMX3ehyQna/DrvcE5lG55VRQsM9bkq
+	melYZzZf6KOKudRmvdsy9v67D2hhzNFEg0Hre9xtOVXgNwtM8hGXDDmAWHYHQE8GgfHyv04oDKj
+	6M1HVouDE9S/8d/Nmh7OlbQX2cVCKgVPUBSjS6MCu9Z+TqRrqxiDb1HFyxq34KeuswgXmd4Tpm+
+	5oNqeEPUFsvVsR4qD92CBMOQX2T3vz+DtP4CEam6O2fD7T+VhdT4m2cwtIB+GQUdM41vvdATDOZ
+	jbhQUoiE3WbVF0EaWbUSl1JxsV1mpy7NyfVfwiRr0UDmR7S7BtGiFnxy8+oDhfGhNdbj39Fl+Wg
+	5vp6Qkt73HzRqCTqTJmrmbSkdi1A0Ysm42qhfPbX4LmI5xyTD2++rjawBgRuYJ2TzOAdaR47pBi
+	XudhHy/ceFOWKmCUaFJKjJCidgb5qBOyS38+aHG13oC97l9DwCsYzvxnUwS8RQ8/bTxx5G6Bbck
+	Di0O3kr8t8x9cFbln/J6u/Ns8I4z9tMEZziNEwYU=
+X-Received: by 2002:a05:600c:6287:b0:4bc:c059:a349 with SMTP id 5b1f17b1804b1-4bdcf895608mr108327625e9.7.1798048211631;
+        Wed, 23 Dec 2026 09:50:11 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm309123575e9.8.2026.12.23.09.50.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 09:50:11 -0800 (PST)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 23 Dec 2026 18:50:10 +0100
+Message-Id: <DNSAW8V1JSSU.HETXJWSXY811@smile.fr>
+Subject: Re: [2.20][PATCH] fetch: Don't reuse the url data cached for a
+ freed datastore
+From: "Yoann Congal" <yoann.congal@smile.fr>
+Cc: <ricardo.salveti@oss.qualcomm.com>, "Richard Purdie"
+ <richard.purdie@linuxfoundation.org>
+To: "Filipe Pires" <filipe.pires@konsulko.com>,
+ <bitbake-devel@lists.openembedded.org>
+X-Mailer: aerc 0.20.0
+References: <20261223164201.496126-1-filipe.pires@konsulko.com>
+In-Reply-To: <20261223164201.496126-1-filipe.pires@konsulko.com>
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 23 Dec 2026 13:30:20 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20653
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 23 Dec 2026 17:50:22 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20654
 
-From: Stefano Tondo <stefano.tondo.ext@siemens.com>
+On Wed Dec 23, 2026 at 5:42 PM CET, Filipe Pires wrote:
+> From: Ricardo Salveti <ricardo.salveti@oss.qualcomm.com>
+>
+> The url data cache is keyed by the recipe file and id(d), and an entry
+> stays after its datastore is freed. Python reuses the id of a freed
+> object, so a new datastore of the same recipe can get the freed one's
+> url data: its urls on top of the new ones, or silently its SRCREV.
+>
+> meta-qcom's oe-selftest has been flaky since oe-core 4746cd7138bc
+> ("oeqa/utils/commands: use tinfoil in get_bb_vars"): back-to-back
+> tinfoil sessions reuse one server, each parses a recipe in it, and the
+> parsers forked later inherit its cache. A recipe whose BBCLASSEXTEND
+> variants use different git urls then sometimes fails to parse:
+>
+>   The SRCREV_FORMAT variable must be set when multiple SCMs are used.
+>   The SCMs are:
+>   git://github.com/qualcomm-linux/kernel.git;nobranch=3D1;protocol=3Dhttp=
+s
+>   git://github.com/qualcomm-linux/kernel.git;branch=3Dqcom-next;protocol=
+=3Dhttps
+>
+> Keep a weak reference to the datastore with each entry and only use the
+> entry for that datastore. Dead entries stay in the cache, as before.
+>
+> A new test gives two datastores the same id and fails without this.
+>
+> Fixes: 9a5dd1be6339 ("fetch2: Fix urldata_cache key issues")
+> AI-Generated: Uses Claude Code (Claude Fable 5.2)
+> Signed-off-by: Ricardo Salveti <ricardo.salveti@oss.qualcomm.com>
+> Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+> (cherry picked from commit c53d66a5616529710e1d1f3e13501f3e38458c0d)
+> Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
+> ---
+>  lib/bb/fetch/__init__.py |  9 +++++++--
+>  lib/bb/tests/fetch.py    | 23 +++++++++++++++++++++++
+>  2 files changed, 30 insertions(+), 2 deletions(-)
 
-Hi Alex,
+Hello,
 
-Sent the companion OE-Core series:
-"[PATCH 0/2] base.bbclass: drop nodejs-native from npm:// do_fetch".
+FYI, I don't think your patches reached the list.
 
-1/2 drops nodejs-native:do_populate_sysroot from do_fetch[depends].
-2/2 adds the plain OE-Core tests: an npm:// case in
-fetch.Dependencies.test_dependencies and a new fetch.Fetch.test_npm_fetch
-that fetches and unpacks an npm:// recipe. Both pass without meta-oe.
+Be sure to be subscribed to the list so you avoid a manual moderation
+step: https://lists.openembedded.org/g/bitbake-devel/
 
-test_recipetool_create_npm and test_devtool_add_npm keep their meta-oe
-guard because scripts/lib/recipetool/create_npm.py still calls
-_ensure_npm() to run "npm install" and "npm shrinkwrap".
+Regards,
+--=20
+Yoann Congal
+Smile ECS
 
-Thanks,
-Stefano
