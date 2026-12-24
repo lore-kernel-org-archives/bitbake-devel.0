@@ -1,171 +1,230 @@
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.14141.1798044124996501496
+Received: from MRWPR03CU001.outbound.protection.outlook.com (MRWPR03CU001.outbound.protection.outlook.com [40.107.130.41])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.441.1798073090196416101
  for <bitbake-devel@lists.openembedded.org>;
- Wed, 23 Dec 2026 08:42:05 -0800
+ Wed, 23 Dec 2026 16:44:50 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=ij0spE+j;
- spf=pass (domain: konsulko.com, ip: 209.85.128.41, mailfrom: filipe.pires@konsulko.com)
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso17300305e9.1
-        for <bitbake-devel@lists.openembedded.org>; Wed, 23 Dec 2026 08:42:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1798044123; x=1798648923; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HeCYyQdlEqIJHWwXmy1oKZxZlDtjPV579RUMPbuNL5E=;
-        b=ij0spE+jIQTxGRr8lNBBmUt0rrtL210PQ7NwuvTMTNgMvmlS8eE9dJ8PiaAUEwMSU+
-         4WyelebPA929hB290VeyMusJ2rUgAGFkit/F06vYu/B43N9FAxbjTDTm46IVVxrqmQcP
-         Ytum+H+9eIfnxgIpMuTfFi4cjuEx9beQp96Hk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798044123; x=1798648923;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HeCYyQdlEqIJHWwXmy1oKZxZlDtjPV579RUMPbuNL5E=;
-        b=yLEYX38lFqhHWFu23gnnZ99H8MTNEEMikav2Dl+B1r17m3Ck+QmSnOAh4MtI4JFVCu
-         ye7/mRKjBYjoSB8n7TdpE+5tVMA9ADD050SbGQZ4k1zKjaHGMRR7jgwPuKZGetnLUGvB
-         St24u4UrOdIeVK7yJdfNQ19ikOJQu93RBmimQDs4kS6SUbVwwcGrt8f5PyLqY1tSdhMw
-         u6jwa2Qlsld8bY2+rMVgieaLW9CxKDGbmPQhRN2i60h/g55CIE3UcJ2399tl+QJs/UoV
-         QPbUSW8fQVri66bdojpoavYOZn/oXb8iq9VZJGj6BJoEN8QGL0XBT+UaIa/j5k8eR5al
-         iqmA==
-X-Gm-Message-State: AB4q+uEasE4XesOtn5XmsavInx8lQJ4TRUndIWr+AobcPO+zS2I01yd7
-	bzK/Tao6mDBHKJ+aEsiP9awbYeGc8nQ8htpKDDghEsxx0rlPbGIXh+Zo2lE8r+kay0FfQsoUs4I
-	F3Lihayk3ig==
-X-Gm-Gg: AZFdTZebCOKOP2KQmiv+tnZ2Y255qj1pli9Hy5b17ViBzBNT/Pd0jfICjpOIc7GCbOs
-	qbQRN8qBjZ/O3qM0KBlhVwZWbReOAT7bkA+5oF4ci1aUMvOF4p0u9hBxuJvvvxT7X2M7D1+4oUb
-	ure13mzGSTGq14QFlQX8HYpMIX8PWMpzrpArGgvmgD+NqHzjkmlQrBcz1gG2TygtYkTiMLc8O8G
-	sKN8UUm3357DIZYcIFk3DM8VmRNZnVQciE3RF/GhzLzAiprgyEpvSXq9VIyVdrOvZstdKXvR13U
-	z/fiSGoyyV3j9jP+dyzn1vpneu7C6VYv/osUYRalHAtWmkJCX7/zr/iWHtzh+DLTr+og0+zwVik
-	KhF5Ae1aqKOx1X70tZaVlT9qUmdD7yWmfH7Aju6BqCg4z5ZP4hLKEzTTGJBd1IYKeenUrv3lW1F
-	QqdUjpKDw14RsPi6WZxLwppc9gccyNVn+ZsN895lsDrvAYkd5KDFcRxfN49zahxG2gLIvSBNkOU
-	f73UzEeEbdkhDFO0QhHhnhtTYCszLONk/I0LEeXcxZBipIBPZBvUFxDLAQVMlfG/kJMjhjkBpai
-	3mRasI7XGGfS2Ji1IRK3716jrA6JZSeF9RNSob70/0w9moiNjz+x2QRV9c8LmYlUTX4t5uXStUP
-	ZZmWczscgZ5EiR5n+jjtGqQ==
-X-Received: by 2002:a05:600c:83c8:b0:4bd:c650:f6c4 with SMTP id 5b1f17b1804b1-4bdcf8c6e6bmr109096285e9.14.1798044123111;
-        Wed, 23 Dec 2026 08:42:03 -0800 (PST)
-Return-Path: <filipe.pires@konsulko.com>
-Received: from thinkpad.lan ([2001:818:c3da:6c00:a4e3:eb54:80ab:d9ad])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm383401465e9.12.2026.12.23.08.42.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 08:42:02 -0800 (PST)
-From: "fpires96" <filipe.pires@konsulko.com>
-To: bitbake-devel@lists.openembedded.org
-Cc: yoann.congal@smile.fr,
-	ricardo.salveti@oss.qualcomm.com,
-	Richard Purdie <richard.purdie@linuxfoundation.org>,
-	Filipe Pires <filipe.pires@konsulko.com>
-Subject: [2.20][PATCH] fetch: Don't reuse the url data cached for a freed datastore
-Date: Wed, 23 Dec 2026 16:42:01 +0000
-Message-ID: <20261223164201.496126-1-filipe.pires@konsulko.com>
-X-Mailer: git-send-email 2.49.0
+ dkim=pass header.i=@axis.com header.s=selector1 header.b=HJP+xPOr;
+ spf=pass (domain: axis.com, ip: 40.107.130.41, mailfrom: peter.kjellerstedt@axis.com)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dna7IVm5MhpmMEOwnLtQvDUjez+DJl9wDR+qd3vucuhidg1yXWyIhQ6cXV0HqAjsRl3BcGUPMWJjvzzEDer8CPsoaqbNM1rNqBBS1Vnw/zNEkrpgUyJ9cF+6WZn4bQ386E1aIcm5P4hYpNnDPAY3tdZ8T6VTWbVfV1zQrlNpotEYlnHlO5wynuBSxKiJeuRApjkROiw9kxpBBflM4jaZnaUdi+HMpG4rOkc27t5cMDu+P5wj3h9ejTLJsOTqzwNTZrOXDBayXE7N72ReKt+HLd6cp4pPX7bwaUYw0rAnyfHWdgITBL2Nz4GX1Sva58bB79dMFzyTDsOl9Y6Dnr9rqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZpylTEdh1o6PZSdnI+A5lbky+qTm8lKHnHnBnWYlHUw=;
+ b=bIaYXgGJt7p1YJyCB4bPsGVU49camFZQP44gSA19mxWgnHrohAkxX4uUmUqc4SUHYM0RL/d5gd1CLMpIc6kuI7WK2lbbX6GPMhZfDlR6wUePw8jOD2uXMt5WhDaK4N+Sbb5ZfaGd392DnZqvh0eZub20GfvXAlFQzhtsCKB9jfRZit4khiRULD9/5dFmr1b+zGmFDKzU9OtYf8A0T7E2ywjHyq8gKPYTqUfTL6+ZrFjOY8Lj5Y/ikBwcRdHoqNszZ8OCOAlazMnOcE5UFlcRUhJW2AVUM2/FwZErU8fWPnOYHq26IehMmyOq8HWpg420azwmGVhys8U9Vw7f7S39NA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=axis.com; dmarc=pass action=none header.from=axis.com;
+ dkim=pass header.d=axis.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZpylTEdh1o6PZSdnI+A5lbky+qTm8lKHnHnBnWYlHUw=;
+ b=HJP+xPOrNFJE3uPaXblRm1MAtq9VuKjwJLVuD9r9jcxZHY3wFBYITOJoXrKWiGNA5JsUTEyrtztcYvqMz00vZV8pHfYpJidw1gwJkxOUp7cFNN0M5J5jm0ruqxqJakNTS3VIKvXaWPncjaO2omcg/9PVUyp/XlSMoFjCJUQIieU=
+Received: from DB5PR02MB10213.eurprd02.prod.outlook.com (2603:10a6:10:4a8::17)
+ by AS2PR02MB9464.eurprd02.prod.outlook.com with HTTP via P2P; Thu, 24 Dec
+ 2026 00:44:46 +0000
+Received: from DB5PR02MB10213.eurprd02.prod.outlook.com
+ ([fe80::e5b6:b9a8:2a5d:e0cd]) by DB5PR02MB10213.eurprd02.prod.outlook.com
+ ([fe80::e5b6:b9a8:2a5d:e0cd%6]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 00:44:45 +0000
+From: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
+To: Alexander Kanavin <alex.kanavin@gmail.com>
+CC: "bitbake-devel@lists.openembedded.org"
+	<bitbake-devel@lists.openembedded.org>
+Subject: RE: [bitbake-devel] [PATCH] bitbake-layers: Make the order of the
+ subcommands stable in help output
+Thread-Topic: [bitbake-devel] [PATCH] bitbake-layers: Make the order of the
+ subcommands stable in help output
+Thread-Index: AQHdksCDQJLkarGwrka5rJgWm2njA7drUJPQ
+Date: Thu, 24 Dec 2026 00:44:45 +0000
+Message-ID: <DB5PR02MB102135BEE7D4D5DC8A92828D2EF26A@DB5PR02MB10213.eurprd02.prod.outlook.com>
+References: <20261221204304.3039537-1-pkj@axis.com>
+ <CANNYZj_VwdTnozOaYcf+SK=9AC+wkVJ0vzrJ+WtbJ+zq4QnNSA@mail.gmail.com>
+In-Reply-To: <CANNYZj_VwdTnozOaYcf+SK=9AC+wkVJ0vzrJ+WtbJ+zq4QnNSA@mail.gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=axis.com;
+x-ms-traffictypediagnostic: DB5PR02MB10213:EE_|AS2PR02MB9464:EE_
+x-ms-publictraffictype: Email
+client-request-id: 23ee5048-2ed6-4d25-821a-3afdcea47617
+request-id: f553a2f1-a9cd-4bec-7020-08df61571b56
+x-ms-office365-filtering-correlation-id: f553a2f1-a9cd-4bec-7020-08df61571b56
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|376014|23010399003|1800799024|4143699003|56012099006|11063799006|20046099003|8096899003|3023799007|38070700021|18002099003|22082099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003|261102123227099003|261021121427099003|10067099003;
+x-microsoft-antispam-message-info: iqiWNgtoXWFG24YHRJUbOdnvVMjBZRY3IQO7fOVCGUGnBe7OdAyfOw4N4XF+qz7LZ76vxBLiTKcc96wY4NKyfvbho+M3p/sEfxWpq2GyLF27HAeOpEHxJj/QNP0hEPnPdYVAw1nSKL6CUcWNU+JWGffmuzyW8S6ylvPf+Im5fqVcXd7Xrp0szVOClXE+EyKB9W3N3lVitzaxkvp32CEN4o/vSjliHdyC/HOlayPI9Mn9MrJ//oX/JAkNRo573tWvQlftoIrz2FHWAw0GNB4tP3u0yJ9F7pNGYGZg2r1rNPmn4sA/6gqfruqT6YoSm2KhvynUXZa6d2uEC60BOvl44vr6+Av6YpjRuQfvHIhzhKPF7LwwYbWlTfC+4NB8ebLRt22NdsuI4HGpZiipSrbx92pJSXuv08/OuaRy+pHMN9kebUNcCM+6N16Xwp4c81Y0MPrgZ7cTO9y6O5vuZYXD+eTI8cOV6WdQwwUDSzFxXFysVym2gnd6ApFFGhZ7N9Wh0aQjLiJcYcJYkIEtrgeWxk0x8yZDYAKUDKWcf5k7YmqCAtPcCxMamI10Op1woTMyvnW+Sd58kuZaIKvA/lwvKWG+nLWchQiJ2YsxGK8/JDKQhq7ozrHa7GF9Pnc8YIljQw+JOiNl09rWcuLFBR5bdejpQS6NU2yzfu6japOnVT3W3ft1+frTADy+qxC9gQjpv4fjslVD5DDj6nB5XVt9lHOnPDL0djA0HHHTqSDB27Y=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(4143699003)(56012099006)(11063799006)(20046099003)(8096899003)(3023799007)(38070700021)(18002099003)(22082099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261102123227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?YXpPZGd0cUNEaS9IMUNQTERIQmJzWDZ3N2hMdjF0aVo2a3hLMlVMNXgveElI?=
+ =?utf-8?B?SUo4MjJNRkp5cHQzQzJjYnh6VExvQ2dEeDJZMzRBamlQWnVwR0l6SXlwU3dD?=
+ =?utf-8?B?Yk9qS2ljeDZOQjBqN0tWeWt4REhBQVR6TWY0eVU0MVNFZ20vS0VCWlJUdFpV?=
+ =?utf-8?B?c01YRFdUc3RnNnZBQXlqZzF0NTV1RWNqMlhCWEJFckp2V0JFRGxlSS9kRFgy?=
+ =?utf-8?B?R2xJQWdRKzFtYzNSbFdmTDUxVTZSQkE3b3lRWkp0d05CSWhxUCtMLzRhd055?=
+ =?utf-8?B?TVAzKzZDdWhDN1psMGt6K1ZzSzl6a1E1M1JFQXZDWXdrKzhzODBPMnp3Rk5L?=
+ =?utf-8?B?VTFsd05HeHlsN3BveG5FRE5xMFBaVHRnMlI5Q0I3SCtRN1N0WnA5UkdJd3ZW?=
+ =?utf-8?B?Mk5VL3ZWcm9lMkNab2swbG9ieG9hNU0wbWhIS2xKNVZieW9BeGxTcmNPRXFm?=
+ =?utf-8?B?QWxTcmhtbS90MHFycmx0dEVNVzRQRkllN1dEdWxYYXg5MTk4bXJVQjF5M3pr?=
+ =?utf-8?B?Unp2Q1VzR3FlRGRxRllXRDRONWZIU3VjSmRoWTg4NkNzL2FKQ05VTE9XaEJw?=
+ =?utf-8?B?Ky9pdnNVVTZudHpXazN5N1R2MmtzT3Z2YWVDSlBwSmc0QVUvcllHMEYzQ1ZK?=
+ =?utf-8?B?SWpuSmZPRDdiSUQ0bnRVZTVQQVBwekpLTUdSWWJ3dmtHenAyWVlIbllYYU0y?=
+ =?utf-8?B?d0NEQnpLWEk4dFY4OWVKL3BIZnQ2d21aMDVkZ2g3MU11R20zVlJYdzhOMlc0?=
+ =?utf-8?B?Q1dxWmkveGpCMlFKUjNzKys2ekw1ODRvTjlJZmhBZVdETFljcnZnV3JNemU3?=
+ =?utf-8?B?WmU5SzJGV1pwSDM5cWlpK3diTnVPSFlxSkJZcjdKVkxJV0xBTlY2a2RGMndt?=
+ =?utf-8?B?S1pKR3ZUVHFDUXR2WVlQbVFaQnAwZS9DNTZ5VUVJbmdhR2ZGakMrNG8zeitm?=
+ =?utf-8?B?bkN2dkxCZzBzVGYyQm5kSnphME1qU2dIVVQ0bXRlM280RmIvZHFjUlkrUmFH?=
+ =?utf-8?B?dzB6ZDVNeHMyY1Q4ZGxCU3Y0dDB4bzBub2xiR3pPVjZxNlZERnhObEFhUTgx?=
+ =?utf-8?B?V0RRZ0xSRG15c0ZFTEZsVTBXN1BGMlIveFFzY1BTM0FlQUlHaDhvSzNTU0RH?=
+ =?utf-8?B?QWQ1dHp5cmNiTmcyOE0zSGw2SUZON2FjaEFzR0xPT3gwT3NheHBYbGRWWTVC?=
+ =?utf-8?B?S0RSb000SVJ2RHBKU2dJTHVkeitJbnQ1SDlVeDRXYkdUcVRmUnlhaXBEem5S?=
+ =?utf-8?B?REVsY1U5dytxNGhKZEFHKzdRQVJtdk1VSFJlTXpRdXByQkUyakl0bDB0V1BS?=
+ =?utf-8?B?RTVvaEd1eGF2TmpzaHp0NHllQjFqYmJDdXg4R0R1WmFKQWZrV2RGTHVyTWJh?=
+ =?utf-8?B?NjZEY2xqWHN5T0lYVWVOL09DOGdqTjRGK01mYmZIS1BUOC9hWVVuSU9MUjRx?=
+ =?utf-8?B?SWJJZ2Rua25DOXNGNHgwUTl2NXl1c1ErUlFFZVJFY3BMUGNyR1BTK0dDSUIw?=
+ =?utf-8?B?aG5qTnBCOU5hQmVWOGh3Uy9KaGlmayt6RCtMb2ZHenBTR0RmSDBkZU1iM1Nj?=
+ =?utf-8?B?bXJHbjZvL21RYzd5QXZBWTI2QWFhSGN5cHdPRkkyU052Q2JnS1RXNzFhN3dH?=
+ =?utf-8?B?WGRPa0U0R2tGbHJOL00wUXdKcFYvcTRBcVdhK3lUL3B1aWdNUkE5VHgrZ1ZR?=
+ =?utf-8?B?cGNkanZGVStvWXpXS3NCbndUVVNGeFE5azlpNUlDNWdsVHFFRVdJVklSTTEr?=
+ =?utf-8?B?YU9pbnFSbC82MDhSMmNybjdwNkJsWFMwOWRaNmYzVWZPNzQrK3JuOHU0MHZG?=
+ =?utf-8?B?NVo0Z01kQTYzcDJ6WDR0OXpNVHNYMC80R0pqMUV3YkgxYlA1NjVOVE9hZ1dC?=
+ =?utf-8?B?UGNwOG5sbklLK3IxUU9XM0FuSllWUUdzTjlBU01xYk41N3hWdzEwU1dzT0ZG?=
+ =?utf-8?B?QTM4RWRWT01JY3hvZko2MzB3OUw1WXR6dFlhNVBRNmNVbHV4NjcyWEQ5eGpz?=
+ =?utf-8?B?UGpnWU9iSWxJbEdINzhsRWZ6S0hIVW8yYk1zbUdLdWNNZ1B2bGs3Z3VRS3Zl?=
+ =?utf-8?B?Wkg3c0daRVFTc3VwcnZLT2lwR2Rld28vVUR3TXJzRE1uRmc1SExuTkI2YWpj?=
+ =?utf-8?B?LzBjMXFHYmZLOE9YMjdFVENhTU1zdlVJUU5maXFJZ3g0OEhYakhqVkhsNVVM?=
+ =?utf-8?B?enp0dThFeGpLSWZzM2Fqbjh0N0VpNUVuclJnVUJVdzROcGJkN0ZyT21JRnlR?=
+ =?utf-8?Q?R7PBfjnmpKZBAgrNzDqa+raEXwiSrK9gRpRiWJ1CqU=3D?=
+Content-Type: multipart/alternative;
+	boundary="_000_DB5PR02MB102135BEE7D4D5DC8A92828D2EF26ADB5PR02MB10213eu_"
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: axis.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DB5PR02MB10213.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f553a2f1-a9cd-4bec-7020-08df61571b56
+X-MS-Exchange-CrossTenant-originalarrivaltime: 24 Dec 2026 00:44:45.8380
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 78703d3c-b907-432f-b066-88f7af9ca3af
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: nWWG0r6PF5GxwZ2tmd5nzvTDbqvZ8rHLRrULb0FUQvX7QBd/JfycBvyOBgNiFVp9
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS2PR02MB9464
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Wed, 23 Dec 2026 20:53:04 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20655
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Thu, 24 Dec 2026 00:44:57 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20658
+
+--_000_DB5PR02MB102135BEE7D4D5DC8A92828D2EF26ADB5PR02MB10213eu_
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 
-From: Ricardo Salveti <ricardo.salveti@oss.qualcomm.com>
+VG8gYmUgZmFpciwgdGhlIEFJIHN0YXRlZCBjbGVhcmx5IHRoYXQgdGhpcyBpcyBhbiBpbnRlcm5h
+bCBBUEkuIEJ1dCBpdCBhbHNvIHNhaWQgdGhhdCBpdCBoYXMgYmVlbiBzdGFibGUgZm9yIHRoZSBl
+bnRpcmUgUHl0aG9uIDMgc2VyaWVzLCB3aGljaCBpcyB3aGF0IEkgd3JvdGUgaW4gdGhlIGNvbW1p
+dCBtZXNzYWdlLiBBbnl3YXksIEnigJlsbCBzZW5kIGFub3RoZXIgc29sdXRpb24uDQoNCi8vUGV0
+ZXINCg0KRnJvbTogQWxleGFuZGVyIEthbmF2aW4gPGFsZXgua2FuYXZpbkBnbWFpbC5jb20+DQpT
+ZW50OiBkZW4gMjMgZGVjZW1iZXIgMjAyNiAxMDozMg0KVG86IFBldGVyIEtqZWxsZXJzdGVkdCA8
+cGV0ZXIua2plbGxlcnN0ZWR0QGF4aXMuY29tPg0KQ2M6IGJpdGJha2UtZGV2ZWxAbGlzdHMub3Bl
+bmVtYmVkZGVkLm9yZw0KU3ViamVjdDogUmU6IFtiaXRiYWtlLWRldmVsXSBbUEFUQ0hdIGJpdGJh
+a2UtbGF5ZXJzOiBNYWtlIHRoZSBvcmRlciBvZiB0aGUgc3ViY29tbWFuZHMgc3RhYmxlIGluIGhl
+bHAgb3V0cHV0DQoNCk9uIE1vbiwgMjEgRGVjIDIwMjYgYXQgMjE6NDMsIFBldGVyIEtqZWxsZXJz
+dGVkdCB2aWEgYml0YmFrZS1kZXZlbCA8cGV0ZXIua2plbGxlcnN0ZWR0PWF4aXMuY29tQGxpc3Rz
+Lm9wZW5lbWJlZGRlZC5vcmc8bWFpbHRvOmF4aXMuY29tQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+
+PiB3cm90ZToNClRoaXMgcmVsaWVzIG9uIHRoZSBhcmdwYXJzZSBpbnRlcm5hbCBfY2hvaWNlc19h
+Y3Rpb25zIHZhcmlhYmxlIHRvIGRvIHRoZQ0Kc29ydGluZyBhZnRlciB0aGUgc3VicGFyc2VycyBo
+YXZlIGJlZW4gYWRkZWQuIEFjY29yZGluZyB0byB0aGUgQUksIHRoaXMNCnZhcmlhYmxlIGhhcyBi
+ZWVuIHN0YWJsZSBvdmVyIFB5dGhvbiAzLg0KDQpBSS1HZW5lcmF0ZWQ6IFNvbHV0aW9uIHN1Z2dl
+c3RlZCBieSBHb29nbGUgR2VtaW5pDQorICAgICAgICAjIFNvcnQgdGhlIHN1YmNvbW1hbmRzDQor
+ICAgICAgICBzdWJwYXJzZXJzLl9jaG9pY2VzX2FjdGlvbnMuc29ydChrZXk9bGFtYmRhIGFjdGlv
+bjogYWN0aW9uLmRlc3QpDQoNClNvcnJ5LCBuby4gQUkgaGFzIGdpdmVuIHlvdSBhbiBpbnRlcm5h
+bCwgdW5kb2N1bWVudGVkIHZhcmlhYmxlLCBhbmQgZGlkbid0IHdhcm4geW91IGFib3V0IGl0LCBi
+dXQgYXQgbGVhc3QgdGhlIHVuZGVyc2NvcmUgc2hvdWxkIGhhdmUgZ2l2ZW4geW91IHBhdXNlLg0K
+DQpBbGV4DQo=
 
-The url data cache is keyed by the recipe file and id(d), and an entry
-stays after its datastore is freed. Python reuses the id of a freed
-object, so a new datastore of the same recipe can get the freed one's
-url data: its urls on top of the new ones, or silently its SRCREV.
+--_000_DB5PR02MB102135BEE7D4D5DC8A92828D2EF26ADB5PR02MB10213eu_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
 
-meta-qcom's oe-selftest has been flaky since oe-core 4746cd7138bc
-("oeqa/utils/commands: use tinfoil in get_bb_vars"): back-to-back
-tinfoil sessions reuse one server, each parses a recipe in it, and the
-parsers forked later inherit its cache. A recipe whose BBCLASSEXTEND
-variants use different git urls then sometimes fails to parse:
+PGh0bWwgeG1sbnM6dj0idXJuOnNjaGVtYXMtbWljcm9zb2Z0LWNvbTp2bWwiIHhtbG5zOm89InVy
+bjpzY2hlbWFzLW1pY3Jvc29mdC1jb206b2ZmaWNlOm9mZmljZSIgeG1sbnM6dz0idXJuOnNjaGVt
+YXMtbWljcm9zb2Z0LWNvbTpvZmZpY2U6d29yZCIgeG1sbnM6bT0iaHR0cDovL3NjaGVtYXMubWlj
+cm9zb2Z0LmNvbS9vZmZpY2UvMjAwNC8xMi9vbW1sIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcv
+VFIvUkVDLWh0bWw0MCI+DQo8aGVhZD4NCjxtZXRhIGh0dHAtZXF1aXY9IkNvbnRlbnQtVHlwZSIg
+Y29udGVudD0idGV4dC9odG1sOyBjaGFyc2V0PXV0Zi04Ij4NCjxtZXRhIG5hbWU9IkdlbmVyYXRv
+ciIgY29udGVudD0iTWljcm9zb2Z0IFdvcmQgMTUgKGZpbHRlcmVkIG1lZGl1bSkiPg0KPHN0eWxl
+PjwhLS0NCi8qIEZvbnQgRGVmaW5pdGlvbnMgKi8NCkBmb250LWZhY2UNCgl7Zm9udC1mYW1pbHk6
+IkNhbWJyaWEgTWF0aCI7DQoJcGFub3NlLTE6MiA0IDUgMyA1IDQgNiAzIDIgNDt9DQpAZm9udC1m
+YWNlDQoJe2ZvbnQtZmFtaWx5OkNhbGlicmk7DQoJcGFub3NlLTE6MiAxNSA1IDIgMiAyIDQgMyAy
+IDQ7fQ0KQGZvbnQtZmFjZQ0KCXtmb250LWZhbWlseTpBcHRvczt9DQovKiBTdHlsZSBEZWZpbml0
+aW9ucyAqLw0KcC5Nc29Ob3JtYWwsIGxpLk1zb05vcm1hbCwgZGl2Lk1zb05vcm1hbA0KCXttYXJn
+aW46MGNtOw0KCWZvbnQtc2l6ZToxMi4wcHQ7DQoJZm9udC1mYW1pbHk6IkFwdG9zIixzYW5zLXNl
+cmlmO30NCmE6bGluaywgc3Bhbi5Nc29IeXBlcmxpbmsNCgl7bXNvLXN0eWxlLXByaW9yaXR5Ojk5
+Ow0KCWNvbG9yOmJsdWU7DQoJdGV4dC1kZWNvcmF0aW9uOnVuZGVybGluZTt9DQpzcGFuLkVtYWls
+U3R5bGUxOA0KCXttc28tc3R5bGUtdHlwZTpwZXJzb25hbC1yZXBseTsNCglmb250LWZhbWlseToi
+Q2FsaWJyaSIsc2Fucy1zZXJpZjsNCgljb2xvcjojOTQzNjM0Ow0KCWZvbnQtd2VpZ2h0Om5vcm1h
+bDsNCglmb250LXN0eWxlOm5vcm1hbDt9DQouTXNvQ2hwRGVmYXVsdA0KCXttc28tc3R5bGUtdHlw
+ZTpleHBvcnQtb25seTsNCglmb250LXNpemU6MTEuMHB0Ow0KCW1zby1saWdhdHVyZXM6bm9uZTsN
+Cgltc28tZmFyZWFzdC1sYW5ndWFnZTpFTi1VUzt9DQpAcGFnZSBXb3JkU2VjdGlvbjENCgl7c2l6
+ZTo2MTIuMHB0IDc5Mi4wcHQ7DQoJbWFyZ2luOjcwLjg1cHQgNzAuODVwdCA3MC44NXB0IDcwLjg1
+cHQ7fQ0KZGl2LldvcmRTZWN0aW9uMQ0KCXtwYWdlOldvcmRTZWN0aW9uMTt9DQotLT48L3N0eWxl
+PjwhLS1baWYgZ3RlIG1zbyA5XT48eG1sPg0KPG86c2hhcGVkZWZhdWx0cyB2OmV4dD0iZWRpdCIg
+c3BpZG1heD0iMTAyNiIgLz4NCjwveG1sPjwhW2VuZGlmXS0tPjwhLS1baWYgZ3RlIG1zbyA5XT48
+eG1sPg0KPG86c2hhcGVsYXlvdXQgdjpleHQ9ImVkaXQiPg0KPG86aWRtYXAgdjpleHQ9ImVkaXQi
+IGRhdGE9IjEiIC8+DQo8L286c2hhcGVsYXlvdXQ+PC94bWw+PCFbZW5kaWZdLS0+DQo8L2hlYWQ+
+DQo8Ym9keSBsYW5nPSJTViIgbGluaz0iYmx1ZSIgdmxpbms9InB1cnBsZSIgc3R5bGU9IndvcmQt
+d3JhcDpicmVhay13b3JkIj4NCjxkaXYgY2xhc3M9IldvcmRTZWN0aW9uMSI+DQo8cCBjbGFzcz0i
+TXNvTm9ybWFsIj48c3BhbiBsYW5nPSJFTi1VUyIgc3R5bGU9ImZvbnQtc2l6ZToxMS4wcHQ7Zm9u
+dC1mYW1pbHk6JnF1b3Q7Q2FsaWJyaSZxdW90OyxzYW5zLXNlcmlmO2NvbG9yOiM5NDM2MzQ7bXNv
+LWZhcmVhc3QtbGFuZ3VhZ2U6RU4tVVMiPlRvIGJlIGZhaXIsIHRoZSBBSSBzdGF0ZWQgY2xlYXJs
+eSB0aGF0IHRoaXMgaXMgYW4gaW50ZXJuYWwgQVBJLiBCdXQgaXQgYWxzbyBzYWlkIHRoYXQgaXQg
+aGFzIGJlZW4gc3RhYmxlIGZvciB0aGUgZW50aXJlDQogUHl0aG9uIDMgc2VyaWVzLCB3aGljaCBp
+cyB3aGF0IEkgd3JvdGUgaW4gdGhlIGNvbW1pdCBtZXNzYWdlLiBBbnl3YXksIEnigJlsbCBzZW5k
+IGFub3RoZXIgc29sdXRpb24uPG86cD48L286cD48L3NwYW4+PC9wPg0KPHAgY2xhc3M9Ik1zb05v
+cm1hbCI+PHNwYW4gbGFuZz0iRU4tVVMiIHN0eWxlPSJmb250LXNpemU6MTEuMHB0O2ZvbnQtZmFt
+aWx5OiZxdW90O0NhbGlicmkmcXVvdDssc2Fucy1zZXJpZjtjb2xvcjojOTQzNjM0O21zby1mYXJl
+YXN0LWxhbmd1YWdlOkVOLVVTIj48bzpwPiZuYnNwOzwvbzpwPjwvc3Bhbj48L3A+DQo8cCBjbGFz
+cz0iTXNvTm9ybWFsIj48c3BhbiBsYW5nPSJFTi1VUyIgc3R5bGU9ImZvbnQtc2l6ZToxMS4wcHQ7
+Zm9udC1mYW1pbHk6JnF1b3Q7Q2FsaWJyaSZxdW90OyxzYW5zLXNlcmlmO2NvbG9yOiM5NDM2MzQ7
+bXNvLWZhcmVhc3QtbGFuZ3VhZ2U6RU4tVVMiPi8vUGV0ZXI8bzpwPjwvbzpwPjwvc3Bhbj48L3A+
+DQo8cCBjbGFzcz0iTXNvTm9ybWFsIj48c3BhbiBsYW5nPSJFTi1VUyIgc3R5bGU9ImZvbnQtc2l6
+ZToxMS4wcHQ7Zm9udC1mYW1pbHk6JnF1b3Q7Q2FsaWJyaSZxdW90OyxzYW5zLXNlcmlmO2NvbG9y
+OiM5NDM2MzQ7bXNvLWZhcmVhc3QtbGFuZ3VhZ2U6RU4tVVMiPjxvOnA+Jm5ic3A7PC9vOnA+PC9z
+cGFuPjwvcD4NCjxkaXYgc3R5bGU9ImJvcmRlcjpub25lO2JvcmRlci1sZWZ0OnNvbGlkIGJsdWUg
+MS41cHQ7cGFkZGluZzowY20gMGNtIDBjbSA0LjBwdCI+DQo8ZGl2Pg0KPGRpdiBzdHlsZT0iYm9y
+ZGVyOm5vbmU7Ym9yZGVyLXRvcDpzb2xpZCAjRTFFMUUxIDEuMHB0O3BhZGRpbmc6My4wcHQgMGNt
+IDBjbSAwY20iPg0KPHAgY2xhc3M9Ik1zb05vcm1hbCI+PGI+PHNwYW4gbGFuZz0iRU4tVVMiIHN0
+eWxlPSJmb250LXNpemU6MTEuMHB0O2ZvbnQtZmFtaWx5OiZxdW90O0NhbGlicmkmcXVvdDssc2Fu
+cy1zZXJpZiI+RnJvbTo8L3NwYW4+PC9iPjxzcGFuIGxhbmc9IkVOLVVTIiBzdHlsZT0iZm9udC1z
+aXplOjExLjBwdDtmb250LWZhbWlseTomcXVvdDtDYWxpYnJpJnF1b3Q7LHNhbnMtc2VyaWYiPiBB
+bGV4YW5kZXIgS2FuYXZpbiAmbHQ7YWxleC5rYW5hdmluQGdtYWlsLmNvbSZndDsNCjxicj4NCjxi
+PlNlbnQ6PC9iPiBkZW4gMjMgZGVjZW1iZXIgMjAyNiAxMDozMjxicj4NCjxiPlRvOjwvYj4gUGV0
+ZXIgS2plbGxlcnN0ZWR0ICZsdDtwZXRlci5ramVsbGVyc3RlZHRAYXhpcy5jb20mZ3Q7PGJyPg0K
+PGI+Q2M6PC9iPiBiaXRiYWtlLWRldmVsQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc8YnI+DQo8Yj5T
+dWJqZWN0OjwvYj4gUmU6IFtiaXRiYWtlLWRldmVsXSBbUEFUQ0hdIGJpdGJha2UtbGF5ZXJzOiBN
+YWtlIHRoZSBvcmRlciBvZiB0aGUgc3ViY29tbWFuZHMgc3RhYmxlIGluIGhlbHAgb3V0cHV0PG86
+cD48L286cD48L3NwYW4+PC9wPg0KPC9kaXY+DQo8L2Rpdj4NCjxwIGNsYXNzPSJNc29Ob3JtYWwi
+PjxvOnA+Jm5ic3A7PC9vOnA+PC9wPg0KPHAgY2xhc3M9Ik1zb05vcm1hbCI+T24gTW9uLCAyMSBE
+ZWMgMjAyNiBhdCAyMTo0MywgUGV0ZXIgS2plbGxlcnN0ZWR0IHZpYSBiaXRiYWtlLWRldmVsICZs
+dDtwZXRlci5ramVsbGVyc3RlZHQ9PGEgaHJlZj0ibWFpbHRvOmF4aXMuY29tQGxpc3RzLm9wZW5l
+bWJlZGRlZC5vcmciPmF4aXMuY29tQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc8L2E+Jmd0OyB3cm90
+ZTo8bzpwPjwvbzpwPjwvcD4NCjxibG9ja3F1b3RlIHN0eWxlPSJib3JkZXI6bm9uZTtib3JkZXIt
+bGVmdDpzb2xpZCAjQ0NDQ0NDIDEuMHB0O3BhZGRpbmc6MGNtIDBjbSAwY20gNi4wcHQ7bWFyZ2lu
+LWxlZnQ6NC44cHQ7bWFyZ2luLXJpZ2h0OjBjbSI+DQo8cCBjbGFzcz0iTXNvTm9ybWFsIj5UaGlz
+IHJlbGllcyBvbiB0aGUgYXJncGFyc2UgaW50ZXJuYWwgX2Nob2ljZXNfYWN0aW9ucyB2YXJpYWJs
+ZSB0byBkbyB0aGU8YnI+DQpzb3J0aW5nIGFmdGVyIHRoZSBzdWJwYXJzZXJzIGhhdmUgYmVlbiBh
+ZGRlZC4gQWNjb3JkaW5nIHRvIHRoZSBBSSwgdGhpczxicj4NCnZhcmlhYmxlIGhhcyBiZWVuIHN0
+YWJsZSBvdmVyIFB5dGhvbiAzLjxicj4NCjxicj4NCkFJLUdlbmVyYXRlZDogU29sdXRpb24gc3Vn
+Z2VzdGVkIGJ5IEdvb2dsZSBHZW1pbmk8bzpwPjwvbzpwPjwvcD4NCjwvYmxvY2txdW90ZT4NCjxi
+bG9ja3F1b3RlIHN0eWxlPSJib3JkZXI6bm9uZTtib3JkZXItbGVmdDpzb2xpZCAjQ0NDQ0NDIDEu
+MHB0O3BhZGRpbmc6MGNtIDBjbSAwY20gNi4wcHQ7bWFyZ2luLWxlZnQ6NC44cHQ7bWFyZ2luLXJp
+Z2h0OjBjbSI+DQo8cCBjbGFzcz0iTXNvTm9ybWFsIj4rJm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5i
+c3A7ICMgU29ydCB0aGUgc3ViY29tbWFuZHM8YnI+DQorJm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5i
+c3A7IHN1YnBhcnNlcnMuX2Nob2ljZXNfYWN0aW9ucy5zb3J0KGtleT1sYW1iZGEgYWN0aW9uOiBh
+Y3Rpb24uZGVzdCk8bzpwPjwvbzpwPjwvcD4NCjwvYmxvY2txdW90ZT4NCjxwIGNsYXNzPSJNc29O
+b3JtYWwiPjxvOnA+Jm5ic3A7PC9vOnA+PC9wPg0KPHAgY2xhc3M9Ik1zb05vcm1hbCI+U29ycnks
+IG5vLiBBSSBoYXMgZ2l2ZW4geW91IGFuIGludGVybmFsLCB1bmRvY3VtZW50ZWQgdmFyaWFibGUs
+IGFuZCBkaWRuJ3Qgd2FybiB5b3UgYWJvdXQgaXQsIGJ1dCBhdCBsZWFzdCB0aGUgdW5kZXJzY29y
+ZSBzaG91bGQgaGF2ZSBnaXZlbiB5b3UgcGF1c2UuPG86cD48L286cD48L3A+DQo8cCBjbGFzcz0i
+TXNvTm9ybWFsIj48bzpwPiZuYnNwOzwvbzpwPjwvcD4NCjxwIGNsYXNzPSJNc29Ob3JtYWwiPkFs
+ZXg8bzpwPjwvbzpwPjwvcD4NCjwvZGl2Pg0KPC9kaXY+DQo8L2JvZHk+DQo8L2h0bWw+DQo=
 
-  The SRCREV_FORMAT variable must be set when multiple SCMs are used.
-  The SCMs are:
-  git://github.com/qualcomm-linux/kernel.git;nobranch=1;protocol=https
-  git://github.com/qualcomm-linux/kernel.git;branch=qcom-next;protocol=https
-
-Keep a weak reference to the datastore with each entry and only use the
-entry for that datastore. Dead entries stay in the cache, as before.
-
-A new test gives two datastores the same id and fails without this.
-
-Fixes: 9a5dd1be6339 ("fetch2: Fix urldata_cache key issues")
-AI-Generated: Uses Claude Code (Claude Fable 5.2)
-Signed-off-by: Ricardo Salveti <ricardo.salveti@oss.qualcomm.com>
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit c53d66a5616529710e1d1f3e13501f3e38458c0d)
-Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
----
- lib/bb/fetch/__init__.py |  9 +++++++--
- lib/bb/tests/fetch.py    | 23 +++++++++++++++++++++++
- 2 files changed, 30 insertions(+), 2 deletions(-)
-
-diff --git a/lib/bb/fetch/__init__.py b/lib/bb/fetch/__init__.py
-index fb6278439..633a93199 100644
---- a/lib/bb/fetch/__init__.py
-+++ b/lib/bb/fetch/__init__.py
-@@ -24,6 +24,7 @@ import subprocess
- import pickle
- import errno
- import shlex
-+import weakref
- import bb.utils
- import bb.checksum
- import bb.process
-@@ -1830,7 +1831,11 @@ class Fetch(object):
-         if cache and fn:
-             key = mc + fn + str(id(d))
-         if key in urldata_cache:
--            self.ud = urldata_cache[key]
-+            # id() values get reused once a datastore is freed, so check the
-+            # entry was stored for this datastore
-+            cached_d, cached_ud = urldata_cache[key]
-+            if cached_d() is d:
-+                self.ud = cached_ud
- 
-         # the unpack_tracer object needs to be made available to possible nested
-         # Fetch instances (when those are created by gitsm and npmsw fetchers)
-@@ -1862,7 +1867,7 @@ class Fetch(object):
-                         pass
- 
-         if key:
--            urldata_cache[key] = self.ud
-+            urldata_cache[key] = (weakref.ref(d), self.ud)
- 
-     def localpath(self, url):
-         if url not in self.urls:
-diff --git a/lib/bb/tests/fetch.py b/lib/bb/tests/fetch.py
-index 71b0a63fe..83eda423a 100644
---- a/lib/bb/tests/fetch.py
-+++ b/lib/bb/tests/fetch.py
-@@ -454,6 +454,29 @@ class FetcherTest(unittest.TestCase):
-         except bb.process.ExecutionError:
-             self.git(['config', 'user.name', 'Your Name'], cwd=cwd)
- 
-+class UrldataCacheTest(FetcherTest):
-+    def recipe(self, branch):
-+        d = self.d.createCopy()
-+        d.setVar("FILE", "/recipes/foo_git.bb")
-+        d.setVar("SRCREV", "82ea737a0b42a8b53e11c9cde141e9e9c0bd8c40")
-+        d.setVar("SRC_URI", "git://git.openembedded.org/bitbake;%s;protocol=https" % branch)
-+        return d
-+
-+    def test_same_datastore(self):
-+        d = self.recipe("branch=master")
-+        self.assertIs(bb.fetch.Fetch([], d).ud, bb.fetch.Fetch([], d).ud)
-+
-+    def test_reused_datastore_id(self):
-+        # The cache key uses id(d) and Python reuses the id of a freed object,
-+        # so give two datastores of one recipe the same id
-+        with unittest.mock.patch.object(bb.fetch, "id", create=True, return_value=0) as fake_id:
-+            d1 = self.recipe("nobranch=1")
-+            bb.fetch.Fetch([], d1)
-+            d2 = self.recipe("branch=master")
-+            fetcher = bb.fetch.Fetch([], d2)
-+        self.assertTrue(fake_id.called)
-+        self.assertEqual(list(fetcher.ud), d2.getVar("SRC_URI").split())
-+
- class MirrorUriTest(FetcherTest):
- 
-     replaceuris = {
--- 
-2.49.0
-
+--_000_DB5PR02MB102135BEE7D4D5DC8A92828D2EF26ADB5PR02MB10213eu_--
