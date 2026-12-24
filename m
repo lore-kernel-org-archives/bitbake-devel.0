@@ -1,224 +1,475 @@
-Received: from AS8PR04CU009.outbound.protection.outlook.com (AS8PR04CU009.outbound.protection.outlook.com [52.101.70.31])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.447.1798073130019861459
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.5801.1798103920080977010
  for <bitbake-devel@lists.openembedded.org>;
- Wed, 23 Dec 2026 16:45:30 -0800
+ Thu, 24 Dec 2026 01:18:40 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@axis.com header.s=selector1 header.b=YwgBxHvO;
- spf=pass (domain: axis.com, ip: 52.101.70.31, mailfrom: peter.kjellerstedt@axis.com)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Nlds8AJNs5RKHqIdRbV/+RgJEZjKszqjy4olkNr/PA9mZ7OvDCHU0fpvXp7cSJopXFIlMmyUpDih8kfDSmQHLSlfrxySXKmKtAHAJ3vfOzOPkD+QGZSA+MtQFEuDTbY4lyyFQJVRb7sq8ZaBaEix/jRNgECvOrotEXbYDmjYhyFT2rnEsjTWFIWxWb4685WHFHDMW0Xu+VgJfa1wTYZlp89Z+5sX63D37NmMmd8wdqfhBmUct1vbigsXQavtWRmky+gwxP9JI7UIxfigC4K53yvOu2TS19SPbYEp8YXMspuLhLrfOen1B6SNeUaKzLr8cfZ7WkgwhOGI5Mubr72VAw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vL/JGKxj0V8y27tsRNYQE8Sgk5KcCuogzfB3NF/CCD4=;
- b=u63Ng4NWs9Ecm2OvUHzJbXsgnGoizW+n/PZ8tqvOw4QWlkfE8CGML5+fFFtsZGII0J6jXJEFY/JqofNv/wwI3AqAV5Mucih2xUycn0MYPYrxhYoaV2GE8dXwWersGdXoOY8z1vRGuqjNhM1dqHV+7JRO5sN8r5rTeIPs6nwtVz7IUWaiYR/6jCVN3Ppx4e3Ygfe6q3Oej5N2aIu0u+kz9sr5Gp0rsPA7e6XTeREZHEacltaTct8hVpLnwcQrlbCCbK7WupVlmPV+PUyPZd7hgD88nQATkkCd2laYeHvEA2OidoAculh3CA2PnHIyE8WSbMZDDZldB1TLEfanxZQcxQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 195.60.68.100) smtp.rcpttodomain=lists.openembedded.org
- smtp.mailfrom=axis.com; dmarc=pass (p=none sp=none pct=100) action=none
- header.from=axis.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vL/JGKxj0V8y27tsRNYQE8Sgk5KcCuogzfB3NF/CCD4=;
- b=YwgBxHvOsDJnw8OrNQnrMX5gRu2NcxxTZk2/P5FEHQ+18u2Wfj0mvDlsXVVzi8KshcEuzkRm/jZO0aF32Z94+MIruV/m4VtJInp1zjyAg+IsJZ0P2mwlJBamDeTHtihgvNHVBuwFkIoyqyL9pTfXVCWObEbXM2y6uPFKG7Z0R7c=
-Received: from DU2P251CA0018.EURP251.PROD.OUTLOOK.COM (2603:10a6:10:230::21)
- by GV2PPFACFA55D3C.eurprd02.prod.outlook.com (2603:10a6:158:401::5dd) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Thu, 24 Dec
- 2026 00:45:20 +0000
-Received: from DB3PEPF0000885E.eurprd02.prod.outlook.com
- (2603:10a6:10:230:cafe::40) by DU2P251CA0018.outlook.office365.com
- (2603:10a6:10:230::21) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.12 via Frontend Transport; Thu,
- 24 Dec 2026 00:45:20 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=axis.com;
-Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
- 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
- client-ip=195.60.68.100; helo=mail.axis.com; pr=C
-Received: from mail.axis.com (195.60.68.100) by
- DB3PEPF0000885E.mail.protection.outlook.com (10.167.242.9) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.12 via Frontend Transport; Thu, 24 Dec 2026 00:45:19 +0000
-Received: from SE-MAILARCH01W.axis.com (10.20.40.15) by se-mail10w.axis.com
- (10.20.40.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.1748.39; Thu, 24 Dec
- 2026 01:45:19 +0100
-Received: from se-mail10w.axis.com (10.20.40.10) by SE-MAILARCH01W.axis.com
- (10.20.40.15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.61; Thu, 24 Dec
- 2026 01:45:19 +0100
-Received: from se-intmail01x.se.axis.com (10.4.0.28) by se-mail10w.axis.com
- (10.20.40.10) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Thu, 24 Dec 2026 01:45:19 +0100
-Received: from pc56063-2339.se.axis.com (pc56063-2339.se.axis.com [10.92.3.2])
-	by se-intmail01x.se.axis.com (Postfix) with ESMTP id 1D80F20C1
-	for <bitbake-devel@lists.openembedded.org>; Thu, 24 Dec 2026 01:45:19 +0100 (CET)
-Received: by pc56063-2339.se.axis.com (Postfix, from userid 14323)
-	id 14CC412AF96; Thu, 24 Dec 2026 01:45:19 +0100 (CET)
-From: Peter Kjellerstedt <pkj@axis.com>
-To: <bitbake-devel@lists.openembedded.org>
-Subject: [PATCHv2] bitbake-layers: Sort subcommands in help output
-Date: Thu, 24 Dec 2026 01:45:02 +0100
-Message-ID: <20261224004502.1684871-1-pkj@axis.com>
-X-Mailer: git-send-email 2.43.0
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=g599KR8Y;
+ spf=pass (domain: gmail.com, ip: 209.85.219.48, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-92106d5371dso33968446d6.1
+        for <bitbake-devel@lists.openembedded.org>; Thu, 24 Dec 2026 01:18:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798103919; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nmldeHi1vLQQpUVGD4AuOpLQiTJOZpnhV49VGPCb/BtAwQU4Iz11U6XA8eF21D0fTp
+         13NfI9zkCF+++HVUZD3Mw5g29MaSZPgsSnPBU3KchbWSbSy0oRhij+HezV+3C4RHctTP
+         Lv2KvabOEotuKg3GTCmRIP0N0I8TP6wFYObhkZGJ1rx9aoQagt0ZpvopjS/9XBVZ5PK5
+         TkP2w47x71nTxSNU6tEC9HnU3IIvE8yQrjZzLZewvQ6n00zMneqIHb/Geca00+W90WmY
+         V8v3KzOqdIl6fMd3gq+7Oqf9Vk9qp+hO0CgFmzfvyb6oiEVeiClyU9v9zts9n8gOeIiN
+         xrzQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=47QETS2rpCUiDt5bRktyy0421ZpYBbKhbf4RDeAhG88=;
+        fh=8X40nIlZ6xtJX6qbm3bbB+YOj4plB/Rz7p4n8Qernog=;
+        b=OsN91cU6+KASusPviFU8Bp5YCmdT0PIszvTcnI4IztOsrCCX1A7yPjjoB5fehpqAc4
+         Pr1N6GOvHM41loguTSCdt9CzdGTSg857+mhmdTl8Gm+4mjCnr3YhqqIB9zPg7EieUIEC
+         i1nnXnudWZsWP6RxZ8xdR7BRK1v/LbOLsINizkbI6fTUn2ATr+kZQPHqo3JP8S3a6Q/H
+         gCkF1bI8yrwrmqC6eKM7Sol2mqvplwRqTDZFcxYSVuvfSGF/kcp+n6jVxGimzcEqqeyU
+         f7pXPHQucENfY9Kt5zAnMxXMwGDta/skx2j6DPe6Xml4bN54JGdrLAPTLDgKOWdHhnFJ
+         2I1w==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798103919; x=1798708719; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=47QETS2rpCUiDt5bRktyy0421ZpYBbKhbf4RDeAhG88=;
+        b=g599KR8YqEfUdJgg76DOzRA1qn32onGLwoEHK0ZpoCjLykiMtLGWfmStwAz55UjvpX
+         9tkC564SRDEk3tfa51sS94Fz8FA+5VgeQx9MxqIXSlcEXFmKg+b8wa7IcMHVHnSRpsrd
+         fIScm3+Wyk3Epx2ND8k2FZIr+80TA47sVnUu7F7xTvyU6HcgUw4Wuv6jAfaDYua60EpR
+         mTNZDBe4Sh0GIFi9aJ+UC7WPosiPdsRfDOhLdfrGLBC36WqoYs7FZeasfzCsE/Dm709p
+         zL4avsCf9Tns+3LYUtfvS+tN8gEDdsZfOeUv9txwRChyWmD8e1NWhOnrZA3IVCNIpDV2
+         xTbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798103919; x=1798708719;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=47QETS2rpCUiDt5bRktyy0421ZpYBbKhbf4RDeAhG88=;
+        b=K/pvJcYho8fHUfrk9pOgaQ706TCMRHJsdlI2RzBzyVWEsLdbGJMC2sOK863flVtu70
+         X7fMhhaDKtHdH6y2wKK6UKBf6bWn6GHzdUGv28D+FnY2MKWr+jxJnEJM7v43Th3p2vTa
+         gozWRF9NFrK2VxobMCLSC4l6agUCLmTMKG0Apg5ZoLkPov2+WPJOvmZzWQ8WYQcm1g+1
+         bLsyT9qnLsT1uJ0v7iKt9WpWJj3lANE0Zus2iKWFMC02H6adaq3DnUZF0sJ3E6GdEULW
+         UFjqyERkEyC47/lf3h3K4xDJEbujmvX+KEotInhbyZkYtDKryxCUD+1i6RcFLb+po8Sb
+         Usgw==
+X-Gm-Message-State: AB4q+uGjp0kAGNg+1QdrPE4ZS8a352S3XQn9VQZwa20ZqTGTKjJEAJFc
+	bbDFCorJDNcXvvTxZe/kblNdBqN3k7FnMuYzzCAnIxrX08UK5QoZHfDLikGAXXYOvCVthSL8RD8
+	D8edab2c9t/sXmhZe6nBZcfyoNja/6+s=
+X-Gm-Gg: AZFdTZdQHWhVaKVh3GUxGxG5CU6R5AkJdsoHgWeI1Yu1h5xzE2hXBMyFvXCrHnSVt69
+	OeozQ7bnmp5BjaUkfDrUuPam+uD88lL7s8NYRiU+0wJ9lhAiIc36QSTNLfDa0GxCPeK2xLa5Ydc
+	jXOtBwB4xeqjlthS7gIIddK9H6J8tQyT+j6fvMcZ7mpGjnnkcVSqotuXcIAnysYNhVYCDdpbDzD
+	BUfoMIgDDn9PwkRtmjSkgwbeHyeJjXZICRIpihDpoBU5ysTT72LJFrs/5cjXfxCW1IJzMlswV4v
+	Ic5wlf0/iYm9+80jXWJnx+LRmpyrG0IYGuBPGFkwtcnrbRsVcpVsAoPIcoh6S//WD0dN0XR+Y32
+	tIczZTHwtcWiEUu61ihG9bBpSHipUDukM+VMS8AbmMZw+yYj3WIhjWyKTLPKqczMhXMqdl7L87d
+	/IBdyGJHl0sZvJEFAdjD3c6M3FL8AYmbCJiEq74m4=
+X-Received: by 2002:a05:6214:250b:b0:924:89cb:10e4 with SMTP id
+ 6a1803df08f44-9249d049609mr150119086d6.32.1798103918990; Thu, 24 Dec 2026
+ 01:18:38 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Return-Path: peter.kjellerstedt@axis.com
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB3PEPF0000885E:EE_|GV2PPFACFA55D3C:EE_
-X-MS-Office365-Filtering-Correlation-Id: 00a0b8d0-5668-4df9-b482-08df61572f8b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|23010399003|82310400026|36860700016|18002099003|10067099003|261009223027099003|261021121427099003|261102123227099003|261021123027099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261028144727099003|261022113327099003|6133799003|56012099006|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: k2i+Rr+eVntoYr4TmCGMdA0v+kjsjQUSl4Yzhyf7IDwsvpzeH6hN0JLPJnIxtl68f8Rynd9nOJ/D55XRuX2GvOMXFBLlmO3XKcb9IjsIdKUkmevoegdfVpTNoGdyLfOC7tsCxQ8KIKTHRKi3+JZBaHhEnoyfFkWqUMATv4U1t//ksm1c7Q17OYcsaA8bV8zq4POJWpUEAotIg24iy8UBS36fSPla7ijE+Kwb2lLLnFO/4sXfib8mcoUh1emNpD+54qnOB5zPCcq0Q0CUCDJzbMZfAvX0lgEiNZlhTBonDYLPoPhoHXe6eHqjboWqdsuJsODiM2VZ+OSiHP7miT3ESuUAvDQfKcxTdCZOZJFEarXW0LQvr65xNq+ti1kyrhixEi7SoMW7Vpq6dYGrZl6l6whJtoldeN2DhjQJmnzJOP6tSMSmMBgFBaPE+3uAyoe1m0XEBxg1o+JnAXdgmByBn9xqKeRm2exOORX7/y7lp+O80n6qmyCQmjq0yayavOpC+LIrsVEWSKOuqEgHURYSYS5ni5DnxtbmxW60l4ItyaBowf6VzE+3snG0vYpSg9ACLJsoqaCIlxQGT70uxPvbrAQboZFUjSc9IDfjX1yjhVn2zQsFiRa7sj7Q4glAZucdGeZPjlz16kPfWKkWAdCbnc6QcQhrLzSUw31Fj7dhj729I7SErKsopk1zklTi27Oz3HMiM/QojRG/Aw55l+8SBQ==
-X-Forefront-Antispam-Report: CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(82310400026)(36860700016)(18002099003)(10067099003)(261009223027099003)(261021121427099003)(261102123227099003)(261021123027099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022113327099003)(6133799003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: +k7EXUGlvqNnSXpjWKowbn/R94jPVUBpoXjZQje/GkgWgWj4Z0gJwkFjFccW9kb5AYn0feRMj5mfTGwPlRlroxckB6arhvSUsf535jYKHhdDtBHKuwIn+WxXb6gJVB3VbWsgnkkH1nE6AxI95SBtFKuaHTMouKBqxt1ZSlF6raWY7yAQ8eH1psL99Kn4rcoX237PoAFJeDg8z+dFXekdzePJSxn5LdpuZkG4r39W7wemxe6pgeYrh8MlnHgDC8l0R+CgKzG6E5+wbW+kMP3PU4PpcDAS2VpL1KEtFR4JbOJQwPYtmKoy7HHbXyM/UcYpYbkLJkCdqKNTRjznjXRLqv3pikNnZea8gSL7sFFvbS14I6+SwOxYNzUi0dJVsPtHrDyyWXjHTvMzQMBAXxRkii51R5hLQEV+qVyyDIWLPa5hFKdfaslnHrV/Q54c6wVk
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 00:45:19.7127
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 00a0b8d0-5668-4df9-b482-08df61572f8b
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
-X-MS-Exchange-CrossTenant-AuthSource: DB3PEPF0000885E.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PPFACFA55D3C
+References: <20261224004502.1684871-1-pkj@axis.com>
+In-Reply-To: <20261224004502.1684871-1-pkj@axis.com>
+From: Alexander Kanavin <alex.kanavin@gmail.com>
+Date: Thu, 24 Dec 2026 10:18:29 +0100
+X-Gm-Features: Aa3M54quRBb4ZElPFINNGdqFmS69wlF4Y9nD_Tf9d5_t8J1slGhTRRq6JNXd748
+Message-ID: <CANNYZj90qEcxQapE6sJb1iSqcAxcCOrxxOtPn=Z=VKCAPJ=WWw@mail.gmail.com>
+Subject: Re: [bitbake-devel] [PATCHv2] bitbake-layers: Sort subcommands in
+ help output
+To: peter.kjellerstedt@axis.com
+Cc: bitbake-devel@lists.openembedded.org
+Content-Type: multipart/alternative; boundary="0000000000005c58fe06635db1c6"
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Thu, 24 Dec 2026 00:45:37 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20659
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Thu, 24 Dec 2026 09:18:46 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20660
 
-Register plugin-configured parsers in name order so that the help output
-is stable.
+--0000000000005c58fe06635db1c6
+Content-Type: text/plain; charset="UTF-8"
 
-AI-Generated: Copilot, GPT-6.1 Terra
-Signed-off-by: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
----
+I'd like to understand what the source of non-determinism is. The original
+patch issues a sort on a list(?), but what makes the unsorted list
+non-deterministic in the first place? It isn't reading things from disk, or
+using parallelism, so how is it formed?
 
-PATCHv2: A more extensive change, but it no longer uses an internal
-         argparse variable.
+I'm starting to think this should really be investigated and fixed at the
+source (in a way similar to the original patch), and submitted upstream.
+This patch below is way too much code for what is achieved by it, and it's
+fixing just one tool out of several bitbake/oe-core has. Is there maybe
+something we're not doing right with the argparse module, because the
+problem must be common to any python tool that has sub-commands, and people
+would notice?
 
- bin/bitbake-layers     | 30 ++++++++++++++++++++++++++++--
- lib/bb/tests/layers.py | 42 ++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 70 insertions(+), 2 deletions(-)
+Alex
 
-diff --git a/bin/bitbake-layers b/bin/bitbake-layers
-index 671cfe47e..8efec0a96 100755
---- a/bin/bitbake-layers
-+++ b/bin/bitbake-layers
-@@ -36,6 +36,32 @@ if __version__ != libbb_version:
- 
- logger = bb.msg.logger_create(toolname, sys.stdout)
- 
-+class SortedSubparsers:
-+    def __init__(self, parser):
-+        self.commands = []
-+        self.current_parser = None
-+        self.subparsers = parser.add_subparsers(
-+            title='subcommands', metavar='<subcommand>',
-+            parser_class=lambda **kwargs: self.current_parser)
-+        self.subparsers.required = True
-+        temporary = argparse.ArgumentParser(prog=parser.prog, add_help=False)
-+        self.pending = temporary.add_subparsers(metavar='<subcommand>')
-+
-+    def add_parser(self, name, **kwargs):
-+        child = self.pending.add_parser(name, **kwargs)
-+        self.commands.append((name, kwargs, child))
-+        return child
-+
-+    def __getattr__(self, name):
-+        return getattr(self.pending, name)
-+
-+    def register(self):
-+        # Reuse the parsers configured by the plugins, in sorted order.
-+        for name, kwargs, child in sorted(self.commands, key=lambda command: command[0]):
-+            self.current_parser = child
-+            self.subparsers.add_parser(name, **kwargs)
-+        self.current_parser = None
-+
- def main():
-     parser = argparse.ArgumentParser(
-         description={"bitbake-layers":"BitBake layers utility", "bitbake-config-build":"BitBake build configuration utility"}[toolname],
-@@ -57,8 +83,7 @@ def main():
-     # be handled by parse_known_args()
-     parser.add_argument('-h', '--help', action='help', default=argparse.SUPPRESS,
-                         help='show this help message and exit')
--    subparsers = parser.add_subparsers(title='subcommands', metavar='<subcommand>')
--    subparsers.required = True
-+    subparsers = SortedSubparsers(parser)
- 
-     if global_args.debug:
-         logger.setLevel(logging.DEBUG)
-@@ -102,6 +127,7 @@ def main():
-             logger.error("No commands registered - missing plugins?")
-             sys.exit(1)
- 
-+        subparsers.register()
-         bb.utils.try_autocomplete(parser)
-         args = parser.parse_args(unparsed_args, namespace=global_args)
- 
-diff --git a/lib/bb/tests/layers.py b/lib/bb/tests/layers.py
-index 98dcdcab2..d6649b71f 100644
---- a/lib/bb/tests/layers.py
-+++ b/lib/bb/tests/layers.py
-@@ -4,8 +4,11 @@
- # SPDX-License-Identifier: GPL-2.0-only
- #
- 
-+import argparse
- import logging
- import os
-+import re
-+import runpy
- import subprocess
- import tempfile
- import time
-@@ -18,6 +21,45 @@ import bb.siggen
- import bb.utils
- 
- 
-+class LayerCommandTest(unittest.TestCase):
-+    @classmethod
-+    def setUpClass(cls):
-+        script = os.path.join(os.path.dirname(bb.__file__), '..', '..', 'bin', 'bitbake-layers')
-+        cls.sorted_subparsers = runpy.run_path(script)['SortedSubparsers']
-+
-+    def test_sorted_subcommands_keep_parser_configuration(self):
-+        parser = argparse.ArgumentParser(prog='layers')
-+        commands = self.sorted_subparsers(parser)
-+        zebra = commands.add_parser('zebra', help='last command', aliases=['z'])
-+        zebra.add_argument('--value', required=True)
-+        zebra.set_defaults(func='zebra')
-+        alpha = commands.add_parser('alpha', help='first command')
-+        alpha.set_defaults(func='alpha')
-+        self.assertIs(commands.choices['z'], zebra)
-+        commands.register()
-+
-+        help_text = parser.format_help()
-+        self.assertLess(help_text.index('first command'), help_text.index('last command'))
-+        self.assertEqual(parser.parse_args(['alpha']).func, 'alpha')
-+        args = parser.parse_args(['z', '--value', 'test'])
-+        self.assertEqual((args.func, args.value), ('zebra', 'test'))
-+        self.assertIn('layers zebra', zebra.format_help())
-+
-+    def test_duplicate_subcommand_rejected(self):
-+        commands = self.sorted_subparsers(argparse.ArgumentParser())
-+        commands.add_parser('same')
-+        with self.assertRaises(argparse.ArgumentError):
-+            commands.add_parser('same')
-+
-+    def test_bitbake_layers_help_is_sorted(self):
-+        script = os.path.join(os.path.dirname(bb.__file__), '..', '..', 'bin', 'bitbake-layers')
-+        output = subprocess.check_output([script, '-FF', '--help'], text=True)
-+        names = re.findall(r'^    (\S+)', output, re.MULTILINE)
-+        self.assertIn('add-layer', names)
-+        self.assertIn('show-recipes', names)
-+        self.assertEqual(names, sorted(names))
-+
-+
- class _LayerBuilder(bb.cookerdata.CookerDataBuilder):
-     def __init__(self, topdir, skip_fragments=True):
-         cfg = types.SimpleNamespace(prefile=[], postfile=[], tracking=False,
+On Thu, 24 Dec 2026 at 01:45, Peter Kjellerstedt via bitbake-devel
+<peter.kjellerstedt=axis.com@lists.openembedded.org> wrote:
+
+> Register plugin-configured parsers in name order so that the help output
+> is stable.
+>
+> AI-Generated: Copilot, GPT-6.1 Terra
+> Signed-off-by: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
+> ---
+>
+> PATCHv2: A more extensive change, but it no longer uses an internal
+>          argparse variable.
+>
+>  bin/bitbake-layers     | 30 ++++++++++++++++++++++++++++--
+>  lib/bb/tests/layers.py | 42 ++++++++++++++++++++++++++++++++++++++++++
+>  2 files changed, 70 insertions(+), 2 deletions(-)
+>
+> diff --git a/bin/bitbake-layers b/bin/bitbake-layers
+> index 671cfe47e..8efec0a96 100755
+> --- a/bin/bitbake-layers
+> +++ b/bin/bitbake-layers
+> @@ -36,6 +36,32 @@ if __version__ != libbb_version:
+>
+>  logger = bb.msg.logger_create(toolname, sys.stdout)
+>
+> +class SortedSubparsers:
+> +    def __init__(self, parser):
+> +        self.commands = []
+> +        self.current_parser = None
+> +        self.subparsers = parser.add_subparsers(
+> +            title='subcommands', metavar='<subcommand>',
+> +            parser_class=lambda **kwargs: self.current_parser)
+> +        self.subparsers.required = True
+> +        temporary = argparse.ArgumentParser(prog=parser.prog,
+> add_help=False)
+> +        self.pending = temporary.add_subparsers(metavar='<subcommand>')
+> +
+> +    def add_parser(self, name, **kwargs):
+> +        child = self.pending.add_parser(name, **kwargs)
+> +        self.commands.append((name, kwargs, child))
+> +        return child
+> +
+> +    def __getattr__(self, name):
+> +        return getattr(self.pending, name)
+> +
+> +    def register(self):
+> +        # Reuse the parsers configured by the plugins, in sorted order.
+> +        for name, kwargs, child in sorted(self.commands, key=lambda
+> command: command[0]):
+> +            self.current_parser = child
+> +            self.subparsers.add_parser(name, **kwargs)
+> +        self.current_parser = None
+> +
+>  def main():
+>      parser = argparse.ArgumentParser(
+>          description={"bitbake-layers":"BitBake layers utility",
+> "bitbake-config-build":"BitBake build configuration utility"}[toolname],
+> @@ -57,8 +83,7 @@ def main():
+>      # be handled by parse_known_args()
+>      parser.add_argument('-h', '--help', action='help',
+> default=argparse.SUPPRESS,
+>                          help='show this help message and exit')
+> -    subparsers = parser.add_subparsers(title='subcommands',
+> metavar='<subcommand>')
+> -    subparsers.required = True
+> +    subparsers = SortedSubparsers(parser)
+>
+>      if global_args.debug:
+>          logger.setLevel(logging.DEBUG)
+> @@ -102,6 +127,7 @@ def main():
+>              logger.error("No commands registered - missing plugins?")
+>              sys.exit(1)
+>
+> +        subparsers.register()
+>          bb.utils.try_autocomplete(parser)
+>          args = parser.parse_args(unparsed_args, namespace=global_args)
+>
+> diff --git a/lib/bb/tests/layers.py b/lib/bb/tests/layers.py
+> index 98dcdcab2..d6649b71f 100644
+> --- a/lib/bb/tests/layers.py
+> +++ b/lib/bb/tests/layers.py
+> @@ -4,8 +4,11 @@
+>  # SPDX-License-Identifier: GPL-2.0-only
+>  #
+>
+> +import argparse
+>  import logging
+>  import os
+> +import re
+> +import runpy
+>  import subprocess
+>  import tempfile
+>  import time
+> @@ -18,6 +21,45 @@ import bb.siggen
+>  import bb.utils
+>
+>
+> +class LayerCommandTest(unittest.TestCase):
+> +    @classmethod
+> +    def setUpClass(cls):
+> +        script = os.path.join(os.path.dirname(bb.__file__), '..', '..',
+> 'bin', 'bitbake-layers')
+> +        cls.sorted_subparsers = runpy.run_path(script)['SortedSubparsers']
+> +
+> +    def test_sorted_subcommands_keep_parser_configuration(self):
+> +        parser = argparse.ArgumentParser(prog='layers')
+> +        commands = self.sorted_subparsers(parser)
+> +        zebra = commands.add_parser('zebra', help='last command',
+> aliases=['z'])
+> +        zebra.add_argument('--value', required=True)
+> +        zebra.set_defaults(func='zebra')
+> +        alpha = commands.add_parser('alpha', help='first command')
+> +        alpha.set_defaults(func='alpha')
+> +        self.assertIs(commands.choices['z'], zebra)
+> +        commands.register()
+> +
+> +        help_text = parser.format_help()
+> +        self.assertLess(help_text.index('first command'),
+> help_text.index('last command'))
+> +        self.assertEqual(parser.parse_args(['alpha']).func, 'alpha')
+> +        args = parser.parse_args(['z', '--value', 'test'])
+> +        self.assertEqual((args.func, args.value), ('zebra', 'test'))
+> +        self.assertIn('layers zebra', zebra.format_help())
+> +
+> +    def test_duplicate_subcommand_rejected(self):
+> +        commands = self.sorted_subparsers(argparse.ArgumentParser())
+> +        commands.add_parser('same')
+> +        with self.assertRaises(argparse.ArgumentError):
+> +            commands.add_parser('same')
+> +
+> +    def test_bitbake_layers_help_is_sorted(self):
+> +        script = os.path.join(os.path.dirname(bb.__file__), '..', '..',
+> 'bin', 'bitbake-layers')
+> +        output = subprocess.check_output([script, '-FF', '--help'],
+> text=True)
+> +        names = re.findall(r'^    (\S+)', output, re.MULTILINE)
+> +        self.assertIn('add-layer', names)
+> +        self.assertIn('show-recipes', names)
+> +        self.assertEqual(names, sorted(names))
+> +
+> +
+>  class _LayerBuilder(bb.cookerdata.CookerDataBuilder):
+>      def __init__(self, topdir, skip_fragments=True):
+>          cfg = types.SimpleNamespace(prefile=[], postfile=[],
+> tracking=False,
+>
+> -=-=-=-=-=-=-=-=-=-=-=-
+> Links: You receive all messages sent to this group.
+> View/Reply Online (#20659):
+> https://lists.openembedded.org/g/bitbake-devel/message/20659
+> Mute This Topic: https://lists.openembedded.org/mt/122919303/1686489
+> Group Owner: bitbake-devel+owner@lists.openembedded.org
+> Unsubscribe: https://lists.openembedded.org/g/bitbake-devel/unsub [
+> alex.kanavin@gmail.com]
+> -=-=-=-=-=-=-=-=-=-=-=-
+>
+>
+
+--0000000000005c58fe06635db1c6
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div></div><div>I&#39;d like to understand what the source=
+ of non-determinism is. The original patch issues a sort on a list(?), but =
+what makes the unsorted list non-deterministic in the first place? It isn&#=
+39;t reading things from disk, or using parallelism, so how is it formed?</=
+div><div><br></div><div>I&#39;m starting to think this should really be inv=
+estigated and fixed at the source (in a way similar to the original patch),=
+ and submitted upstream. This patch below is way too much code for what is =
+achieved by it, and it&#39;s fixing just one tool out of several bitbake/oe=
+-core has. Is there maybe something we&#39;re not doing right with the argp=
+arse module, because the problem must be common to any python tool that has=
+ sub-commands, and people would notice?</div><div><br></div><div>Alex</div>=
+</div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">=
+On Thu, 24 Dec 2026 at 01:45, Peter Kjellerstedt via bitbake-devel &lt;pete=
+r.kjellerstedt=3D<a href=3D"mailto:axis.com@lists.openembedded.org" target=
+=3D"_blank">axis.com@lists.openembedded.org</a>&gt; wrote:<br></div><blockq=
+uote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1p=
+x solid rgb(204,204,204);padding-left:1ex">Register plugin-configured parse=
+rs in name order so that the help output<br>
+is stable.<br>
+<br>
+AI-Generated: Copilot, GPT-6.1 Terra<br>
+Signed-off-by: Peter Kjellerstedt &lt;<a href=3D"mailto:peter.kjellerstedt@=
+axis.com" target=3D"_blank">peter.kjellerstedt@axis.com</a>&gt;<br>
+---<br>
+<br>
+PATCHv2: A more extensive change, but it no longer uses an internal<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0argparse variable.<br>
+<br>
+=C2=A0bin/bitbake-layers=C2=A0 =C2=A0 =C2=A0| 30 ++++++++++++++++++++++++++=
+++--<br>
+=C2=A0lib/bb/tests/layers.py | 42 +++++++++++++++++++++++++++++++++++++++++=
++<br>
+=C2=A02 files changed, 70 insertions(+), 2 deletions(-)<br>
+<br>
+diff --git a/bin/bitbake-layers b/bin/bitbake-layers<br>
+index 671cfe47e..8efec0a96 100755<br>
+--- a/bin/bitbake-layers<br>
++++ b/bin/bitbake-layers<br>
+@@ -36,6 +36,32 @@ if __version__ !=3D libbb_version:<br>
+<br>
+=C2=A0logger =3D bb.msg.logger_create(toolname, sys.stdout)<br>
+<br>
++class SortedSubparsers:<br>
++=C2=A0 =C2=A0 def __init__(self, parser):<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self.commands =3D []<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self.current_parser =3D None<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self.subparsers =3D parser.add_subparsers(<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 title=3D&#39;subcommands&#39;, m=
+etavar=3D&#39;&lt;subcommand&gt;&#39;,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 parser_class=3Dlambda **kwargs: =
+self.current_parser)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self.subparsers.required =3D True<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 temporary =3D argparse.ArgumentParser(prog=3Dp=
+arser.prog, add_help=3DFalse)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self.pending =3D temporary.add_subparsers(meta=
+var=3D&#39;&lt;subcommand&gt;&#39;)<br>
++<br>
++=C2=A0 =C2=A0 def add_parser(self, name, **kwargs):<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 child =3D self.pending.add_parser(name, **kwar=
+gs)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self.commands.append((name, kwargs, child))<br=
+>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 return child<br>
++<br>
++=C2=A0 =C2=A0 def __getattr__(self, name):<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 return getattr(self.pending, name)<br>
++<br>
++=C2=A0 =C2=A0 def register(self):<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 # Reuse the parsers configured by the plugins,=
+ in sorted order.<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 for name, kwargs, child in sorted(self.command=
+s, key=3Dlambda command: command[0]):<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 self.current_parser =3D child<br=
+>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 self.subparsers.add_parser(name,=
+ **kwargs)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self.current_parser =3D None<br>
++<br>
+=C2=A0def main():<br>
+=C2=A0 =C2=A0 =C2=A0parser =3D argparse.ArgumentParser(<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0description=3D{&quot;bitbake-layers&quot;=
+:&quot;BitBake layers utility&quot;, &quot;bitbake-config-build&quot;:&quot=
+;BitBake build configuration utility&quot;}[toolname],<br>
+@@ -57,8 +83,7 @@ def main():<br>
+=C2=A0 =C2=A0 =C2=A0# be handled by parse_known_args()<br>
+=C2=A0 =C2=A0 =C2=A0parser.add_argument(&#39;-h&#39;, &#39;--help&#39;, act=
+ion=3D&#39;help&#39;, default=3Dargparse.SUPPRESS,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0help=3D&#39;show this help message and exit&#39;)<br>
+-=C2=A0 =C2=A0 subparsers =3D parser.add_subparsers(title=3D&#39;subcommand=
+s&#39;, metavar=3D&#39;&lt;subcommand&gt;&#39;)<br>
+-=C2=A0 =C2=A0 subparsers.required =3D True<br>
++=C2=A0 =C2=A0 subparsers =3D SortedSubparsers(parser)<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0if global_args.debug:<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0logger.setLevel(logging.DEBUG)<br>
+@@ -102,6 +127,7 @@ def main():<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0logger.error(&quot;No comma=
+nds registered - missing plugins?&quot;)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0sys.exit(1)<br>
+<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 subparsers.register()<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0bb.utils.try_autocomplete(parser)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0args =3D parser.parse_args(unparsed_args,=
+ namespace=3Dglobal_args)<br>
+<br>
+diff --git a/lib/bb/tests/layers.py b/lib/bb/tests/layers.py<br>
+index 98dcdcab2..d6649b71f 100644<br>
+--- a/lib/bb/tests/layers.py<br>
++++ b/lib/bb/tests/layers.py<br>
+@@ -4,8 +4,11 @@<br>
+=C2=A0# SPDX-License-Identifier: GPL-2.0-only<br>
+=C2=A0#<br>
+<br>
++import argparse<br>
+=C2=A0import logging<br>
+=C2=A0import os<br>
++import re<br>
++import runpy<br>
+=C2=A0import subprocess<br>
+=C2=A0import tempfile<br>
+=C2=A0import time<br>
+@@ -18,6 +21,45 @@ import bb.siggen<br>
+=C2=A0import bb.utils<br>
+<br>
+<br>
++class LayerCommandTest(unittest.TestCase):<br>
++=C2=A0 =C2=A0 @classmethod<br>
++=C2=A0 =C2=A0 def setUpClass(cls):<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 script =3D os.path.join(os.path.dirname(bb.__f=
+ile__), &#39;..&#39;, &#39;..&#39;, &#39;bin&#39;, &#39;bitbake-layers&#39;=
+)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 cls.sorted_subparsers =3D runpy.run_path(scrip=
+t)[&#39;SortedSubparsers&#39;]<br>
++<br>
++=C2=A0 =C2=A0 def test_sorted_subcommands_keep_parser_configuration(self):=
+<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 parser =3D argparse.ArgumentParser(prog=3D&#39=
+;layers&#39;)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 commands =3D self.sorted_subparsers(parser)<br=
+>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 zebra =3D commands.add_parser(&#39;zebra&#39;,=
+ help=3D&#39;last command&#39;, aliases=3D[&#39;z&#39;])<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 zebra.add_argument(&#39;--value&#39;, required=
+=3DTrue)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 zebra.set_defaults(func=3D&#39;zebra&#39;)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 alpha =3D commands.add_parser(&#39;alpha&#39;,=
+ help=3D&#39;first command&#39;)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 alpha.set_defaults(func=3D&#39;alpha&#39;)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self.assertIs(commands.choices[&#39;z&#39;], z=
+ebra)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 commands.register()<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 help_text =3D parser.format_help()<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self.assertLess(help_text.index(&#39;first com=
+mand&#39;), help_text.index(&#39;last command&#39;))<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self.assertEqual(parser.parse_args([&#39;alpha=
+&#39;]).func, &#39;alpha&#39;)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 args =3D parser.parse_args([&#39;z&#39;, &#39;=
+--value&#39;, &#39;test&#39;])<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self.assertEqual((args.func, args.value), (&#3=
+9;zebra&#39;, &#39;test&#39;))<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self.assertIn(&#39;layers zebra&#39;, zebra.fo=
+rmat_help())<br>
++<br>
++=C2=A0 =C2=A0 def test_duplicate_subcommand_rejected(self):<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 commands =3D self.sorted_subparsers(argparse.A=
+rgumentParser())<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 commands.add_parser(&#39;same&#39;)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 with self.assertRaises(argparse.ArgumentError)=
+:<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 commands.add_parser(&#39;same&#3=
+9;)<br>
++<br>
++=C2=A0 =C2=A0 def test_bitbake_layers_help_is_sorted(self):<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 script =3D os.path.join(os.path.dirname(bb.__f=
+ile__), &#39;..&#39;, &#39;..&#39;, &#39;bin&#39;, &#39;bitbake-layers&#39;=
+)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 output =3D subprocess.check_output([script, &#=
+39;-FF&#39;, &#39;--help&#39;], text=3DTrue)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 names =3D re.findall(r&#39;^=C2=A0 =C2=A0 (\S+=
+)&#39;, output, re.MULTILINE)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self.assertIn(&#39;add-layer&#39;, names)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self.assertIn(&#39;show-recipes&#39;, names)<b=
+r>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self.assertEqual(names, sorted(names))<br>
++<br>
++<br>
+=C2=A0class _LayerBuilder(bb.cookerdata.CookerDataBuilder):<br>
+=C2=A0 =C2=A0 =C2=A0def __init__(self, topdir, skip_fragments=3DTrue):<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0cfg =3D types.SimpleNamespace(prefile=3D[=
+], postfile=3D[], tracking=3DFalse,<br>
+<br>
+-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
+Links: You receive all messages sent to this group.<br>
+View/Reply Online (#20659): <a href=3D"https://lists.openembedded.org/g/bit=
+bake-devel/message/20659" rel=3D"noreferrer" target=3D"_blank">https://list=
+s.openembedded.org/g/bitbake-devel/message/20659</a><br>
+Mute This Topic: <a href=3D"https://lists.openembedded.org/mt/122919303/168=
+6489" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org/m=
+t/122919303/1686489</a><br>
+Group Owner: <a href=3D"mailto:bitbake-devel%2Bowner@lists.openembedded.org=
+" target=3D"_blank">bitbake-devel+owner@lists.openembedded.org</a><br>
+Unsubscribe: <a href=3D"https://lists.openembedded.org/g/bitbake-devel/unsu=
+b" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org/g/bi=
+tbake-devel/unsub</a> [<a href=3D"mailto:alex.kanavin@gmail.com" target=3D"=
+_blank">alex.kanavin@gmail.com</a>]<br>
+-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
+<br>
+</blockquote></div>
+
+--0000000000005c58fe06635db1c6--
