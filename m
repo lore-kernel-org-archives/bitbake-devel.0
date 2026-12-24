@@ -1,230 +1,224 @@
-Received: from MRWPR03CU001.outbound.protection.outlook.com (MRWPR03CU001.outbound.protection.outlook.com [40.107.130.41])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.441.1798073090196416101
+Received: from AS8PR04CU009.outbound.protection.outlook.com (AS8PR04CU009.outbound.protection.outlook.com [52.101.70.31])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.447.1798073130019861459
  for <bitbake-devel@lists.openembedded.org>;
- Wed, 23 Dec 2026 16:44:50 -0800
+ Wed, 23 Dec 2026 16:45:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@axis.com header.s=selector1 header.b=HJP+xPOr;
- spf=pass (domain: axis.com, ip: 40.107.130.41, mailfrom: peter.kjellerstedt@axis.com)
+ dkim=pass header.i=@axis.com header.s=selector1 header.b=YwgBxHvO;
+ spf=pass (domain: axis.com, ip: 52.101.70.31, mailfrom: peter.kjellerstedt@axis.com)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dna7IVm5MhpmMEOwnLtQvDUjez+DJl9wDR+qd3vucuhidg1yXWyIhQ6cXV0HqAjsRl3BcGUPMWJjvzzEDer8CPsoaqbNM1rNqBBS1Vnw/zNEkrpgUyJ9cF+6WZn4bQ386E1aIcm5P4hYpNnDPAY3tdZ8T6VTWbVfV1zQrlNpotEYlnHlO5wynuBSxKiJeuRApjkROiw9kxpBBflM4jaZnaUdi+HMpG4rOkc27t5cMDu+P5wj3h9ejTLJsOTqzwNTZrOXDBayXE7N72ReKt+HLd6cp4pPX7bwaUYw0rAnyfHWdgITBL2Nz4GX1Sva58bB79dMFzyTDsOl9Y6Dnr9rqw==
+ b=Nlds8AJNs5RKHqIdRbV/+RgJEZjKszqjy4olkNr/PA9mZ7OvDCHU0fpvXp7cSJopXFIlMmyUpDih8kfDSmQHLSlfrxySXKmKtAHAJ3vfOzOPkD+QGZSA+MtQFEuDTbY4lyyFQJVRb7sq8ZaBaEix/jRNgECvOrotEXbYDmjYhyFT2rnEsjTWFIWxWb4685WHFHDMW0Xu+VgJfa1wTYZlp89Z+5sX63D37NmMmd8wdqfhBmUct1vbigsXQavtWRmky+gwxP9JI7UIxfigC4K53yvOu2TS19SPbYEp8YXMspuLhLrfOen1B6SNeUaKzLr8cfZ7WkgwhOGI5Mubr72VAw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZpylTEdh1o6PZSdnI+A5lbky+qTm8lKHnHnBnWYlHUw=;
- b=bIaYXgGJt7p1YJyCB4bPsGVU49camFZQP44gSA19mxWgnHrohAkxX4uUmUqc4SUHYM0RL/d5gd1CLMpIc6kuI7WK2lbbX6GPMhZfDlR6wUePw8jOD2uXMt5WhDaK4N+Sbb5ZfaGd392DnZqvh0eZub20GfvXAlFQzhtsCKB9jfRZit4khiRULD9/5dFmr1b+zGmFDKzU9OtYf8A0T7E2ywjHyq8gKPYTqUfTL6+ZrFjOY8Lj5Y/ikBwcRdHoqNszZ8OCOAlazMnOcE5UFlcRUhJW2AVUM2/FwZErU8fWPnOYHq26IehMmyOq8HWpg420azwmGVhys8U9Vw7f7S39NA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=axis.com; dmarc=pass action=none header.from=axis.com;
- dkim=pass header.d=axis.com; arc=none
+ bh=vL/JGKxj0V8y27tsRNYQE8Sgk5KcCuogzfB3NF/CCD4=;
+ b=u63Ng4NWs9Ecm2OvUHzJbXsgnGoizW+n/PZ8tqvOw4QWlkfE8CGML5+fFFtsZGII0J6jXJEFY/JqofNv/wwI3AqAV5Mucih2xUycn0MYPYrxhYoaV2GE8dXwWersGdXoOY8z1vRGuqjNhM1dqHV+7JRO5sN8r5rTeIPs6nwtVz7IUWaiYR/6jCVN3Ppx4e3Ygfe6q3Oej5N2aIu0u+kz9sr5Gp0rsPA7e6XTeREZHEacltaTct8hVpLnwcQrlbCCbK7WupVlmPV+PUyPZd7hgD88nQATkkCd2laYeHvEA2OidoAculh3CA2PnHIyE8WSbMZDDZldB1TLEfanxZQcxQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 195.60.68.100) smtp.rcpttodomain=lists.openembedded.org
+ smtp.mailfrom=axis.com; dmarc=pass (p=none sp=none pct=100) action=none
+ header.from=axis.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZpylTEdh1o6PZSdnI+A5lbky+qTm8lKHnHnBnWYlHUw=;
- b=HJP+xPOrNFJE3uPaXblRm1MAtq9VuKjwJLVuD9r9jcxZHY3wFBYITOJoXrKWiGNA5JsUTEyrtztcYvqMz00vZV8pHfYpJidw1gwJkxOUp7cFNN0M5J5jm0ruqxqJakNTS3VIKvXaWPncjaO2omcg/9PVUyp/XlSMoFjCJUQIieU=
-Received: from DB5PR02MB10213.eurprd02.prod.outlook.com (2603:10a6:10:4a8::17)
- by AS2PR02MB9464.eurprd02.prod.outlook.com with HTTP via P2P; Thu, 24 Dec
- 2026 00:44:46 +0000
-Received: from DB5PR02MB10213.eurprd02.prod.outlook.com
- ([fe80::e5b6:b9a8:2a5d:e0cd]) by DB5PR02MB10213.eurprd02.prod.outlook.com
- ([fe80::e5b6:b9a8:2a5d:e0cd%6]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
- 00:44:45 +0000
-From: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
-To: Alexander Kanavin <alex.kanavin@gmail.com>
-CC: "bitbake-devel@lists.openembedded.org"
-	<bitbake-devel@lists.openembedded.org>
-Subject: RE: [bitbake-devel] [PATCH] bitbake-layers: Make the order of the
- subcommands stable in help output
-Thread-Topic: [bitbake-devel] [PATCH] bitbake-layers: Make the order of the
- subcommands stable in help output
-Thread-Index: AQHdksCDQJLkarGwrka5rJgWm2njA7drUJPQ
-Date: Thu, 24 Dec 2026 00:44:45 +0000
-Message-ID: <DB5PR02MB102135BEE7D4D5DC8A92828D2EF26A@DB5PR02MB10213.eurprd02.prod.outlook.com>
-References: <20261221204304.3039537-1-pkj@axis.com>
- <CANNYZj_VwdTnozOaYcf+SK=9AC+wkVJ0vzrJ+WtbJ+zq4QnNSA@mail.gmail.com>
-In-Reply-To: <CANNYZj_VwdTnozOaYcf+SK=9AC+wkVJ0vzrJ+WtbJ+zq4QnNSA@mail.gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=axis.com;
-x-ms-traffictypediagnostic: DB5PR02MB10213:EE_|AS2PR02MB9464:EE_
-x-ms-publictraffictype: Email
-client-request-id: 23ee5048-2ed6-4d25-821a-3afdcea47617
-request-id: f553a2f1-a9cd-4bec-7020-08df61571b56
-x-ms-office365-filtering-correlation-id: f553a2f1-a9cd-4bec-7020-08df61571b56
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|376014|23010399003|1800799024|4143699003|56012099006|11063799006|20046099003|8096899003|3023799007|38070700021|18002099003|22082099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003|261102123227099003|261021121427099003|10067099003;
-x-microsoft-antispam-message-info: iqiWNgtoXWFG24YHRJUbOdnvVMjBZRY3IQO7fOVCGUGnBe7OdAyfOw4N4XF+qz7LZ76vxBLiTKcc96wY4NKyfvbho+M3p/sEfxWpq2GyLF27HAeOpEHxJj/QNP0hEPnPdYVAw1nSKL6CUcWNU+JWGffmuzyW8S6ylvPf+Im5fqVcXd7Xrp0szVOClXE+EyKB9W3N3lVitzaxkvp32CEN4o/vSjliHdyC/HOlayPI9Mn9MrJ//oX/JAkNRo573tWvQlftoIrz2FHWAw0GNB4tP3u0yJ9F7pNGYGZg2r1rNPmn4sA/6gqfruqT6YoSm2KhvynUXZa6d2uEC60BOvl44vr6+Av6YpjRuQfvHIhzhKPF7LwwYbWlTfC+4NB8ebLRt22NdsuI4HGpZiipSrbx92pJSXuv08/OuaRy+pHMN9kebUNcCM+6N16Xwp4c81Y0MPrgZ7cTO9y6O5vuZYXD+eTI8cOV6WdQwwUDSzFxXFysVym2gnd6ApFFGhZ7N9Wh0aQjLiJcYcJYkIEtrgeWxk0x8yZDYAKUDKWcf5k7YmqCAtPcCxMamI10Op1woTMyvnW+Sd58kuZaIKvA/lwvKWG+nLWchQiJ2YsxGK8/JDKQhq7ozrHa7GF9Pnc8YIljQw+JOiNl09rWcuLFBR5bdejpQS6NU2yzfu6japOnVT3W3ft1+frTADy+qxC9gQjpv4fjslVD5DDj6nB5XVt9lHOnPDL0djA0HHHTqSDB27Y=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(4143699003)(56012099006)(11063799006)(20046099003)(8096899003)(3023799007)(38070700021)(18002099003)(22082099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261102123227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?YXpPZGd0cUNEaS9IMUNQTERIQmJzWDZ3N2hMdjF0aVo2a3hLMlVMNXgveElI?=
- =?utf-8?B?SUo4MjJNRkp5cHQzQzJjYnh6VExvQ2dEeDJZMzRBamlQWnVwR0l6SXlwU3dD?=
- =?utf-8?B?Yk9qS2ljeDZOQjBqN0tWeWt4REhBQVR6TWY0eVU0MVNFZ20vS0VCWlJUdFpV?=
- =?utf-8?B?c01YRFdUc3RnNnZBQXlqZzF0NTV1RWNqMlhCWEJFckp2V0JFRGxlSS9kRFgy?=
- =?utf-8?B?R2xJQWdRKzFtYzNSbFdmTDUxVTZSQkE3b3lRWkp0d05CSWhxUCtMLzRhd055?=
- =?utf-8?B?TVAzKzZDdWhDN1psMGt6K1ZzSzl6a1E1M1JFQXZDWXdrKzhzODBPMnp3Rk5L?=
- =?utf-8?B?VTFsd05HeHlsN3BveG5FRE5xMFBaVHRnMlI5Q0I3SCtRN1N0WnA5UkdJd3ZW?=
- =?utf-8?B?Mk5VL3ZWcm9lMkNab2swbG9ieG9hNU0wbWhIS2xKNVZieW9BeGxTcmNPRXFm?=
- =?utf-8?B?QWxTcmhtbS90MHFycmx0dEVNVzRQRkllN1dEdWxYYXg5MTk4bXJVQjF5M3pr?=
- =?utf-8?B?Unp2Q1VzR3FlRGRxRllXRDRONWZIU3VjSmRoWTg4NkNzL2FKQ05VTE9XaEJw?=
- =?utf-8?B?Ky9pdnNVVTZudHpXazN5N1R2MmtzT3Z2YWVDSlBwSmc0QVUvcllHMEYzQ1ZK?=
- =?utf-8?B?SWpuSmZPRDdiSUQ0bnRVZTVQQVBwekpLTUdSWWJ3dmtHenAyWVlIbllYYU0y?=
- =?utf-8?B?d0NEQnpLWEk4dFY4OWVKL3BIZnQ2d21aMDVkZ2g3MU11R20zVlJYdzhOMlc0?=
- =?utf-8?B?Q1dxWmkveGpCMlFKUjNzKys2ekw1ODRvTjlJZmhBZVdETFljcnZnV3JNemU3?=
- =?utf-8?B?WmU5SzJGV1pwSDM5cWlpK3diTnVPSFlxSkJZcjdKVkxJV0xBTlY2a2RGMndt?=
- =?utf-8?B?S1pKR3ZUVHFDUXR2WVlQbVFaQnAwZS9DNTZ5VUVJbmdhR2ZGakMrNG8zeitm?=
- =?utf-8?B?bkN2dkxCZzBzVGYyQm5kSnphME1qU2dIVVQ0bXRlM280RmIvZHFjUlkrUmFH?=
- =?utf-8?B?dzB6ZDVNeHMyY1Q4ZGxCU3Y0dDB4bzBub2xiR3pPVjZxNlZERnhObEFhUTgx?=
- =?utf-8?B?V0RRZ0xSRG15c0ZFTEZsVTBXN1BGMlIveFFzY1BTM0FlQUlHaDhvSzNTU0RH?=
- =?utf-8?B?QWQ1dHp5cmNiTmcyOE0zSGw2SUZON2FjaEFzR0xPT3gwT3NheHBYbGRWWTVC?=
- =?utf-8?B?S0RSb000SVJ2RHBKU2dJTHVkeitJbnQ1SDlVeDRXYkdUcVRmUnlhaXBEem5S?=
- =?utf-8?B?REVsY1U5dytxNGhKZEFHKzdRQVJtdk1VSFJlTXpRdXByQkUyakl0bDB0V1BS?=
- =?utf-8?B?RTVvaEd1eGF2TmpzaHp0NHllQjFqYmJDdXg4R0R1WmFKQWZrV2RGTHVyTWJh?=
- =?utf-8?B?NjZEY2xqWHN5T0lYVWVOL09DOGdqTjRGK01mYmZIS1BUOC9hWVVuSU9MUjRx?=
- =?utf-8?B?SWJJZ2Rua25DOXNGNHgwUTl2NXl1c1ErUlFFZVJFY3BMUGNyR1BTK0dDSUIw?=
- =?utf-8?B?aG5qTnBCOU5hQmVWOGh3Uy9KaGlmayt6RCtMb2ZHenBTR0RmSDBkZU1iM1Nj?=
- =?utf-8?B?bXJHbjZvL21RYzd5QXZBWTI2QWFhSGN5cHdPRkkyU052Q2JnS1RXNzFhN3dH?=
- =?utf-8?B?WGRPa0U0R2tGbHJOL00wUXdKcFYvcTRBcVdhK3lUL3B1aWdNUkE5VHgrZ1ZR?=
- =?utf-8?B?cGNkanZGVStvWXpXS3NCbndUVVNGeFE5azlpNUlDNWdsVHFFRVdJVklSTTEr?=
- =?utf-8?B?YU9pbnFSbC82MDhSMmNybjdwNkJsWFMwOWRaNmYzVWZPNzQrK3JuOHU0MHZG?=
- =?utf-8?B?NVo0Z01kQTYzcDJ6WDR0OXpNVHNYMC80R0pqMUV3YkgxYlA1NjVOVE9hZ1dC?=
- =?utf-8?B?UGNwOG5sbklLK3IxUU9XM0FuSllWUUdzTjlBU01xYk41N3hWdzEwU1dzT0ZG?=
- =?utf-8?B?QTM4RWRWT01JY3hvZko2MzB3OUw1WXR6dFlhNVBRNmNVbHV4NjcyWEQ5eGpz?=
- =?utf-8?B?UGpnWU9iSWxJbEdINzhsRWZ6S0hIVW8yYk1zbUdLdWNNZ1B2bGs3Z3VRS3Zl?=
- =?utf-8?B?Wkg3c0daRVFTc3VwcnZLT2lwR2Rld28vVUR3TXJzRE1uRmc1SExuTkI2YWpj?=
- =?utf-8?B?LzBjMXFHYmZLOE9YMjdFVENhTU1zdlVJUU5maXFJZ3g0OEhYakhqVkhsNVVM?=
- =?utf-8?B?enp0dThFeGpLSWZzM2Fqbjh0N0VpNUVuclJnVUJVdzROcGJkN0ZyT21JRnlR?=
- =?utf-8?Q?R7PBfjnmpKZBAgrNzDqa+raEXwiSrK9gRpRiWJ1CqU=3D?=
-Content-Type: multipart/alternative;
-	boundary="_000_DB5PR02MB102135BEE7D4D5DC8A92828D2EF26ADB5PR02MB10213eu_"
+ bh=vL/JGKxj0V8y27tsRNYQE8Sgk5KcCuogzfB3NF/CCD4=;
+ b=YwgBxHvOsDJnw8OrNQnrMX5gRu2NcxxTZk2/P5FEHQ+18u2Wfj0mvDlsXVVzi8KshcEuzkRm/jZO0aF32Z94+MIruV/m4VtJInp1zjyAg+IsJZ0P2mwlJBamDeTHtihgvNHVBuwFkIoyqyL9pTfXVCWObEbXM2y6uPFKG7Z0R7c=
+Received: from DU2P251CA0018.EURP251.PROD.OUTLOOK.COM (2603:10a6:10:230::21)
+ by GV2PPFACFA55D3C.eurprd02.prod.outlook.com (2603:10a6:158:401::5dd) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Thu, 24 Dec
+ 2026 00:45:20 +0000
+Received: from DB3PEPF0000885E.eurprd02.prod.outlook.com
+ (2603:10a6:10:230:cafe::40) by DU2P251CA0018.outlook.office365.com
+ (2603:10a6:10:230::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.12 via Frontend Transport; Thu,
+ 24 Dec 2026 00:45:20 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=axis.com;
+Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
+ 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
+ client-ip=195.60.68.100; helo=mail.axis.com; pr=C
+Received: from mail.axis.com (195.60.68.100) by
+ DB3PEPF0000885E.mail.protection.outlook.com (10.167.242.9) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.12 via Frontend Transport; Thu, 24 Dec 2026 00:45:19 +0000
+Received: from SE-MAILARCH01W.axis.com (10.20.40.15) by se-mail10w.axis.com
+ (10.20.40.10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.1748.39; Thu, 24 Dec
+ 2026 01:45:19 +0100
+Received: from se-mail10w.axis.com (10.20.40.10) by SE-MAILARCH01W.axis.com
+ (10.20.40.15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.61; Thu, 24 Dec
+ 2026 01:45:19 +0100
+Received: from se-intmail01x.se.axis.com (10.4.0.28) by se-mail10w.axis.com
+ (10.20.40.10) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Thu, 24 Dec 2026 01:45:19 +0100
+Received: from pc56063-2339.se.axis.com (pc56063-2339.se.axis.com [10.92.3.2])
+	by se-intmail01x.se.axis.com (Postfix) with ESMTP id 1D80F20C1
+	for <bitbake-devel@lists.openembedded.org>; Thu, 24 Dec 2026 01:45:19 +0100 (CET)
+Received: by pc56063-2339.se.axis.com (Postfix, from userid 14323)
+	id 14CC412AF96; Thu, 24 Dec 2026 01:45:19 +0100 (CET)
+From: Peter Kjellerstedt <pkj@axis.com>
+To: <bitbake-devel@lists.openembedded.org>
+Subject: [PATCHv2] bitbake-layers: Sort subcommands in help output
+Date: Thu, 24 Dec 2026 01:45:02 +0100
+Message-ID: <20261224004502.1684871-1-pkj@axis.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Return-Path: peter.kjellerstedt@axis.com
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DB3PEPF0000885E:EE_|GV2PPFACFA55D3C:EE_
+X-MS-Office365-Filtering-Correlation-Id: 00a0b8d0-5668-4df9-b482-08df61572f8b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|23010399003|82310400026|36860700016|18002099003|10067099003|261009223027099003|261021121427099003|261102123227099003|261021123027099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261028144727099003|261022113327099003|6133799003|56012099006|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: k2i+Rr+eVntoYr4TmCGMdA0v+kjsjQUSl4Yzhyf7IDwsvpzeH6hN0JLPJnIxtl68f8Rynd9nOJ/D55XRuX2GvOMXFBLlmO3XKcb9IjsIdKUkmevoegdfVpTNoGdyLfOC7tsCxQ8KIKTHRKi3+JZBaHhEnoyfFkWqUMATv4U1t//ksm1c7Q17OYcsaA8bV8zq4POJWpUEAotIg24iy8UBS36fSPla7ijE+Kwb2lLLnFO/4sXfib8mcoUh1emNpD+54qnOB5zPCcq0Q0CUCDJzbMZfAvX0lgEiNZlhTBonDYLPoPhoHXe6eHqjboWqdsuJsODiM2VZ+OSiHP7miT3ESuUAvDQfKcxTdCZOZJFEarXW0LQvr65xNq+ti1kyrhixEi7SoMW7Vpq6dYGrZl6l6whJtoldeN2DhjQJmnzJOP6tSMSmMBgFBaPE+3uAyoe1m0XEBxg1o+JnAXdgmByBn9xqKeRm2exOORX7/y7lp+O80n6qmyCQmjq0yayavOpC+LIrsVEWSKOuqEgHURYSYS5ni5DnxtbmxW60l4ItyaBowf6VzE+3snG0vYpSg9ACLJsoqaCIlxQGT70uxPvbrAQboZFUjSc9IDfjX1yjhVn2zQsFiRa7sj7Q4glAZucdGeZPjlz16kPfWKkWAdCbnc6QcQhrLzSUw31Fj7dhj729I7SErKsopk1zklTi27Oz3HMiM/QojRG/Aw55l+8SBQ==
+X-Forefront-Antispam-Report: CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(82310400026)(36860700016)(18002099003)(10067099003)(261009223027099003)(261021121427099003)(261102123227099003)(261021123027099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022113327099003)(6133799003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: +k7EXUGlvqNnSXpjWKowbn/R94jPVUBpoXjZQje/GkgWgWj4Z0gJwkFjFccW9kb5AYn0feRMj5mfTGwPlRlroxckB6arhvSUsf535jYKHhdDtBHKuwIn+WxXb6gJVB3VbWsgnkkH1nE6AxI95SBtFKuaHTMouKBqxt1ZSlF6raWY7yAQ8eH1psL99Kn4rcoX237PoAFJeDg8z+dFXekdzePJSxn5LdpuZkG4r39W7wemxe6pgeYrh8MlnHgDC8l0R+CgKzG6E5+wbW+kMP3PU4PpcDAS2VpL1KEtFR4JbOJQwPYtmKoy7HHbXyM/UcYpYbkLJkCdqKNTRjznjXRLqv3pikNnZea8gSL7sFFvbS14I6+SwOxYNzUi0dJVsPtHrDyyWXjHTvMzQMBAXxRkii51R5hLQEV+qVyyDIWLPa5hFKdfaslnHrV/Q54c6wVk
 X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DB5PR02MB10213.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f553a2f1-a9cd-4bec-7020-08df61571b56
-X-MS-Exchange-CrossTenant-originalarrivaltime: 24 Dec 2026 00:44:45.8380
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 00:45:19.7127
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: nWWG0r6PF5GxwZ2tmd5nzvTDbqvZ8rHLRrULb0FUQvX7QBd/JfycBvyOBgNiFVp9
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS2PR02MB9464
+X-MS-Exchange-CrossTenant-Network-Message-Id: 00a0b8d0-5668-4df9-b482-08df61572f8b
+X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
+X-MS-Exchange-CrossTenant-AuthSource: DB3PEPF0000885E.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PPFACFA55D3C
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Thu, 24 Dec 2026 00:44:57 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20658
-
---_000_DB5PR02MB102135BEE7D4D5DC8A92828D2EF26ADB5PR02MB10213eu_
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Thu, 24 Dec 2026 00:45:37 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20659
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
 
-VG8gYmUgZmFpciwgdGhlIEFJIHN0YXRlZCBjbGVhcmx5IHRoYXQgdGhpcyBpcyBhbiBpbnRlcm5h
-bCBBUEkuIEJ1dCBpdCBhbHNvIHNhaWQgdGhhdCBpdCBoYXMgYmVlbiBzdGFibGUgZm9yIHRoZSBl
-bnRpcmUgUHl0aG9uIDMgc2VyaWVzLCB3aGljaCBpcyB3aGF0IEkgd3JvdGUgaW4gdGhlIGNvbW1p
-dCBtZXNzYWdlLiBBbnl3YXksIEnigJlsbCBzZW5kIGFub3RoZXIgc29sdXRpb24uDQoNCi8vUGV0
-ZXINCg0KRnJvbTogQWxleGFuZGVyIEthbmF2aW4gPGFsZXgua2FuYXZpbkBnbWFpbC5jb20+DQpT
-ZW50OiBkZW4gMjMgZGVjZW1iZXIgMjAyNiAxMDozMg0KVG86IFBldGVyIEtqZWxsZXJzdGVkdCA8
-cGV0ZXIua2plbGxlcnN0ZWR0QGF4aXMuY29tPg0KQ2M6IGJpdGJha2UtZGV2ZWxAbGlzdHMub3Bl
-bmVtYmVkZGVkLm9yZw0KU3ViamVjdDogUmU6IFtiaXRiYWtlLWRldmVsXSBbUEFUQ0hdIGJpdGJh
-a2UtbGF5ZXJzOiBNYWtlIHRoZSBvcmRlciBvZiB0aGUgc3ViY29tbWFuZHMgc3RhYmxlIGluIGhl
-bHAgb3V0cHV0DQoNCk9uIE1vbiwgMjEgRGVjIDIwMjYgYXQgMjE6NDMsIFBldGVyIEtqZWxsZXJz
-dGVkdCB2aWEgYml0YmFrZS1kZXZlbCA8cGV0ZXIua2plbGxlcnN0ZWR0PWF4aXMuY29tQGxpc3Rz
-Lm9wZW5lbWJlZGRlZC5vcmc8bWFpbHRvOmF4aXMuY29tQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+
-PiB3cm90ZToNClRoaXMgcmVsaWVzIG9uIHRoZSBhcmdwYXJzZSBpbnRlcm5hbCBfY2hvaWNlc19h
-Y3Rpb25zIHZhcmlhYmxlIHRvIGRvIHRoZQ0Kc29ydGluZyBhZnRlciB0aGUgc3VicGFyc2VycyBo
-YXZlIGJlZW4gYWRkZWQuIEFjY29yZGluZyB0byB0aGUgQUksIHRoaXMNCnZhcmlhYmxlIGhhcyBi
-ZWVuIHN0YWJsZSBvdmVyIFB5dGhvbiAzLg0KDQpBSS1HZW5lcmF0ZWQ6IFNvbHV0aW9uIHN1Z2dl
-c3RlZCBieSBHb29nbGUgR2VtaW5pDQorICAgICAgICAjIFNvcnQgdGhlIHN1YmNvbW1hbmRzDQor
-ICAgICAgICBzdWJwYXJzZXJzLl9jaG9pY2VzX2FjdGlvbnMuc29ydChrZXk9bGFtYmRhIGFjdGlv
-bjogYWN0aW9uLmRlc3QpDQoNClNvcnJ5LCBuby4gQUkgaGFzIGdpdmVuIHlvdSBhbiBpbnRlcm5h
-bCwgdW5kb2N1bWVudGVkIHZhcmlhYmxlLCBhbmQgZGlkbid0IHdhcm4geW91IGFib3V0IGl0LCBi
-dXQgYXQgbGVhc3QgdGhlIHVuZGVyc2NvcmUgc2hvdWxkIGhhdmUgZ2l2ZW4geW91IHBhdXNlLg0K
-DQpBbGV4DQo=
+Register plugin-configured parsers in name order so that the help output
+is stable.
 
---_000_DB5PR02MB102135BEE7D4D5DC8A92828D2EF26ADB5PR02MB10213eu_
-Content-Type: text/html; charset="utf-8"
-Content-Transfer-Encoding: base64
+AI-Generated: Copilot, GPT-6.1 Terra
+Signed-off-by: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
+---
 
-PGh0bWwgeG1sbnM6dj0idXJuOnNjaGVtYXMtbWljcm9zb2Z0LWNvbTp2bWwiIHhtbG5zOm89InVy
-bjpzY2hlbWFzLW1pY3Jvc29mdC1jb206b2ZmaWNlOm9mZmljZSIgeG1sbnM6dz0idXJuOnNjaGVt
-YXMtbWljcm9zb2Z0LWNvbTpvZmZpY2U6d29yZCIgeG1sbnM6bT0iaHR0cDovL3NjaGVtYXMubWlj
-cm9zb2Z0LmNvbS9vZmZpY2UvMjAwNC8xMi9vbW1sIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcv
-VFIvUkVDLWh0bWw0MCI+DQo8aGVhZD4NCjxtZXRhIGh0dHAtZXF1aXY9IkNvbnRlbnQtVHlwZSIg
-Y29udGVudD0idGV4dC9odG1sOyBjaGFyc2V0PXV0Zi04Ij4NCjxtZXRhIG5hbWU9IkdlbmVyYXRv
-ciIgY29udGVudD0iTWljcm9zb2Z0IFdvcmQgMTUgKGZpbHRlcmVkIG1lZGl1bSkiPg0KPHN0eWxl
-PjwhLS0NCi8qIEZvbnQgRGVmaW5pdGlvbnMgKi8NCkBmb250LWZhY2UNCgl7Zm9udC1mYW1pbHk6
-IkNhbWJyaWEgTWF0aCI7DQoJcGFub3NlLTE6MiA0IDUgMyA1IDQgNiAzIDIgNDt9DQpAZm9udC1m
-YWNlDQoJe2ZvbnQtZmFtaWx5OkNhbGlicmk7DQoJcGFub3NlLTE6MiAxNSA1IDIgMiAyIDQgMyAy
-IDQ7fQ0KQGZvbnQtZmFjZQ0KCXtmb250LWZhbWlseTpBcHRvczt9DQovKiBTdHlsZSBEZWZpbml0
-aW9ucyAqLw0KcC5Nc29Ob3JtYWwsIGxpLk1zb05vcm1hbCwgZGl2Lk1zb05vcm1hbA0KCXttYXJn
-aW46MGNtOw0KCWZvbnQtc2l6ZToxMi4wcHQ7DQoJZm9udC1mYW1pbHk6IkFwdG9zIixzYW5zLXNl
-cmlmO30NCmE6bGluaywgc3Bhbi5Nc29IeXBlcmxpbmsNCgl7bXNvLXN0eWxlLXByaW9yaXR5Ojk5
-Ow0KCWNvbG9yOmJsdWU7DQoJdGV4dC1kZWNvcmF0aW9uOnVuZGVybGluZTt9DQpzcGFuLkVtYWls
-U3R5bGUxOA0KCXttc28tc3R5bGUtdHlwZTpwZXJzb25hbC1yZXBseTsNCglmb250LWZhbWlseToi
-Q2FsaWJyaSIsc2Fucy1zZXJpZjsNCgljb2xvcjojOTQzNjM0Ow0KCWZvbnQtd2VpZ2h0Om5vcm1h
-bDsNCglmb250LXN0eWxlOm5vcm1hbDt9DQouTXNvQ2hwRGVmYXVsdA0KCXttc28tc3R5bGUtdHlw
-ZTpleHBvcnQtb25seTsNCglmb250LXNpemU6MTEuMHB0Ow0KCW1zby1saWdhdHVyZXM6bm9uZTsN
-Cgltc28tZmFyZWFzdC1sYW5ndWFnZTpFTi1VUzt9DQpAcGFnZSBXb3JkU2VjdGlvbjENCgl7c2l6
-ZTo2MTIuMHB0IDc5Mi4wcHQ7DQoJbWFyZ2luOjcwLjg1cHQgNzAuODVwdCA3MC44NXB0IDcwLjg1
-cHQ7fQ0KZGl2LldvcmRTZWN0aW9uMQ0KCXtwYWdlOldvcmRTZWN0aW9uMTt9DQotLT48L3N0eWxl
-PjwhLS1baWYgZ3RlIG1zbyA5XT48eG1sPg0KPG86c2hhcGVkZWZhdWx0cyB2OmV4dD0iZWRpdCIg
-c3BpZG1heD0iMTAyNiIgLz4NCjwveG1sPjwhW2VuZGlmXS0tPjwhLS1baWYgZ3RlIG1zbyA5XT48
-eG1sPg0KPG86c2hhcGVsYXlvdXQgdjpleHQ9ImVkaXQiPg0KPG86aWRtYXAgdjpleHQ9ImVkaXQi
-IGRhdGE9IjEiIC8+DQo8L286c2hhcGVsYXlvdXQ+PC94bWw+PCFbZW5kaWZdLS0+DQo8L2hlYWQ+
-DQo8Ym9keSBsYW5nPSJTViIgbGluaz0iYmx1ZSIgdmxpbms9InB1cnBsZSIgc3R5bGU9IndvcmQt
-d3JhcDpicmVhay13b3JkIj4NCjxkaXYgY2xhc3M9IldvcmRTZWN0aW9uMSI+DQo8cCBjbGFzcz0i
-TXNvTm9ybWFsIj48c3BhbiBsYW5nPSJFTi1VUyIgc3R5bGU9ImZvbnQtc2l6ZToxMS4wcHQ7Zm9u
-dC1mYW1pbHk6JnF1b3Q7Q2FsaWJyaSZxdW90OyxzYW5zLXNlcmlmO2NvbG9yOiM5NDM2MzQ7bXNv
-LWZhcmVhc3QtbGFuZ3VhZ2U6RU4tVVMiPlRvIGJlIGZhaXIsIHRoZSBBSSBzdGF0ZWQgY2xlYXJs
-eSB0aGF0IHRoaXMgaXMgYW4gaW50ZXJuYWwgQVBJLiBCdXQgaXQgYWxzbyBzYWlkIHRoYXQgaXQg
-aGFzIGJlZW4gc3RhYmxlIGZvciB0aGUgZW50aXJlDQogUHl0aG9uIDMgc2VyaWVzLCB3aGljaCBp
-cyB3aGF0IEkgd3JvdGUgaW4gdGhlIGNvbW1pdCBtZXNzYWdlLiBBbnl3YXksIEnigJlsbCBzZW5k
-IGFub3RoZXIgc29sdXRpb24uPG86cD48L286cD48L3NwYW4+PC9wPg0KPHAgY2xhc3M9Ik1zb05v
-cm1hbCI+PHNwYW4gbGFuZz0iRU4tVVMiIHN0eWxlPSJmb250LXNpemU6MTEuMHB0O2ZvbnQtZmFt
-aWx5OiZxdW90O0NhbGlicmkmcXVvdDssc2Fucy1zZXJpZjtjb2xvcjojOTQzNjM0O21zby1mYXJl
-YXN0LWxhbmd1YWdlOkVOLVVTIj48bzpwPiZuYnNwOzwvbzpwPjwvc3Bhbj48L3A+DQo8cCBjbGFz
-cz0iTXNvTm9ybWFsIj48c3BhbiBsYW5nPSJFTi1VUyIgc3R5bGU9ImZvbnQtc2l6ZToxMS4wcHQ7
-Zm9udC1mYW1pbHk6JnF1b3Q7Q2FsaWJyaSZxdW90OyxzYW5zLXNlcmlmO2NvbG9yOiM5NDM2MzQ7
-bXNvLWZhcmVhc3QtbGFuZ3VhZ2U6RU4tVVMiPi8vUGV0ZXI8bzpwPjwvbzpwPjwvc3Bhbj48L3A+
-DQo8cCBjbGFzcz0iTXNvTm9ybWFsIj48c3BhbiBsYW5nPSJFTi1VUyIgc3R5bGU9ImZvbnQtc2l6
-ZToxMS4wcHQ7Zm9udC1mYW1pbHk6JnF1b3Q7Q2FsaWJyaSZxdW90OyxzYW5zLXNlcmlmO2NvbG9y
-OiM5NDM2MzQ7bXNvLWZhcmVhc3QtbGFuZ3VhZ2U6RU4tVVMiPjxvOnA+Jm5ic3A7PC9vOnA+PC9z
-cGFuPjwvcD4NCjxkaXYgc3R5bGU9ImJvcmRlcjpub25lO2JvcmRlci1sZWZ0OnNvbGlkIGJsdWUg
-MS41cHQ7cGFkZGluZzowY20gMGNtIDBjbSA0LjBwdCI+DQo8ZGl2Pg0KPGRpdiBzdHlsZT0iYm9y
-ZGVyOm5vbmU7Ym9yZGVyLXRvcDpzb2xpZCAjRTFFMUUxIDEuMHB0O3BhZGRpbmc6My4wcHQgMGNt
-IDBjbSAwY20iPg0KPHAgY2xhc3M9Ik1zb05vcm1hbCI+PGI+PHNwYW4gbGFuZz0iRU4tVVMiIHN0
-eWxlPSJmb250LXNpemU6MTEuMHB0O2ZvbnQtZmFtaWx5OiZxdW90O0NhbGlicmkmcXVvdDssc2Fu
-cy1zZXJpZiI+RnJvbTo8L3NwYW4+PC9iPjxzcGFuIGxhbmc9IkVOLVVTIiBzdHlsZT0iZm9udC1z
-aXplOjExLjBwdDtmb250LWZhbWlseTomcXVvdDtDYWxpYnJpJnF1b3Q7LHNhbnMtc2VyaWYiPiBB
-bGV4YW5kZXIgS2FuYXZpbiAmbHQ7YWxleC5rYW5hdmluQGdtYWlsLmNvbSZndDsNCjxicj4NCjxi
-PlNlbnQ6PC9iPiBkZW4gMjMgZGVjZW1iZXIgMjAyNiAxMDozMjxicj4NCjxiPlRvOjwvYj4gUGV0
-ZXIgS2plbGxlcnN0ZWR0ICZsdDtwZXRlci5ramVsbGVyc3RlZHRAYXhpcy5jb20mZ3Q7PGJyPg0K
-PGI+Q2M6PC9iPiBiaXRiYWtlLWRldmVsQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc8YnI+DQo8Yj5T
-dWJqZWN0OjwvYj4gUmU6IFtiaXRiYWtlLWRldmVsXSBbUEFUQ0hdIGJpdGJha2UtbGF5ZXJzOiBN
-YWtlIHRoZSBvcmRlciBvZiB0aGUgc3ViY29tbWFuZHMgc3RhYmxlIGluIGhlbHAgb3V0cHV0PG86
-cD48L286cD48L3NwYW4+PC9wPg0KPC9kaXY+DQo8L2Rpdj4NCjxwIGNsYXNzPSJNc29Ob3JtYWwi
-PjxvOnA+Jm5ic3A7PC9vOnA+PC9wPg0KPHAgY2xhc3M9Ik1zb05vcm1hbCI+T24gTW9uLCAyMSBE
-ZWMgMjAyNiBhdCAyMTo0MywgUGV0ZXIgS2plbGxlcnN0ZWR0IHZpYSBiaXRiYWtlLWRldmVsICZs
-dDtwZXRlci5ramVsbGVyc3RlZHQ9PGEgaHJlZj0ibWFpbHRvOmF4aXMuY29tQGxpc3RzLm9wZW5l
-bWJlZGRlZC5vcmciPmF4aXMuY29tQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc8L2E+Jmd0OyB3cm90
-ZTo8bzpwPjwvbzpwPjwvcD4NCjxibG9ja3F1b3RlIHN0eWxlPSJib3JkZXI6bm9uZTtib3JkZXIt
-bGVmdDpzb2xpZCAjQ0NDQ0NDIDEuMHB0O3BhZGRpbmc6MGNtIDBjbSAwY20gNi4wcHQ7bWFyZ2lu
-LWxlZnQ6NC44cHQ7bWFyZ2luLXJpZ2h0OjBjbSI+DQo8cCBjbGFzcz0iTXNvTm9ybWFsIj5UaGlz
-IHJlbGllcyBvbiB0aGUgYXJncGFyc2UgaW50ZXJuYWwgX2Nob2ljZXNfYWN0aW9ucyB2YXJpYWJs
-ZSB0byBkbyB0aGU8YnI+DQpzb3J0aW5nIGFmdGVyIHRoZSBzdWJwYXJzZXJzIGhhdmUgYmVlbiBh
-ZGRlZC4gQWNjb3JkaW5nIHRvIHRoZSBBSSwgdGhpczxicj4NCnZhcmlhYmxlIGhhcyBiZWVuIHN0
-YWJsZSBvdmVyIFB5dGhvbiAzLjxicj4NCjxicj4NCkFJLUdlbmVyYXRlZDogU29sdXRpb24gc3Vn
-Z2VzdGVkIGJ5IEdvb2dsZSBHZW1pbmk8bzpwPjwvbzpwPjwvcD4NCjwvYmxvY2txdW90ZT4NCjxi
-bG9ja3F1b3RlIHN0eWxlPSJib3JkZXI6bm9uZTtib3JkZXItbGVmdDpzb2xpZCAjQ0NDQ0NDIDEu
-MHB0O3BhZGRpbmc6MGNtIDBjbSAwY20gNi4wcHQ7bWFyZ2luLWxlZnQ6NC44cHQ7bWFyZ2luLXJp
-Z2h0OjBjbSI+DQo8cCBjbGFzcz0iTXNvTm9ybWFsIj4rJm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5i
-c3A7ICMgU29ydCB0aGUgc3ViY29tbWFuZHM8YnI+DQorJm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5i
-c3A7IHN1YnBhcnNlcnMuX2Nob2ljZXNfYWN0aW9ucy5zb3J0KGtleT1sYW1iZGEgYWN0aW9uOiBh
-Y3Rpb24uZGVzdCk8bzpwPjwvbzpwPjwvcD4NCjwvYmxvY2txdW90ZT4NCjxwIGNsYXNzPSJNc29O
-b3JtYWwiPjxvOnA+Jm5ic3A7PC9vOnA+PC9wPg0KPHAgY2xhc3M9Ik1zb05vcm1hbCI+U29ycnks
-IG5vLiBBSSBoYXMgZ2l2ZW4geW91IGFuIGludGVybmFsLCB1bmRvY3VtZW50ZWQgdmFyaWFibGUs
-IGFuZCBkaWRuJ3Qgd2FybiB5b3UgYWJvdXQgaXQsIGJ1dCBhdCBsZWFzdCB0aGUgdW5kZXJzY29y
-ZSBzaG91bGQgaGF2ZSBnaXZlbiB5b3UgcGF1c2UuPG86cD48L286cD48L3A+DQo8cCBjbGFzcz0i
-TXNvTm9ybWFsIj48bzpwPiZuYnNwOzwvbzpwPjwvcD4NCjxwIGNsYXNzPSJNc29Ob3JtYWwiPkFs
-ZXg8bzpwPjwvbzpwPjwvcD4NCjwvZGl2Pg0KPC9kaXY+DQo8L2JvZHk+DQo8L2h0bWw+DQo=
+PATCHv2: A more extensive change, but it no longer uses an internal
+         argparse variable.
 
---_000_DB5PR02MB102135BEE7D4D5DC8A92828D2EF26ADB5PR02MB10213eu_--
+ bin/bitbake-layers     | 30 ++++++++++++++++++++++++++++--
+ lib/bb/tests/layers.py | 42 ++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 70 insertions(+), 2 deletions(-)
+
+diff --git a/bin/bitbake-layers b/bin/bitbake-layers
+index 671cfe47e..8efec0a96 100755
+--- a/bin/bitbake-layers
++++ b/bin/bitbake-layers
+@@ -36,6 +36,32 @@ if __version__ != libbb_version:
+ 
+ logger = bb.msg.logger_create(toolname, sys.stdout)
+ 
++class SortedSubparsers:
++    def __init__(self, parser):
++        self.commands = []
++        self.current_parser = None
++        self.subparsers = parser.add_subparsers(
++            title='subcommands', metavar='<subcommand>',
++            parser_class=lambda **kwargs: self.current_parser)
++        self.subparsers.required = True
++        temporary = argparse.ArgumentParser(prog=parser.prog, add_help=False)
++        self.pending = temporary.add_subparsers(metavar='<subcommand>')
++
++    def add_parser(self, name, **kwargs):
++        child = self.pending.add_parser(name, **kwargs)
++        self.commands.append((name, kwargs, child))
++        return child
++
++    def __getattr__(self, name):
++        return getattr(self.pending, name)
++
++    def register(self):
++        # Reuse the parsers configured by the plugins, in sorted order.
++        for name, kwargs, child in sorted(self.commands, key=lambda command: command[0]):
++            self.current_parser = child
++            self.subparsers.add_parser(name, **kwargs)
++        self.current_parser = None
++
+ def main():
+     parser = argparse.ArgumentParser(
+         description={"bitbake-layers":"BitBake layers utility", "bitbake-config-build":"BitBake build configuration utility"}[toolname],
+@@ -57,8 +83,7 @@ def main():
+     # be handled by parse_known_args()
+     parser.add_argument('-h', '--help', action='help', default=argparse.SUPPRESS,
+                         help='show this help message and exit')
+-    subparsers = parser.add_subparsers(title='subcommands', metavar='<subcommand>')
+-    subparsers.required = True
++    subparsers = SortedSubparsers(parser)
+ 
+     if global_args.debug:
+         logger.setLevel(logging.DEBUG)
+@@ -102,6 +127,7 @@ def main():
+             logger.error("No commands registered - missing plugins?")
+             sys.exit(1)
+ 
++        subparsers.register()
+         bb.utils.try_autocomplete(parser)
+         args = parser.parse_args(unparsed_args, namespace=global_args)
+ 
+diff --git a/lib/bb/tests/layers.py b/lib/bb/tests/layers.py
+index 98dcdcab2..d6649b71f 100644
+--- a/lib/bb/tests/layers.py
++++ b/lib/bb/tests/layers.py
+@@ -4,8 +4,11 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ #
+ 
++import argparse
+ import logging
+ import os
++import re
++import runpy
+ import subprocess
+ import tempfile
+ import time
+@@ -18,6 +21,45 @@ import bb.siggen
+ import bb.utils
+ 
+ 
++class LayerCommandTest(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        script = os.path.join(os.path.dirname(bb.__file__), '..', '..', 'bin', 'bitbake-layers')
++        cls.sorted_subparsers = runpy.run_path(script)['SortedSubparsers']
++
++    def test_sorted_subcommands_keep_parser_configuration(self):
++        parser = argparse.ArgumentParser(prog='layers')
++        commands = self.sorted_subparsers(parser)
++        zebra = commands.add_parser('zebra', help='last command', aliases=['z'])
++        zebra.add_argument('--value', required=True)
++        zebra.set_defaults(func='zebra')
++        alpha = commands.add_parser('alpha', help='first command')
++        alpha.set_defaults(func='alpha')
++        self.assertIs(commands.choices['z'], zebra)
++        commands.register()
++
++        help_text = parser.format_help()
++        self.assertLess(help_text.index('first command'), help_text.index('last command'))
++        self.assertEqual(parser.parse_args(['alpha']).func, 'alpha')
++        args = parser.parse_args(['z', '--value', 'test'])
++        self.assertEqual((args.func, args.value), ('zebra', 'test'))
++        self.assertIn('layers zebra', zebra.format_help())
++
++    def test_duplicate_subcommand_rejected(self):
++        commands = self.sorted_subparsers(argparse.ArgumentParser())
++        commands.add_parser('same')
++        with self.assertRaises(argparse.ArgumentError):
++            commands.add_parser('same')
++
++    def test_bitbake_layers_help_is_sorted(self):
++        script = os.path.join(os.path.dirname(bb.__file__), '..', '..', 'bin', 'bitbake-layers')
++        output = subprocess.check_output([script, '-FF', '--help'], text=True)
++        names = re.findall(r'^    (\S+)', output, re.MULTILINE)
++        self.assertIn('add-layer', names)
++        self.assertIn('show-recipes', names)
++        self.assertEqual(names, sorted(names))
++
++
+ class _LayerBuilder(bb.cookerdata.CookerDataBuilder):
+     def __init__(self, topdir, skip_fragments=True):
+         cfg = types.SimpleNamespace(prefile=[], postfile=[], tracking=False,
