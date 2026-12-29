@@ -1,120 +1,76 @@
-Received: from MRWPR03CU001.outbound.protection.outlook.com (MRWPR03CU001.outbound.protection.outlook.com [40.107.130.6])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.14808.1798386507106767377
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1333.1798508452264080111
  for <bitbake-devel@lists.openembedded.org>;
- Sun, 27 Dec 2026 07:48:27 -0800
+ Mon, 28 Dec 2026 17:40:52 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@axis.com header.s=selector1 header.b=NG7WRKgp;
- spf=pass (domain: axis.com, ip: 40.107.130.6, mailfrom: peter.kjellerstedt@axis.com)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dUUHluXnGXp7v0FAdslwEKg5pUov8vkdKce9raCN9Lxk9yswTMiRPPNszNwBgD2woKsfc9E1DdISTD4rk7+KTC1LjB879jr29PEsyDhIMeZEwd/RxnlmNoBLAUkPSuRlGJPSMHC8W2UJ5jp362aTVii2/pvZIoWL5q2yMjQgLgTtdUVEgff6wfVznLAnJ7r4rYYzFQ0qEkXoV0j1qInvUr9AteVmXfWAOUGjxuv3JsqXGbBkdajrg1DytoXn6RrGY778mZSMaJvQFghldlOZ/XvyijitgzZ8gc/LA95+9HKo2jUa9ImNPK9q1iNRhxEFdg1Ci85bZA+7BerfTSaqMg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GuLTMuSLaQD2v7++/CoCaKuMnLq/SABSxC/gC94VpFc=;
- b=FGhHSVvmgGVi9XRaA8fOXBcqRxHT+PbQyCtx045AFqDnTk4iaHvKf/xkxnZchlUBkxRM3lNpcyd7fmEhssxf6iQJAYAw/Xvb+w0QnjNwqOuuzRetWHJwlOwSZFMthUCG5I0IR3VxICkVNntSYKHiWd2VtfPCyUWwdCWBohCVib5TkcJhIXRRLHkQbWM8TJJMRiGiY+M37o+rXFUVaiN5mEpTPwvVzZam49I4eUV5PYY6shNeCfXYDsRtkEc/vTNxEFJEfvch8iTzDg+iP8JAtPXiw/7OdnXIoSLZCBFHeJ/9Io/v8UK8qk7kRLlm9lPic7aJAszuSgnTX/j+5EDLSw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 195.60.68.100) smtp.rcpttodomain=lists.openembedded.org
- smtp.mailfrom=axis.com; dmarc=pass (p=none sp=none pct=100) action=none
- header.from=axis.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GuLTMuSLaQD2v7++/CoCaKuMnLq/SABSxC/gC94VpFc=;
- b=NG7WRKgpLA9GvdLfmkB9U1AHo62/hrjC8Y4M8BeVGvBqcVm51K8wY8/v7kN87SJYPbVeyn7Ct2Slvmq/fglURbyMR9FPxhwPdRK5tCetwLAbb/GuL3lWa2WZGuvD2LvmSz8iIVbfM9M0AyAA5Q+BAV05Z5zWj4PejHPbMYCdMM0=
-Received: from DU2PR04CA0178.eurprd04.prod.outlook.com (2603:10a6:10:2b0::33)
- by VI0PR02MB12010.eurprd02.prod.outlook.com (2603:10a6:800:323::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Sun, 27 Dec
- 2026 15:48:20 +0000
-Received: from DU2PEPF00028CFC.eurprd03.prod.outlook.com
- (2603:10a6:10:2b0:cafe::86) by DU2PR04CA0178.outlook.office365.com
- (2603:10a6:10:2b0::33) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend Transport; Sun,
- 27 Dec 2026 15:48:20 +0000
-X-MS-Exchange-Authentication-Results: spf=pass (sender IP is 195.60.68.100)
- smtp.mailfrom=axis.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=axis.com;
-Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
- 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
- client-ip=195.60.68.100; helo=mail.axis.com; pr=C
-Received: from mail.axis.com (195.60.68.100) by
- DU2PEPF00028CFC.mail.protection.outlook.com (10.167.242.180) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.6 via Frontend Transport; Sun, 27 Dec 2026 15:48:18 +0000
-Received: from se-mail11w.axis.com (10.20.40.11) by se-mail11w.axis.com
- (10.20.40.11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Sun, 27 Dec
- 2026 16:48:18 +0100
-Received: from se-intmail01x.se.axis.com (10.4.3.243) by se-mail11w.axis.com
- (10.20.40.11) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Sun, 27 Dec 2026 16:48:18 +0100
-Received: from pc56063-2339.se.axis.com (pc56063-2339.se.axis.com [10.92.3.2])
-	by se-intmail01x.se.axis.com (Postfix) with ESMTP id EF7A2189
-	for <bitbake-devel@lists.openembedded.org>; Sun, 27 Dec 2026 16:48:17 +0100 (CET)
-Received: by pc56063-2339.se.axis.com (Postfix, from userid 14323)
-	id 0317A12B2F9; Sun, 27 Dec 2026 16:48:17 +0100 (CET)
-From: Peter Kjellerstedt <pkj@axis.com>
-To: <bitbake-devel@lists.openembedded.org>
-Subject: [PATCH] AGENTS.md: Make the AI-Generated example follow the documentation
-Date: Sun, 27 Dec 2026 16:48:13 +0100
-Message-ID: <20261227154813.3379357-1-pkj@axis.com>
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=h58EDCL+;
+ spf=pass (domain: gmail.com, ip: 209.85.214.173, mailfrom: bbnpreetsingh@gmail.com)
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f77259413aso30042225ad.0
+        for <bitbake-devel@lists.openembedded.org>; Mon, 28 Dec 2026 17:40:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798508451; x=1799113251; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OLA/LHPUjQkXPcdD1tyP6S4tWBU+4tpxMJ51VDkm6lY=;
+        b=h58EDCL+JGA5sU3SevBbkBXtfLjcuUkpgfRbre5YV4YDcfaFPSwAXezfwuoO7nQz6S
+         3Rs1BC9i23DK3cFm5t9hp3Y5+8aM2mZLOFPFkPfPcWlkMVVBLh2BJg/eX9gVE9ISmZUA
+         TrL19xbhhqaa5raKmgMSGPysI/dZcsUFG0PiYfF3TuB0JK+pwt8yIYGDTZ0y6q0WJbe1
+         2W+1thtsYUMZd7rENwf/A1tb9cESBspd/wM6yPSUS8wMpULBgZ3b005C4EDUIXpsD28D
+         aEJd68WbfcHaqJ2fsFFO5146JVcVbpva9MvwJ/lYsYG7kci4es4eMQblg/vnaUlEsLvO
+         TsXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798508451; x=1799113251;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OLA/LHPUjQkXPcdD1tyP6S4tWBU+4tpxMJ51VDkm6lY=;
+        b=F9i0Oftl7dF6OmB7Xb4S9fhLdGZEyqEh6ViQEbmA8hL1Kqqc8Q+dGg75ijJc5448iU
+         V5ofJO0dq0NQZwgE+z/AB/Ev4y0o1zSJsOtWzRheY8S0BVd3WNDtDgrGLsKJW6qb973y
+         28yjdMaWO6gP+2o7OqLZmJQ62bvJFduIIw3gh9orBtmvNJ5eCbHPWMRJRLlu1AFSOaZk
+         2T8Bmz7EdthbcottNur6/6NI7oyHFWMtDMbMT849azrYEqWxMevH7oUv2x71zuQH4T7G
+         HtL7R3vKoIawAcCAELZUir9dWogsI+4ZWyf1Ut1x5C8ArBtJH32vO6Ls+As5XhAZQAER
+         paGg==
+X-Gm-Message-State: AB4q+uHKBb2AewQG7nNkDTOtJDVwk4MxWLiwiCLI/Ic3/SXjGDR/CJ1P
+	ZeTXjmotsumBCU9jkDwBGTqb38Zdl0bNsH2op+5TaiN8Rn2b2SUPt2kbYoG567neXF4=
+X-Gm-Gg: AZFdTZdzi5yANRp90HIgm+wbkrmTcd6Cb+e0fcdqi5b3nw301zlsGE0ilvBJqMs+xxN
+	r1q9zyxjzZtdOmY55KBWWcTHwkSaHskcWJJ2OqagjNYWzZ9qyp3if3V3p99RPp/kKsWfBiepF92
+	5nBpZYVlgB8qoLD07BRooqoxvTAXRVEieYA+aqo1GnE4KTh/CqkX+CyQy0n+6Sd+shTh+xS2H8l
+	J6pVB95nnLWxN2VTj3gZvInmxSg+3rzkYjoySS3535XZzxaSsFzbvnqlY6WbKJR+IEvZnfFdX+b
+	HP46BjPDK3XEK+2j7l9ssSE1754K6coUgcx5/5SaUl21C7boGGzXE1B8LmQZ6mDH31R1MvV2Yqg
+	ZF74F5c+VxDTn6LB1Mi71e03QLsi3F26LbKMBQ4llZFIVl92iJOCKNxQ3UykfjxsCPuH2AirOhj
+	EbYaus/7OMe2C/Nv+Uin5UY75XDv1kX9lfzrrXOluJIgGrPk8kvJbIQ9pZUNqI9piGtsBmH7JXX
+	+nwnO9OBFESJE6Od3tUmLAEKEviaeWMKriqrJAcpzn63IpDlMP//V/d0sELK3XIIK8TO7lgfxTQ
+	2DjB1Ej9IfjCzdEvVX7xMfislTAxjgLYWVPTTkfUsbh17UGIPg3mhjKkAIJ7+7n0Y1bbjcnQOJP
+	Algv0+niujg==
+X-Received: by 2002:a17:90a:e7cf:b0:3b9:bbb6:ba56 with SMTP id 98e67ed59e1d1-3bbbb452e45mr16635866a91.27.1798508451492;
+        Mon, 28 Dec 2026 17:40:51 -0800 (PST)
+Return-Path: <bbnpreetsingh@gmail.com>
+Received: from localhost.localdomain ([108.180.159.198])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc0099250bsm27203982a91.2.2026.12.28.17.40.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 17:40:51 -0800 (PST)
+From: Babanpreet Singh <bbnpreetsingh@gmail.com>
+To: bitbake-devel@lists.openembedded.org
+Cc: Richard Purdie <richard.purdie@linuxfoundation.org>,
+	Babanpreet Singh <bbnpreetsingh@gmail.com>
+Subject: Re: [PATCH v2 0/3] prserv: add --status, and make --start notice a dead server
+Date: Tue, 29 Dec 2026 01:40:49 +0000
+Message-ID: <20261229014050.7-1-bbnpreetsingh@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201154024.6-1-bbnpreetsingh@gmail.com>
+References: <20261201154024.6-1-bbnpreetsingh@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Return-Path: peter.kjellerstedt@axis.com
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DU2PEPF00028CFC:EE_|VI0PR02MB12010:EE_
-X-MS-Office365-Filtering-Correlation-Id: b90895db-6ce8-4570-f07d-08df6430d3cc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|261223233116899003|23010399003|1800799024|82310400026|376014|18002099003|10067099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261028144727099003|261021123027099003|261026121527099003|261026140227099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: jO5Z4zqSJ9+sztK3EM2JeyxE4IK98n6hqPo3noD3TpRmKjOcSI+S16276DxBpN8LxINLbHO1pnL8VNhF50++mzsJi+jxHAeowsawSdrwhT94sGVu/cWbNCi/l41n+zmRsGT3rBtk52UohsgPZA3NcfaOVmsq8GSINu9pgvae7IQXbSLl+ABJuf14I5PuV9E08FPiynh8qKToJyhyE6B/VpLFlGVdvWalIGgihXRIxQA/pJcJ2nh4vP816ZwkJapqzJ/NOz2dd4+unVShXxIfhed5zkAA7EsjX29rB5/JSizjcduUZfbs33zztHhbEAnKTGqC5GCxbmAtskAl/RRslalSAeVdUR6Shi/xMVdNu7efMp+cmdPzHprc5uiWHjqg78xxbysFB22msJYn4oVqZHKIsJN56ASr9LvJLlBWXCfK+4e9uo8qTCWIWBjETy2gH++6/ir8XNYrAy+mLIPnAT3dqbRxtl1RPQKwMwBgQBPmcioWWxOW5CpWBLHtLGJ71R9afwL9OtsaRkeBzD+LKiezDBeCQsY3OOFosZ/bbNgXAPwEgBLrdJUOmd98KlOpoRu1lrpIHG9CvUtrSOQkyOArB701VGnAlGOSjQRf1/ynhWdZx2rpc0nfjtIjz5YQZqVqDB22JCw6IrYm0T0xBw==
-X-Forefront-Antispam-Report: CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(261223233116899003)(23010399003)(1800799024)(82310400026)(376014)(18002099003)(10067099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261026121527099003)(261026140227099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: u1C3TfYRtAvQmre6nQWmfEWmBZXekcVxr1kzDholFJ+DvPw2aTiyn+1utvEzK7nUkr35/l0j9GLnDFbAAMk9oakY7ASnhv3N9z2mRA37yNDp5wbEJ7niYo50wJT/mpkpXQA+cfIBRTZmR/p3uWJCLHZ6vYLXJ9dbrO2946KwT3AwAlKU4ZpwwPq/Di6MOngUWdR430iRMnZG6kj6TKoDUypum7CVskTMaj77nwgT+2XRDIv24AvimswLdJU9h8kTJTs/XlXBKc1MAolNlD0qooty3PCB5xsMxBvGJcsyoSeJ4VPc36Ks5khxqeJtx2ucOsABnAlX2weDohGyxb80KmzvXl8STOUBI5HZ3kDu20ouxQHTuSHhcnid/l8yaVnAhkDUv0zfkXpJca0o+8V83075noE0ACyfSH9Vb5uIoosm/9F/VbW0bCiz6Hk3OFK+
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 27 Dec 2026 15:48:18.4037
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b90895db-6ce8-4570-f07d-08df6430d3cc
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
-X-MS-Exchange-CrossTenant-AuthSource: DU2PEPF00028CFC.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR02MB12010
 List-Id: <bitbake-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Sun, 27 Dec 2026 15:48:37 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20663
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <bitbake-devel@lists.openembedded.org>; Tue, 29 Dec 2026 01:40:59 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/bitbake-devel/message/20664
 Content-Type: text/plain; charset="utf-8"
 
-The documentation for the AI-Generated tag [1] specifies that is shall
-"identifying the AI tool or framework and the specific AI model used".
-Update the example to match the documentation so that AI agents include
-the expected information.
+Hi Richard,
 
-[1] https://docs.yoctoproject.org/dev/contributor-guide/ai-assisted-contribution-policy.html#in-patches-and-commits
+Gentle ping on the question above. The series still applies cleanly to
+bitbake master. If it broke something, point me at it and I'll send a v3.
 
-Signed-off-by: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
----
- AGENTS.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/AGENTS.md b/AGENTS.md
-index 833eca7f6..cb9fefdd4 100644
---- a/AGENTS.md
-+++ b/AGENTS.md
-@@ -31,12 +31,12 @@ Guidance for AI agents working in the `bitbake` repository.
- 
- - **Mandatory**: any AI-generated code/commit must add an `AI-Generated:`
-   tag line in the commit message, placed *before* `Signed-off-by` (if present),
--  naming the tool used, e.g.:
-+  naming the AI tool or framework and the specific AI model used, e.g.:
- 
-   ```
-   component: Add the ability to ...
- 
--  AI-Generated: Uses GitHub Copilot
-+  AI-Generated: Copilot, GPT-5.5
-   ```
- 
- - Also add a code comment or other in-patch indication that the code is
+Thanks,
+Baban
